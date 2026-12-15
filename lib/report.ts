@@ -2,7 +2,7 @@
 // asset, and which kind of key each of those powers rests on. Read-only; every finding
 // comes from Horizon (classic account state) or Stellar RPC (the asset's SAC).
 import { short } from './governor.ts';
-import { Account, Address, Asset, BASE_FEE, Contract, Keypair, Networks, TransactionBuilder, rpc, scValToNative, xdr } from '@stellar/stellar-sdk';
+import { Account, Address, Asset, BASE_FEE, Contract, Keypair, Networks, TransactionBuilder, contract, rpc, scValToNative, xdr } from '@stellar/stellar-sdk';
 
 export interface ReportNet {
   name: 'public' | 'testnet';
@@ -56,6 +56,58 @@ export interface Authority {
   summary: string;
   wasmHash?: string;
   governor?: { release: string; threshold: number; signers: number; hybrid: number; policy: Record<string, string> };
+  /** One-level read of a custom admin contract: its spec and the addresses its role getters return. */
+  inspection?: Inspection;
+}
+
+export interface RoleHolder {
+  /** Getter that returned the holder, e.g. get_owner. */
+  name: string;
+  address: string;
+  kind: 'account' | 'missing' | 'contract';
+  summary: string;
+  minKeys?: number;
+  quantumExposed?: boolean;
+  wasmHash?: string;
+}
+
+export interface Inspection {
+  codeHash: string;
+  functions: string[];
+  upgradeable: boolean;
+  roles: RoleHolder[];
+  /** Other scanned assets whose admin runs the same code (set by scripts/scan.ts). */
+  sharedWith?: number;
+}
+
+/** Zero-argument getters read as role holders; nothing else is guessed. */
+const ROLE_GETTER = /^(get_)?(owner|admin|pauser|blocklister|minter|manager|operator|guardian|governance|controller|pending_owner|pending_admin)s?$/;
+
+const isAddr = (t: xdr.ScSpecTypeDef) => t.type === 'scSpecTypeAddress';
+const isAddrOrNone = (t: xdr.ScSpecTypeDef) => isAddr(t) || (t.type === 'scSpecTypeOption' && isAddr(t.option.valueType));
+const isHash32 = (t: xdr.ScSpecTypeDef) => t.type === 'scSpecTypeBytesN' && t.bytesN.n === 32;
+
+/** Facts read from a contract spec: exported names, upgrade entry points, and role getters. */
+export function specFacts(spec: contract.Spec): { functions: string[]; upgradeable: boolean; roleGetters: string[] } {
+  const fns = spec.funcs().map((f) => ({ name: f.name.toString(), inputs: f.inputs.map((i) => i.type), outputs: f.outputs }));
+  return {
+    functions: fns.map((f) => f.name).sort(),
+    upgradeable: fns.some((f) => f.name === 'upgrade' || (f.name.includes('upgrade') && f.inputs.some(isHash32))),
+    roleGetters: fns.filter((f) => ROLE_GETTER.test(f.name) && !f.inputs.length && f.outputs.length === 1 && isAddrOrNone(f.outputs[0])).map((f) => f.name),
+  };
+}
+
+/** "custom contract (upgradeable; owner, pauser: one Ed25519 key)", from inspected facts only. */
+export function inspectionSummary(i: Inspection): string {
+  const groups = new Map<string, { labels: string[]; summary: string }>();
+  for (const r of i.roles) {
+    const g = groups.get(r.address) ?? { labels: [], summary: r.summary };
+    const label = r.name.replace(/^get_/, '');
+    if (!g.labels.includes(label)) g.labels.push(label);
+    groups.set(r.address, g);
+  }
+  const parts = [i.upgradeable ? 'upgradeable' : 'no upgrade function', ...[...groups.values()].map((g) => `${g.labels.join(', ')}: ${g.summary}`)];
+  return `custom contract (${parts.join('; ')})`;
 }
 
 export interface Power {
@@ -256,6 +308,55 @@ export class Reporter {
     return {};
   }
 
+  private specs = new Map<string, Promise<contract.Spec>>();
+
+  /** Contract spec of a Wasm, cached by hash (several assets share admin code). */
+  async spec(wasmHash: string): Promise<contract.Spec> {
+    let p = this.specs.get(wasmHash);
+    if (!p) {
+      p = this.server.getContractWasmByHash(wasmHash, 'hex').then((w) => contract.Spec.fromWasm(w));
+      this.specs.set(wasmHash, p);
+      p.catch(() => this.specs.delete(wasmHash));
+    }
+    return p;
+  }
+
+  /**
+   * One level into a custom contract: its exported functions, whether it can replace its code, and
+   * who its role getters name. Accounts are resolved to keys; contracts only to their code hash.
+   * Best-effort: any read failure returns undefined; a getter that errors or returns None is skipped.
+   */
+  async inspect(id: string, wasmHash: string): Promise<Inspection | undefined> {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const facts = specFacts(await this.spec(wasmHash));
+        const roles: RoleHolder[] = [];
+        for (const name of facts.roleGetters) {
+          const v = await this.view(id, name);
+          if (!v || v.type !== 'scvAddress') continue;
+          const address = Address.fromScVal(v).toString();
+          if (address.startsWith('G')) {
+            const a = effective(address, await this.account(address), 'med', name);
+            roles.push({ name, address, kind: a.kind as RoleHolder['kind'], summary: a.summary, minKeys: a.minKeys, quantumExposed: a.quantumExposed });
+          } else if (address.startsWith('C')) {
+            const { wasmHash: h } = await this.code(address);
+            const release = h ? BALLAST_WASM[h] : undefined;
+            const summary = release ? `contract running ${release} code` : h ? `contract with code ${h.slice(0, 8)}…` : 'contract (code not readable)';
+            roles.push({ name, address, kind: 'contract', summary, ...(h ? { wasmHash: h } : {}) });
+          }
+        }
+        return { codeHash: wasmHash, functions: facts.functions, upgradeable: facts.upgradeable, roles };
+      } catch {
+        // Public RPCs rate-limit: one retry after a pause, then give up without failing the report.
+        if (attempt === 0) await new Promise((r) => setTimeout(r, this.retryMs));
+      }
+    }
+    return undefined;
+  }
+
+  /** Pause before retrying an inspection read. */
+  retryMs = 1500;
+
   /** `sac`: the asset contract this admin is expected to govern. */
   async contractAuthority(id: string, role: string, sac?: string): Promise<Authority> {
     const { wasmHash, codeOwner } = await this.code(id);
@@ -299,17 +400,22 @@ export class Reporter {
         },
       };
     }
+    const inspection = wasmHash ? await this.inspect(id, wasmHash) : undefined;
     return {
       kind: 'contract',
       address: id,
       role,
       minKeys: 1,
       keys: [],
+      // Role holders may use classical keys, but what a role can do is up to the contract's code.
       quantumExposed: false,
       wasmHash,
       summary: codeOwner
         ? `custom contract whose code ${short(codeOwner)} can replace (CAP-85 reference)`
-        : 'custom contract: its code decides; review it',
+        : inspection
+          ? inspectionSummary(inspection)
+          : 'custom contract: its code decides; review it',
+      ...(inspection ? { inspection } : {}),
     };
   }
 
