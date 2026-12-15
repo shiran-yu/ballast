@@ -79,7 +79,9 @@ const CONTRACT_ERRORS: Record<number, string> = {
   14: 'Mint would exceed the rate limit for this window',
   15: 'Mint would exceed the supply cap',
   16: 'Amount must be positive',
-  17: 'Invalid policy',
+  17: 'Invalid policy: mint window and timelock 60 s to 1 year, proposal time to live 300 s to 1 year, limit and cap not negative',
   18: 'Memo is longer than 256 bytes',
-  19: 'A signer cannot veto its own removal',
+  19: 'A signer cannot veto a change that removes or replaces it',
+  20: 'Only the signer who proposed a mint, freeze or clawback can withdraw it',
+  21: 'Too many mints in this window (64 at most); wait for older ones to leave the window',
 };
