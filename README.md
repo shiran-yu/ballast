@@ -43,8 +43,10 @@ npm run dev        # http://localhost:5173
    co-signing), admin handover, issuer lock. The others are friendbot funding and an `is_admin()`
    read that must pass before the lock.
 3. **Governor console**: propose a mint as signer 0, approve as signer 1, and the mint executes.
-   Try a mint above the 24 h limit, a freeze, or an admin handover (timelocked; the wizard defaults
-   to 120 s so you can watch it become executable, production would use 48 h).
+   Try a mint above the 24 h limit, freeze and unfreeze a holder, change the policy, or rotate a
+   signer to a fresh ML-DSA key (add, remove, change the threshold). Control changes are
+   timelocked; the wizard defaults to 120 s so you can watch them become executable (production
+   would use 48 h). After a rotation executes, the old key can no longer approve anything.
 4. Open **Control report** from the console: the asset now reads *Post-quantum governed*.
 
 Fees are paid by a testnet account the browser creates and funds with friendbot. It holds no
