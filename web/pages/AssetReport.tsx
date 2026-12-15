@@ -197,7 +197,8 @@ function StepRow({ r, s, i }: { r: Report; s: PlanStep; i: number }) {
                   Soroban steps need simulation, so they run from the stellar CLI (v30). <code>--sign-with-lab</code> opens Stellar Laboratory for the
                   signature; <code>--sign-with-ledger</code> also works. Replace each &lt;PLACEHOLDER&gt; first.
                 </p>
-                <pre className="code" tabIndex={0}>
+                {/* Wrapped, so a long command cannot widen the table past the page. */}
+                <pre className="code" tabIndex={0} style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
                   {out.lines.join('\n')}
                 </pre>
                 <p className="row">
@@ -288,7 +289,7 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
 
       {r && (
         <>
-          <h2>Powers over this asset</h2>
+          <h2>{r.exists === false ? 'Powers the issuer account would hold' : 'Powers over this asset'}</h2>
           <table>
             <thead>
               <tr>
