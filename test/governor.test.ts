@@ -11,6 +11,7 @@ import {
   parseAmount,
   payloadDigest,
   sign,
+  signerApprovalsVal,
   signerFromSeed,
   fromHex,
   toHex,
@@ -111,9 +112,26 @@ describe('actions', () => {
         { mlDsaPk: plain.mlDsaPk, ed25519Pk: undefined },
         { mlDsaPk: hybrid.mlDsaPk, ed25519Pk: hybrid.ed25519Pk },
       ],
-      threshold: 2,
+      operationalThreshold: 1,
+      controlThreshold: 2,
     };
     expect(roundTrip(a)).toEqual(a);
+    // A v0.3.0 SetSigners carries one threshold, which applies to both kinds of action.
+    const old = scValToNative(xdr.ScVal.fromXDR(actionVal(a).toXDR())) as unknown[];
+    expect(decodeAction(old.slice(0, 3))).toMatchObject({ operationalThreshold: 1, controlThreshold: 1 });
+  });
+
+  it('encodes approve_batch entries as SignerApproval structs', () => {
+    const k = signerFromSeed(seed(2), true);
+    const approval = sign(k, sha256(new TextEncoder().encode('p')), CTX_APPROVE);
+    const v = scValToNative(xdr.ScVal.fromXDR(signerApprovalsVal([{ signer: 3, approval }]).toXDR())) as {
+      signer: number;
+      approval: { ml_dsa_sig: Uint8Array; ed25519_sig: Uint8Array };
+    }[];
+    expect(v).toHaveLength(1);
+    expect(v[0].signer).toBe(3);
+    expect(toHex(new Uint8Array(v[0].approval.ml_dsa_sig))).toBe(toHex(approval.mlDsaSig));
+    expect(toHex(new Uint8Array(v[0].approval.ed25519_sig))).toBe(toHex(approval.ed25519Sig!));
   });
 });
 

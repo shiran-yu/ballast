@@ -13,7 +13,7 @@ import { go } from '../router.ts';
 const chain = new Chain();
 const EX = chain.net.explorer;
 /** sha256 of public/ballast_governor.wasm; the wizard installs it if testnet has been reset. */
-const WASM_HASH = '35273b653de70c9bc6d58219f5f5e82259368f4ed985298362e470e49cda1448';
+const WASM_HASH = '83399008b397cf917512bc9125d2b71d479b3b1871e92c743d1bdc661c735a08';
 
 interface Step {
   label: string;
@@ -37,7 +37,9 @@ const PLAN = [
 export function Migrate() {
   const [code, setCode] = useState('QBOND');
   const [n, setN] = useState(3);
-  const [k, setK] = useState(2);
+  const [op, setOp] = useState(2);
+  // Defaults to every signer; follows the signer count until edited.
+  const [ctl, setCtl] = useState(3);
   const [hybrid, setHybrid] = useState(false);
   const [limit, setLimit] = useState('1000000');
   const [cap, setCap] = useState('10000000');
@@ -48,7 +50,7 @@ export function Migrate() {
   const [running, setRunning] = useState(false);
   const [fatal, setFatal] = useState<string>();
 
-  const check = checkMigration({ code, signers: n, threshold: k, policy: { window: '86400', limit, cap, timelock, ttl } });
+  const check = checkMigration({ code, signers: n, operational: op, control: ctl, policy: { window: '86400', limit, cap, timelock, ttl } });
 
   async function run() {
     const policy = check.policy;
@@ -101,7 +103,7 @@ export function Migrate() {
         if (up.wasmHash !== WASM_HASH) throw new Error(`network installed code ${up.wasmHash.slice(0, 12)}…, expected ${WASM_HASH.slice(0, 12)}…`);
         return up;
       }, (r) => `code ${r.wasmHash.slice(0, 12)}…`);
-      const g = await doStep(() => deploy.deployGovernor(chain, payer, WASM_HASH, sac.id, signers, k, policy), (r) => r.id);
+      const g = await doStep(() => deploy.deployGovernor(chain, payer, WASM_HASH, sac.id, signers, op, ctl, policy), (r) => r.id);
       saveGov({
         id: g.id,
         code,
@@ -143,13 +145,29 @@ export function Migrate() {
           <div className="row">
             <label>
               Signers (ML-DSA-65)
-              <input type="number" min={1} max={10} value={n} onChange={(e) => setN(Number(e.target.value))} style={{ width: 96 }} />
+              <input
+                type="number"
+                min={1}
+                max={10}
+                value={n}
+                onChange={(e) => {
+                  const v = Number(e.target.value);
+                  setCtl((c) => (c === n ? v : c));
+                  setN(v);
+                }}
+                style={{ width: 96 }}
+              />
             </label>
             <label>
-              Approvals needed
-              <input type="number" min={1} max={n} value={k} onChange={(e) => setK(Number(e.target.value))} style={{ width: 96 }} />
+              Operational approvals
+              <input type="number" min={1} max={n} value={op} onChange={(e) => setOp(Number(e.target.value))} style={{ width: 96 }} />
+            </label>
+            <label>
+              Control approvals
+              <input type="number" min={op} max={n} value={ctl} onChange={(e) => setCtl(Number(e.target.value))} style={{ width: 96 }} />
             </label>
           </div>
+          <small>Operational: mint, freeze, claw back. Control: hand over the admin, change the policy or the signers (also timelocked).</small>
           <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <input type="checkbox" checked={hybrid} onChange={(e) => setHybrid(e.target.checked)} /> Hybrid: each signer also needs an Ed25519 signature
           </label>

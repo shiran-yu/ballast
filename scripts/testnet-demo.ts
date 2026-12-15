@@ -1,12 +1,14 @@
 // End-to-end testnet run: issue an asset, hand its SAC admin to a Ballast Governor
-// (2-of-3 ML-DSA-65), lock the issuer's Ed25519 key, then govern the asset.
+// (ML-DSA-65, 2-of-3 for operations, 3-of-3 for control changes), lock the issuer's Ed25519 key,
+// then govern the asset.
 // Usage: npx tsx scripts/testnet-demo.ts [--wasm path] [--out file]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { Address, Asset, Keypair, Operation, scValToNative } from '@stellar/stellar-sdk';
+import { Address, Asset, Keypair, Operation, rpc, scValToNative, xdr } from '@stellar/stellar-sdk';
 import { Chain } from '../lib/net.ts';
-import { type Action, type Policy, i128, newSigner, toHex, describe } from '../lib/governor.ts';
+import { type Action, type Policy, i128, newSigner, signerApprovalsVal, toHex, describe } from '../lib/governor.ts';
 import { GovernorClient } from '../lib/client.ts';
+import { makeBundle } from '../lib/bundle.ts';
 import * as deploy from '../lib/deploy.ts';
 
 const arg = (name: string, dflt: string) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : dflt);
@@ -57,8 +59,8 @@ async function main() {
 
   const up = await deploy.uploadWasm(chain, operator, readFileSync(WASM));
   step(`upload governor wasm ${up.wasmHash}`, up.hash);
-  const g = await deploy.deployGovernor(chain, operator, up.wasmHash, sac.id, signers, 2, policy);
-  step(`deploy governor ${g.id} (2-of-3 ML-DSA-65)`, g.hash);
+  const g = await deploy.deployGovernor(chain, operator, up.wasmHash, sac.id, signers, 2, 3, policy);
+  step(`deploy governor ${g.id} (ML-DSA-65: 2-of-3 operational, 3-of-3 control)`, g.hash);
 
   step('issuer hands SAC admin to the governor', (await deploy.handAdminToGovernor(chain, issuer, sac.id, g.id)).hash);
   const gov = new GovernorClient(chain, g.id);
@@ -81,6 +83,14 @@ async function main() {
   await approve(id0, 2);
   const bal = scValToNative(await chain.view(sac.id, 'balance', [new Address(holder.publicKey()).toScVal()]));
   step(`holder balance = ${Number(bal) / 1e7} ${code}`);
+  // Each write extends the proposal entry to the network's maximum TTL.
+  const entry = await chain.server.getContractData(
+    g.id,
+    xdr.ScVal.scvVec([xdr.ScVal.scvSymbol('Proposal'), xdr.ScVal.scvU64(xdr.Uint64.fromString(id0.toString()))]),
+    rpc.Durability.Persistent,
+  );
+  const latest = (await chain.server.getLatestLedger()).sequence;
+  step(`proposal #${id0} entry lives until ledger ${entry.liveUntilLedgerSeq} (${(entry.liveUntilLedgerSeq ?? 0) - latest} ledgers after ${latest})`);
 
   await expectFail('issuer pays QBOND with its locked classic key', async () => {
     const b = await chain.builder(issuer.publicKey());
@@ -106,11 +116,33 @@ async function main() {
   await expectFail(`signer 2 cancels #${idU}, proposed by signer 1`, async () => gov.cancel(operator, await gov.proposal(idU), 2, signers[2]));
   step(`signer 1 withdraws its own #${idU}`, (await gov.cancel(operator, await gov.proposal(idU), 1, signers[1])).hash);
 
+  // A proposer may withdraw its own pending proposal, even a rotation that removes it.
+  const fresh = [newSigner(), newSigner(), newSigner()];
+  const idR = await propose(0, { kind: 'SetSigners', signers: fresh, operationalThreshold: 2, controlThreshold: 3 }, 'rotate every key (withdrawn below)');
+  await expectFail(`signer 1 vetoes #${idR}, which removes it`, async () => gov.cancel(operator, await gov.proposal(idR), 1, signers[1]));
+  step(`signer 0 withdraws its own pending #${idR}`, (await gov.cancel(operator, await gov.proposal(idR), 0, signers[0])).hash);
+
+  // A control change needs all three; signers 1 and 2 sign bundles elsewhere, submitted in one transaction.
   const id3 = await propose(0, { kind: 'SetAdmin', admin: operator.publicKey() }, 'attempted admin handover');
-  const st = await approve(id3, 1);
-  step(`admin handover reached threshold, status ${st} (timelocked 48h)`);
+  const shown3 = await gov.proposal(id3);
+  const net = { networkPassphrase: chain.net.passphrase, governor: g.id };
+  const bundles = await Promise.all(
+    [1, 2].map(async (s) => {
+      const { digest, approval } = await gov.signShown(shown3, 'approve', signers[s]);
+      return makeBundle(net, shown3, s, 'approve', digest, approval);
+    }),
+  );
+  const one = await gov.signShown(shown3, 'approve', signers[1]);
+  await expectFail(`approve_batch #${id3} with signer 1 twice`, () =>
+    chain.invoke(operator, g.id, 'approve_batch', [
+      xdr.ScVal.scvU64(xdr.Uint64.fromString(id3.toString())),
+      signerApprovalsVal([1, 1].map((signer) => ({ signer, approval: one.approval }))),
+    ]),
+  );
+  const rb = await gov.approveBatch(operator, shown3, bundles);
+  step(`signers 1 and 2 approve #${id3} in one approve_batch -> ${rb.status} (3 of 3, timelocked 48h)`, rb.hash);
   await expectFail('execute handover before the timelock', () => gov.execute(operator, id3));
-  // Any single signer can veto a pending control change; this also keeps the demo asset governed.
+  // Any signer the change keeps can veto an approved control change; this also keeps the demo asset governed.
   step(`signer 2 vetoes #${id3}`, (await gov.cancel(operator, await gov.proposal(id3), 2, signers[2])).hash);
   await expectFail('execute the vetoed handover', () => gov.execute(operator, id3));
 

@@ -31,7 +31,7 @@ export const TESTNET_REPORT: ReportNet = {
 
 /** Wasm hash of the current Ballast Governor release; older builds are reported as custom contracts. */
 export const BALLAST_WASM: Record<string, string> = {
-  '35273b653de70c9bc6d58219f5f5e82259368f4ed985298362e470e49cda1448': 'ballast-governor 0.3.0',
+  '83399008b397cf917512bc9125d2b71d479b3b1871e92c743d1bdc661c735a08': 'ballast-governor 0.4.0',
 };
 
 export type SignerType = 'ed25519_public_key' | 'sha256_hash' | 'preauth_tx' | 'ed25519_signed_payload';
@@ -374,21 +374,24 @@ export class Reporter {
       const signers = cfg.signers as { ed25519_pk?: Buffer }[];
       const hybrid = signers.filter((s) => s.ed25519_pk).length;
       const p = cfg.policy;
+      // Mint, freeze and clawback need the operational threshold, the lower of the two.
+      const op = Number(cfg.operational_threshold);
+      const ctl = Number(cfg.control_threshold);
       return {
         kind: 'contract',
         address: id,
         role,
-        minKeys: cfg.threshold,
+        minKeys: op,
         keys: [],
         quantumExposed: false,
         wasmHash,
         summary:
           signers.length === 1
             ? `Ballast Governor: 1 of 1: a single ML-DSA-65 key${hybrid ? ' (hybrid)' : ''}`
-            : `Ballast Governor: ${cfg.threshold} of ${signers.length} ML-DSA-65 signers${hybrid ? ` (${hybrid} hybrid)` : ''}`,
+            : `Ballast Governor: ${op} of ${signers.length} ML-DSA-65 signers${hybrid ? ` (${hybrid} hybrid)` : ''}${ctl !== op ? `, ${ctl} of ${signers.length} for admin, policy and signer changes` : ''}`,
         governor: {
           release,
-          threshold: cfg.threshold,
+          threshold: op,
           signers: signers.length,
           hybrid,
           policy: {

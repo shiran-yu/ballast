@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Networks } from '@stellar/stellar-sdk';
-import { checkBundle, decodeBundle, encodeBundle, makeBundle, type Bundle } from '../lib/bundle.ts';
+import { checkBundle, decodeBundle, encodeBundle, makeBundle, splitBundles, type Bundle } from '../lib/bundle.ts';
 import type { Shown } from '../lib/client.ts';
 import { CTX_APPROVE, CTX_CANCEL, payloadDigest, sign, signerFromSeed } from '../lib/governor.ts';
 
@@ -56,6 +56,16 @@ describe('approval bundles', () => {
     expect(() => checkBundle({ ...bundle(0), net: '00'.repeat(32) }, ctx)).toThrow(/another network/);
     expect(() => checkBundle({ ...bundle(0), id: '4' }, ctx)).toThrow(/proposal #4, not #3/);
     expect(() => checkBundle({ ...bundle(0), epoch: 1 }, ctx)).toThrow(/epoch 1/);
+  });
+
+  it('splits several pasted bundles, however they are wrapped', () => {
+    const [a, b] = [encodeBundle(bundle(0)), encodeBundle(bundle(1))];
+    const parts = splitBundles(`\n ${a.slice(0, 30)}\n${a.slice(30)}\n\n${b}  `);
+    expect(parts).toEqual([a, b]);
+    expect(parts.map((t) => decodeBundle(t).signer)).toEqual([0, 1]);
+    expect(splitBundles(a + b)).toEqual([a, b]);
+    expect(splitBundles('  \n')).toEqual([]);
+    expect(() => decodeBundle(splitBundles(`junk ${a}`)[0])).toThrow(/Not an approval bundle/);
   });
 
   it('refuses damaged text', () => {

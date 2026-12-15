@@ -14,7 +14,7 @@ export type Action =
   | { kind: 'SetAuthorized'; id: string; authorized: boolean }
   | { kind: 'SetAdmin'; admin: string }
   | { kind: 'SetPolicy'; policy: Policy }
-  | { kind: 'SetSigners'; signers: SignerPub[]; threshold: number };
+  | { kind: 'SetSigners'; signers: SignerPub[]; operationalThreshold: number; controlThreshold: number };
 
 export interface Policy {
   mintWindowSecs: bigint;
@@ -40,7 +40,12 @@ export interface Approval {
   ed25519Sig?: Uint8Array; // 64 bytes
 }
 
+/** Control changes: timelocked, and approved against the control threshold. */
 export const TIMELOCKED: Action['kind'][] = ['SetAdmin', 'SetPolicy', 'SetSigners'];
+
+/** Approvals an action needs under the given thresholds (governor v0.4.0). */
+export const thresholdFor = (kind: Action['kind'], t: { operationalThreshold: number; controlThreshold: number }) =>
+  TIMELOCKED.includes(kind) ? t.controlThreshold : t.operationalThreshold;
 
 /** Derive a signer from a 32-byte seed. Hybrid signers get an Ed25519 key from sha256("ed25519" || seed). */
 export function signerFromSeed(seed: Uint8Array, hybrid = false): SignerKey {
@@ -139,7 +144,7 @@ export function actionVal(a: Action): xdr.ScVal {
     case 'SetPolicy':
       return variant('SetPolicy', policyVal(a.policy));
     case 'SetSigners':
-      return variant('SetSigners', signersVal(a.signers), u32(a.threshold));
+      return variant('SetSigners', signersVal(a.signers), u32(a.operationalThreshold), u32(a.controlThreshold));
   }
 }
 
@@ -148,6 +153,11 @@ export function approvalVal(a: Approval): xdr.ScVal {
     ml_dsa_sig: bytes(a.mlDsaSig),
     ed25519_sig: opt(a.ed25519Sig && bytes(a.ed25519Sig)),
   });
+}
+
+/** `Vec<SignerApproval>`, the argument of `approve_batch`. */
+export function signerApprovalsVal(list: { signer: number; approval: Approval }[]): xdr.ScVal {
+  return xdr.ScVal.scvVec(list.map((x) => struct({ signer: u32(x.signer), approval: approvalVal(x.approval) })));
 }
 
 /** sha256(XDR(SignedPayload)), computed locally so a signer never trusts an RPC for what it signs. */
@@ -186,7 +196,7 @@ export function describe(a: Action, code = 'units'): string {
     case 'SetPolicy':
       return `Change policy: ${formatAmount(a.policy.mintWindowLimit)} per ${a.policy.mintWindowSecs}s, cap ${formatAmount(a.policy.supplyCap)}, timelock ${a.policy.timelockSecs}s, TTL ${a.policy.proposalTtlSecs}s`;
     case 'SetSigners':
-      return `Replace signers: ${a.threshold}-of-${a.signers.length}`;
+      return `Replace signers: ${a.operationalThreshold}-of-${a.signers.length} operational, ${a.controlThreshold}-of-${a.signers.length} control`;
   }
 }
 

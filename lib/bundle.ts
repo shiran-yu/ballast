@@ -90,6 +90,12 @@ export function decodeBundle(text: string): Bundle {
   return b;
 }
 
+/** Pasted text holding one or more bundles, one per prefix; whitespace anywhere is ignored. */
+export function splitBundles(text: string): string[] {
+  const t = text.replace(/\s+/g, '');
+  return t ? t.split(/(?=ballast1\.)/) : [];
+}
+
 /** Same network and governor; checked before the proposal is read. */
 export function checkTarget(b: Bundle, ctx: Pick<BundleContext, 'networkPassphrase' | 'governor'>): void {
   const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
