@@ -52,7 +52,11 @@ npm run dev        # http://localhost:5173
 4. **Two devices, no shared seeds**: open the console in a second browser holding only one
    signer's seed, press *Copy approval*, and paste the bundle into the first browser's *Submit an
    approval bundle*. The bundle is checked against the proposal on chain (network, governor,
-   proposal, epoch, digest, signature) before anything is sent.
+   proposal, epoch, digest, signature) before anything is sent; several bundles go in one
+   `approve_batch` transaction. The submitter refuses what the contract would refuse (an expired
+   proposal, a cancel from a signer who may not cancel). A new device can join without moving a
+   seed: it creates a key under *Become a signer from this device*, and a proposer pastes its
+   public key under *Change signers*.
 5. Open **Control report** from the console: the asset now reads *Post-quantum governed*.
 
 No time for the wizard? `#/govern` has *Open the reference governor*: the testnet governor from
@@ -222,6 +226,11 @@ is configured for the asset it administers.
   governor address, the signer-set epoch, the proposal number, the action and the memo. ML-DSA uses
   the FIPS 204 context `ballast:approve:v1` (or `ballast:cancel:v1`), so an approval can never be
   replayed as a veto. Hybrid signers also sign `context || digest` with Ed25519.
+- Every proposal row, the proposal form and the bundle submitter show the full action before
+  anything is signed: full addresses, every policy field with units, thresholds old → new, and
+  for a signer change each signer marked added, removed, kept or changed (a hybrid signer whose
+  Ed25519 key changes is *changed*, not kept). A mint limit or supply cap of 0 is accepted as an
+  emergency pause.
 - The client signs only the proposal it displayed: it computes that payload's digest itself,
   never re-reads the proposal before signing, and refuses if the contract's `digest()` differs.
   A lying RPC can at worst make the transaction fail; it cannot get a signer to approve a
