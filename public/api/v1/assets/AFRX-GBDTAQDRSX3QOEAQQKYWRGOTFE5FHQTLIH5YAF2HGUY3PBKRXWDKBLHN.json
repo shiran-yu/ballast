@@ -1,0 +1,58 @@
+{
+ "schema": "ballast.issuer-control/v1",
+ "snapshot": {
+  "at": "2026-12-15T14:21:35.242Z"
+ },
+ "code": "AFRX",
+ "issuer": "GBDTAQDRSX3QOEAQQKYWRGOTFE5FHQTLIH5YAF2HGUY3PBKRXWDKBLHN",
+ "contract": "CD2M4CE2QGE4BQGFL3KY5EZNQFQUMK7BGG5NG2JI7T77M6XDPBDQXMFP",
+ "ledger": 66010637,
+ "level": "fixed",
+ "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+ "quantumExposed": false,
+ "powers": [
+  {
+   "id": "mint",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "freeze",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "clawback",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "rules",
+   "enabled": false,
+   "holders": []
+  }
+ ],
+ "sac": {
+  "deployed": false,
+  "adminIsIssuer": null,
+  "admin": null
+ },
+ "evidence": [
+  {
+   "label": "Issuer account (Horizon JSON)",
+   "url": "https://horizon.stellar.org/accounts/GBDTAQDRSX3QOEAQQKYWRGOTFE5FHQTLIH5YAF2HGUY3PBKRXWDKBLHN"
+  },
+  {
+   "label": "Issuer on StellarExpert",
+   "url": "https://stellar.expert/explorer/public/account/GBDTAQDRSX3QOEAQQKYWRGOTFE5FHQTLIH5YAF2HGUY3PBKRXWDKBLHN"
+  },
+  {
+   "label": "Asset statistics (Horizon JSON)",
+   "url": "https://horizon.stellar.org/assets?asset_code=AFRX&asset_issuer=GBDTAQDRSX3QOEAQQKYWRGOTFE5FHQTLIH5YAF2HGUY3PBKRXWDKBLHN"
+  }
+ ],
+ "links": {
+  "badge": "badges/AFRX-GBDTAQDRSX3QOEAQQKYWRGOTFE5FHQTLIH5YAF2HGUY3PBKRXWDKBLHN.svg",
+  "liveReport": "#/asset/public/AFRX/GBDTAQDRSX3QOEAQQKYWRGOTFE5FHQTLIH5YAF2HGUY3PBKRXWDKBLHN"
+ }
+}

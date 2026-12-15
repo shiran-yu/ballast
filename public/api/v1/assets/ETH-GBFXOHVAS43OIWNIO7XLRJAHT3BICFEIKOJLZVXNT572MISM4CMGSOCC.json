@@ -1,0 +1,76 @@
+{
+ "schema": "ballast.issuer-control/v1",
+ "snapshot": {
+  "at": "2026-12-15T14:21:35.242Z"
+ },
+ "code": "ETH",
+ "issuer": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+ "contract": "CBH4M45TQBLDPXOK6L7VYKMEJWFITBOL64BN3WDAIIDT4LNUTWTTOCKF",
+ "ledger": 66010634,
+ "level": "multisig",
+ "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
+ "quantumExposed": true,
+ "powers": [
+  {
+   "id": "mint",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+     "minKeys": 2,
+     "summary": "at least 2 of 6 keys (weights differ)"
+    }
+   ]
+  },
+  {
+   "id": "freeze",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "clawback",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "rules",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+     "minKeys": 2,
+     "summary": "at least 2 of 6 keys (weights differ)"
+    }
+   ]
+  }
+ ],
+ "sac": {
+  "deployed": true,
+  "adminIsIssuer": true,
+  "admin": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC"
+ },
+ "evidence": [
+  {
+   "label": "Issuer account (Horizon JSON)",
+   "url": "https://horizon.stellar.org/accounts/GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC"
+  },
+  {
+   "label": "Issuer on StellarExpert",
+   "url": "https://stellar.expert/explorer/public/account/GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC"
+  },
+  {
+   "label": "Asset statistics (Horizon JSON)",
+   "url": "https://horizon.stellar.org/assets?asset_code=ETH&asset_issuer=GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC"
+  },
+  {
+   "label": "Stellar Asset Contract",
+   "url": "https://stellar.expert/explorer/public/contract/CBH4M45TQBLDPXOK6L7VYKMEJWFITBOL64BN3WDAIIDT4LNUTWTTOCKF"
+  }
+ ],
+ "links": {
+  "badge": "badges/ETH-GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC.svg",
+  "liveReport": "#/asset/public/ETH/GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC"
+ }
+}

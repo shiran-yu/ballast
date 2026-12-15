@@ -1,0 +1,58 @@
+{
+ "schema": "ballast.issuer-control/v1",
+ "snapshot": {
+  "at": "2026-12-15T14:21:35.242Z"
+ },
+ "code": "AIDR",
+ "issuer": "GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ",
+ "contract": "CBLFF4WPDYHCXLYQC32JT3FUPHBT5AWBF2MG3N3B23CXWNENMOSAQZ2Y",
+ "ledger": 66010637,
+ "level": "fixed",
+ "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+ "quantumExposed": false,
+ "powers": [
+  {
+   "id": "mint",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "freeze",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "clawback",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "rules",
+   "enabled": false,
+   "holders": []
+  }
+ ],
+ "sac": {
+  "deployed": false,
+  "adminIsIssuer": null,
+  "admin": null
+ },
+ "evidence": [
+  {
+   "label": "Issuer account (Horizon JSON)",
+   "url": "https://horizon.stellar.org/accounts/GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ"
+  },
+  {
+   "label": "Issuer on StellarExpert",
+   "url": "https://stellar.expert/explorer/public/account/GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ"
+  },
+  {
+   "label": "Asset statistics (Horizon JSON)",
+   "url": "https://horizon.stellar.org/assets?asset_code=AIDR&asset_issuer=GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ"
+  }
+ ],
+ "links": {
+  "badge": "badges/AIDR-GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ.svg",
+  "liveReport": "#/asset/public/AIDR/GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ"
+ }
+}

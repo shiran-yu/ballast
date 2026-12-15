@@ -1,0 +1,76 @@
+{
+ "schema": "ballast.issuer-control/v1",
+ "snapshot": {
+  "at": "2026-12-15T14:21:35.242Z"
+ },
+ "code": "XRP",
+ "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+ "contract": "CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG",
+ "ledger": 66010636,
+ "level": "single-key",
+ "headline": "Supply can be changed by any one of 8 keys (GBVO…5PL5)",
+ "quantumExposed": true,
+ "powers": [
+  {
+   "id": "mint",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+     "minKeys": 1,
+     "summary": "any one of 8 keys"
+    }
+   ]
+  },
+  {
+   "id": "freeze",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "clawback",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "rules",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+     "minKeys": 1,
+     "summary": "any one of 8 keys"
+    }
+   ]
+  }
+ ],
+ "sac": {
+  "deployed": true,
+  "adminIsIssuer": true,
+  "admin": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5"
+ },
+ "evidence": [
+  {
+   "label": "Issuer account (Horizon JSON)",
+   "url": "https://horizon.stellar.org/accounts/GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5"
+  },
+  {
+   "label": "Issuer on StellarExpert",
+   "url": "https://stellar.expert/explorer/public/account/GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5"
+  },
+  {
+   "label": "Asset statistics (Horizon JSON)",
+   "url": "https://horizon.stellar.org/assets?asset_code=XRP&asset_issuer=GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5"
+  },
+  {
+   "label": "Stellar Asset Contract",
+   "url": "https://stellar.expert/explorer/public/contract/CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG"
+  }
+ ],
+ "links": {
+  "badge": "badges/XRP-GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5.svg",
+  "liveReport": "#/asset/public/XRP/GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5"
+ }
+}

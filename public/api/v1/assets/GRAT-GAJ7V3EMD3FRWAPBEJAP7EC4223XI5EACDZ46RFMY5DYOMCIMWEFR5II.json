@@ -1,0 +1,79 @@
+{
+ "schema": "ballast.issuer-control/v1",
+ "snapshot": {
+  "at": "2026-12-15T14:21:35.242Z"
+ },
+ "code": "GRAT",
+ "issuer": "GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II",
+ "contract": "CBJYDJCVZOGS72YNNPWEVIYLMUV5GSC6VEJLVYXBPPSKNAHG46YEEHP3",
+ "ledger": 66010638,
+ "level": "single-key",
+ "headline": "Supply can be changed by one Ed25519 key (GAJ7…R5II)",
+ "quantumExposed": true,
+ "powers": [
+  {
+   "id": "mint",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II",
+     "minKeys": 1,
+     "summary": "one Ed25519 key"
+    }
+   ]
+  },
+  {
+   "id": "freeze",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II",
+     "minKeys": 1,
+     "summary": "one Ed25519 key"
+    }
+   ]
+  },
+  {
+   "id": "clawback",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "rules",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II",
+     "minKeys": 1,
+     "summary": "one Ed25519 key"
+    }
+   ]
+  }
+ ],
+ "sac": {
+  "deployed": false,
+  "adminIsIssuer": null,
+  "admin": null
+ },
+ "evidence": [
+  {
+   "label": "Issuer account (Horizon JSON)",
+   "url": "https://horizon.stellar.org/accounts/GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II"
+  },
+  {
+   "label": "Issuer on StellarExpert",
+   "url": "https://stellar.expert/explorer/public/account/GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II"
+  },
+  {
+   "label": "Asset statistics (Horizon JSON)",
+   "url": "https://horizon.stellar.org/assets?asset_code=GRAT&asset_issuer=GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II"
+  }
+ ],
+ "links": {
+  "badge": "badges/GRAT-GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II.svg",
+  "liveReport": "#/asset/public/GRAT/GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II"
+ }
+}

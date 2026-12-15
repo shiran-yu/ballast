@@ -1,0 +1,4934 @@
+{
+ "schema": "ballast.issuer-control/v1",
+ "snapshot": {
+  "at": "2026-12-15T14:21:35.242Z",
+  "ledgers": [
+   66010633,
+   66010638
+  ]
+ },
+ "count": 100,
+ "assets": [
+  {
+   "code": "ACT",
+   "issuer": "GAHHULDPDVGB5WS5PH7BCGLJ7ZHECDBIIMKB62UPVDUOCHNFL7HX3FS7",
+   "contract": "CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2",
+   "ledger": 66010636,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GAHHULDPDVGB5WS5PH7BCGLJ7ZHECDBIIMKB62UPVDUOCHNFL7HX3FS7"
+   }
+  },
+  {
+   "code": "AFR",
+   "issuer": "GBX6YI45VU7WNAAKA3RBFDR3I3UKNFHTJPQ5F6KOOKSGYIAM4TRQN54W",
+   "contract": "CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ",
+   "ledger": 66010636,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBX6YI45VU7WNAAKA3RBFDR3I3UKNFHTJPQ5F6KOOKSGYIAM4TRQN54W"
+   }
+  },
+  {
+   "code": "AFRX",
+   "issuer": "GBDTAQDRSX3QOEAQQKYWRGOTFE5FHQTLIH5YAF2HGUY3PBKRXWDKBLHN",
+   "contract": "CD2M4CE2QGE4BQGFL3KY5EZNQFQUMK7BGG5NG2JI7T77M6XDPBDQXMFP",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "AIDR",
+   "issuer": "GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ",
+   "contract": "CBLFF4WPDYHCXLYQC32JT3FUPHBT5AWBF2MG3N3B23CXWNENMOSAQZ2Y",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "AIQD",
+   "issuer": "GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ",
+   "contract": "CCSBHTGLR557BW4NWFZR7KQQSVIFEODLDWYXBGHDUGQWKNMDUHYUA6TQ",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "ANGN",
+   "issuer": "GDNUVPUOMWOF2ML5FA5E4HQDX7EHV3VCJTLLTO563PUMZKMHJUJIJSYI",
+   "contract": "CDYBAPMSFHT3KRBCJH3SMCK3XQCHHKP2OSOHVNBNK6JZJRWW5KU7EGCX",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "AQUA",
+   "issuer": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+   "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+   "ledger": 66010634,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+   }
+  },
+  {
+   "code": "ARS",
+   "issuer": "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS",
+   "contract": "CCD6H4LBTHAPY3NGEE6TLLRUSPJGX4K5XI2J6E4MUNDB5TNXEKC23H5B",
+   "ledger": 66010635,
+   "level": "multisig",
+   "headline": "Classical multisig: 2 of 3 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS",
+       "minKeys": 2,
+       "summary": "2 of 3 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS",
+       "minKeys": 2,
+       "summary": "2 of 3 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS"
+   }
+  },
+  {
+   "code": "ARST",
+   "issuer": "GCSAZVWXZKWS4XS223M5F54H2B6XPIIXZZGP7KEAIU6YSL5HDRGCI3DG",
+   "contract": "CCRPYMVKZLWGZHEDZ23FOE22E3T3HOCNP5Y2EFZFVRUVIXU5NJ7UNGV2",
+   "ledger": 66010635,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCSAZVWXZKWS4XS223M5F54H2B6XPIIXZZGP7KEAIU6YSL5HDRGCI3DG",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCSAZVWXZKWS4XS223M5F54H2B6XPIIXZZGP7KEAIU6YSL5HDRGCI3DG",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GCSAZVWXZKWS4XS223M5F54H2B6XPIIXZZGP7KEAIU6YSL5HDRGCI3DG"
+   }
+  },
+  {
+   "code": "AUDD",
+   "issuer": "GDC7X2MXTYSAKUUGAIQ7J7RPEIM7GXSAIWFYWWH4GLNFECQVJJLB2EEU",
+   "contract": "CACXKRVCW7I6CWX6RS6ANFDKVCOUI2PB6LTDUROL3J3FMJCRZ4ZLQRF6",
+   "ledger": 66010637,
+   "level": "multisig",
+   "headline": "Classical multisig: 3 of 7 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDC7X2MXTYSAKUUGAIQ7J7RPEIM7GXSAIWFYWWH4GLNFECQVJJLB2EEU",
+       "minKeys": 3,
+       "summary": "3 of 7 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDC7X2MXTYSAKUUGAIQ7J7RPEIM7GXSAIWFYWWH4GLNFECQVJJLB2EEU",
+       "minKeys": 3,
+       "summary": "3 of 7 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDC7X2MXTYSAKUUGAIQ7J7RPEIM7GXSAIWFYWWH4GLNFECQVJJLB2EEU"
+   }
+  },
+  {
+   "code": "Apay",
+   "issuer": "GBDKPRMOLDHTVUFTQATMMFUBKRI372YPUTOSEH5SZAFRAAVADTUGSSMA",
+   "contract": "CAIDUWYDM25GBIQVQQ5C7EFVLL2AKX35L6265ZOW2UKINZ6X6IYPDLZ4",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBDKPRMOLDHTVUFTQATMMFUBKRI372YPUTOSEH5SZAFRAAVADTUGSSMA"
+   }
+  },
+  {
+   "code": "BEER",
+   "issuer": "GBL2VH6MT5QGTNQ7P725U2U6HI4MXEAKDCX3NO7OHAM2B6JNZSXLSHNN",
+   "contract": "CCDS7YKKOOEQQ3IYBFBGKN5F5NE7P77CT7JDUG44NV7IUPF2AIN5KXKI",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBL2VH6MT5QGTNQ7P725U2U6HI4MXEAKDCX3NO7OHAM2B6JNZSXLSHNN"
+   }
+  },
+  {
+   "code": "BRAVE",
+   "issuer": "GDREF4TAC3RFYVLHEV24CXN2VBGCEEP74BZOC3T4Q4XJ6SXJFMDPNTJL",
+   "contract": "CDRQND5ZVDRBRPVYRS5ZWZO3YCEO5PMCFVRDHEFFJLU4SRMBS2TGYHKF",
+   "ledger": 66010636,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDREF4TAC3RFYVLHEV24CXN2VBGCEEP74BZOC3T4Q4XJ6SXJFMDPNTJL"
+   }
+  },
+  {
+   "code": "BRC",
+   "issuer": "GDEDIFIWXGGDEAGIACWP5PF4DA3BGO7FNZGWGMFRLK3L4H4CZHSGHZND",
+   "contract": "CB7TZRLX3RNZEKV75VAMMC7VNXMKZIORJ45RLAHQ76EZM5HVVNCATO7S",
+   "ledger": 66010638,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDEDIFIWXGGDEAGIACWP5PF4DA3BGO7FNZGWGMFRLK3L4H4CZHSGHZND"
+   }
+  },
+  {
+   "code": "BTC",
+   "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+   "contract": "CAIRIR3ITE2KNBWHRIAOBBZ2AHIKU5BVTKFTW5IYCOAENR4L5T2THGN6",
+   "ledger": 66010635,
+   "level": "single-key",
+   "headline": "Supply can be changed by any one of 8 keys (GBVO…5PL5)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "minKeys": 1,
+       "summary": "any one of 8 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "minKeys": 1,
+       "summary": "any one of 8 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5"
+   }
+  },
+  {
+   "code": "BTC",
+   "issuer": "GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM",
+   "contract": "CAO7DDJNGMOYQPRYDY5JVZ5YEK4UQBSMGLAEWRCUOTRMDSBMGWSAATDZ",
+   "ledger": 66010634,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM"
+   }
+  },
+  {
+   "code": "BTCLN",
+   "issuer": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+   "contract": "CBHIQPUXLFLC5O44ZJVUTCL5LMZFLVGU5DEIGSYKBSAPFMOGTKOQEPFM",
+   "ledger": 66010633,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GDPK…VBVT)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT"
+   }
+  },
+  {
+   "code": "BTCZ",
+   "issuer": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+   "contract": "CCXUNQ7CSTXL2QVCB5W4JMN6OMI6AYX3FEKE7UXELV7WGNDL3Q6K42IP",
+   "ledger": 66010637,
+   "level": "single-key",
+   "headline": "Supply can be changed by any one of 2 keys (3 signers in total) (GAT6…BTCZ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+       "minKeys": 1,
+       "summary": "any one of 2 keys (3 signers in total)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+       "minKeys": 1,
+       "summary": "any one of 3 keys"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+       "minKeys": 1,
+       "summary": "any one of 2 keys (3 signers in total)"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+       "minKeys": 1,
+       "summary": "any one of 2 keys (3 signers in total)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "CETES",
+   "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+   "contract": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+   "ledger": 66010635,
+   "level": "multisig",
+   "headline": "Classical multisig: 3 of 5 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CBMFDHFS3KVGK6FL5TCAY75OCDKY656DEA4ORWTFAAZRUHFQGJ3IVZL3",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CBMFDHFS3KVGK6FL5TCAY75OCDKY656DEA4ORWTFAAZRUHFQGJ3IVZL3",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CBMFDHFS3KVGK6FL5TCAY75OCDKY656DEA4ORWTFAAZRUHFQGJ3IVZL3",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CBMFDHFS3KVGK6FL5TCAY75OCDKY656DEA4ORWTFAAZRUHFQGJ3IVZL3",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": false,
+    "admin": "CBMFDHFS3KVGK6FL5TCAY75OCDKY656DEA4ORWTFAAZRUHFQGJ3IVZL3"
+   }
+  },
+  {
+   "code": "CLIX",
+   "issuer": "GBCJSKXTZX5CYKJGBGQPYEATLSGR4EPRUOL7EKIDCDOZ4UC67BBQRCSO",
+   "contract": "CB3PBCKWT66NKEGKN2F7KY53I7GGRY3SXB2LKYWU6MU3ARC47GQSWWRB",
+   "ledger": 66010637,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GBCJ…RCSO)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBCJSKXTZX5CYKJGBGQPYEATLSGR4EPRUOL7EKIDCDOZ4UC67BBQRCSO",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBCJSKXTZX5CYKJGBGQPYEATLSGR4EPRUOL7EKIDCDOZ4UC67BBQRCSO",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "CLPX",
+   "issuer": "GDYSPBVZHPQTYMGSYNOHRZQNLB3ZWFVQ2F7EP7YBOLRGD42XIC3QUX5G",
+   "contract": "CBDRPADR3KIBJNUBNRTTO4P7NO5RVPMYKRJB5YCZUZ6B66RKYK324UJY",
+   "ledger": 66010635,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GDYS…UX5G)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDYSPBVZHPQTYMGSYNOHRZQNLB3ZWFVQ2F7EP7YBOLRGD42XIC3QUX5G",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDYSPBVZHPQTYMGSYNOHRZQNLB3ZWFVQ2F7EP7YBOLRGD42XIC3QUX5G",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDYSPBVZHPQTYMGSYNOHRZQNLB3ZWFVQ2F7EP7YBOLRGD42XIC3QUX5G"
+   }
+  },
+  {
+   "code": "DXLM",
+   "issuer": "GAE6DWVMZDAOBU4IIPGDM2EJ65PWZQ5X7MI7PUURWKTEVZSEJHRYI247",
+   "contract": "CAGP7HE5AOKFFPR5AM7ZUHH4VRALZ6OAL46PWQZA45OXQX2PPBIAWE5O",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GAE6DWVMZDAOBU4IIPGDM2EJ65PWZQ5X7MI7PUURWKTEVZSEJHRYI247"
+   }
+  },
+  {
+   "code": "DicInu",
+   "issuer": "GDMNBJWZBNQFCDUDPTG4DFLLUT6WPTMALBNX63OIM2YP5RLULTCFCNEA",
+   "contract": "CAWY2NJVGFNRLA4OSGEKKJSS2JN5RHC4WXFQYPVTJ3QXSOR3AHCSLFBL",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDMNBJWZBNQFCDUDPTG4DFLLUT6WPTMALBNX63OIM2YP5RLULTCFCNEA"
+   }
+  },
+  {
+   "code": "ETH",
+   "issuer": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+   "contract": "CBH4M45TQBLDPXOK6L7VYKMEJWFITBOL64BN3WDAIIDT4LNUTWTTOCKF",
+   "ledger": 66010634,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC"
+   }
+  },
+  {
+   "code": "ETH",
+   "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+   "contract": "CDZNTXPXR2I7VFDBYBADK2DE2SSGQ3DTXT5MJDCTYUMNVFK3CWG5NVC7",
+   "ledger": 66010636,
+   "level": "single-key",
+   "headline": "Supply can be changed by any one of 8 keys (GBVO…5PL5)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "minKeys": 1,
+       "summary": "any one of 8 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "minKeys": 1,
+       "summary": "any one of 8 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5"
+   }
+  },
+  {
+   "code": "EURC",
+   "issuer": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+   "contract": "CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU",
+   "ledger": 66010635,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GAQR…Z7NM)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM"
+   }
+  },
+  {
+   "code": "EURC",
+   "issuer": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+   "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+   "ledger": 66010634,
+   "level": "multisig",
+   "headline": "Classical multisig: 2 of 4 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+       "minKeys": 2,
+       "summary": "2 of 4 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CDCGJQS74ZKTL6TSP6JCXLEKOFO7RSA76QQCJD7PIIRZ2RLKPRZRHLRP",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+       "minKeys": 2,
+       "summary": "2 of 4 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CDCGJQS74ZKTL6TSP6JCXLEKOFO7RSA76QQCJD7PIIRZ2RLKPRZRHLRP",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+       "minKeys": 2,
+       "summary": "2 of 4 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CDCGJQS74ZKTL6TSP6JCXLEKOFO7RSA76QQCJD7PIIRZ2RLKPRZRHLRP",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": false,
+    "admin": "CDCGJQS74ZKTL6TSP6JCXLEKOFO7RSA76QQCJD7PIIRZ2RLKPRZRHLRP"
+   }
+  },
+  {
+   "code": "EURMTL",
+   "issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+   "contract": "CDUYP3U6HGTOBUNQD2WTLWNMNADWMENROKZZIHGEVGKIU3ZUDF42CDOK",
+   "ledger": 66010634,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+       "minKeys": 3,
+       "summary": "at least 3 of 14 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+       "minKeys": 3,
+       "summary": "at least 3 of 14 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V"
+   }
+  },
+  {
+   "code": "EURZ",
+   "issuer": "GAM5BKSKTHYS6IE4OUHCISGI6YVH75XIMOCG4RB5TR74KZDJRSNKEURZ",
+   "contract": "CBCM675Z2NJGI6T6HT3IJ5B5S2VRJFKLTPOMOAEEJF2AW3WVN7PCZRBP",
+   "ledger": 66010636,
+   "level": "single-key",
+   "headline": "Supply can be changed by any one of 2 keys (3 signers in total) (GAM5…EURZ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAM5BKSKTHYS6IE4OUHCISGI6YVH75XIMOCG4RB5TR74KZDJRSNKEURZ",
+       "minKeys": 1,
+       "summary": "any one of 2 keys (3 signers in total)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAM5BKSKTHYS6IE4OUHCISGI6YVH75XIMOCG4RB5TR74KZDJRSNKEURZ",
+       "minKeys": 1,
+       "summary": "any one of 3 keys"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAM5BKSKTHYS6IE4OUHCISGI6YVH75XIMOCG4RB5TR74KZDJRSNKEURZ",
+       "minKeys": 1,
+       "summary": "any one of 2 keys (3 signers in total)"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAM5BKSKTHYS6IE4OUHCISGI6YVH75XIMOCG4RB5TR74KZDJRSNKEURZ",
+       "minKeys": 1,
+       "summary": "any one of 2 keys (3 signers in total)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "FRED",
+   "issuer": "GCA73U2PZFWAXJSNVMEVPNPPJCZGETWPWZC6E4DJAIWP3ZW3BAGYZLV6",
+   "contract": "CDGLDM5N34GBRCALDBKVVV4ACVS2TWZLUSMILM32FPIMPHLUUIIRTCNF",
+   "ledger": 66010636,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GCA73U2PZFWAXJSNVMEVPNPPJCZGETWPWZC6E4DJAIWP3ZW3BAGYZLV6"
+   }
+  },
+  {
+   "code": "FUCKELON",
+   "issuer": "GAZEUTFGMAIQEBAYRGUJASC25UVXOBVNN6KB7RQFZOIPFFX34IM5RAKB",
+   "contract": "CBUVKIBD4MKD634RQ3P4WUZVINNGKRUOP35QDXCZ673J7XVGSWI3COVH",
+   "ledger": 66010636,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GAZE…RAKB)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAZEUTFGMAIQEBAYRGUJASC25UVXOBVNN6KB7RQFZOIPFFX34IM5RAKB",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAZEUTFGMAIQEBAYRGUJASC25UVXOBVNN6KB7RQFZOIPFFX34IM5RAKB",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "GBPZ",
+   "issuer": "GCTG4YT2ZTYRODK5JCXFJ6V7P6HMQ62L27PPG5UGK57VUFDJ7DFDGBPZ",
+   "contract": "CDCO5HYSILSY6CERDA53OIN7CKVWBTCF2U5NLQLFTDU5H6AWBOZRDLS5",
+   "ledger": 66010637,
+   "level": "single-key",
+   "headline": "Supply can be changed by any one of 3 keys (GCTG…GBPZ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCTG4YT2ZTYRODK5JCXFJ6V7P6HMQ62L27PPG5UGK57VUFDJ7DFDGBPZ",
+       "minKeys": 1,
+       "summary": "any one of 3 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCTG4YT2ZTYRODK5JCXFJ6V7P6HMQ62L27PPG5UGK57VUFDJ7DFDGBPZ",
+       "minKeys": 1,
+       "summary": "any one of 3 keys"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCTG4YT2ZTYRODK5JCXFJ6V7P6HMQ62L27PPG5UGK57VUFDJ7DFDGBPZ",
+       "minKeys": 1,
+       "summary": "any one of 3 keys"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCTG4YT2ZTYRODK5JCXFJ6V7P6HMQ62L27PPG5UGK57VUFDJ7DFDGBPZ",
+       "minKeys": 1,
+       "summary": "any one of 3 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "GEAGLE",
+   "issuer": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+   "contract": "CCFXEHMOS6EYRC2UMZGM4XQIEWJPZGDDU3MGCC3R2ZE6XFMILPAVZNZY",
+   "ledger": 66010637,
+   "level": "multisig",
+   "headline": "Classical multisig: 2 of 2 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+       "minKeys": 2,
+       "summary": "2 of 2 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+       "minKeys": 2,
+       "summary": "2 of 2 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "GOLD",
+   "issuer": "GBC5ZGK6MQU3XG5Y72SXPA7P5R5NHYT2475SNEJB2U3EQ6J56QLVGOLD",
+   "contract": "CAZJNGLR7KI3BLUY5L46OJFHZEP6ERAF6DXNENKCUCTH4AIXTJNYXVGC",
+   "ledger": 66010636,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GBC5…GOLD)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBC5ZGK6MQU3XG5Y72SXPA7P5R5NHYT2475SNEJB2U3EQ6J56QLVGOLD",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBC5ZGK6MQU3XG5Y72SXPA7P5R5NHYT2475SNEJB2U3EQ6J56QLVGOLD",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBC5ZGK6MQU3XG5Y72SXPA7P5R5NHYT2475SNEJB2U3EQ6J56QLVGOLD"
+   }
+  },
+  {
+   "code": "GOLD",
+   "issuer": "GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU",
+   "contract": "CBX33QSOVIMWX2HFG7DGZVCZGF3FQON4GEFLT6QAAXPMY3IHPOSKZBOM",
+   "ledger": 66010638,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU"
+   }
+  },
+  {
+   "code": "GRAT",
+   "issuer": "GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II",
+   "contract": "CBJYDJCVZOGS72YNNPWEVIYLMUV5GSC6VEJLVYXBPPSKNAHG46YEEHP3",
+   "ledger": 66010638,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GAJ7…R5II)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "IDRT",
+   "issuer": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+   "contract": "CDYBK2X5ZEQ7ZNDN7IPWWMOQ6SWEJW4A4UE2PNDFDVCYNAXB64O4FNXX",
+   "ledger": 66010635,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GDPK…VBVT)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT"
+   }
+  },
+  {
+   "code": "KALE",
+   "issuer": "GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE",
+   "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+   "ledger": 66010636,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GBDV…KALE)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": false,
+    "admin": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA"
+   }
+  },
+  {
+   "code": "KRW",
+   "issuer": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+   "contract": "CALZDNKGQPSPD23YW4SLJRJ75AOSWCWIOYKYFIKJBKXSVMWPFYF74PTV",
+   "ledger": 66010636,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GDPK…VBVT)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "LOVE",
+   "issuer": "GCLEW3MLTF35AM3GK6LOCAFS4ETKNGHN5IWU23I3IGOSK7IYWYWAB3GS",
+   "contract": "CDRAGD2HAI6EDPK626ENJLNMHB4QUVVW6BFYO34P26DBMP2ZB3CF6MDK",
+   "ledger": 66010638,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GCLE…B3GS)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCLEW3MLTF35AM3GK6LOCAFS4ETKNGHN5IWU23I3IGOSK7IYWYWAB3GS",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCLEW3MLTF35AM3GK6LOCAFS4ETKNGHN5IWU23I3IGOSK7IYWYWAB3GS",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GCLEW3MLTF35AM3GK6LOCAFS4ETKNGHN5IWU23I3IGOSK7IYWYWAB3GS"
+   }
+  },
+  {
+   "code": "LSP",
+   "issuer": "GAB7STHVD5BDH3EEYXPI3OM7PCS4V443PYB5FNT6CFGJVPDLMKDM24WK",
+   "contract": "CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T",
+   "ledger": 66010636,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GAB7STHVD5BDH3EEYXPI3OM7PCS4V443PYB5FNT6CFGJVPDLMKDM24WK"
+   }
+  },
+  {
+   "code": "LTC",
+   "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+   "contract": "CDHG3SIDGBS4A4ZEV55DYRBUVBJGQVUSNQ2U34BHMFJUVBKLCUOUD6YT",
+   "ledger": 66010636,
+   "level": "single-key",
+   "headline": "Supply can be changed by any one of 8 keys (GBVO…5PL5)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "minKeys": 1,
+       "summary": "any one of 8 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "minKeys": 1,
+       "summary": "any one of 8 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5"
+   }
+  },
+  {
+   "code": "LumenCash",
+   "issuer": "GCBMPQ43R2O2PDI7HCAWNOOPIX4NCVYXDER25CVCRR4IFHM3ZCYKSGWI",
+   "contract": "CC27CHV3XRKCQNPQ64CVZUKRQ6Y5BQYVH34ICR3HE5GN5BHD7ZX5NU5I",
+   "ledger": 66010637,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GCBM…SGWI)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCBMPQ43R2O2PDI7HCAWNOOPIX4NCVYXDER25CVCRR4IFHM3ZCYKSGWI",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCBMPQ43R2O2PDI7HCAWNOOPIX4NCVYXDER25CVCRR4IFHM3ZCYKSGWI",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "MOBI",
+   "issuer": "GA6HCMBLTZS5VYYBCATRBRZ3BZJMAFUDKYYF6AH6MVCMGWMRDNSWJPIH",
+   "contract": "CATHRLMZW3JUIYSXYE4YAI3SBBBQGXYAP674RINGUBQLNFTCZHMI5XZJ",
+   "ledger": 66010636,
+   "level": "multisig",
+   "headline": "Classical multisig: 3 of 5 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GA6HCMBLTZS5VYYBCATRBRZ3BZJMAFUDKYYF6AH6MVCMGWMRDNSWJPIH",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GA6HCMBLTZS5VYYBCATRBRZ3BZJMAFUDKYYF6AH6MVCMGWMRDNSWJPIH",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "MTL",
+   "issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+   "contract": "CAUXAGXTHTCS4RRJC2XDMP77UQMA75BZP4WTXRRBCJGUIRTXZZPS6XGB",
+   "ledger": 66010635,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+       "minKeys": 3,
+       "summary": "at least 3 of 14 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+       "minKeys": 3,
+       "summary": "at least 3 of 14 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "MTLRECT",
+   "issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+   "contract": "CBSXKOWTT4HXIN6TD6CBTCKMGYNZ7VO7PH5EHPNB4Z6AE5MONW6EJVU6",
+   "ledger": 66010637,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+       "minKeys": 3,
+       "summary": "at least 3 of 14 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+       "minKeys": 3,
+       "summary": "at least 3 of 14 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "NAFU",
+   "issuer": "GBHA4FGPHX7KURMP7CZU7SQ2UOAGTAQ22SCHPK5P5XCQHZXCSVXQJFYB",
+   "contract": "CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD",
+   "ledger": 66010638,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBHA4FGPHX7KURMP7CZU7SQ2UOAGTAQ22SCHPK5P5XCQHZXCSVXQJFYB"
+   }
+  },
+  {
+   "code": "NGNC",
+   "issuer": "GASBV6W7GGED66MXEVC7YZHTWWYMSVYEY35USF2HJZBLABLYIFQGXZY6",
+   "contract": "CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG",
+   "ledger": 66010635,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GASB…XZY6)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GASBV6W7GGED66MXEVC7YZHTWWYMSVYEY35USF2HJZBLABLYIFQGXZY6",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GASBV6W7GGED66MXEVC7YZHTWWYMSVYEY35USF2HJZBLABLYIFQGXZY6",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GASBV6W7GGED66MXEVC7YZHTWWYMSVYEY35USF2HJZBLABLYIFQGXZY6"
+   }
+  },
+  {
+   "code": "PALL",
+   "issuer": "GCQ5ZYECTNYW6BZ47AZN6M5BXKV7ZZ24XPNHPSYZVUDVK7CIITOMPALL",
+   "contract": "CBH2J5CSQU76SGAHGLI3FUM2LMFUHGMTQH6SGYOSULNZCAMQZRIJDBDN",
+   "ledger": 66010638,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GCQ5…PALL)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCQ5ZYECTNYW6BZ47AZN6M5BXKV7ZZ24XPNHPSYZVUDVK7CIITOMPALL",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCQ5ZYECTNYW6BZ47AZN6M5BXKV7ZZ24XPNHPSYZVUDVK7CIITOMPALL",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GCQ5ZYECTNYW6BZ47AZN6M5BXKV7ZZ24XPNHPSYZVUDVK7CIITOMPALL"
+   }
+  },
+  {
+   "code": "PAPPA",
+   "issuer": "GBBVKKJD7QUAYV6LSHMDV2NIX7CZALCVMLZGITHZG6MG3J3ONWGIGXG3",
+   "contract": "CA3DKSW4TPNNNFVIQCPUI7ESC7VA44EXBXUHOCW7WBRH3INW5CXNG3QZ",
+   "ledger": 66010638,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "PAYBO",
+   "issuer": "GDNUDY5LNUVCO55LLK6H2RCOILB6EO7UOVAOGDTV3FB7Y2U45TMAXD3D",
+   "contract": "CA2WTAY2BJADT7ERS2DGZFN2FPI2LYDBQHAPILWMA3F7OOA2YSPA45ZM",
+   "ledger": 66010638,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GDNU…XD3D)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDNUDY5LNUVCO55LLK6H2RCOILB6EO7UOVAOGDTV3FB7Y2U45TMAXD3D",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDNUDY5LNUVCO55LLK6H2RCOILB6EO7UOVAOGDTV3FB7Y2U45TMAXD3D",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDNUDY5LNUVCO55LLK6H2RCOILB6EO7UOVAOGDTV3FB7Y2U45TMAXD3D"
+   }
+  },
+  {
+   "code": "PEN",
+   "issuer": "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN",
+   "contract": "CCFS6UDFSR5OJIN45RQPUCZ5JTTU5TQOTIS6XKYKNWKC4TVR752BOWOF",
+   "ledger": 66010635,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GA4T…BPEN)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN"
+   }
+  },
+  {
+   "code": "PLAT",
+   "issuer": "GBIMVJJJOTAKJYWJIY5YEXDZ4QIWQZLRJ4BXVHKH6EXWQ3WAEYBTPLAT",
+   "contract": "CCIIWFVTXWBUMZKYQIMBENXOEKSZ2JLFCZ7RNXARJCRDQYFWDWH6SSKI",
+   "ledger": 66010638,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GBIM…PLAT)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBIMVJJJOTAKJYWJIY5YEXDZ4QIWQZLRJ4BXVHKH6EXWQ3WAEYBTPLAT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBIMVJJJOTAKJYWJIY5YEXDZ4QIWQZLRJ4BXVHKH6EXWQ3WAEYBTPLAT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBIMVJJJOTAKJYWJIY5YEXDZ4QIWQZLRJ4BXVHKH6EXWQ3WAEYBTPLAT"
+   }
+  },
+  {
+   "code": "PYBC",
+   "issuer": "GBVB43NLVIP2USHXSKI7QQCZKZU2Z6U6A5PAHMIW7LLNVMQJTOX2BZI5",
+   "contract": "CDJXADCJHQJDAQQMUJU4TTRXS4ZAEFIA5F5RG4HP7M42CKQIZCXTCDR2",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBVB43NLVIP2USHXSKI7QQCZKZU2Z6U6A5PAHMIW7LLNVMQJTOX2BZI5"
+   }
+  },
+  {
+   "code": "PYUSD",
+   "issuer": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+   "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+   "ledger": 66010635,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GDQE…U2V5)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CAKBVGHJIK2HPP5JPT2UOP27O2IMKIUUCFGP3LOOMGCZLE3NP73Z44H6",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CAKBVGHJIK2HPP5JPT2UOP27O2IMKIUUCFGP3LOOMGCZLE3NP73Z44H6",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CAKBVGHJIK2HPP5JPT2UOP27O2IMKIUUCFGP3LOOMGCZLE3NP73Z44H6",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CAKBVGHJIK2HPP5JPT2UOP27O2IMKIUUCFGP3LOOMGCZLE3NP73Z44H6",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": false,
+    "admin": "CAKBVGHJIK2HPP5JPT2UOP27O2IMKIUUCFGP3LOOMGCZLE3NP73Z44H6"
+   }
+  },
+  {
+   "code": "REAL8",
+   "issuer": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD",
+   "contract": "CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3",
+   "ledger": 66010638,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GBVY…W4CD)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD"
+   }
+  },
+  {
+   "code": "SATSMTL",
+   "issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+   "contract": "CDISVPOXVHGW3ZX55J3CO2WZ5LQTKTTUBF4MTQPAX5PEEPLOJC4R7F26",
+   "ledger": 66010636,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+       "minKeys": 3,
+       "summary": "at least 3 of 14 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+       "minKeys": 3,
+       "summary": "at least 3 of 14 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "SCOP",
+   "issuer": "GC6OYQJIZF3HFXCYPFCBXYXNGIBQ4TNSFUBUXQJOZWIP6F3YZK4QH3VQ",
+   "contract": "CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J",
+   "ledger": 66010635,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GC6OYQJIZF3HFXCYPFCBXYXNGIBQ4TNSFUBUXQJOZWIP6F3YZK4QH3VQ"
+   }
+  },
+  {
+   "code": "SEAGLE",
+   "issuer": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+   "contract": "CD24UEGIRX3B3Z2FF4EIXPTB5ZPDNL2FZ2WQHC7MHVAKZ5HIASFCRBTP",
+   "ledger": 66010638,
+   "level": "multisig",
+   "headline": "Classical multisig: 2 of 2 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+       "minKeys": 2,
+       "summary": "2 of 2 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+       "minKeys": 2,
+       "summary": "2 of 2 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "SHX",
+   "issuer": "GDSTRSHXHGJ7ZIVRBXEYE5Q74XUVCUSEKEBR7UCHEUUEK72N7I7KJ6JH",
+   "contract": "CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ",
+   "ledger": 66010634,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDSTRSHXHGJ7ZIVRBXEYE5Q74XUVCUSEKEBR7UCHEUUEK72N7I7KJ6JH"
+   }
+  },
+  {
+   "code": "SLT",
+   "issuer": "GCKA6K5PCQ6PNF5RQBF7PQDJWRHO6UOGFMRLK3DYHDOI244V47XKQ4GP",
+   "contract": "CBDGSZPJ622XCHROYPRUFV3B3NEZOC23HW7LRBKJUVVWFUH6GE7NV3OD",
+   "ledger": 66010638,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GCKA…Q4GP)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCKA6K5PCQ6PNF5RQBF7PQDJWRHO6UOGFMRLK3DYHDOI244V47XKQ4GP",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCKA6K5PCQ6PNF5RQBF7PQDJWRHO6UOGFMRLK3DYHDOI244V47XKQ4GP",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "SLVR",
+   "issuer": "GBZVELEQD3WBN3R3VAG64HVBDOZ76ZL6QPLSFGKWPFED33Q3234NSLVR",
+   "contract": "CDHGOVSJY546ZQ23HYWQWGICU3AYU34V5PLB67VQWYNUJIHBI7TAOHYB",
+   "ledger": 66010637,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GBZV…SLVR)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBZVELEQD3WBN3R3VAG64HVBDOZ76ZL6QPLSFGKWPFED33Q3234NSLVR",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBZVELEQD3WBN3R3VAG64HVBDOZ76ZL6QPLSFGKWPFED33Q3234NSLVR",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBZVELEQD3WBN3R3VAG64HVBDOZ76ZL6QPLSFGKWPFED33Q3234NSLVR"
+   }
+  },
+  {
+   "code": "SLX",
+   "issuer": "GBCI6LM7XXEM44OLMEV53WZXKEUQCACURK4NZIHRJN7PAOIYKV7VVXPV",
+   "contract": "CAPNVCBNSCRMBPEWGKTYIPBGQVSWDJRV67FLH3ILIPXHUFDYIR3UX3FL",
+   "ledger": 66010638,
+   "level": "multisig",
+   "headline": "Classical multisig: 4 of 4 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBCI6LM7XXEM44OLMEV53WZXKEUQCACURK4NZIHRJN7PAOIYKV7VVXPV",
+       "minKeys": 4,
+       "summary": "4 of 4 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBCI6LM7XXEM44OLMEV53WZXKEUQCACURK4NZIHRJN7PAOIYKV7VVXPV",
+       "minKeys": 4,
+       "summary": "4 of 4 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "SOLS",
+   "issuer": "GAWTJMZIR4KPCZ7BQZK6QRAJYT6FOIM3YP2MKGWOYHPJYQQOIEJWFRED",
+   "contract": "CACM6ROBLOU4FAXBP2SQYZFVPNN6UKEAXADEMA5XVDOXM6M4X6Z65N37",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "SSLX",
+   "issuer": "GBHFGY3ZNEJWLNO4LBUKLYOCEK4V7ENEBJGPRHHX7JU47GWHBREH37UR",
+   "contract": "CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4",
+   "ledger": 66010634,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBHFGY3ZNEJWLNO4LBUKLYOCEK4V7ENEBJGPRHHX7JU47GWHBREH37UR"
+   }
+  },
+  {
+   "code": "STARDUST",
+   "issuer": "GCPLNANLXTV2G6NPIRDPOLM5NAO5XH2IPYQBZCTTAKPNV4IRTU5X5B4S",
+   "contract": "CBG4QGCVAAMHJYQJ4RSOOANUWVL72DA4XEXTUQSNKSXRJVKMHIVEAPEP",
+   "ledger": 66010635,
+   "level": "multisig",
+   "headline": "Classical multisig: 3 of 3 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCPLNANLXTV2G6NPIRDPOLM5NAO5XH2IPYQBZCTTAKPNV4IRTU5X5B4S",
+       "minKeys": 3,
+       "summary": "3 of 3 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCPLNANLXTV2G6NPIRDPOLM5NAO5XH2IPYQBZCTTAKPNV4IRTU5X5B4S",
+       "minKeys": 3,
+       "summary": "3 of 3 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "TESOURO",
+   "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+   "contract": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+   "ledger": 66010637,
+   "level": "multisig",
+   "headline": "Classical multisig: 3 of 5 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": false,
+    "admin": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE"
+   }
+  },
+  {
+   "code": "TFT",
+   "issuer": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
+   "contract": "CCXY3CNHSU2DPUOZFKNNH67IVRMBRCATX4SABDSLBY5LAJI66LRLHTJQ",
+   "ledger": 66010636,
+   "level": "single-key",
+   "headline": "Supply can be changed by any one of 3 keys (11 signers in total) (GBOV…AC47)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
+       "minKeys": 1,
+       "summary": "any one of 3 keys (11 signers in total)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
+       "minKeys": 1,
+       "summary": "any one of 3 keys (11 signers in total)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47"
+   }
+  },
+  {
+   "code": "TREAD",
+   "issuer": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+   "contract": "CC6ND3DVRKSSYAZVNRF63XPZUDMPCQPHCMQSTY6FHNM6ZIAAMDOLRENJ",
+   "ledger": 66010638,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GANM…6VLM)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM"
+   }
+  },
+  {
+   "code": "UAF",
+   "issuer": "GDT5EUZMXIABSKZAQA4HNTWYOJI2D64DATP6KNVTV4WDZJ3K7FZDRC5E",
+   "contract": "CABRSN5TS2CMUTNTI6IDYREPJSNBPMZHEGKXHVGFIQ5TJYQ2ZA6SCJ3D",
+   "ledger": 66010636,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "UNI",
+   "issuer": "GBQ762VBCVCI3XQARQUZWJ7ZSJVZNBG65XPYDF2DYJW5NSWA2IRUUUNI",
+   "contract": "CCQHJZVWSJFPDR3COZHHPMH5CLXX3L6DS2CP7KK7YJ7A2QHOWOHBLMYR",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "USD",
+   "issuer": "GDUKMGUGDZQK6YHYA5Z6AY2G4XDSZPSZ3SW5UN3ARVMO6QSRDWP5YLEX",
+   "contract": "CCEBHXWHT2UX6QQ7WZOV6KRGUILICPRFOZD2CEAHZ5AYX7EFW3RG6I2F",
+   "ledger": 66010635,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GDUK…YLEX)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDUKMGUGDZQK6YHYA5Z6AY2G4XDSZPSZ3SW5UN3ARVMO6QSRDWP5YLEX",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDUKMGUGDZQK6YHYA5Z6AY2G4XDSZPSZ3SW5UN3ARVMO6QSRDWP5YLEX",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDUKMGUGDZQK6YHYA5Z6AY2G4XDSZPSZ3SW5UN3ARVMO6QSRDWP5YLEX"
+   }
+  },
+  {
+   "code": "USDC",
+   "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+   "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "ledger": 66010633,
+   "level": "multisig",
+   "headline": "Classical multisig: 2 of 4 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+       "minKeys": 2,
+       "summary": "2 of 4 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CCPLJV7AKKFIE4LXFVUWZXDI2HNLEC7U3CQHAMVDLYHQFGMGVTCR4D5W",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+       "minKeys": 2,
+       "summary": "2 of 4 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CCPLJV7AKKFIE4LXFVUWZXDI2HNLEC7U3CQHAMVDLYHQFGMGVTCR4D5W",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+       "minKeys": 2,
+       "summary": "2 of 4 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CCPLJV7AKKFIE4LXFVUWZXDI2HNLEC7U3CQHAMVDLYHQFGMGVTCR4D5W",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": false,
+    "admin": "CCPLJV7AKKFIE4LXFVUWZXDI2HNLEC7U3CQHAMVDLYHQFGMGVTCR4D5W"
+   }
+  },
+  {
+   "code": "USDGLO",
+   "issuer": "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
+   "contract": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+   "ledger": 66010636,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GBBS…S6XV)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV"
+   }
+  },
+  {
+   "code": "USDM",
+   "issuer": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+   "contract": "CDKLJRIL7E2OWHTPTIHCAXTXI6PEXFOS6PJFAFCDBYWDT3B3QI42EOJA",
+   "ledger": 66010635,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 3 of 12 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+       "minKeys": 3,
+       "summary": "at least 3 of 12 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+       "minKeys": 3,
+       "summary": "at least 3 of 12 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM"
+   }
+  },
+  {
+   "code": "USDM1",
+   "issuer": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+   "contract": "CAC743NYRBMS76L2DCPAXZTOEF6EJPKPVEC5OX2SXY7HOWNXISSLUE2C",
+   "ledger": 66010637,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GDM5…WPKC)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CDWTSHMDQO5NOWVBWMBUKBOXXUIWSQZVRWOOS4WIHOA63WEAGH66SG76",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CDWTSHMDQO5NOWVBWMBUKBOXXUIWSQZVRWOOS4WIHOA63WEAGH66SG76",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": false,
+    "admin": "CDWTSHMDQO5NOWVBWMBUKBOXXUIWSQZVRWOOS4WIHOA63WEAGH66SG76"
+   }
+  },
+  {
+   "code": "USDT0",
+   "issuer": "GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q",
+   "contract": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+   "ledger": 66010636,
+   "level": "custom-contract",
+   "headline": "Controlled by a custom contract; review its code",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "contract",
+       "address": "CA3GUWLOS3QKN6WNRAELSUDSKLDTVTWEDJ3KLGAJG3SIWGA5L3KZYWGJ",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "contract",
+       "address": "CA3GUWLOS3QKN6WNRAELSUDSKLDTVTWEDJ3KLGAJG3SIWGA5L3KZYWGJ",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "contract",
+       "address": "CA3GUWLOS3QKN6WNRAELSUDSKLDTVTWEDJ3KLGAJG3SIWGA5L3KZYWGJ",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "contract",
+       "address": "CA3GUWLOS3QKN6WNRAELSUDSKLDTVTWEDJ3KLGAJG3SIWGA5L3KZYWGJ",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": false,
+    "admin": "CA3GUWLOS3QKN6WNRAELSUDSKLDTVTWEDJ3KLGAJG3SIWGA5L3KZYWGJ"
+   }
+  },
+  {
+   "code": "USDY",
+   "issuer": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+   "contract": "CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP",
+   "ledger": 66010635,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GAJM…DAZ6)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CCD3RTQ4YBRLNPIVPT7LQUGT7VXZFIYYOG7ISGOCFMHUT6C6QT6MMBCH",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CCD3RTQ4YBRLNPIVPT7LQUGT7VXZFIYYOG7ISGOCFMHUT6C6QT6MMBCH",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CCD3RTQ4YBRLNPIVPT7LQUGT7VXZFIYYOG7ISGOCFMHUT6C6QT6MMBCH",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      },
+      {
+       "kind": "contract",
+       "address": "CCD3RTQ4YBRLNPIVPT7LQUGT7VXZFIYYOG7ISGOCFMHUT6C6QT6MMBCH",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": false,
+    "admin": "CCD3RTQ4YBRLNPIVPT7LQUGT7VXZFIYYOG7ISGOCFMHUT6C6QT6MMBCH"
+   }
+  },
+  {
+   "code": "USDZ",
+   "issuer": "GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR",
+   "contract": "CD2QJMIYIUTFU45LOTPXBRQMPVKTW6NZ3GZEAAO3EHIDFKCMYVN7BZMW",
+   "ledger": 66010634,
+   "level": "single-key",
+   "headline": "Supply can be changed by any one of 4 keys (GAKT…6XPR)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "USTRY",
+   "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+   "contract": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+   "ledger": 66010635,
+   "level": "multisig",
+   "headline": "Classical multisig: 3 of 5 keys",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CDK6R5M46U5ZRCLCOGFJ2V3KG34OXB5LAROWQIPOU6A5IYCTGA6VCXQ6",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CDK6R5M46U5ZRCLCOGFJ2V3KG34OXB5LAROWQIPOU6A5IYCTGA6VCXQ6",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CDK6R5M46U5ZRCLCOGFJ2V3KG34OXB5LAROWQIPOU6A5IYCTGA6VCXQ6",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+       "minKeys": 3,
+       "summary": "3 of 5 keys"
+      },
+      {
+       "kind": "contract",
+       "address": "CDK6R5M46U5ZRCLCOGFJ2V3KG34OXB5LAROWQIPOU6A5IYCTGA6VCXQ6",
+       "minKeys": 1,
+       "summary": "custom contract: its code decides; review it"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": false,
+    "admin": "CDK6R5M46U5ZRCLCOGFJ2V3KG34OXB5LAROWQIPOU6A5IYCTGA6VCXQ6"
+   }
+  },
+  {
+   "code": "VELO",
+   "issuer": "GDM4RQUQQUVSKQA7S6EM7XBZP3FCGH4Q7CL6TABQ7B2BEJ5ERARM2M5M",
+   "contract": "CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG",
+   "ledger": 66010636,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDM4RQUQQUVSKQA7S6EM7XBZP3FCGH4Q7CL6TABQ7B2BEJ5ERARM2M5M"
+   }
+  },
+  {
+   "code": "VEND",
+   "issuer": "GBZWXTV66FIXOLM7TINV2H4LD2HSDS6ZK3FANGVK6YCAFBGEN52T7E2I",
+   "contract": "CAIWTXVH4HG6ZSA3PA6PDKZVMMPUFTX3XREWF7KDBH7N65OFLLZDF7S3",
+   "ledger": 66010637,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GBZW…7E2I)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBZWXTV66FIXOLM7TINV2H4LD2HSDS6ZK3FANGVK6YCAFBGEN52T7E2I",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBZWXTV66FIXOLM7TINV2H4LD2HSDS6ZK3FANGVK6YCAFBGEN52T7E2I",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "WXT",
+   "issuer": "GASBLVHS5FOABSDNW5SPPH3QRJYXY5JHA2AOA2QHH2FJLZBRXSG4SWXT",
+   "contract": "CANBKHJ6QH45HLE5UT45HNEQTEWORC5THHXNDG26W5UJDDCM4G2INAKP",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GASBLVHS5FOABSDNW5SPPH3QRJYXY5JHA2AOA2QHH2FJLZBRXSG4SWXT"
+   }
+  },
+  {
+   "code": "XAU",
+   "issuer": "GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU",
+   "contract": "CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU"
+   }
+  },
+  {
+   "code": "XAUZ",
+   "issuer": "GD3MMNHD5U5H732GTLYO7DZVUNGPVP462KVNFO4HALNPP6C7ESQAGOLD",
+   "contract": "CARXFLJ7DJ27TGS6WDOZATBUFKHEKXV7IXJX2QQDRON3A4SCEBXPXS3N",
+   "ledger": 66010637,
+   "level": "single-key",
+   "headline": "Supply can be changed by any one of 4 keys (GD3M…GOLD)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GD3MMNHD5U5H732GTLYO7DZVUNGPVP462KVNFO4HALNPP6C7ESQAGOLD",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GD3MMNHD5U5H732GTLYO7DZVUNGPVP462KVNFO4HALNPP6C7ESQAGOLD",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GD3MMNHD5U5H732GTLYO7DZVUNGPVP462KVNFO4HALNPP6C7ESQAGOLD",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GD3MMNHD5U5H732GTLYO7DZVUNGPVP462KVNFO4HALNPP6C7ESQAGOLD",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "XCHF",
+   "issuer": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+   "contract": "CACFQEH2USDRGSBYFOVJMX4DMX7HMRYAYOV2IWR7XEX3DD3HYQEWPAAL",
+   "ledger": 66010635,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GDPK…VBVT)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT"
+   }
+  },
+  {
+   "code": "XH5",
+   "issuer": "GA6N7EVPWJL4266JTJN52TRIRPDAKMUJWFZ5Q2RN4Z23KXCKPUTURFBF",
+   "contract": "CCNYGZUY5XO2OL3PXE6EM3JKF7ZMRWV5FHPJFQ4J5PM7BEYAX5BTJWOR",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "XLMG",
+   "issuer": "GCVNN7O5JISPEYUTLK3JYGBDWCPDIHB4MTG4PMSJVIKJCR64NOXWI3YH",
+   "contract": "CDTWNCTYO7B2AKGYGJLXVIKIGE2WKPIZ243XFVQG4OSL2TCU26CNVCBZ",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "XRP",
+   "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+   "contract": "CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG",
+   "ledger": 66010636,
+   "level": "single-key",
+   "headline": "Supply can be changed by any one of 8 keys (GBVO…5PL5)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "minKeys": 1,
+       "summary": "any one of 8 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "minKeys": 1,
+       "summary": "any one of 8 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5"
+   }
+  },
+  {
+   "code": "XRP",
+   "issuer": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5",
+   "contract": "CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7",
+   "ledger": 66010633,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GBXR…DTD5)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5"
+   }
+  },
+  {
+   "code": "XSGD",
+   "issuer": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+   "contract": "CBBEPK2EKUTFPHU3T5MYEOME25P2RTIRSNPR6VSOMU3SZ3HXIMORBNZU",
+   "ledger": 66010637,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GDPK…VBVT)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "XTAR",
+   "issuer": "GAORYJ3KBDGIM7FFSKVUJHJ5NEFWIRDIAGGBJBJS7TY6ECZS53257IG4",
+   "contract": "CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY",
+   "ledger": 66010636,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GAORYJ3KBDGIM7FFSKVUJHJ5NEFWIRDIAGGBJBJS7TY6ECZS53257IG4"
+   }
+  },
+  {
+   "code": "XXA",
+   "issuer": "GC4HS4CQCZULIOTGLLPGRAAMSBDLFRR6Y7HCUQG66LNQDISXKIXXADIM",
+   "contract": "CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS",
+   "ledger": 66010636,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GC4HS4CQCZULIOTGLLPGRAAMSBDLFRR6Y7HCUQG66LNQDISXKIXXADIM"
+   }
+  },
+  {
+   "code": "ZARZ",
+   "issuer": "GAROH4EV3WVVTRQKEY43GZK3XSRBEYETRVZ7SVG5LHWOAANSMCTJBB3U",
+   "contract": "CDXKEC5ADOVKR7U3BO3FV5DUODEFH5VFYCHZ5IXXQ6FI2VO6A36COPFG",
+   "ledger": 66010634,
+   "level": "single-key",
+   "headline": "Supply can be changed by any one of 4 keys (GARO…BB3U)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAROH4EV3WVVTRQKEY43GZK3XSRBEYETRVZ7SVG5LHWOAANSMCTJBB3U",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAROH4EV3WVVTRQKEY43GZK3XSRBEYETRVZ7SVG5LHWOAANSMCTJBB3U",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    },
+    {
+     "id": "clawback",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAROH4EV3WVVTRQKEY43GZK3XSRBEYETRVZ7SVG5LHWOAANSMCTJBB3U",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GAROH4EV3WVVTRQKEY43GZK3XSRBEYETRVZ7SVG5LHWOAANSMCTJBB3U",
+       "minKeys": 1,
+       "summary": "any one of 4 keys"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": false,
+    "adminIsIssuer": null,
+    "admin": null
+   }
+  },
+  {
+   "code": "neco",
+   "issuer": "GB5NWTBDWP4S5YEPLXOPAUFAENOK7KM3Q6ZFZ55TGGQYIZEPFT22OL4S",
+   "contract": "CCWF6SICG6NH2A6HZLLTDJXLSRCZKF2266UC56CKMNFHZXSV6B5Q4TVL",
+   "ledger": 66010637,
+   "level": "fixed",
+   "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
+   "quantumExposed": false,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": false,
+     "holders": []
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GB5NWTBDWP4S5YEPLXOPAUFAENOK7KM3Q6ZFZ55TGGQYIZEPFT22OL4S"
+   }
+  },
+  {
+   "code": "sUSD",
+   "issuer": "GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+   "contract": "CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG",
+   "ledger": 66010636,
+   "level": "single-key",
+   "headline": "Supply can be changed by one Ed25519 key (GCHW…JYIH)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+       "minKeys": 1,
+       "summary": "one Ed25519 key"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH"
+   }
+  },
+  {
+   "code": "yBTC",
+   "issuer": "GBUVRNH4RW4VLHP4C5MOF46RRIRZLAVHYGX45MVSTKA2F6TMR7E7L6NW",
+   "contract": "CB2XMFB6BDIHFOSFB5IXHDOYV3SI3IXMNIZLPDZHC7ENDCXSBEBZAO2Y",
+   "ledger": 66010635,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBUVRNH4RW4VLHP4C5MOF46RRIRZLAVHYGX45MVSTKA2F6TMR7E7L6NW",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GBUVRNH4RW4VLHP4C5MOF46RRIRZLAVHYGX45MVSTKA2F6TMR7E7L6NW",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GBUVRNH4RW4VLHP4C5MOF46RRIRZLAVHYGX45MVSTKA2F6TMR7E7L6NW"
+   }
+  },
+  {
+   "code": "yETH",
+   "issuer": "GDYQNEF2UWTK4L6HITMT53MZ6F5QWO3Q4UVE6SCGC4OMEQIZQQDERQFD",
+   "contract": "CDYEOOVL6WV4JRY45CXQKOBJFFAPOM5KNQCCDNM333L6RM2L4RO3LKYG",
+   "ledger": 66010635,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDYQNEF2UWTK4L6HITMT53MZ6F5QWO3Q4UVE6SCGC4OMEQIZQQDERQFD",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDYQNEF2UWTK4L6HITMT53MZ6F5QWO3Q4UVE6SCGC4OMEQIZQQDERQFD",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDYQNEF2UWTK4L6HITMT53MZ6F5QWO3Q4UVE6SCGC4OMEQIZQQDERQFD"
+   }
+  },
+  {
+   "code": "yUSDC",
+   "issuer": "GDGTVWSM4MGS4T7Z6W4RPWOCHE2I6RDFCIFZGS3DOA63LWQTRNZNTTFF",
+   "contract": "CDOFW7HNKLUZRLFZST4EW7V3AV4JI5IHMT6BPXXSY2IEFZ4NE5TWU2P4",
+   "ledger": 66010633,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDGTVWSM4MGS4T7Z6W4RPWOCHE2I6RDFCIFZGS3DOA63LWQTRNZNTTFF",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GDGTVWSM4MGS4T7Z6W4RPWOCHE2I6RDFCIFZGS3DOA63LWQTRNZNTTFF",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GDGTVWSM4MGS4T7Z6W4RPWOCHE2I6RDFCIFZGS3DOA63LWQTRNZNTTFF"
+   }
+  },
+  {
+   "code": "yXLM",
+   "issuer": "GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55",
+   "contract": "CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC",
+   "ledger": 66010633,
+   "level": "multisig",
+   "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
+   "quantumExposed": true,
+   "powers": [
+    {
+     "id": "mint",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    },
+    {
+     "id": "freeze",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "clawback",
+     "enabled": false,
+     "holders": []
+    },
+    {
+     "id": "rules",
+     "enabled": true,
+     "holders": [
+      {
+       "kind": "account",
+       "address": "GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55",
+       "minKeys": 2,
+       "summary": "at least 2 of 6 keys (weights differ)"
+      }
+     ]
+    }
+   ],
+   "sac": {
+    "deployed": true,
+    "adminIsIssuer": true,
+    "admin": "GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55"
+   }
+  }
+ ]
+}

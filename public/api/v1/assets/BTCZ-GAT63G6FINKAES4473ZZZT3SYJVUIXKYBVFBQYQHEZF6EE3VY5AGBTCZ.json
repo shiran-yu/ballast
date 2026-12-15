@@ -1,0 +1,86 @@
+{
+ "schema": "ballast.issuer-control/v1",
+ "snapshot": {
+  "at": "2026-12-15T14:21:35.242Z"
+ },
+ "code": "BTCZ",
+ "issuer": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+ "contract": "CCXUNQ7CSTXL2QVCB5W4JMN6OMI6AYX3FEKE7UXELV7WGNDL3Q6K42IP",
+ "ledger": 66010637,
+ "level": "single-key",
+ "headline": "Supply can be changed by any one of 2 keys (3 signers in total) (GAT6…BTCZ)",
+ "quantumExposed": true,
+ "powers": [
+  {
+   "id": "mint",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+     "minKeys": 1,
+     "summary": "any one of 2 keys (3 signers in total)"
+    }
+   ]
+  },
+  {
+   "id": "freeze",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+     "minKeys": 1,
+     "summary": "any one of 3 keys"
+    }
+   ]
+  },
+  {
+   "id": "clawback",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+     "minKeys": 1,
+     "summary": "any one of 2 keys (3 signers in total)"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+     "minKeys": 1,
+     "summary": "any one of 2 keys (3 signers in total)"
+    }
+   ]
+  }
+ ],
+ "sac": {
+  "deployed": false,
+  "adminIsIssuer": null,
+  "admin": null
+ },
+ "evidence": [
+  {
+   "label": "Issuer account (Horizon JSON)",
+   "url": "https://horizon.stellar.org/accounts/GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ"
+  },
+  {
+   "label": "Issuer on StellarExpert",
+   "url": "https://stellar.expert/explorer/public/account/GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ"
+  },
+  {
+   "label": "Asset statistics (Horizon JSON)",
+   "url": "https://horizon.stellar.org/assets?asset_code=BTCZ&asset_issuer=GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ"
+  }
+ ],
+ "links": {
+  "badge": "badges/BTCZ-GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ.svg",
+  "liveReport": "#/asset/public/BTCZ/GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "schema": "ballast.issuer-control/v1",
+ "snapshot": {
+  "at": "2026-12-15T14:21:35.242Z"
+ },
+ "code": "TFT",
+ "issuer": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
+ "contract": "CCXY3CNHSU2DPUOZFKNNH67IVRMBRCATX4SABDSLBY5LAJI66LRLHTJQ",
+ "ledger": 66010636,
+ "level": "single-key",
+ "headline": "Supply can be changed by any one of 3 keys (11 signers in total) (GBOV…AC47)",
+ "quantumExposed": true,
+ "powers": [
+  {
+   "id": "mint",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
+     "minKeys": 1,
+     "summary": "any one of 3 keys (11 signers in total)"
+    }
+   ]
+  },
+  {
+   "id": "freeze",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "clawback",
+   "enabled": false,
+   "holders": []
+  },
+  {
+   "id": "rules",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
+     "minKeys": 1,
+     "summary": "any one of 3 keys (11 signers in total)"
+    }
+   ]
+  }
+ ],
+ "sac": {
+  "deployed": true,
+  "adminIsIssuer": true,
+  "admin": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47"
+ },
+ "evidence": [
+  {
+   "label": "Issuer account (Horizon JSON)",
+   "url": "https://horizon.stellar.org/accounts/GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47"
+  },
+  {
+   "label": "Issuer on StellarExpert",
+   "url": "https://stellar.expert/explorer/public/account/GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47"
+  },
+  {
+   "label": "Asset statistics (Horizon JSON)",
+   "url": "https://horizon.stellar.org/assets?asset_code=TFT&asset_issuer=GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47"
+  },
+  {
+   "label": "Stellar Asset Contract",
+   "url": "https://stellar.expert/explorer/public/contract/CCXY3CNHSU2DPUOZFKNNH67IVRMBRCATX4SABDSLBY5LAJI66LRLHTJQ"
+  }
+ ],
+ "links": {
+  "badge": "badges/TFT-GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47.svg",
+  "liveReport": "#/asset/public/TFT/GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47"
+ }
+}

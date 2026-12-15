@@ -1,0 +1,118 @@
+{
+ "schema": "ballast.issuer-control/v1",
+ "snapshot": {
+  "at": "2026-12-15T14:21:35.242Z"
+ },
+ "code": "PYUSD",
+ "issuer": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+ "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+ "ledger": 66010635,
+ "level": "single-key",
+ "headline": "Supply can be changed by one Ed25519 key (GDQE…U2V5)",
+ "quantumExposed": true,
+ "powers": [
+  {
+   "id": "mint",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+     "minKeys": 1,
+     "summary": "one Ed25519 key"
+    },
+    {
+     "kind": "contract",
+     "address": "CAKBVGHJIK2HPP5JPT2UOP27O2IMKIUUCFGP3LOOMGCZLE3NP73Z44H6",
+     "minKeys": 1,
+     "summary": "custom contract: its code decides; review it"
+    }
+   ]
+  },
+  {
+   "id": "freeze",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+     "minKeys": 1,
+     "summary": "one Ed25519 key"
+    },
+    {
+     "kind": "contract",
+     "address": "CAKBVGHJIK2HPP5JPT2UOP27O2IMKIUUCFGP3LOOMGCZLE3NP73Z44H6",
+     "minKeys": 1,
+     "summary": "custom contract: its code decides; review it"
+    }
+   ]
+  },
+  {
+   "id": "clawback",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+     "minKeys": 1,
+     "summary": "one Ed25519 key"
+    },
+    {
+     "kind": "contract",
+     "address": "CAKBVGHJIK2HPP5JPT2UOP27O2IMKIUUCFGP3LOOMGCZLE3NP73Z44H6",
+     "minKeys": 1,
+     "summary": "custom contract: its code decides; review it"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+     "minKeys": 1,
+     "summary": "one Ed25519 key"
+    },
+    {
+     "kind": "contract",
+     "address": "CAKBVGHJIK2HPP5JPT2UOP27O2IMKIUUCFGP3LOOMGCZLE3NP73Z44H6",
+     "minKeys": 1,
+     "summary": "custom contract: its code decides; review it"
+    }
+   ]
+  }
+ ],
+ "sac": {
+  "deployed": true,
+  "adminIsIssuer": false,
+  "admin": "CAKBVGHJIK2HPP5JPT2UOP27O2IMKIUUCFGP3LOOMGCZLE3NP73Z44H6"
+ },
+ "evidence": [
+  {
+   "label": "Issuer account (Horizon JSON)",
+   "url": "https://horizon.stellar.org/accounts/GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5"
+  },
+  {
+   "label": "Issuer on StellarExpert",
+   "url": "https://stellar.expert/explorer/public/account/GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5"
+  },
+  {
+   "label": "Asset statistics (Horizon JSON)",
+   "url": "https://horizon.stellar.org/assets?asset_code=PYUSD&asset_issuer=GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5"
+  },
+  {
+   "label": "Stellar Asset Contract",
+   "url": "https://stellar.expert/explorer/public/contract/CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2"
+  },
+  {
+   "label": "SAC admin",
+   "url": "https://stellar.expert/explorer/public/contract/CAKBVGHJIK2HPP5JPT2UOP27O2IMKIUUCFGP3LOOMGCZLE3NP73Z44H6"
+  }
+ ],
+ "links": {
+  "badge": "badges/PYUSD-GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5.svg",
+  "liveReport": "#/asset/public/PYUSD/GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5"
+ }
+}

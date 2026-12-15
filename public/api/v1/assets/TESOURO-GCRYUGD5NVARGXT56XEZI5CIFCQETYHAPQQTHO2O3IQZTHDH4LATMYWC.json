@@ -1,0 +1,118 @@
+{
+ "schema": "ballast.issuer-control/v1",
+ "snapshot": {
+  "at": "2026-12-15T14:21:35.242Z"
+ },
+ "code": "TESOURO",
+ "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+ "contract": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+ "ledger": 66010637,
+ "level": "multisig",
+ "headline": "Classical multisig: 3 of 5 keys",
+ "quantumExposed": true,
+ "powers": [
+  {
+   "id": "mint",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+     "minKeys": 3,
+     "summary": "3 of 5 keys"
+    },
+    {
+     "kind": "contract",
+     "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
+     "minKeys": 1,
+     "summary": "custom contract: its code decides; review it"
+    }
+   ]
+  },
+  {
+   "id": "freeze",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+     "minKeys": 3,
+     "summary": "3 of 5 keys"
+    },
+    {
+     "kind": "contract",
+     "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
+     "minKeys": 1,
+     "summary": "custom contract: its code decides; review it"
+    }
+   ]
+  },
+  {
+   "id": "clawback",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+     "minKeys": 3,
+     "summary": "3 of 5 keys"
+    },
+    {
+     "kind": "contract",
+     "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
+     "minKeys": 1,
+     "summary": "custom contract: its code decides; review it"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+     "minKeys": 3,
+     "summary": "3 of 5 keys"
+    },
+    {
+     "kind": "contract",
+     "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
+     "minKeys": 1,
+     "summary": "custom contract: its code decides; review it"
+    }
+   ]
+  }
+ ],
+ "sac": {
+  "deployed": true,
+  "adminIsIssuer": false,
+  "admin": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE"
+ },
+ "evidence": [
+  {
+   "label": "Issuer account (Horizon JSON)",
+   "url": "https://horizon.stellar.org/accounts/GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+  },
+  {
+   "label": "Issuer on StellarExpert",
+   "url": "https://stellar.expert/explorer/public/account/GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+  },
+  {
+   "label": "Asset statistics (Horizon JSON)",
+   "url": "https://horizon.stellar.org/assets?asset_code=TESOURO&asset_issuer=GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+  },
+  {
+   "label": "Stellar Asset Contract",
+   "url": "https://stellar.expert/explorer/public/contract/CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS"
+  },
+  {
+   "label": "SAC admin",
+   "url": "https://stellar.expert/explorer/public/contract/CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE"
+  }
+ ],
+ "links": {
+  "badge": "badges/TESOURO-GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC.svg",
+  "liveReport": "#/asset/public/TESOURO/GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+ }
+}
