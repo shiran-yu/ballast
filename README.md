@@ -160,7 +160,7 @@ finding and holder count comes from Horizon and Stellar RPC. Snapshot of 2026-12
 | Locked: nobody can mint, freeze, claw back or change the rules | 33 |
 | SAC deployed | 68 |
 | SAC admin is a contract, not the issuer | 10 |
-| ... of which the admin contract exports `upgrade` (7 distinct codebases) | 10 |
+| ... of which the admin contract's code can be replaced (exports `upgrade`, or a CAP-85 code owner; 7 distinct codebases) | 10 |
 | Under a post-quantum governor Ballast recognises | 0 |
 
 The 42 single-key assets have 745,821 holdings between them (trustlines and contract balances,
@@ -310,7 +310,7 @@ is configured for the asset it administers.
 - Governor error codes start at 101, so they never collide with the Stellar Asset Contract's own
   codes (2 to 15); the app names which contract an error came from when the host's event log shows it.
 - One ML-DSA-65 verification plus a mint costs about 3 million CPU instructions in the SDK test
-  budget (the test asserts it stays under 100 million).
+  budget (the test asserts it stays between 2.5 and 3.5 million).
 
 **Report rules** (`assess()` in `lib/report.ts`, tested in `test/report.test.ts`):
 

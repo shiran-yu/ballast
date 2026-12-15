@@ -90,6 +90,12 @@ const summary = {
   failed: rows.length - ok.length,
   levels: Object.fromEntries(['single-key', 'multisig', 'custom-contract', 'pq-governed', 'fixed', 'no-issuer'].map((l) => [l, by(l).length])),
   mintable: mintable.length,
+  // Freeze possible now, or once the issuer turns on a flag it still controls.
+  freezable: ok.filter((r) => r.report.powers.find((p) => p.id === 'freeze')?.enabled).length,
+  // AUTH_CLAWBACK_ENABLED set on the issuer (applies to trustlines opened after it).
+  clawbackEnabled: ok.filter((r) => r.report.flags.clawbackEnabled).length,
+  // Multisig verdicts whose SAC admin is also a custom contract (a recognised governor is not counted).
+  multisigCustomAdmin: by('multisig').filter((r) => r.report.sac.admin?.kind === 'contract' && !r.report.sac.admin.governor).length,
   singleKeyMint: singleKeyMint.length,
   quantumExposed: exposed.length,
   allClassical: allClassical.length,
@@ -99,7 +105,7 @@ const summary = {
   sacAdminNotIssuer: ok.filter((r) => r.report.sac.deployed && r.report.sac.adminIsIssuer === false).length,
   // Subset of the above whose admin is a contract (a G... account admin is not counted).
   sacAdminContract: ok.filter((r) => r.report.sac.deployed && r.report.sac.admin?.kind === 'contract').length,
-  // Contract admins whose spec exposes an upgrade entry point (an uninspected admin is not counted).
+  // Contract admins whose code can change: an upgrade entry point, or a CAP-85 code owner (an uninspected admin is not counted).
   adminContractsUpgradeable: contractAdmins.filter((a) => a?.inspection?.upgradeable).length,
   // Distinct Wasm hashes among contract admins (an admin whose code could not be read is not counted).
   adminCodebases: new Set(contractAdmins.map((a) => a?.wasmHash).filter(Boolean)).size,
