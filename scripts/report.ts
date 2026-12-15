@@ -2,6 +2,7 @@
 // Usage: npm run report -- CODE ISSUER [--testnet] [--json] [--fail-on LEVELS]
 // Native lumens: npm run report -- XLM native (or XLM alone).
 // --fail-on single-key,multisig (or quantum-exposed): exit 3 when the verdict matches, for CI gates.
+import { StrKey } from '@stellar/stellar-sdk';
 import { MAINNET, Reporter, TESTNET_REPORT, isNative } from '../lib/report.ts';
 
 const args = process.argv.slice(2);
@@ -15,7 +16,12 @@ const issuer = code && isNative(code, given) ? 'native' : given;
 const unknown = failOn.filter((f) => !FAIL_ON.includes(f));
 if (unknown.length) console.error(`unknown --fail-on value: ${unknown.join(', ')} (use ${FAIL_ON.join(', ')})`);
 if (!code || !issuer || (failOnAt >= 0 && !failOn.length) || unknown.length) {
-  console.error('usage: npm run report -- CODE ISSUER (or XLM native) [--testnet] [--json] [--fail-on single-key,multisig,custom-contract,quantum-exposed,no-asset]');
+  console.error(`usage: npm run report -- CODE ISSUER (or XLM native) [--testnet] [--json] [--fail-on ${FAIL_ON.join(',')}]`);
+  process.exit(2);
+}
+// Exit codes: 2 bad input, 1 network or RPC failure, 3 a --fail-on match.
+if (issuer !== 'native' && !StrKey.isValidEd25519PublicKey(issuer)) {
+  console.error(`not an issuer address: ${issuer}`);
   process.exit(2);
 }
 const net = process.argv.includes('--testnet') ? TESTNET_REPORT : MAINNET;
@@ -26,7 +32,7 @@ const r = await new Reporter(net).report(code, issuer).catch((e: unknown) => {
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(r, null, 2));
 } else {
-  console.log(r.native ? `XLM (native) on ${r.network}` : `${r.asset.code} on ${r.network}  (${r.homeDomain ?? 'no home domain'}, ${r.holders ?? '?'} holders)`);
+  console.log(r.native ? `XLM (native) on ${r.network}` : `${r.asset.code} on ${r.network}  (${r.homeDomain ?? 'no home domain'}, ${r.holders ?? '?'} holder${r.holders === 1 ? '' : 's'})`);
   if (!r.exists) console.log(`no such asset: no trustline or contract for ${code} issued by ${issuer}; the verdict describes the account only`);
   console.log(`verdict: ${r.level}  ${r.headline}${r.quantumExposed ? '  [quantum-exposed]' : ''}`);
   for (const note of r.notes ?? []) console.log(`note: ${note}`);

@@ -203,7 +203,9 @@ already public.
 ## For wallets, exchanges and explorers
 
 The scan is also published as static files next to the app (`npm run publish` regenerates them
-from `public/mainnet-scan.json`; schema `ballast.issuer-control/v1` in `lib/api.ts`):
+from `public/mainnet-scan.json`; schema `ballast.issuer-control/v1` in `lib/api.ts`). The hosted
+copy is the committed snapshot, so its numbers match this README; running the `pages` workflow by
+hand rescans mainnet and republishes:
 
 - `api/v1/index.json`: one compact row per asset (level, headline, powers and who holds them).
 - `api/v1/assets/{CODE}-{ISSUER}.json`: one asset, with evidence links and its live-report path.
@@ -403,6 +405,9 @@ is configured for the asset it administers.
   getter names, and roles behind other functions (such as `get_role_member(role, i)`) are missed. Ranking comes from
   StellarExpert; its market-cap figures are not used anywhere. Clawback applies only to trustlines
   opened after the flag was set; the report notes this rather than checking each trustline.
+- **What the console checks and the contract does not.** The contract accepts a mint or clawback
+  aimed at the governor or the asset contract itself; the console refuses to propose one, and the
+  proposal still needs k approvals.
 - **Mainnet migration** is not automated here: an issuer would sign the steps *Prepare* lists
   (flags, deploy SAC, deploy governor, `set_admin`, the `is_admin` check, lock) with its own wallet
   after an audit.

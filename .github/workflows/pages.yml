@@ -1,10 +1,8 @@
-# Publishes the static app (dist/) to GitHub Pages on every push to main, and daily with a fresh mainnet scan.
+# Publishes the static app (dist/) to GitHub Pages on every push to main. Run it by hand to publish a fresh mainnet scan.
 name: pages
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '17 3 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,8 +24,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Daily run: rescan mainnet (read-only) and republish API and badges; keep the committed snapshot if the scan fails.
-      - if: github.event_name == 'schedule'
+      # Manual run: rescan mainnet (read-only) and republish API and badges; keep the committed snapshot if the scan fails.
+      - if: github.event_name == 'workflow_dispatch'
         run: (npx tsx scripts/scan.ts --top 100 && npm run publish) || git checkout -- public
       - run: npm run build
       - uses: actions/configure-pages@v5
