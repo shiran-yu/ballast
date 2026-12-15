@@ -80,6 +80,10 @@ const exposed = ok.filter((r) => r.report.quantumExposed);
 // allClassical: every active power rests only on classical accounts (no contract path at all).
 const allClassical = exposed.filter((r) => r.report.powers.filter((p) => p.enabled).every((p) => p.holders.every((h) => h.kind === 'account')));
 const ledgers = ok.map((r) => r.report.ledger ?? 0).filter(Boolean);
+const contractAdmins = ok.map((r) => r.report.sac.admin).filter((a) => a?.kind === 'contract');
+const adminCode = (h?: string) => contractAdmins.filter((a) => h && a?.wasmHash === h).length;
+// Each inspection notes how many other scanned assets have an admin running the same code.
+for (const a of contractAdmins) if (a?.inspection) a.inspection.sharedWith = adminCode(a.wasmHash) - 1;
 const summary = {
   scanned: ok.length,
   failed: rows.length - ok.length,
@@ -94,6 +98,10 @@ const summary = {
   sacAdminNotIssuer: ok.filter((r) => r.report.sac.deployed && r.report.sac.adminIsIssuer === false).length,
   // Subset of the above whose admin is a contract (a G... account admin is not counted).
   sacAdminContract: ok.filter((r) => r.report.sac.deployed && r.report.sac.admin?.kind === 'contract').length,
+  // Contract admins whose spec exposes an upgrade entry point (an uninspected admin is not counted).
+  adminContractsUpgradeable: contractAdmins.filter((a) => a?.inspection?.upgradeable).length,
+  // Distinct Wasm hashes among contract admins (an admin whose code could not be read is not counted).
+  adminCodebases: new Set(contractAdmins.map((a) => a?.wasmHash).filter(Boolean)).size,
 };
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(
