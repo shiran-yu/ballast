@@ -197,7 +197,10 @@ function Console({ id }: { id: string }) {
       </p>
       <section className="hero">
         <h1>
-          {sym} governor <span className="mono small">{id}</span>
+          {sym} governor{' '}
+          <span className="mono small" style={{ wordBreak: 'break-all' }}>
+            {id}
+          </span>
         </h1>
         <div className="row">
           {st.admin ? (

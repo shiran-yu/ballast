@@ -135,7 +135,7 @@ export function Migrate() {
       </p>
 
       <div className="section grid2">
-        <div style={{ display: 'grid', gap: 8 }}>
+        <div style={{ display: 'grid', gap: 8, alignContent: 'start' }}>
           <label>
             Asset code
             <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} />
@@ -192,19 +192,18 @@ export function Migrate() {
         </p>
       )}
 
-      {steps.length > 0 && (
-        <ol className="steps">
-          {steps.map((s) => (
-            <li key={s.label} className={s.state === 'todo' ? '' : s.state}>
-              <div>
-                {s.label}
-                {s.detail && <div className={s.state === 'err' ? 'fail' : 'small mono'}>{s.detail}</div>}
-              </div>
-              <Tx hash={s.hash} explorer={EX} />
-            </li>
-          ))}
-        </ol>
-      )}
+      <h3>{steps.length ? 'Progress' : `What Run does, in ${PLAN.length} steps`}</h3>
+      <ol className="steps">
+        {(steps.length ? steps : PLAN.map((label): Step => ({ label, state: 'todo' }))).map((s) => (
+          <li key={s.label} className={s.state === 'todo' ? '' : s.state}>
+            <div>
+              {s.label}
+              {s.detail && <div className={s.state === 'err' ? 'fail' : 'small mono'}>{s.detail}</div>}
+            </div>
+            <Tx hash={s.hash} explorer={EX} />
+          </li>
+        ))}
+      </ol>
 
       {result && (
         <div className="section">
