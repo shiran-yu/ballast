@@ -1,9 +1,12 @@
+import { lazy, Suspense } from 'react';
 import { useRoute } from './router.ts';
 import { Network } from './pages/Network.tsx';
 import { AssetReport } from './pages/AssetReport.tsx';
-import { Govern } from './pages/Govern.tsx';
-import { Migrate } from './pages/Migrate.tsx';
-import { Integrate } from './pages/Integrate.tsx';
+
+// The signing pages carry ML-DSA and are loaded on first visit.
+const Govern = lazy(() => import('./pages/Govern.tsx').then((m) => ({ default: m.Govern })));
+const Migrate = lazy(() => import('./pages/Migrate.tsx').then((m) => ({ default: m.Migrate })));
+const Integrate = lazy(() => import('./pages/Integrate.tsx').then((m) => ({ default: m.Integrate })));
 
 export function App() {
   const [page, ...rest] = useRoute();
@@ -35,7 +38,9 @@ export function App() {
         </nav>
         <span className="net">Reports: mainnet · Governor: testnet · Protocol 30</span>
       </header>
-      <main id="main" tabIndex={-1}>{body}</main>
+      <main id="main" tabIndex={-1}>
+        <Suspense fallback={<p className="muted">Loading…</p>}>{body}</Suspense>
+      </main>
       <footer>
         Ballast is an independent hackathon project, not affiliated with the Stellar Development Foundation or any issuer listed. Findings describe on-chain
         key configuration, not the security practices of any issuer. The governor contract is unaudited; testnet only.
