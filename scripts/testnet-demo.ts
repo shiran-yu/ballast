@@ -1,12 +1,13 @@
 // End-to-end testnet run: issue an asset, hand its SAC admin to a Ballast Governor
-// (ML-DSA-65, 2-of-3 for operations, 3-of-3 for control changes), lock the issuer's Ed25519 key,
-// then govern the asset, ending with a signer rotation and an emergency pause that execute after the timelock.
+// (ML-DSA-65, 4 signers: 2-of-4 for operations, 3-of-4 for control changes), lock the issuer's Ed25519 key,
+// then govern the asset: the other three signers rotate out an uncooperative signer after the timelock,
+// minting is paused at once by two signers, and resumes only through a timelocked unpause.
 // Usage: npx tsx scripts/testnet-demo.ts [--wasm path] [--out file]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { Address, Asset, Keypair, Operation, rpc, scValToNative, xdr } from '@stellar/stellar-sdk';
 import { Chain } from '../lib/net.ts';
-import { type Action, type Policy, fingerprint, i128, newSigner, signerApprovalsVal, toHex, describe } from '../lib/governor.ts';
+import { type Action, type Policy, CTX_PROPOSE, fingerprint, i128, newSigner, sign, signerApprovalsVal, toHex, describe } from '../lib/governor.ts';
 import { GovernorClient } from '../lib/client.ts';
 import { makeBundle } from '../lib/bundle.ts';
 import * as deploy from '../lib/deploy.ts';
@@ -27,7 +28,7 @@ const holder = Keypair.random();
 const operator = Keypair.random();
 const code = 'QBOND';
 const asset = new Asset(code, issuer.publicKey());
-const signers = [newSigner(), newSigner(), newSigner()];
+const signers = [newSigner(), newSigner(), newSigner(), newSigner()];
 const DAY = 86_400n;
 const UNIT = 10_000_000n;
 const policy: Policy = {
@@ -44,7 +45,7 @@ const GOV_ERRORS = [
   'BadThreshold', 'TooManySigners', 'DuplicateSigner', 'UnknownSigner', 'MissingEd25519', 'UnexpectedEd25519',
   'NoSuchProposal', 'NotPending', 'AlreadyApproved', 'Expired', 'StaleSignerSet', 'NotApproved', 'Timelocked',
   'MintWindowExceeded', 'SupplyCapExceeded', 'BadAmount', 'BadPolicy', 'MemoTooLong', 'CannotVetoOwnRemoval',
-  'OnlyProposerCanCancel', 'TooManyMintsInWindow', 'EmptyBatch',
+  'OnlyProposerCanCancel', 'TooManyMintsInWindow', 'EmptyBatch', 'MintingPaused', 'AdminIsGovernor',
 ];
 const SAC_ERRORS: Record<number, string> = { 11: 'BalanceDeauthorizedError' };
 const errorName = (code: number) => (code >= 101 ? GOV_ERRORS[code - 101] : SAC_ERRORS[code]) ?? '?';
@@ -76,7 +77,7 @@ async function main() {
   const up = await deploy.uploadWasm(chain, operator, readFileSync(WASM));
   step(`upload governor wasm ${up.wasmHash}`, up.hash);
   const g = await deploy.deployGovernor(chain, operator, up.wasmHash, sac.id, signers, 2, 3, policy);
-  step(`deploy governor ${g.id} (ML-DSA-65: 2-of-3 operational, 3-of-3 control)`, g.hash);
+  step(`deploy governor ${g.id} (ML-DSA-65: 2-of-4 operational, 3-of-4 control)`, g.hash);
 
   step('issuer hands SAC admin to the governor', (await deploy.handAdminToGovernor(chain, issuer, sac.id, g.id)).hash);
   const gov = new GovernorClient(chain, g.id);
@@ -133,49 +134,54 @@ async function main() {
   step(`signer 1 withdraws its own #${idU}`, (await gov.cancel(operator, await gov.proposal(idU), 1, signers[1])).hash);
 
   // A proposer may withdraw its own pending proposal, even a rotation that removes it.
-  const fresh = [newSigner(), newSigner(), newSigner()];
+  const fresh = [newSigner(), newSigner(), newSigner(), newSigner()];
   const idR = await propose(0, { kind: 'SetSigners', signers: fresh, operationalThreshold: 2, controlThreshold: 3 }, 'rotate every key (withdrawn below)');
   await expectFail(`signer 1 vetoes #${idR}, which removes it`, async () => gov.cancel(operator, await gov.proposal(idR), 1, signers[1]), 119);
   step(`signer 0 withdraws its own pending #${idR}`, (await gov.cancel(operator, await gov.proposal(idR), 0, signers[0])).hash);
 
-  // A control change needs all three; signers 1 and 2 sign bundles elsewhere, submitted in one transaction.
-  const id3 = await propose(0, { kind: 'SetAdmin', admin: operator.publicKey() }, 'attempted admin handover');
-  const shown3 = await gov.proposal(id3);
+  // Signers sign bundles elsewhere; one approve_batch submits them. Control changes then wait out the timelock.
   const net = { networkPassphrase: chain.net.passphrase, governor: g.id };
-  const bundles = await Promise.all(
-    [1, 2].map(async (s) => {
-      const { digest, approval } = await gov.signShown(shown3, 'approve', signers[s]);
-      return makeBundle(net, shown3, s, 'approve', digest, approval);
-    }),
-  );
-  const one = await gov.signShown(shown3, 'approve', signers[1]);
-  await expectFail(`approve_batch #${id3} with signer 1 twice`, () =>
-    chain.invoke(operator, g.id, 'approve_batch', [
-      xdr.ScVal.scvU64(xdr.Uint64.fromString(id3.toString())),
-      signerApprovalsVal([1, 1].map((signer) => ({ signer, approval: one.approval }))),
-    ]),
-  );
-  const rb = await gov.approveBatch(operator, shown3, bundles);
-  step(`signers 1 and 2 approve #${id3} in one approve_batch -> ${rb.status} (3 of 3, timelocked ${policy.timelockSecs}s)`, rb.hash);
-  await expectFail('execute handover before the timelock', () => gov.execute(operator, id3), 113);
-  // Any signer the change keeps can veto an approved control change; this also keeps the demo asset governed.
-  step(`signer 2 vetoes #${id3}`, (await gov.cancel(operator, await gov.proposal(id3), 2, signers[2])).hash);
-  await expectFail('execute the vetoed handover', () => gov.execute(operator, id3), 112);
-
-  // Control changes that execute: signers 1 and 2 approve in one approve_batch, then anyone executes after the timelock.
-  const approveBoth = async (id: bigint, note: string) => {
+  const approveBatch = async (id: bigint, slots: number[], note: string) => {
     const shown = await gov.proposal(id);
     const bs = await Promise.all(
-      [1, 2].map(async (s) => {
+      slots.map(async (s) => {
         const { digest, approval } = await gov.signShown(shown, 'approve', signers[s]);
         return makeBundle(net, shown, s, 'approve', digest, approval);
       }),
     );
     const r = await gov.approveBatch(operator, shown, bs);
     const p = await gov.proposal(id);
-    step(`signers 1 and 2 approve #${id} in one approve_batch -> ${r.status} (${note}; execute_after ${p.executeAfter})`, r.hash);
+    step(`signers ${slots.join(' and ')} approve #${id} in one approve_batch -> ${r.status} (${note}; execute_after ${p.executeAfter})`, r.hash);
     return p.executeAfter;
   };
+
+  // Domain separation: signer 0 signs a proposal, signer 1 front-runs it with the same action at the same
+  // number, and replays signer 0's signature as an approval; a proposer's signature is not an approval.
+  const handover: Action = { kind: 'SetAdmin', admin: operator.publicKey() };
+  const memo3 = 'attempted admin handover';
+  const cfg0 = await gov.config();
+  const victim = sign(signers[0], gov.digest(cfg0.epoch, cfg0.nextId, handover, memo3), CTX_PROPOSE);
+  const id3 = await propose(1, handover, memo3);
+  if (id3 !== cfg0.nextId) throw new Error(`front-run landed at #${id3}, not #${cfg0.nextId}`);
+  await expectFail(`signer 0's proposal signature for #${id3} replayed as its approval`, () => gov.submitApproval(operator, id3, 0, victim));
+  await expectFail('propose handing the asset admin to the governor itself', () =>
+    gov.propose(operator, 0, signers[0], { kind: 'SetAdmin', admin: g.id }, 'self-admin'),
+  124);
+
+  // A control change needs 3 of 4: signers 0 and 2 approve in one transaction, then signer 3 vetoes it.
+  const one = await gov.signShown(await gov.proposal(id3), 'approve', signers[2]);
+  await expectFail(`approve_batch #${id3} with signer 2 twice`, () =>
+    chain.invoke(operator, g.id, 'approve_batch', [
+      xdr.ScVal.scvU64(xdr.Uint64.fromString(id3.toString())),
+      signerApprovalsVal([2, 2].map((signer) => ({ signer, approval: one.approval }))),
+    ]),
+  );
+  await approveBatch(id3, [0, 2], `3 of 4, timelocked ${policy.timelockSecs}s`);
+  await expectFail('execute handover before the timelock', () => gov.execute(operator, id3), 113);
+  // Any signer the change keeps can veto an approved control change; this also keeps the demo asset governed.
+  step(`signer 3 vetoes #${id3}`, (await gov.cancel(operator, await gov.proposal(id3), 3, signers[3])).hash);
+  await expectFail('execute the vetoed handover', () => gov.execute(operator, id3), 112);
+
   // Polls ledger close times; the 5-minute cap covers the 90 s timelock with room for slow ledgers.
   const waitUntil = async (t: number) => {
     const start = Date.now();
@@ -196,15 +202,17 @@ async function main() {
     step(`execute #${id} -> ${p.status}`, r.hash);
   };
 
-  // (a) Rotate signer 1 to a fresh ML-DSA key; thresholds stay 2-of-3 and 3-of-3.
+  // (a) Signer 1 stops cooperating: signers 0, 2 and 3 replace it with a fresh ML-DSA key (2-of-4 and
+  // 3-of-4 stay), and signer 1 cannot veto its own removal.
   const old1 = signers[1];
   const new1 = newSigner();
   const idS = await propose(
     0,
-    { kind: 'SetSigners', signers: [signers[0], new1, signers[2]], operationalThreshold: 2, controlThreshold: 3 },
-    'rotate signer 1 to a fresh ML-DSA-65 key',
+    { kind: 'SetSigners', signers: [signers[0], new1, signers[2], signers[3]], operationalThreshold: 2, controlThreshold: 3 },
+    'replace uncooperative signer 1 with a fresh ML-DSA-65 key',
   );
-  const afterS = await approveBoth(idS, `3 of 3, timelocked ${policy.timelockSecs}s`);
+  const afterS = await approveBatch(idS, [2, 3], `3 of 4 without signer 1, timelocked ${policy.timelockSecs}s`);
+  await expectFail(`signer 1 vetoes the approved #${idS}, which removes it`, async () => gov.cancel(operator, await gov.proposal(idS), 1, signers[1]), 119);
   // (b) Opened under the old signer set, before the rotation executes.
   const idOld = await propose(2, { kind: 'Mint', to: holder.publicKey(), amount: UNIT }, 'opened before the rotation');
   await waitUntil(afterS);
@@ -224,13 +232,24 @@ async function main() {
   // (d) The new signer 1 completes it.
   await approve(idF, 1);
 
-  // (e) Emergency pause: a policy with a mint window limit of 0, through the same timelock.
-  const idP = await propose(0, { kind: 'SetPolicy', policy: { ...policy, mintWindowLimit: 0n } }, 'emergency pause: no new issuance');
-  const afterP = await approveBoth(idP, `3 of 3 with the new signer 1, timelocked ${policy.timelockSecs}s`);
-  await waitUntil(afterP);
-  await execute(idP);
+  // (e) Incident: two signers pause minting at once (operational threshold, no timelock, no veto).
+  const idP = await propose(3, { kind: 'PauseMinting' }, 'incident 2026-12-15: stop issuance now');
+  await approve(idP, 2);
+  if (!(await gov.config()).mintPaused) throw new Error('pause not reflected in config');
+  step('config: mint_paused = true');
   const idM = await propose(1, { kind: 'Mint', to: holder.publicKey(), amount: UNIT }, 'mint while paused');
-  await expectFail(`threshold approval of #${idM} while paused`, () => approve(idM, 0), 114);
+  await expectFail(`threshold approval of #${idM} while paused`, () => approve(idM, 0), 123);
+  // (f) Resuming is a control change: 3 of 4, then the timelock; the refused mint then goes through.
+  const idUp = await propose(0, { kind: 'UnpauseMinting' }, 'incident closed: resume issuance');
+  const afterUp = await approveBatch(idUp, [1, 2], `3 of 4 with the new signer 1, timelocked ${policy.timelockSecs}s`);
+  await expectFail(`execute unpause #${idUp} before the timelock`, () => gov.execute(operator, idUp), 113);
+  await waitUntil(afterUp);
+  await execute(idUp);
+  if ((await gov.config()).mintPaused) throw new Error('unpause not reflected in config');
+  step('config: mint_paused = false');
+  if ((await approve(idM, 0)) !== 'Executed') throw new Error(`#${idM} did not execute after the unpause`);
+  const bal2 = scValToNative(await chain.view(sac.id, 'balance', [new Address(holder.publicKey()).toScVal()]));
+  step(`holder balance = ${Number(bal2) / 1e7} ${code}`);
 
   const out = {
     network: 'testnet',
