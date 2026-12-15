@@ -10,10 +10,13 @@ import {
   payloadDigest,
   sign,
   signerFromSeed,
+  fromHex,
   toHex,
   verifyLocal,
 } from '../lib/governor.ts';
 import { decodeAction } from '../lib/client.ts';
+import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
+import { readFileSync } from 'node:fs';
 import { scValToNative } from '@stellar/stellar-sdk';
 
 // Shared with contracts/governor/src/test.rs (digest_matches_typescript_client).
@@ -36,6 +39,12 @@ describe('conformance with the Rust contract', () => {
       memo: 'fixture',
     });
     expect(toHex(d)).toBe(FIXTURE_DIGEST);
+  });
+
+  it('signs deterministically like the Rust ml-dsa crate (fixture verified by the contract)', () => {
+    const fx = readFileSync(new URL('../contracts/governor/fixtures/ts_approval_sig.hex', import.meta.url), 'utf8').trim();
+    const sig = ml_dsa65.sign(fromHex(FIXTURE_DIGEST), signerFromSeed(seed(1)).mlDsaSk, { context: CTX_APPROVE, extraEntropy: false });
+    expect(toHex(sig)).toBe(fx);
   });
 
   it('derives the same ML-DSA-65 key from a seed (FIPS 204 KeyGen)', () => {

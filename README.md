@@ -2,7 +2,7 @@
 
 **Know who can print your Stellar asset, and move that power behind post-quantum signatures.**
 
-On 2026-12-15 (mainnet ledgers 66,010,633–66,010,638), **42 of the 100 top-rated issued Stellar
+On 2026-12-15 (mainnet ledgers 66,010,760–66,010,764), **42 of the 100 top-rated issued Stellar
 assets could have new supply created by a single Ed25519 key**. In 66, at least one power over the
 asset can be used with classical keys alone; 57 rest on nothing else. Protocol 30 (CAP-87) gave
 Soroban ML-DSA signature verification, and none of the 100 is governed by a post-quantum contract
@@ -18,7 +18,7 @@ Ballast does two things:
 2. **Ballast Governor (Soroban, testnet).** A contract that becomes the SAC admin and needs
    *k-of-n* ML-DSA-65 approvals (FIPS 204, verified natively through CAP-87) for every mint,
    freeze, clawback or admin change. Mints are rate-limited and capped; control changes are
-   timelocked; any one signer can veto a pending change. The issuer then removes every classical
+   timelocked; any one remaining signer can veto a pending change. The issuer then removes every classical
    signer from its account (master weight 0, other signers deleted), so no Ed25519 key controls
    the asset any more.
 
@@ -56,36 +56,36 @@ Reference run of `scripts/testnet-demo.ts` (record: [`deployments/testnet.json`]
 
 | | ID |
 |---|---|
-| Governor contract | [`CB2F6PE2A62A4N46DLJZBUZIEC3TTMOJRYSQ56KI5UVKS6MMS7CJUY4E`](https://stellar.expert/explorer/testnet/contract/CB2F6PE2A62A4N46DLJZBUZIEC3TTMOJRYSQ56KI5UVKS6MMS7CJUY4E) |
-| Governor Wasm hash | `5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5` |
-| Asset `QBOND` SAC | [`CA5AUHILSAVTWKK6GQGY455K3IO45GYWXBSCQE72GDY4LKQOYGEHZOKW`](https://stellar.expert/explorer/testnet/contract/CA5AUHILSAVTWKK6GQGY455K3IO45GYWXBSCQE72GDY4LKQOYGEHZOKW) |
-| Issuer (locked) | [`GABMDHL5XGOG7JW4BNSUO2G3F5XRV2UZDHVLEBS7RDNYLMTNRIONELYV`](https://stellar.expert/explorer/testnet/account/GABMDHL5XGOG7JW4BNSUO2G3F5XRV2UZDHVLEBS7RDNYLMTNRIONELYV) |
+| Governor contract | [`CABDRMG35GA2PA36IMAOJXUGEQCL3PZFZFDFBP3GI53ZGPGYPLTCUOPR`](https://stellar.expert/explorer/testnet/contract/CABDRMG35GA2PA36IMAOJXUGEQCL3PZFZFDFBP3GI53ZGPGYPLTCUOPR) |
+| Governor Wasm hash (v0.2.0) | `2cc33c89848d95ec37e361cc6d2e45c4f974f28a4ec0349838bb2b5d4d1a2bf4` |
+| Asset `QBOND` SAC | [`CAUJVOTPPPKUMRYUZNCHDNG3EB7PYMFTCLPMORODPRKZPPMCOVTW4GJK`](https://stellar.expert/explorer/testnet/contract/CAUJVOTPPPKUMRYUZNCHDNG3EB7PYMFTCLPMORODPRKZPPMCOVTW4GJK) |
+| Issuer (locked) | [`GBAO46DMMEPQHZK6GOMHRJG4PDMRBE2LWWSIC4WFFBGI25R3PHFKPFIC`](https://stellar.expert/explorer/testnet/account/GBAO46DMMEPQHZK6GOMHRJG4PDMRBE2LWWSIC4WFFBGI25R3PHFKPFIC) |
 
 | Step | Transaction or result |
 |---|---|
-| Issuer sets AUTH_REVOCABLE + AUTH_CLAWBACK_ENABLED | [`86b808f9ff68…`](https://stellar.expert/explorer/testnet/tx/86b808f9ff68f0fa642ac95a1464b2b48d0479eccb5cdc3fc528e6346d9830d9) |
-| Holder opens a QBOND trustline | [`b06c841c5416…`](https://stellar.expert/explorer/testnet/tx/b06c841c54169cc5873fdca397c3af4f10655993aaa13f27465c18b332af7aba) |
-| Deploy the Stellar Asset Contract | [`f275418d98a1…`](https://stellar.expert/explorer/testnet/tx/f275418d98a19a48aa0d5f5f0abbd13ef50777c0aef16037d21ff7f41cbf960e) |
-| Upload governor Wasm | [`93f714c61425…`](https://stellar.expert/explorer/testnet/tx/93f714c614251a0e2fae3ca3135d63208e3ef3d1f9d4bffaac5b3f43bed1330e) |
-| Deploy governor, 2-of-3 ML-DSA-65 | [`5f32f8b6e8c1…`](https://stellar.expert/explorer/testnet/tx/5f32f8b6e8c16fed89cb25f10c95a74d5c82af786a24eedb67865332da92ff35) |
-| Issuer hands the SAC admin to the governor | [`64e74c52c09b…`](https://stellar.expert/explorer/testnet/tx/64e74c52c09be0adb9f51ebff941fc2b5d664167c0dbcca70fdbbd64df5bccd8) |
-| `is_admin()` checked, then issuer master key set to weight 0 | [`a408eeb0e6cf…`](https://stellar.expert/explorer/testnet/tx/a408eeb0e6cfe769ed1b037740af1bbd9c35f3c186050c1415b6cec8ed3ed94c) |
-| Signer 0 proposes #0: mint 250,000 QBOND | [`7c7e3c64100d…`](https://stellar.expert/explorer/testnet/tx/7c7e3c64100d47af3dec4c663d40ecdc71b01fdd4160349311c7b3dd30818033) |
-| Signer 2 approves #0, mint executes | [`223d9a2d659d…`](https://stellar.expert/explorer/testnet/tx/223d9a2d659d560078f3ec34122a1cfafe0f09b500a1ea078859104a480c84e6) |
+| Issuer sets AUTH_REVOCABLE + AUTH_CLAWBACK_ENABLED | [`80f1ff579837…`](https://stellar.expert/explorer/testnet/tx/80f1ff5798371e72165f1533d6ddb2ce14cebdb2ede8a95988d58cff18c99dcd) |
+| Holder opens a QBOND trustline | [`9a605f63ae19…`](https://stellar.expert/explorer/testnet/tx/9a605f63ae191282c49699de6a8969d89e355c86833c7068867536fae9341861) |
+| Deploy the Stellar Asset Contract | [`3c581a76460e…`](https://stellar.expert/explorer/testnet/tx/3c581a76460e70a3d00364e4b70e1693d5c4987e4760a4c6ec5cd90d12f2e049) |
+| Upload governor Wasm | [`ae10795a084e…`](https://stellar.expert/explorer/testnet/tx/ae10795a084e666232391acc535ab0ebc57eed4d2fcf71640e1a7986e0f04818) |
+| Deploy governor, 2-of-3 ML-DSA-65 | [`9aefc8b887d6…`](https://stellar.expert/explorer/testnet/tx/9aefc8b887d620bfb51a208157ff8fd9ecb28a9dfb4bd5ea7be38076ec2d87d7) |
+| Issuer hands the SAC admin to the governor | [`b5bc0115df0d…`](https://stellar.expert/explorer/testnet/tx/b5bc0115df0d517145c61040c2342265a9a65908540c9bd1fc4119f8d1e2b9ea) |
+| `is_admin()` checked, then every classical signer removed from the issuer | [`104c64245a51…`](https://stellar.expert/explorer/testnet/tx/104c64245a516d986fa8953e66327e0eb9495ddf46ca61eda27f607f24fdb861) |
+| Signer 0 proposes #0: mint 250,000 QBOND | [`98e13ad99586…`](https://stellar.expert/explorer/testnet/tx/98e13ad9958628452da7d0a3b5adeb22002b1f70797dae7c7ce3f17286c0409f) |
+| Signer 2 approves #0, mint executes | [`0adf8a687154…`](https://stellar.expert/explorer/testnet/tx/0adf8a687154b8fd8b383bd31e21ee086126a91e80310f790df475026870719c) |
 | Issuer tries to pay QBOND with its old key | rejected at submission: `txBadAuth` |
 | Issuer tries to call SAC `mint` directly | rejected at submission: `txBadAuth` (the locked issuer can no longer sign any transaction) |
-| Signer 1 proposes #1: mint 900,000 (over the 1,000,000 per 24 h limit with #0) | [`7f15a37823cd…`](https://stellar.expert/explorer/testnet/tx/7f15a37823cd1623017f8d2646a4e766cc57bb03e8590710b6150027c5aea5e0) |
+| Signer 1 proposes #1: mint 900,000 (over the 1,000,000 per 24 h limit with #0) | [`75b45381e1cf…`](https://stellar.expert/explorer/testnet/tx/75b45381e1cfad6bd2ec10ea887bdbd8b4fb213808d43ab854409f35e0b85e49) |
 | Second approval of #1 | rejected in simulation: governor error 14, `MintWindowExceeded` |
-| Signer 1 proposes #2: freeze the holder | [`f6fa74cbe64d…`](https://stellar.expert/explorer/testnet/tx/f6fa74cbe64d7e88ef40b9e757096ee81337f186477cdaa560d31095eeb844fd) |
-| Signer 0 approves #2, holder frozen | [`cad00c0f8b5f…`](https://stellar.expert/explorer/testnet/tx/cad00c0f8b5f64e77024ac2cb167a69d23d9df256fcb97ae6d5f3906b4168c34) |
+| Signer 1 proposes #2: freeze the holder | [`92a4c144e553…`](https://stellar.expert/explorer/testnet/tx/92a4c144e5531015825f23196237bae7ed1414c03bac072c8bfe3ce1b4356744) |
+| Signer 0 approves #2, holder frozen | [`a8144dc825b2…`](https://stellar.expert/explorer/testnet/tx/a8144dc825b2540b6dc5af4c64497f0271187f0e092ca88f237f512a2521f64f) |
 | Frozen holder tries to transfer | rejected in simulation by the SAC: error 11, `BalanceDeauthorizedError` |
-| Signer 0 proposes #3: hand the admin to another account | [`e4c5e35a63a5…`](https://stellar.expert/explorer/testnet/tx/e4c5e35a63a56ce354001c70e3ff909cb8c359786c425ad1c09a82d43b64609b) |
-| Signer 1 approves #3: threshold met, timelocked 48 h | [`12d2181d014f…`](https://stellar.expert/explorer/testnet/tx/12d2181d014f48700b72d14db1c3a0e956025378009494edf4bcb72baf7044d2) |
+| Signer 0 proposes #3: hand the admin to another account | [`e5a6baee8173…`](https://stellar.expert/explorer/testnet/tx/e5a6baee817324cccff4bec019b852dfa4b74103c577ce15c057937d3fefd7b5) |
+| Signer 1 approves #3: threshold met, timelocked 48 h | [`3101d555be97…`](https://stellar.expert/explorer/testnet/tx/3101d555be97ec2ceadd2ee25e70795076358947be8e526107041086f7757304) |
 | Execute #3 before the timelock | rejected in simulation: governor error 13, `Timelocked` |
-| Signer 2 vetoes #3 alone | [`c24f73215db4…`](https://stellar.expert/explorer/testnet/tx/c24f73215db4c5ccda09c1c250191f51ed13f75283fe0c2238cb425003304701) |
+| Signer 2 vetoes #3 alone | [`0da308a6d6cc…`](https://stellar.expert/explorer/testnet/tx/0da308a6d6cc34fddd84790b0143b5759e3536c4bf04e361de52a63d1b431a9f) |
 | Execute #3 after the veto | rejected in simulation: governor error 12, `NotApproved` |
 
-Check it yourself: `npx tsx scripts/report.ts QBOND GABMDHL5XGOG7JW4BNSUO2G3F5XRV2UZDHVLEBS7RDNYLMTNRIONELYV --testnet`
+Check it yourself: `npx tsx scripts/report.ts QBOND GBAO46DMMEPQHZK6GOMHRJG4PDMRBE2LWWSIC4WFFBGI25R3PHFKPFIC --testnet`
 prints `verdict: pq-governed  Post-quantum governed: Ballast Governor: 2 of 3 ML-DSA-65 signers`.
 Testnet is reset from time to time; [`deployments/testnet.json`](deployments/testnet.json) keeps
 the record of this run.
@@ -95,11 +95,13 @@ the record of this run.
 `npx tsx scripts/scan.ts --top 100` writes [`public/mainnet-scan.json`](public/mainnet-scan.json).
 The 100 assets are the top issued assets (XLM excluded) in StellarExpert's public rating; every
 finding and holder count comes from Horizon and Stellar RPC. Snapshot of 2026-12-15, ledgers
-66,010,633–66,010,638:
+66,010,760–66,010,764:
 
 | Finding | Assets |
 |---|---|
 | Someone can still create supply | 67 |
+| Someone can freeze a holder (now, or after turning on a flag the issuer still controls) | 67 |
+| Clawback switched on for new trustlines | 13 |
 | One Ed25519 key can create supply (alone, or any one of several) | 42 |
 | At least one power can be used with classical keys alone | 66 |
 | Every active power rests on classical accounts only | 57 |
@@ -110,7 +112,7 @@ finding and holder count comes from Horizon and Stellar RPC. Snapshot of 2026-12
 | SAC admin is a contract, not the issuer | 10 |
 | Under a post-quantum governor Ballast recognises | 0 |
 
-The 42 single-key assets have 735,527 holdings between them (trustlines and contract balances,
+The 42 single-key assets have 735,534 holdings between them (trustlines and contract balances,
 summed per asset, so an account holding two of them counts twice).
 
 Ten of these assets, including several stablecoins and tokenised funds, already moved their SAC
@@ -138,22 +140,27 @@ test/                 TypeScript tests, incl. conformance with the Rust contract
 
 **Governor.** One instance per asset; its constructor takes the SAC address, the signers (each an
 ML-DSA-65 public key, optionally with an Ed25519 key for hybrid signing), the threshold and the
-policy. It has no upgrade function: the code holders verify is the code that runs.
+policy. It has no upgrade function, so an instance keeps the code its Wasm hash names; the report
+recognises a governor only by that hash, and only when it is configured for the asset it administers.
 
 - `propose(signer, action, memo, approval)` opens proposal *n*; the proposer's signature counts as
   the first approval. `approve(n, signer, approval)` adds one. When the threshold is met, a mint,
   clawback or freeze runs at once; `SetAdmin`, `SetPolicy` and `SetSigners` wait for the timelock
-  and then anyone may call `execute(n)`. `cancel(n, signer, approval)` lets one signer veto.
+  and then anyone may call `execute(n)`. `cancel(n, signer, approval)` lets one signer veto a
+  proposal that has not executed, with one exception: a signer cannot veto a `SetSigners` that
+  removes it, so one lost or stolen key cannot block its own rotation. As in any k-of-n scheme, k
+  signers acting together therefore control the signer set; the timelock gives everyone else time
+  to see the change coming.
 - Each approval signs `sha256(XDR(SignedPayload))`, where the payload binds the network id, the
   governor address, the signer-set epoch, the proposal number, the action and the memo. ML-DSA uses
   the FIPS 204 context `ballast:approve:v1` (or `ballast:cancel:v1`), so an approval can never be
   replayed as a veto. Hybrid signers also sign `context || digest` with Ed25519.
 - The client computes the digest itself and refuses to sign unless it equals the contract's
   `digest()`; a lying RPC cannot get a signer to approve something else.
-- Mints count against a fixed window limit (the window restarts with the first mint after it
-  ends, so up to twice the limit can land across a boundary) and a cap on net issuance (minted
-  minus clawed back).
-  Rotating the signer set bumps an epoch, which invalidates every pending proposal.
+- Mints count against a rolling window: the sum minted in any `mint_window_secs` never exceeds
+  the limit. A cap bounds net issuance (minted minus clawed back, floored at zero, so clawing back
+  supply that predates the governor frees no headroom). Policy changes need a nonzero timelock.
+- Rotating the signer set bumps an epoch, which invalidates every pending proposal.
 - One ML-DSA-65 verification plus a mint costs about 3 million CPU instructions in the SDK test
   budget (the test asserts it stays under 100 million).
 
@@ -187,7 +194,7 @@ CAP-85 external reference names the owner who can swap that code.
 
 ```bash
 # contract (Rust 1.87+, target wasm32v1-none, stellar-cli 30)
-cargo test -p ballast-governor          # 20 tests, incl. conformance fixtures shared with test/
+cargo test -p ballast-governor          # 27 tests, incl. fixtures shared with test/ (digest, keygen, a TS-made signature)
 stellar contract build --package ballast-governor
 cp target/wasm32v1-none/release/ballast_governor.wasm public/
 

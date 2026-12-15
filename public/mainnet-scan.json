@@ -1,9 +1,9 @@
 {
- "at": "2026-12-15T14:21:35.242Z",
- "ledger": 66010633,
+ "at": "2026-12-15T14:32:05.804Z",
+ "ledger": 66010760,
  "ledgers": [
-  66010633,
-  66010638
+  66010760,
+  66010764
  ],
  "source": {
   "ranking": "StellarExpert public API, sort=rating",
@@ -25,9 +25,9 @@
   "quantumExposed": 66,
   "allClassical": 57,
   "holders": {
-   "scanned": 4727681,
-   "quantumExposed": 4056249,
-   "singleKeyMint": 735527
+   "scanned": 4727725,
+   "quantumExposed": 4056284,
+   "singleKeyMint": 735534
   },
   "sacDeployed": 68,
   "sacAdminNotIssuer": 10
@@ -45,11 +45,11 @@
      "contract": "CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:11.668Z",
-    "ledger": 66010633,
+    "at": "2026-12-15T14:31:44.193Z",
+    "ledger": 66010760,
     "homeDomain": "ultracapital.xyz",
     "holders": 54060,
-    "supply": "150898005.3762715",
+    "supply": "150899440.4338414",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -236,15 +236,57 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55",
+        "role": "issuer account",
+        "minKeys": 2,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 20,
+        "quantumExposed": true,
+        "summary": "at least 2 of 6 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -332,11 +374,11 @@
      "contract": "CDOFW7HNKLUZRLFZST4EW7V3AV4JI5IHMT6BPXXSY2IEFZ4NE5TWU2P4"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:11.702Z",
-    "ledger": 66010633,
+    "at": "2026-12-15T14:31:44.273Z",
+    "ledger": 66010760,
     "homeDomain": "ultracapital.xyz",
     "holders": 34893,
-    "supply": "3294137.2517868",
+    "supply": "3294137.1398681",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -523,15 +565,57 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDGTVWSM4MGS4T7Z6W4RPWOCHE2I6RDFCIFZGS3DOA63LWQTRNZNTTFF",
+        "role": "issuer account",
+        "minKeys": 2,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDGTVWSM4MGS4T7Z6W4RPWOCHE2I6RDFCIFZGS3DOA63LWQTRNZNTTFF",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 20,
+        "quantumExposed": true,
+        "summary": "at least 2 of 6 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -619,11 +703,11 @@
      "contract": "CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:12.506Z",
-    "ledger": 66010633,
+    "at": "2026-12-15T14:31:44.701Z",
+    "ledger": 66010760,
     "homeDomain": "fchain.io",
-    "holders": 57738,
-    "supply": "104237704.2239034",
+    "holders": 57739,
+    "supply": "104237700.5617349",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -710,15 +794,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -781,11 +882,11 @@
      "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:12.680Z",
-    "ledger": 66010633,
+    "at": "2026-12-15T14:31:44.917Z",
+    "ledger": 66010760,
     "homeDomain": "circle.com",
-    "holders": 2696779,
-    "supply": "438234515.6763806",
+    "holders": 2696801,
+    "supply": "438202001.3843502",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -971,7 +1072,7 @@
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -1063,8 +1164,8 @@
      "contract": "CBHIQPUXLFLC5O44ZJVUTCL5LMZFLVGU5DEIGSYKBSAPFMOGTKOQEPFM"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:13.326Z",
-    "ledger": 66010633,
+    "at": "2026-12-15T14:31:45.061Z",
+    "ledger": 66010760,
     "homeDomain": "kbtrading.org",
     "holders": 8912,
     "supply": "435135875.4410082",
@@ -1154,15 +1255,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -1225,11 +1343,11 @@
      "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:13.413Z",
-    "ledger": 66010634,
+    "at": "2026-12-15T14:31:45.764Z",
+    "ledger": 66010760,
     "homeDomain": "aqua.network",
     "holders": 192581,
-    "supply": "85586275712.2560730",
+    "supply": "85586271938.4644318",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1282,14 +1400,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -1335,11 +1453,11 @@
      "contract": "CAO7DDJNGMOYQPRYDY5JVZ5YEK4UQBSMGLAEWRCUOTRMDSBMGWSAATDZ"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:14.630Z",
-    "ledger": 66010634,
+    "at": "2026-12-15T14:31:45.834Z",
+    "ledger": 66010760,
     "homeDomain": "ultracapital.xyz",
     "holders": 19901,
-    "supply": "82.4578933",
+    "supply": "82.4565637",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1526,15 +1644,57 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM",
+        "role": "issuer account",
+        "minKeys": 2,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 20,
+        "quantumExposed": true,
+        "summary": "at least 2 of 6 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -1622,8 +1782,8 @@
      "contract": "CBH4M45TQBLDPXOK6L7VYKMEJWFITBOL64BN3WDAIIDT4LNUTWTTOCKF"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:14.401Z",
-    "ledger": 66010634,
+    "at": "2026-12-15T14:31:46.252Z",
+    "ledger": 66010760,
     "homeDomain": "ultracapital.xyz",
     "holders": 16309,
     "supply": "1072.7836405",
@@ -1813,15 +1973,57 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+        "role": "issuer account",
+        "minKeys": 2,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 20,
+        "quantumExposed": true,
+        "summary": "at least 2 of 6 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -1909,11 +2111,11 @@
      "contract": "CDXKEC5ADOVKR7U3BO3FV5DUODEFH5VFYCHZ5IXXQ6FI2VO6A36COPFG"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:14.853Z",
-    "ledger": 66010634,
+    "at": "2026-12-15T14:31:46.171Z",
+    "ledger": 66010760,
     "homeDomain": "zeam.money",
-    "holders": 181617,
-    "supply": "4917402.4857520",
+    "holders": 181619,
+    "supply": "4917616.6568206",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -2174,11 +2376,11 @@
      "contract": "CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:16.742Z",
-    "ledger": 66010634,
+    "at": "2026-12-15T14:31:46.518Z",
+    "ledger": 66010760,
     "homeDomain": "stronghold.co",
     "holders": 95365,
-    "supply": "99624237631.1959534",
+    "supply": "99624229760.3300171",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -2231,14 +2433,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off and flags are immutable: holders cannot be frozen",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off and flags are immutable; trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -2284,11 +2486,11 @@
      "contract": "CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:15.948Z",
-    "ledger": 66010634,
+    "at": "2026-12-15T14:31:46.625Z",
+    "ledger": 66010760,
     "homeDomain": "sslx.sl8.online",
-    "holders": 21003,
-    "supply": "9347223630.4454441",
+    "holders": 21005,
+    "supply": "9347221575.4488525",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -2341,14 +2543,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -2394,11 +2596,11 @@
      "contract": "CD2QJMIYIUTFU45LOTPXBRQMPVKTW6NZ3GZEAAO3EHIDFKCMYVN7BZMW"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:16.738Z",
-    "ledger": 66010634,
+    "at": "2026-12-15T14:31:46.836Z",
+    "ledger": 66010760,
     "homeDomain": "zeam.money",
-    "holders": 181235,
-    "supply": "273719.8166842",
+    "holders": 181236,
+    "supply": "273712.1663286",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -2659,11 +2861,11 @@
      "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:17.730Z",
-    "ledger": 66010634,
+    "at": "2026-12-15T14:31:47.227Z",
+    "ledger": 66010760,
     "homeDomain": "circle.com",
-    "holders": 60951,
-    "supply": "5231493.1272522",
+    "holders": 60956,
+    "supply": "5636051.0723614",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -2849,7 +3051,7 @@
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -2941,8 +3143,8 @@
      "contract": "CDUYP3U6HGTOBUNQD2WTLWNMNADWMENROKZZIHGEVGKIU3ZUDF42CDOK"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:18.131Z",
-    "ledger": 66010634,
+    "at": "2026-12-15T14:31:47.194Z",
+    "ledger": 66010760,
     "homeDomain": "mtlf.me",
     "holders": 4759,
     "supply": "362021.2166662",
@@ -3292,15 +3494,97 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+        "role": "issuer account",
+        "minKeys": 3,
+        "keys": [
+         {
+          "weight": 6,
+          "key": "GAAJMMWVY3RPRV5QVC753KUYWPYC63GNCFNRGEBCIST5YGNXN45OROT7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GB6RYBQP2KUWPJQGJVEFCQJ2R5I4PFV3PEVW7W3K3QDBWJUPP3MR4BY5",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GBEAUKOPIDPMV7KXV3Y25N762S2XSD2EWTWUPHADELZ6EDHNELVUK5UN",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 6,
+          "key": "GBEW6QTULYON3KOXR2NQMCB5RN2SWMKF5KTO26KICAOY6A64XRINDSTL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBHILZAN55BDJVYSU7NKSHEACFVGHQHJ4SYZIYSMB5U23RU6ILZZ4DEP",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GBVIX6CZ57SHXHGPA4AL7DACNNZX4I2LCKIAA3VQUOGTGWYQYVYSE5TU",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 18,
+          "key": "GBYH3M3REQM3WQOJY26FYORN23EXY22FWBHVZ74TT5GYOF22IIA7YSOX",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GC6CMCHNOVQGX4STELR7W2HN5H6EGY7LG2ED27DJAFYVFR3PTCG47CWP",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCBYFK7FDKGNT4ZSDHE5M42JJT2BJJCJ4QGR2VLEROPF3G5523MFAT5R",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GCPJUXPETZEIJNEAAEO2LGZIA6IQNNWGOHPNP4ZQECDS6IKKIGJO5LFV",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 26,
+          "key": "GCPOWDQQDVSAQGJXZW3EWPPJ5JCF4KTTHBYNB4U54AKQVDLZXLLYMXY7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 14,
+          "key": "GDLTH4KKMA4R2JGKA7XKI5DLHJBUT42D5RHVK6SS6YHZZLHVLCWJAYXI",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 19,
+          "key": "GDUMK6YJZ6ZC72CAMVHLUHLIFTNSLD7WFWO75Q3T2EOEW75XWH4PNSOZ",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 54,
+        "quantumExposed": true,
+        "summary": "at least 3 of 14 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -3428,8 +3712,8 @@
      "contract": "CDYBK2X5ZEQ7ZNDN7IPWWMOQ6SWEJW4A4UE2PNDFDVCYNAXB64O4FNXX"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:18.468Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:47.549Z",
+    "ledger": 66010760,
     "homeDomain": "kbtrading.org",
     "holders": 8829,
     "supply": "1289605356.4256806",
@@ -3519,15 +3803,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -3590,8 +3891,8 @@
      "contract": "CAUXAGXTHTCS4RRJC2XDMP77UQMA75BZP4WTXRRBCJGUIRTXZZPS6XGB"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:18.511Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:47.547Z",
+    "ledger": 66010760,
     "homeDomain": "mtlf.me",
     "holders": 4373,
     "supply": "76953.7443013",
@@ -3859,15 +4160,97 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+        "role": "issuer account",
+        "minKeys": 3,
+        "keys": [
+         {
+          "weight": 6,
+          "key": "GAAJMMWVY3RPRV5QVC753KUYWPYC63GNCFNRGEBCIST5YGNXN45OROT7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GB6RYBQP2KUWPJQGJVEFCQJ2R5I4PFV3PEVW7W3K3QDBWJUPP3MR4BY5",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GBEAUKOPIDPMV7KXV3Y25N762S2XSD2EWTWUPHADELZ6EDHNELVUK5UN",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 6,
+          "key": "GBEW6QTULYON3KOXR2NQMCB5RN2SWMKF5KTO26KICAOY6A64XRINDSTL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBHILZAN55BDJVYSU7NKSHEACFVGHQHJ4SYZIYSMB5U23RU6ILZZ4DEP",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GBVIX6CZ57SHXHGPA4AL7DACNNZX4I2LCKIAA3VQUOGTGWYQYVYSE5TU",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 18,
+          "key": "GBYH3M3REQM3WQOJY26FYORN23EXY22FWBHVZ74TT5GYOF22IIA7YSOX",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GC6CMCHNOVQGX4STELR7W2HN5H6EGY7LG2ED27DJAFYVFR3PTCG47CWP",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCBYFK7FDKGNT4ZSDHE5M42JJT2BJJCJ4QGR2VLEROPF3G5523MFAT5R",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GCPJUXPETZEIJNEAAEO2LGZIA6IQNNWGOHPNP4ZQECDS6IKKIGJO5LFV",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 26,
+          "key": "GCPOWDQQDVSAQGJXZW3EWPPJ5JCF4KTTHBYNB4U54AKQVDLZXLLYMXY7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 14,
+          "key": "GDLTH4KKMA4R2JGKA7XKI5DLHJBUT42D5RHVK6SS6YHZZLHVLCWJAYXI",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 19,
+          "key": "GDUMK6YJZ6ZC72CAMVHLUHLIFTNSLD7WFWO75Q3T2EOEW75XWH4PNSOZ",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 54,
+        "quantumExposed": true,
+        "summary": "at least 3 of 14 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -3991,8 +4374,8 @@
      "contract": "CCD6H4LBTHAPY3NGEE6TLLRUSPJGX4K5XI2J6E4MUNDB5TNXEKC23H5B"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:18.853Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:47.933Z",
+    "ledger": 66010760,
     "homeDomain": "api.anclap.com",
     "holders": 38933,
     "supply": "36514734.5024391",
@@ -4122,15 +4505,42 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS",
+        "role": "issuer account",
+        "minKeys": 2,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GAJL5NLQAL5N36VAMAR6Y3TW53EPZQSTI72E34EEVOG3C75ZVK3VFNNH",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCJSTRLFBRKX3IJP3HNKPE2YCAAEICGN4Y37LDB7XMPVUCHOIUEB6PIL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GD3ORF2OJP7G5SN72TXPT5PFT56VIFQ6DXSCIHQXL4GDMOQVV4ANN4HJ",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 2,
+        "quantumExposed": true,
+        "summary": "2 of 3 keys"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -4203,11 +4613,11 @@
      "contract": "CCRPYMVKZLWGZHEDZ23FOE22E3T3HOCNP5Y2EFZFVRUVIXU5NJ7UNGV2"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:19.242Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:47.965Z",
+    "ledger": 66010760,
     "homeDomain": "pubnet-sep.latamex.com",
     "holders": 328667,
-    "supply": "242365011.0840458",
+    "supply": "242365011.0840657",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -4394,15 +4804,57 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GCSAZVWXZKWS4XS223M5F54H2B6XPIIXZZGP7KEAIU6YSL5HDRGCI3DG",
+        "role": "issuer account",
+        "minKeys": 2,
+        "keys": [
+         {
+          "weight": 2,
+          "key": "GANYP5E56Y5K5WGUCSGJMXWCXWRCPNJFDIV6LR55LNTKCTIESYXGUP62",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GCDLSVCT2OJTEAXS7234LILAXSDFSIPO3HKNHJXB33D3UMLRCDWHH6SF",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCSAZVWXZKWS4XS223M5F54H2B6XPIIXZZGP7KEAIU6YSL5HDRGCI3DG",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GD62PAY7NHJQO2PRYDMXSK4LOSACCC5DS372Z5YRYIMLD5OBGHOWEE6Q",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GDCLC6Q2IKVCJYHUCROQB2HKNCATR2ETKGUXYPMP7ZHIE2PBLWMAUUC2",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GDMQSUKTRGFKJ2D525FRDH75X4MW6EBR62MCZBM5XMCQRZMSQZ6BM6AX",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 4,
+        "quantumExposed": true,
+        "summary": "at least 2 of 6 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -4490,11 +4942,11 @@
      "contract": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:19.425Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:48.472Z",
+    "ledger": 66010761,
     "homeDomain": "etherfuse.com",
     "holders": 1466,
-    "supply": "34842292.4559413",
+    "supply": "34842292.4286755",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -4844,11 +5296,11 @@
      "contract": "CDKLJRIL7E2OWHTPTIHCAXTXI6PEXFOS6PJFAFCDBYWDT3B3QI42EOJA"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:19.636Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:48.342Z",
+    "ledger": 66010761,
     "homeDomain": "mtlf.me",
     "holders": 2657,
-    "supply": "142298.3811288",
+    "supply": "142319.8003007",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -5155,15 +5607,87 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+        "role": "issuer account",
+        "minKeys": 3,
+        "keys": [
+         {
+          "weight": 6,
+          "key": "GBVIX6CZ57SHXHGPA4AL7DACNNZX4I2LCKIAA3VQUOGTGWYQYVYSE5TU",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 18,
+          "key": "GBYH3M3REQM3WQOJY26FYORN23EXY22FWBHVZ74TT5GYOF22IIA7YSOX",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 17,
+          "key": "GC6CMCHNOVQGX4STELR7W2HN5H6EGY7LG2ED27DJAFYVFR3PTCG47CWP",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GCDCZXYJZH3KTOFZPUCSPKNFSV3YVHN3WKFPVQCAEL66EEZJXNDZ3RIF",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 16,
+          "key": "GCFPBTWRJ5TDZFZZ4JCPLWSMGYM4ZCM5IFXFRXMG5GPCRSYSAGZKNQEZ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCNFNURZYVTCDHPNF4FX645DXWE5SN6MUQEEBTEYRKPMDJUS2TAYFKKP",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 6,
+          "key": "GCPOWDQQDVSAQGJXZW3EWPPJ5JCF4KTTHBYNB4U54AKQVDLZXLLYMXY7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GD5QTFWVPWYKL7ZQT43FA6ZWBWHSN5ZLIXZZNXFHOKMAOINKBQCVXPWN",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GD6QRDKVRICHONLP6EMAJIY4WXSQ7C7BSABT3JOMB33BICCQEHFXDWFL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GDKE3TNWTMU2BEQW54NQVVUG4TX2T5ER7YMAIGYCJBPIJTDEGXUWFNHY",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 20,
+          "key": "GDLTH4KKMA4R2JGKA7XKI5DLHJBUT42D5RHVK6SS6YHZZLHVLCWJAYXI",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 51,
+        "quantumExposed": true,
+        "summary": "at least 3 of 12 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -5281,8 +5805,8 @@
      "contract": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:19.841Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:49.030Z",
+    "ledger": 66010761,
     "homeDomain": "etherfuse.com",
     "holders": 1263,
     "supply": "11168076.6009780",
@@ -5635,11 +6159,11 @@
      "contract": "CB2XMFB6BDIHFOSFB5IXHDOYV3SI3IXMNIZLPDZHC7ENDCXSBEBZAO2Y"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:20.012Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:49.018Z",
+    "ledger": 66010761,
     "homeDomain": "ultracapital.xyz",
     "holders": 4674,
-    "supply": "30.3162721",
+    "supply": "30.3162381",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -5826,15 +6350,57 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBUVRNH4RW4VLHP4C5MOF46RRIRZLAVHYGX45MVSTKA2F6TMR7E7L6NW",
+        "role": "issuer account",
+        "minKeys": 2,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBUVRNH4RW4VLHP4C5MOF46RRIRZLAVHYGX45MVSTKA2F6TMR7E7L6NW",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 20,
+        "quantumExposed": true,
+        "summary": "at least 2 of 6 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -5922,8 +6488,8 @@
      "contract": "CDYEOOVL6WV4JRY45CXQKOBJFFAPOM5KNQCCDNM333L6RM2L4RO3LKYG"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:20.918Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:49.532Z",
+    "ledger": 66010761,
     "homeDomain": "ultracapital.xyz",
     "holders": 4289,
     "supply": "521.9619823",
@@ -6113,15 +6679,57 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDYQNEF2UWTK4L6HITMT53MZ6F5QWO3Q4UVE6SCGC4OMEQIZQQDERQFD",
+        "role": "issuer account",
+        "minKeys": 2,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDYQNEF2UWTK4L6HITMT53MZ6F5QWO3Q4UVE6SCGC4OMEQIZQQDERQFD",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 20,
+        "quantumExposed": true,
+        "summary": "at least 2 of 6 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -6209,11 +6817,11 @@
      "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:21.025Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:49.606Z",
+    "ledger": 66010761,
     "homeDomain": "token-metadata.paxos.com",
     "holders": 11930,
-    "supply": "67962596.1294430",
+    "supply": "67962596.1274430",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -6443,8 +7051,8 @@
      "contract": "CACFQEH2USDRGSBYFOVJMX4DMX7HMRYAYOV2IWR7XEX3DD3HYQEWPAAL"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:21.295Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:50.096Z",
+    "ledger": 66010761,
     "homeDomain": "kbtrading.org",
     "holders": 5331,
     "supply": "8733.4694684",
@@ -6534,15 +7142,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -6605,8 +7230,8 @@
      "contract": "CBDRPADR3KIBJNUBNRTTO4P7NO5RVPMYKRJB5YCZUZ6B66RKYK324UJY"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:21.468Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:50.145Z",
+    "ledger": 66010761,
     "homeDomain": "clpx.finance",
     "holders": 5797,
     "supply": "14382500.0525472",
@@ -6696,15 +7321,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDYSPBVZHPQTYMGSYNOHRZQNLB3ZWFVQ2F7EP7YBOLRGD42XIC3QUX5G",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDYSPBVZHPQTYMGSYNOHRZQNLB3ZWFVQ2F7EP7YBOLRGD42XIC3QUX5G",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -6767,8 +7409,8 @@
      "contract": "CCFS6UDFSR5OJIN45RQPUCZ5JTTU5TQOTIS6XKYKNWKC4TVR752BOWOF"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:21.698Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:50.571Z",
+    "ledger": 66010761,
     "homeDomain": "api.anclap.com",
     "holders": 41444,
     "supply": "47891.0321947",
@@ -6858,15 +7500,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -6929,8 +7588,8 @@
      "contract": "CCEBHXWHT2UX6QQ7WZOV6KRGUILICPRFOZD2CEAHZ5AYX7EFW3RG6I2F"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:21.849Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:50.555Z",
+    "ledger": 66010761,
     "homeDomain": "stablecoin.anchorusd.com",
     "holders": 38113,
     "supply": "1929675.7004170",
@@ -7020,15 +7679,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDUKMGUGDZQK6YHYA5Z6AY2G4XDSZPSZ3SW5UN3ARVMO6QSRDWP5YLEX",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDUKMGUGDZQK6YHYA5Z6AY2G4XDSZPSZ3SW5UN3ARVMO6QSRDWP5YLEX",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -7091,8 +7767,8 @@
      "contract": "CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:22.150Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:51.085Z",
+    "ledger": 66010761,
     "homeDomain": "ondo.finance",
     "holders": 3516,
     "supply": "467462819.3760032",
@@ -7325,11 +8001,11 @@
      "contract": "CAIRIR3ITE2KNBWHRIAOBBZ2AHIKU5BVTKFTW5IYCOAENR4L5T2THGN6"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:22.222Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:51.002Z",
+    "ledger": 66010761,
     "homeDomain": "stellarport.io",
     "holders": 16040,
-    "supply": "33.7434593",
+    "supply": "33.7434591",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -7556,15 +8232,67 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GAQYKUTLL4Q46YQK6CXXJQLM537KEAC5CIQYE2O6SYDGXMLGVN3W7QLH",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GAYAD5FW2FZSYJIZ3RDQAX3I6HKBPRK24XS4DPAYTUKGVJSWOWEZ77FC",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBJJIKULHFPUXIOUI33EH3FP2IZ6QHC6RN2ZCYMSEC2CRPQMFM3ZHDWT",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GC3B44KL37F4WYUNOVMWLNPH7KDNWKQ6UEVGDDH2KQZWXEJIPDXIQCXI",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCC72A5OMPHNA2MYMFMROG7Z4DJ72OEFPHRVS36LE5QCCKTN2PHB5KRJ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCTAVATQV7WVU6YGH4JYWWUPQL7UUUR2LT4RHXMVAIDCFPZELUGZQQKG",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDRTM6RN6XUSADPTC4U7FHMH7DIQSO6KO5B2VK2I4TNYAHEAFZYT3VFX",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "any one of 8 keys"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -7662,8 +8390,8 @@
      "contract": "CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:22.569Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:51.440Z",
+    "ledger": 66010761,
     "homeDomain": "mykobo.co",
     "holders": 12839,
     "supply": "128659.0002653",
@@ -7753,15 +8481,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -7824,8 +8569,8 @@
      "contract": "CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:22.669Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:51.485Z",
+    "ledger": 66010761,
     "homeDomain": "ngnc.online",
     "holders": 6602,
     "supply": "83078383.0290948",
@@ -7915,15 +8660,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GASBV6W7GGED66MXEVC7YZHTWWYMSVYEY35USF2HJZBLABLYIFQGXZY6",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GASBV6W7GGED66MXEVC7YZHTWWYMSVYEY35USF2HJZBLABLYIFQGXZY6",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -7986,11 +8748,11 @@
      "contract": "CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:22.950Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:51.898Z",
+    "ledger": 66010761,
     "homeDomain": "scopuly.com",
     "holders": 35151,
-    "supply": "9997298525.9055595",
+    "supply": "9997297905.4160042",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -8043,14 +8805,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -8096,11 +8858,11 @@
      "contract": "CBG4QGCVAAMHJYQJ4RSOOANUWVL72DA4XEXTUQSNKSXRJVKMHIVEAPEP"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:22.955Z",
-    "ledger": 66010635,
+    "at": "2026-12-15T14:31:51.888Z",
+    "ledger": 66010761,
     "homeDomain": "sl8.online",
-    "holders": 1054,
-    "supply": "433582912040.1098022",
+    "holders": 1055,
+    "supply": "433584617553.8060913",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -8206,15 +8968,44 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GCPLNANLXTV2G6NPIRDPOLM5NAO5XH2IPYQBZCTTAKPNV4IRTU5X5B4S",
+        "role": "issuer account",
+        "minKeys": 3,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GAYMTOTEZZZAA5LVQP53OICEH7V2UJB6FPQSCIZ3MFAKP6RBKUBQCGEG",
+          "type": "ed25519_public_key",
+          "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+         },
+         {
+          "weight": 1,
+          "key": "GCPLNANLXTV2G6NPIRDPOLM5NAO5XH2IPYQBZCTTAKPNV4IRTU5X5B4S",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU",
+          "type": "ed25519_public_key",
+          "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+         }
+        ],
+        "threshold": 3,
+        "quantumExposed": true,
+        "summary": "3 of 3 keys"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -8285,8 +9076,8 @@
      "contract": "CABRSN5TS2CMUTNTI6IDYREPJSNBPMZHEGKXHVGFIQ5TJYQ2ZA6SCJ3D"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:23.236Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:52.352Z",
+    "ledger": 66010761,
     "homeDomain": "uaf.sl8.online",
     "holders": 1212,
     "supply": "8497790589.9574356",
@@ -8331,14 +9122,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -8379,10 +9170,10 @@
      "contract": "CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:23.326Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:52.355Z",
+    "ledger": 66010761,
     "holders": 43659,
-    "supply": "23957824954.0365982",
+    "supply": "23957915809.3003616",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -8435,14 +9226,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -8488,11 +9279,11 @@
      "contract": "CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:23.686Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:52.737Z",
+    "ledger": 66010762,
     "homeDomain": "stellarport.io",
     "holders": 12209,
-    "supply": "1199363.2311549",
+    "supply": "1199370.4571139",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -8719,15 +9510,67 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GAQYKUTLL4Q46YQK6CXXJQLM537KEAC5CIQYE2O6SYDGXMLGVN3W7QLH",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GAYAD5FW2FZSYJIZ3RDQAX3I6HKBPRK24XS4DPAYTUKGVJSWOWEZ77FC",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBJJIKULHFPUXIOUI33EH3FP2IZ6QHC6RN2ZCYMSEC2CRPQMFM3ZHDWT",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GC3B44KL37F4WYUNOVMWLNPH7KDNWKQ6UEVGDDH2KQZWXEJIPDXIQCXI",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCC72A5OMPHNA2MYMFMROG7Z4DJ72OEFPHRVS36LE5QCCKTN2PHB5KRJ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCTAVATQV7WVU6YGH4JYWWUPQL7UUUR2LT4RHXMVAIDCFPZELUGZQQKG",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDRTM6RN6XUSADPTC4U7FHMH7DIQSO6KO5B2VK2I4TNYAHEAFZYT3VFX",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "any one of 8 keys"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -8825,8 +9668,8 @@
      "contract": "CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:23.720Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:52.751Z",
+    "ledger": 66010762,
     "homeDomain": "afreum.com",
     "holders": 38419,
     "supply": "5616856359.7783642",
@@ -8882,14 +9725,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -8935,8 +9778,8 @@
      "contract": "CDZNTXPXR2I7VFDBYBADK2DE2SSGQ3DTXT5MJDCTYUMNVFK3CWG5NVC7"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:24.077Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:53.236Z",
+    "ledger": 66010762,
     "homeDomain": "stellarport.io",
     "holders": 15722,
     "supply": "978.1717474",
@@ -9166,15 +10009,67 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GAQYKUTLL4Q46YQK6CXXJQLM537KEAC5CIQYE2O6SYDGXMLGVN3W7QLH",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GAYAD5FW2FZSYJIZ3RDQAX3I6HKBPRK24XS4DPAYTUKGVJSWOWEZ77FC",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBJJIKULHFPUXIOUI33EH3FP2IZ6QHC6RN2ZCYMSEC2CRPQMFM3ZHDWT",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GC3B44KL37F4WYUNOVMWLNPH7KDNWKQ6UEVGDDH2KQZWXEJIPDXIQCXI",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCC72A5OMPHNA2MYMFMROG7Z4DJ72OEFPHRVS36LE5QCCKTN2PHB5KRJ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCTAVATQV7WVU6YGH4JYWWUPQL7UUUR2LT4RHXMVAIDCFPZELUGZQQKG",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDRTM6RN6XUSADPTC4U7FHMH7DIQSO6KO5B2VK2I4TNYAHEAFZYT3VFX",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "any one of 8 keys"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -9272,11 +10167,11 @@
      "contract": "CDISVPOXVHGW3ZX55J3CO2WZ5LQTKTTUBF4MTQPAX5PEEPLOJC4R7F26"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:24.009Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:53.149Z",
+    "ledger": 66010762,
     "homeDomain": "mtlf.me",
     "holders": 3631,
-    "supply": "120236872.5558770",
+    "supply": "120192872.5558770",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -9541,15 +10436,97 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+        "role": "issuer account",
+        "minKeys": 3,
+        "keys": [
+         {
+          "weight": 6,
+          "key": "GAAJMMWVY3RPRV5QVC753KUYWPYC63GNCFNRGEBCIST5YGNXN45OROT7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GB6RYBQP2KUWPJQGJVEFCQJ2R5I4PFV3PEVW7W3K3QDBWJUPP3MR4BY5",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GBEAUKOPIDPMV7KXV3Y25N762S2XSD2EWTWUPHADELZ6EDHNELVUK5UN",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 6,
+          "key": "GBEW6QTULYON3KOXR2NQMCB5RN2SWMKF5KTO26KICAOY6A64XRINDSTL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBHILZAN55BDJVYSU7NKSHEACFVGHQHJ4SYZIYSMB5U23RU6ILZZ4DEP",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GBVIX6CZ57SHXHGPA4AL7DACNNZX4I2LCKIAA3VQUOGTGWYQYVYSE5TU",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 18,
+          "key": "GBYH3M3REQM3WQOJY26FYORN23EXY22FWBHVZ74TT5GYOF22IIA7YSOX",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GC6CMCHNOVQGX4STELR7W2HN5H6EGY7LG2ED27DJAFYVFR3PTCG47CWP",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCBYFK7FDKGNT4ZSDHE5M42JJT2BJJCJ4QGR2VLEROPF3G5523MFAT5R",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GCPJUXPETZEIJNEAAEO2LGZIA6IQNNWGOHPNP4ZQECDS6IKKIGJO5LFV",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 26,
+          "key": "GCPOWDQQDVSAQGJXZW3EWPPJ5JCF4KTTHBYNB4U54AKQVDLZXLLYMXY7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 14,
+          "key": "GDLTH4KKMA4R2JGKA7XKI5DLHJBUT42D5RHVK6SS6YHZZLHVLCWJAYXI",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 19,
+          "key": "GDUMK6YJZ6ZC72CAMVHLUHLIFTNSLD7WFWO75Q3T2EOEW75XWH4PNSOZ",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 54,
+        "quantumExposed": true,
+        "summary": "at least 3 of 14 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -9673,8 +10650,8 @@
      "contract": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:24.462Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:53.649Z",
+    "ledger": 66010762,
     "homeDomain": "app.glodollar.org",
     "holders": 677,
     "supply": "251245.8514511",
@@ -9869,8 +10846,8 @@
      "contract": "CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:24.537Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:53.692Z",
+    "ledger": 66010762,
     "homeDomain": "dogstarcoin.com",
     "holders": 9554,
     "supply": "83371351832.6705017",
@@ -9926,14 +10903,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off and flags are immutable: holders cannot be frozen",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off and flags are immutable; trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -9979,11 +10956,11 @@
      "contract": "CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:24.787Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:53.987Z",
+    "ledger": 66010762,
     "homeDomain": "ixinium.io",
     "holders": 18133,
-    "supply": "266267802.4930507",
+    "supply": "266267790.9993334",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -10036,14 +11013,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -10089,11 +11066,11 @@
      "contract": "CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:24.983Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:54.070Z",
+    "ledger": 66010762,
     "homeDomain": "synt.tech",
     "holders": 1075,
-    "supply": "1498452.8949773",
+    "supply": "1498452.6834619",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -10180,15 +11157,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -10251,8 +11245,8 @@
      "contract": "CDRQND5ZVDRBRPVYRS5ZWZO3YCEO5PMCFVRDHEFFJLU4SRMBS2TGYHKF"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:25.258Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:54.354Z",
+    "ledger": 66010762,
     "homeDomain": "brave-token.age-shield.com",
     "holders": 22501,
     "supply": "4800894266.4925461",
@@ -10308,14 +11302,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -10361,11 +11355,11 @@
      "contract": "CBCM675Z2NJGI6T6HT3IJ5B5S2VRJFKLTPOMOAEEJF2AW3WVN7PCZRBP"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:25.261Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:54.356Z",
+    "ledger": 66010762,
     "homeDomain": "zeam.money",
-    "holders": 358,
-    "supply": "102980.1955554",
+    "holders": 359,
+    "supply": "102980.1237937",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -10596,8 +11590,8 @@
      "contract": "CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:25.929Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:54.737Z",
+    "ledger": 66010762,
     "homeDomain": "lumenswap.io",
     "holders": 19406,
     "supply": "620168097.3840755",
@@ -10653,14 +11647,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off and flags are immutable: holders cannot be frozen",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off and flags are immutable; trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -10706,8 +11700,8 @@
      "contract": "CDHG3SIDGBS4A4ZEV55DYRBUVBJGQVUSNQ2U34BHMFJUVBKLCUOUD6YT"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:25.888Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:54.719Z",
+    "ledger": 66010762,
     "homeDomain": "stellarport.io",
     "holders": 5960,
     "supply": "762.7028715",
@@ -10937,15 +11931,67 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GAQYKUTLL4Q46YQK6CXXJQLM537KEAC5CIQYE2O6SYDGXMLGVN3W7QLH",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GAYAD5FW2FZSYJIZ3RDQAX3I6HKBPRK24XS4DPAYTUKGVJSWOWEZ77FC",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBJJIKULHFPUXIOUI33EH3FP2IZ6QHC6RN2ZCYMSEC2CRPQMFM3ZHDWT",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GC3B44KL37F4WYUNOVMWLNPH7KDNWKQ6UEVGDDH2KQZWXEJIPDXIQCXI",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCC72A5OMPHNA2MYMFMROG7Z4DJ72OEFPHRVS36LE5QCCKTN2PHB5KRJ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GCTAVATQV7WVU6YGH4JYWWUPQL7UUUR2LT4RHXMVAIDCFPZELUGZQQKG",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDRTM6RN6XUSADPTC4U7FHMH7DIQSO6KO5B2VK2I4TNYAHEAFZYT3VFX",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "any one of 8 keys"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -11043,8 +12089,8 @@
      "contract": "CATHRLMZW3JUIYSXYE4YAI3SBBBQGXYAP674RINGUBQLNFTCZHMI5XZJ"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:26.294Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:55.007Z",
+    "ledger": 66010762,
     "homeDomain": "mobius.network",
     "holders": 38274,
     "supply": "753514668.4025736",
@@ -11177,15 +12223,52 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GA6HCMBLTZS5VYYBCATRBRZ3BZJMAFUDKYYF6AH6MVCMGWMRDNSWJPIH",
+        "role": "issuer account",
+        "minKeys": 3,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GA2ABADMSTM5ARTSIV4ZDOX4FU6MYCXFF55TNLXEFQGAQJFW4ZH2G6AJ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GAKOGXCZWHQU5GDQPJ4TRSX3A7CKMIXW5CFINWNXHZQLKAUAXEPUGTIZ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBMNZARCUBGKPU5NKZKSWZBTCKMUZKHXF652VQ3T75O4J7HUHKH2JOH3",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCQ3CMOJNC2WHOA2JFRM2XSSZ5QNIZAFE3MY4HRWZERRTZ5HQGGLFO7P",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDK32T6YYL3SOUK3XTN4ZPZM262LKZ7F73BVQ7LZSNU5AA5JAZE6GL3V",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 3,
+        "quantumExposed": true,
+        "summary": "3 of 5 keys"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -11264,8 +12347,8 @@
      "contract": "CCXY3CNHSU2DPUOZFKNNH67IVRMBRCATX4SABDSLBY5LAJI66LRLHTJQ"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:26.298Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:55.138Z",
+    "ledger": 66010762,
     "homeDomain": "threefold.io",
     "holders": 20155,
     "supply": "979166439.8731370",
@@ -11555,15 +12638,82 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GBHOTUAAW2P4OLSLIQWM6CNAPMQGM36WK3NXR6X4G7LEZBDOCQI3W3DW",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 7,
+          "key": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GC3GJV7S7V5YTIQPXJLQHGRGN5YQCA5RSVMZG7QYTX5KN3X5XUQP73LQ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GC45OOUFHYHOXMARMBAJF2Z7UW6UITC7V3LDEOESWTMWG52DMNEKN5HL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GC7MCG7BHMIR2OVIBF7252VKSM3UM3NSEJGCCAGVIU4JZQGKOPHA2HFZ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCNSRQE2BXAF2IJGLMN5TJESSAZHHYGYCUXSHZGPUWG6KJOWYLHRUDEG",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCQJ7KQU33QXLZHUSNCCPWVOZ6J7YBV2RLF3SQ64E6DHWTA365GORPEA",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 5,
+          "key": "GD52WUHB7ENFX2RK5ZG6TI7QDNWVTXHZJ552IVZCFBLMSRP2BDCZFC5C",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 5,
+          "key": "GDDCULTMR4MGI2ICSTPSPSD7PFFHPGUMMBDC4FSPOYU4FIC3VAZUIJ3O",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDOYJWZAZZF3VWXWCHFF2NQS7YIM2ZSSXGTE3Q7GAAGBNAS2B57FDCTJ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDYE5EXEPBC2BTFHNHYCN6NCIUKUEKCF73GN2PMUDWVQRXYI2BR4IMTR",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 5,
+        "quantumExposed": true,
+        "summary": "any one of 3 keys (11 signers in total)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -11676,10 +12826,10 @@
      "contract": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:26.755Z",
-    "ledger": 66010636,
-    "holders": 47727,
-    "supply": "12574225.5199131",
+    "at": "2026-12-15T14:31:55.454Z",
+    "ledger": 66010762,
+    "holders": 47734,
+    "supply": "12574225.5159131",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -11833,8 +12983,8 @@
      "contract": "CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:26.673Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:55.476Z",
+    "ledger": 66010762,
     "homeDomain": "authentic-payment.com",
     "holders": 1933,
     "supply": "11346895.8832307",
@@ -11890,14 +13040,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -11943,8 +13093,8 @@
      "contract": "CDGLDM5N34GBRCALDBKVVV4ACVS2TWZLUSMILM32FPIMPHLUUIIRTCNF"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:27.100Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:55.807Z",
+    "ledger": 66010762,
     "homeDomain": "fredenergy.org",
     "holders": 11775,
     "supply": "367912615.7009057",
@@ -12000,14 +13150,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -12053,8 +13203,8 @@
      "contract": "CBUVKIBD4MKD634RQ3P4WUZVINNGKRUOP35QDXCZ673J7XVGSWI3COVH"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:27.038Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:55.763Z",
+    "ledger": 66010762,
     "homeDomain": "sl8.online",
     "holders": 580,
     "supply": "9954708321.3989544",
@@ -12127,15 +13277,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GAZEUTFGMAIQEBAYRGUJASC25UVXOBVNN6KB7RQFZOIPFFX34IM5RAKB",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GAZEUTFGMAIQEBAYRGUJASC25UVXOBVNN6KB7RQFZOIPFFX34IM5RAKB",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -12194,8 +13361,8 @@
      "contract": "CAZJNGLR7KI3BLUY5L46OJFHZEP6ERAF6DXNENKCUCTH4AIXTJNYXVGC"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:27.591Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:56.137Z",
+    "ledger": 66010762,
     "homeDomain": "mintx.co",
     "holders": 13738,
     "supply": "24999870.3511723",
@@ -12285,15 +13452,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBC5ZGK6MQU3XG5Y72SXPA7P5R5NHYT2475SNEJB2U3EQ6J56QLVGOLD",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GBC5ZGK6MQU3XG5Y72SXPA7P5R5NHYT2475SNEJB2U3EQ6J56QLVGOLD",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -12356,11 +13540,11 @@
      "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:27.681Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:56.287Z",
+    "ledger": 66010762,
     "homeDomain": "kalepail.com",
     "holders": 11228,
-    "supply": "278810935.7133616",
+    "supply": "278814280.4316103",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -12451,15 +13635,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -12536,8 +13737,8 @@
      "contract": "CALZDNKGQPSPD23YW4SLJRJ75AOSWCWIOYKYFIKJBKXSVMWPFYF74PTV"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:27.887Z",
-    "ledger": 66010636,
+    "at": "2026-12-15T14:31:56.421Z",
+    "ledger": 66010762,
     "homeDomain": "kbtrading.org",
     "holders": 721,
     "supply": "4391930.1847216",
@@ -12610,15 +13811,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -12677,11 +13895,11 @@
      "contract": "CDHGOVSJY546ZQ23HYWQWGICU3AYU34V5PLB67VQWYNUJIHBI7TAOHYB"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:28.037Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:56.660Z",
+    "ledger": 66010762,
     "homeDomain": "mintx.co",
     "holders": 13513,
-    "supply": "1999989129.6823790",
+    "supply": "1999989129.6798525",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -12768,15 +13986,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBZVELEQD3WBN3R3VAG64HVBDOZ76ZL6QPLSFGKWPFED33Q3234NSLVR",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GBZVELEQD3WBN3R3VAG64HVBDOZ76ZL6QPLSFGKWPFED33Q3234NSLVR",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -12839,8 +14074,8 @@
      "contract": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:28.362Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:56.867Z",
+    "ledger": 66010762,
     "homeDomain": "etherfuse.com",
     "holders": 258,
     "supply": "878056.2833999",
@@ -13193,11 +14428,11 @@
      "contract": "CACXKRVCW7I6CWX6RS6ANFDKVCOUI2PB6LTDUROL3J3FMJCRZ4ZLQRF6"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:28.357Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:57.035Z",
+    "ledger": 66010762,
     "homeDomain": "audd.digital",
     "holders": 1568,
-    "supply": "2750875.9022054",
+    "supply": "2750968.5022054",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -13404,15 +14639,62 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDC7X2MXTYSAKUUGAIQ7J7RPEIM7GXSAIWFYWWH4GLNFECQVJJLB2EEU",
+        "role": "issuer account",
+        "minKeys": 3,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GA5HRYDDBS2T2FTJVGPRPQLNJ5CKC3LXR3PQMK3OOWYF7QPHD54QFHQD",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBGYZEDDK6N3NLMUSMGBNJLSG4G6D6KV7ZJVWFREYJWTRC6AH5TOFKMG",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBRZIOOY2AMF7P7WGNO5P7FB3L37XAJPZLOOWHVA57GBAU2VLSLP2255",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCUWBV2XBPIFZXTAGASDNUSEX6ITCWUEUJLFPZBAUFJTA2AZML73SSMJ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GD57UOL23EEBS25NES2MYAP5AFRI6LO2KPRZV555L33QL7GVIZ66UJTZ",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDGD7FEWALMPCZK5UETDOE32OIAOAKYKG72JMT7DQFZ57RM6Y6Z3G2IK",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GDLLPRA2RVUAHZCXF45OPXQ5CP4JZRTHZW3XQL5RQJED7BKZUOEY3APU",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 3,
+        "quantumExposed": true,
+        "summary": "3 of 7 keys"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -13505,8 +14787,8 @@
      "contract": "CAIDUWYDM25GBIQVQQ5C7EFVLL2AKX35L6265ZOW2UKINZ6X6IYPDLZ4"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:28.724Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:57.258Z",
+    "ledger": 66010762,
     "homeDomain": "authenticpayment.stellarmint.io",
     "holders": 3296,
     "supply": "811599801.0354302",
@@ -13562,14 +14844,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -13615,8 +14897,8 @@
      "contract": "CCDS7YKKOOEQQ3IYBFBGKN5F5NE7P77CT7JDUG44NV7IUPF2AIN5KXKI"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:28.690Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:57.420Z",
+    "ledger": 66010762,
     "homeDomain": "beer.stellarmint.io",
     "holders": 11069,
     "supply": "4721347149.2866907",
@@ -13672,14 +14954,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -13725,11 +15007,11 @@
      "contract": "CCXUNQ7CSTXL2QVCB5W4JMN6OMI6AYX3FEKE7UXELV7WGNDL3Q6K42IP"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:29.042Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:57.546Z",
+    "ledger": 66010762,
     "homeDomain": "zeam.money",
-    "holders": 280,
-    "supply": "164002300.3732633",
+    "holders": 281,
+    "supply": "163948502.2383848",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -13960,11 +15242,11 @@
      "contract": "CDCO5HYSILSY6CERDA53OIN7CKVWBTCF2U5NLQLFTDU5H6AWBOZRDLS5"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:29.043Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:57.730Z",
+    "ledger": 66010762,
     "homeDomain": "zeam.money",
     "holders": 130,
-    "supply": "72248.3208562",
+    "supply": "72251.3229310",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -14195,8 +15477,8 @@
      "contract": "CBSXKOWTT4HXIN6TD6CBTCKMGYNZ7VO7PH5EHPNB4Z6AE5MONW6EJVU6"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:29.348Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:57.826Z",
+    "ledger": 66010763,
     "homeDomain": "mtlf.me",
     "holders": 210,
     "supply": "580473.8125593",
@@ -14464,15 +15746,97 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+        "role": "issuer account",
+        "minKeys": 3,
+        "keys": [
+         {
+          "weight": 6,
+          "key": "GAAJMMWVY3RPRV5QVC753KUYWPYC63GNCFNRGEBCIST5YGNXN45OROT7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GB6RYBQP2KUWPJQGJVEFCQJ2R5I4PFV3PEVW7W3K3QDBWJUPP3MR4BY5",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GBEAUKOPIDPMV7KXV3Y25N762S2XSD2EWTWUPHADELZ6EDHNELVUK5UN",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 6,
+          "key": "GBEW6QTULYON3KOXR2NQMCB5RN2SWMKF5KTO26KICAOY6A64XRINDSTL",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GBHILZAN55BDJVYSU7NKSHEACFVGHQHJ4SYZIYSMB5U23RU6ILZZ4DEP",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 3,
+          "key": "GBVIX6CZ57SHXHGPA4AL7DACNNZX4I2LCKIAA3VQUOGTGWYQYVYSE5TU",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 18,
+          "key": "GBYH3M3REQM3WQOJY26FYORN23EXY22FWBHVZ74TT5GYOF22IIA7YSOX",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GC6CMCHNOVQGX4STELR7W2HN5H6EGY7LG2ED27DJAFYVFR3PTCG47CWP",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GCBYFK7FDKGNT4ZSDHE5M42JJT2BJJCJ4QGR2VLEROPF3G5523MFAT5R",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GCPJUXPETZEIJNEAAEO2LGZIA6IQNNWGOHPNP4ZQECDS6IKKIGJO5LFV",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 26,
+          "key": "GCPOWDQQDVSAQGJXZW3EWPPJ5JCF4KTTHBYNB4U54AKQVDLZXLLYMXY7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 14,
+          "key": "GDLTH4KKMA4R2JGKA7XKI5DLHJBUT42D5RHVK6SS6YHZZLHVLCWJAYXI",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 2,
+          "key": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 19,
+          "key": "GDUMK6YJZ6ZC72CAMVHLUHLIFTNSLD7WFWO75Q3T2EOEW75XWH4PNSOZ",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 54,
+        "quantumExposed": true,
+        "summary": "at least 3 of 14 keys (weights differ)"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -14596,8 +15960,8 @@
      "contract": "CDJXADCJHQJDAQQMUJU4TTRXS4ZAEFIA5F5RG4HP7M42CKQIZCXTCDR2"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:29.402Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:58.185Z",
+    "ledger": 66010763,
     "homeDomain": "luxpayband.io",
     "holders": 3342,
     "supply": "1385516823.0998068",
@@ -14653,14 +16017,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -14706,8 +16070,8 @@
      "contract": "CAC743NYRBMS76L2DCPAXZTOEF6EJPKPVEC5OX2SXY7HOWNXISSLUE2C"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:29.819Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:58.251Z",
+    "ledger": 66010763,
     "homeDomain": "usdm1.com",
     "holders": 299,
     "supply": "1076530.3421403",
@@ -14801,15 +16165,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -14886,8 +16267,8 @@
      "contract": "CANBKHJ6QH45HLE5UT45HNEQTEWORC5THHXNDG26W5UJDDCM4G2INAKP"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:29.740Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:58.558Z",
+    "ledger": 66010763,
     "homeDomain": "wxt.wirexapp.com",
     "holders": 6325,
     "supply": "698203049.2238798",
@@ -14943,14 +16324,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -14996,8 +16377,8 @@
      "contract": "CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:30.133Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:58.632Z",
+    "ledger": 66010763,
     "homeDomain": "xau.cl",
     "holders": 971,
     "supply": "23485728518.8025322",
@@ -15053,14 +16434,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -15106,11 +16487,11 @@
      "contract": "CARXFLJ7DJ27TGS6WDOZATBUFKHEKXV7IXJX2QQDRON3A4SCEBXPXS3N"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:30.134Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:58.953Z",
+    "ledger": 66010763,
     "homeDomain": "zeam.money",
-    "holders": 691,
-    "supply": "11.2354287",
+    "holders": 692,
+    "supply": "11.2354288",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -15371,8 +16752,8 @@
      "contract": "CDTWNCTYO7B2AKGYGJLXVIKIGE2WKPIZ243XFVQG4OSL2TCU26CNVCBZ"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:30.424Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:59.301Z",
+    "ledger": 66010763,
     "homeDomain": "stellargold.net",
     "holders": 17977,
     "supply": "783540428.5733118",
@@ -15417,14 +16798,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -15466,8 +16847,8 @@
      "contract": "CBBEPK2EKUTFPHU3T5MYEOME25P2RTIRSNPR6VSOMU3SZ3HXIMORBNZU"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:30.423Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:59.476Z",
+    "ledger": 66010763,
     "homeDomain": "kbtrading.org",
     "holders": 333,
     "supply": "5115.8121971",
@@ -15540,15 +16921,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -15607,8 +17005,8 @@
      "contract": "CD2M4CE2QGE4BQGFL3KY5EZNQFQUMK7BGG5NG2JI7T77M6XDPBDQXMFP"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:30.733Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:59.668Z",
+    "ledger": 66010763,
     "homeDomain": "afreum.com",
     "holders": 4914,
     "supply": "20397851.2370042",
@@ -15653,14 +17051,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -15702,8 +17100,8 @@
      "contract": "CDYBAPMSFHT3KRBCJH3SMCK3XQCHHKP2OSOHVNBNK6JZJRWW5KU7EGCX"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:30.732Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:59.785Z",
+    "ledger": 66010763,
     "homeDomain": "afreum.com",
     "holders": 5433,
     "supply": "191386437.8537534",
@@ -15748,14 +17146,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -15797,8 +17195,8 @@
      "contract": "CB3PBCKWT66NKEGKN2F7KY53I7GGRY3SXB2LKYWU6MU3ARC47GQSWWRB"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:31.009Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:31:59.985Z",
+    "ledger": 66010763,
     "homeDomain": "clic.world",
     "holders": 3554,
     "supply": "987632693.5637803",
@@ -15871,15 +17269,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBCJSKXTZX5CYKJGBGQPYEATLSGR4EPRUOL7EKIDCDOZ4UC67BBQRCSO",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GBCJSKXTZX5CYKJGBGQPYEATLSGR4EPRUOL7EKIDCDOZ4UC67BBQRCSO",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -15938,8 +17353,8 @@
      "contract": "CAGP7HE5AOKFFPR5AM7ZUHH4VRALZ6OAL46PWQZA45OXQX2PPBIAWE5O"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:31.123Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:32:00.115Z",
+    "ledger": 66010763,
     "homeDomain": "dogelumens.com",
     "holders": 2496,
     "supply": "133564529956.0089874",
@@ -15995,14 +17410,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -16048,8 +17463,8 @@
      "contract": "CAWY2NJVGFNRLA4OSGEKKJSS2JN5RHC4WXFQYPVTJ3QXSOR3AHCSLFBL"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:31.343Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:32:00.349Z",
+    "ledger": 66010763,
     "homeDomain": "dicinu.xmint.io",
     "holders": 1792,
     "supply": "5936034895.9097109",
@@ -16105,14 +17520,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -16158,8 +17573,8 @@
      "contract": "CCFXEHMOS6EYRC2UMZGM4XQIEWJPZGDDU3MGCC3R2ZE6XFMILPAVZNZY"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:31.505Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:32:00.426Z",
+    "ledger": 66010763,
     "homeDomain": "sl8.online",
     "holders": 752,
     "supply": "20.7223011",
@@ -16250,15 +17665,38 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+        "role": "issuer account",
+        "minKeys": 2,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GAYMTOTEZZZAA5LVQP53OICEH7V2UJB6FPQSCIZ3MFAKP6RBKUBQCGEG",
+          "type": "ed25519_public_key",
+          "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+         }
+        ],
+        "threshold": 2,
+        "quantumExposed": true,
+        "summary": "2 of 2 keys"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -16323,8 +17761,8 @@
      "contract": "CC27CHV3XRKCQNPQ64CVZUKRQ6Y5BQYVH34ICR3HE5GN5BHD7ZX5NU5I"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:31.674Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:32:00.769Z",
+    "ledger": 66010763,
     "homeDomain": "ldex.lumendex.online",
     "holders": 2706,
     "supply": "99757212710.3625336",
@@ -16397,15 +17835,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GCBMPQ43R2O2PDI7HCAWNOOPIX4NCVYXDER25CVCRR4IFHM3ZCYKSGWI",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GCBMPQ43R2O2PDI7HCAWNOOPIX4NCVYXDER25CVCRR4IFHM3ZCYKSGWI",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -16464,8 +17919,8 @@
      "contract": "CACM6ROBLOU4FAXBP2SQYZFVPNN6UKEAXADEMA5XVDOXM6M4X6Z65N37"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:31.786Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:32:00.716Z",
+    "ledger": 66010763,
     "homeDomain": "solsbank.com",
     "holders": 5349,
     "supply": "6544692803.1516781",
@@ -16510,14 +17965,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -16559,8 +18014,8 @@
      "contract": "CCQHJZVWSJFPDR3COZHHPMH5CLXX3L6DS2CP7KK7YJ7A2QHOWOHBLMYR"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:31.961Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:32:01.002Z",
+    "ledger": 66010763,
     "homeDomain": "unitoken.web.app",
     "holders": 319,
     "supply": "9982502877.8980560",
@@ -16605,14 +18060,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -16654,8 +18109,8 @@
      "contract": "CAIWTXVH4HG6ZSA3PA6PDKZVMMPUFTX3XREWF7KDBH7N65OFLLZDF7S3"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:32.067Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:32:01.102Z",
+    "ledger": 66010763,
     "homeDomain": "vend.stellarmint.io",
     "holders": 7907,
     "supply": "4999604112.5407686",
@@ -16728,15 +18183,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBZWXTV66FIXOLM7TINV2H4LD2HSDS6ZK3FANGVK6YCAFBGEN52T7E2I",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDE3SGV5D2Y7G4ZDQSNSARF2ZWSRW3CAZLHY5YZZ64KQNZRER2TMLDR6",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -16795,8 +18267,8 @@
      "contract": "CCNYGZUY5XO2OL3PXE6EM3JKF7ZMRWV5FHPJFQ4J5PM7BEYAX5BTJWOR"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:32.245Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:32:01.315Z",
+    "ledger": 66010763,
     "homeDomain": "cleanshave.org",
     "holders": 338,
     "supply": "33183.1121054",
@@ -16841,14 +18313,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -16890,8 +18362,8 @@
      "contract": "CCWF6SICG6NH2A6HZLLTDJXLSRCZKF2266UC56CKMNFHZXSV6B5Q4TVL"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:32.401Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:32:01.438Z",
+    "ledger": 66010763,
     "homeDomain": "neurotems-coin.site",
     "holders": 3201,
     "supply": "305545.4526805",
@@ -16947,14 +18419,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -17000,8 +18472,8 @@
      "contract": "CBLFF4WPDYHCXLYQC32JT3FUPHBT5AWBF2MG3N3B23CXWNENMOSAQZ2Y"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:32.570Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:32:01.762Z",
+    "ledger": 66010763,
     "homeDomain": "afreum.com",
     "holders": 33970,
     "supply": "270942897.5370574",
@@ -17046,14 +18518,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off and flags are immutable: holders cannot be frozen",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off and flags are immutable; trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -17095,8 +18567,8 @@
      "contract": "CCSBHTGLR557BW4NWFZR7KQQSVIFEODLDWYXBGHDUGQWKNMDUHYUA6TQ"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:32.719Z",
-    "ledger": 66010637,
+    "at": "2026-12-15T14:32:01.855Z",
+    "ledger": 66010763,
     "homeDomain": "afreum.com",
     "holders": 2226,
     "supply": "40064233.5966184",
@@ -17141,14 +18613,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off and flags are immutable: holders cannot be frozen",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off and flags are immutable; trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -17190,8 +18662,8 @@
      "contract": "CB7TZRLX3RNZEKV75VAMMC7VNXMKZIORJ45RLAHQ76EZM5HVVNCATO7S"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:32.923Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:02.155Z",
+    "ledger": 66010763,
     "homeDomain": "coin.bravepay.net",
     "holders": 1505,
     "supply": "99933446.6011787",
@@ -17247,14 +18719,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -17300,8 +18772,8 @@
      "contract": "CBX33QSOVIMWX2HFG7DGZVCZGF3FQON4GEFLT6QAAXPMY3IHPOSKZBOM"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:33.072Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:02.221Z",
+    "ledger": 66010763,
     "homeDomain": "xau.cl",
     "holders": 434,
     "supply": "2237631325.6673560",
@@ -17357,14 +18829,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -17410,8 +18882,8 @@
      "contract": "CBJYDJCVZOGS72YNNPWEVIYLMUV5GSC6VEJLVYXBPPSKNAHG46YEEHP3"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:33.199Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:02.492Z",
+    "ledger": 66010763,
     "homeDomain": "gratz.io",
     "holders": 2197,
     "supply": "991770695.6693558",
@@ -17509,7 +18981,7 @@
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -17568,8 +19040,8 @@
      "contract": "CDRAGD2HAI6EDPK626ENJLNMHB4QUVVW6BFYO34P26DBMP2ZB3CF6MDK"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:33.405Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:02.711Z",
+    "ledger": 66010763,
     "homeDomain": "lovecoin.stellarmint.io",
     "holders": 1871,
     "supply": "7638519277.4214344",
@@ -17659,15 +19131,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GCLEW3MLTF35AM3GK6LOCAFS4ETKNGHN5IWU23I3IGOSK7IYWYWAB3GS",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GAEB2FQLF6XFVRFKUDS6GB6TS3URN6PZD2OFIR6IHDPISQJHBLTIHM3O",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -17730,8 +19219,8 @@
      "contract": "CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:33.568Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:02.977Z",
+    "ledger": 66010763,
     "homeDomain": "nafuloo.com",
     "holders": 1847,
     "supply": "5298325142.8119802",
@@ -17787,14 +19276,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -17840,8 +19329,8 @@
      "contract": "CBH2J5CSQU76SGAHGLI3FUM2LMFUHGMTQH6SGYOSULNZCAMQZRIJDBDN"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:33.760Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:03.563Z",
+    "ledger": 66010764,
     "homeDomain": "mintx.co",
     "holders": 6340,
     "supply": "249945.7110815",
@@ -17931,15 +19420,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GCQ5ZYECTNYW6BZ47AZN6M5BXKV7ZZ24XPNHPSYZVUDVK7CIITOMPALL",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GCQ5ZYECTNYW6BZ47AZN6M5BXKV7ZZ24XPNHPSYZVUDVK7CIITOMPALL",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -18002,8 +19508,8 @@
      "contract": "CA3DKSW4TPNNNFVIQCPUI7ESC7VA44EXBXUHOCW7WBRH3INW5CXNG3QZ"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:33.855Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:04.072Z",
+    "ledger": 66010764,
     "homeDomain": "cashpappa.com",
     "holders": 6209,
     "supply": "999986909545.0245361",
@@ -18048,14 +19554,14 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
       "holders": []
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -18097,8 +19603,8 @@
      "contract": "CA2WTAY2BJADT7ERS2DGZFN2FPI2LYDBQHAPILWMA3F7OOA2YSPA45ZM"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:34.185Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:04.292Z",
+    "ledger": 66010764,
     "homeDomain": "paybo.club",
     "holders": 2072,
     "supply": "977159537.4975822",
@@ -18188,15 +19694,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDNUDY5LNUVCO55LLK6H2RCOILB6EO7UOVAOGDTV3FB7Y2U45TMAXD3D",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDNUDY5LNUVCO55LLK6H2RCOILB6EO7UOVAOGDTV3FB7Y2U45TMAXD3D",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -18259,8 +19782,8 @@
      "contract": "CCIIWFVTXWBUMZKYQIMBENXOEKSZ2JLFCZ7RNXARJCRDQYFWDWH6SSKI"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:34.187Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:04.576Z",
+    "ledger": 66010764,
     "homeDomain": "mintx.co",
     "holders": 6736,
     "supply": "249942.5766970",
@@ -18350,15 +19873,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBIMVJJJOTAKJYWJIY5YEXDZ4QIWQZLRJ4BXVHKH6EXWQ3WAEYBTPLAT",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GBIMVJJJOTAKJYWJIY5YEXDZ4QIWQZLRJ4BXVHKH6EXWQ3WAEYBTPLAT",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -18421,8 +19961,8 @@
      "contract": "CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:34.548Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:04.849Z",
+    "ledger": 66010764,
     "homeDomain": "real8.org",
     "holders": 237,
     "supply": "8648180068.0382538",
@@ -18512,15 +20052,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -18583,8 +20140,8 @@
      "contract": "CD24UEGIRX3B3Z2FF4EIXPTB5ZPDNL2FZ2WQHC7MHVAKZ5HIASFCRBTP"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:34.475Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:04.961Z",
+    "ledger": 66010764,
     "homeDomain": "sl8.online",
     "holders": 719,
     "supply": "1245.8617447",
@@ -18675,15 +20232,38 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+        "role": "issuer account",
+        "minKeys": 2,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 1,
+          "key": "GAYMTOTEZZZAA5LVQP53OICEH7V2UJB6FPQSCIZ3MFAKP6RBKUBQCGEG",
+          "type": "ed25519_public_key",
+          "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+         }
+        ],
+        "threshold": 2,
+        "quantumExposed": true,
+        "summary": "2 of 2 keys"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -18748,8 +20328,8 @@
      "contract": "CBDGSZPJ622XCHROYPRUFV3B3NEZOC23HW7LRBKJUVVWFUH6GE7NV3OD"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:34.851Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:05.214Z",
+    "ledger": 66010764,
     "homeDomain": "smartlands.io",
     "holders": 23863,
     "supply": "1120256.8122358",
@@ -18822,15 +20402,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GCKA6K5PCQ6PNF5RQBF7PQDJWRHO6UOGFMRLK3DYHDOI244V47XKQ4GP",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GAFOTEHSI2CVNMHJU3DVWI6D4SPBDBP7FLSJWPE2BN7KOPK3257N642J",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -18889,8 +20486,8 @@
      "contract": "CAPNVCBNSCRMBPEWGKTYIPBGQVSWDJRV67FLH3ILIPXHUFDYIR3UX3FL"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:34.852Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:05.419Z",
+    "ledger": 66010764,
     "homeDomain": "slx.sl8.online",
     "holders": 282,
     "supply": "48977.2014685",
@@ -19017,15 +20614,50 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GBCI6LM7XXEM44OLMEV53WZXKEUQCACURK4NZIHRJN7PAOIYKV7VVXPV",
+        "role": "issuer account",
+        "minKeys": 4,
+        "keys": [
+         {
+          "weight": 10,
+          "key": "GAYMTOTEZZZAA5LVQP53OICEH7V2UJB6FPQSCIZ3MFAKP6RBKUBQCGEG",
+          "type": "ed25519_public_key",
+          "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+         },
+         {
+          "weight": 10,
+          "key": "GBCI6LM7XXEM44OLMEV53WZXKEUQCACURK4NZIHRJN7PAOIYKV7VVXPV",
+          "type": "ed25519_public_key"
+         },
+         {
+          "weight": 10,
+          "key": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU",
+          "type": "ed25519_public_key",
+          "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+         },
+         {
+          "weight": 10,
+          "key": "GDOB4TOY6IZ76YNQUYKELDTYCTATKCHK42TVDOCEV4ZYNIQBQUXVGV23",
+          "type": "ed25519_public_key",
+          "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+         }
+        ],
+        "threshold": 40,
+        "quantumExposed": true,
+        "summary": "4 of 4 keys"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {
@@ -19102,8 +20734,8 @@
      "contract": "CC6ND3DVRKSSYAZVNRF63XPZUDMPCQPHCMQSTY6FHNM6ZIAAMDOLRENJ"
     },
     "network": "public",
-    "at": "2026-12-15T14:21:35.240Z",
-    "ledger": 66010638,
+    "at": "2026-12-15T14:32:05.744Z",
+    "ledger": 66010764,
     "homeDomain": "donttreadtoken.com",
     "holders": 432,
     "supply": "24999947230.4771500",
@@ -19193,15 +20825,32 @@
      {
       "id": "freeze",
       "label": "Freeze a holder",
-      "enabled": false,
-      "note": "AUTH_REVOCABLE is not set: holders cannot be frozen",
-      "holders": []
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GB35ZIXTWFVYZ64EXTW3ULQKIREF2L7OK72LMY4GRSUNHKTUWAGJ5IRK",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
      },
      {
       "id": "clawback",
       "label": "Claw back balances",
       "enabled": false,
-      "note": "clawback is not enabled",
+      "note": "clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
       "holders": []
      },
      {

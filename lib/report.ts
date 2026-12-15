@@ -30,6 +30,7 @@ export const TESTNET_REPORT: ReportNet = {
 
 /** Wasm hashes of released Ballast Governor builds; an admin running one of these is recognised. */
 export const BALLAST_WASM: Record<string, string> = {
+  '2cc33c89848d95ec37e361cc6d2e45c4f974f28a4ec0349838bb2b5d4d1a2bf4': 'ballast-governor 0.2.0',
   '5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5': 'ballast-governor 0.1.0',
 };
 
@@ -206,12 +207,17 @@ export class Reporter {
     return {};
   }
 
-  async contractAuthority(id: string, role: string): Promise<Authority> {
+  /** `sac`: the asset contract this admin is expected to govern. */
+  async contractAuthority(id: string, role: string, sac?: string): Promise<Authority> {
     const { wasmHash, codeOwner } = await this.code(id);
     // Code behind a CAP-85 reference can be swapped by its owner, so it is not trusted as Ballast.
     const release = wasmHash && !codeOwner ? BALLAST_WASM[wasmHash] : undefined;
     if (release) {
       const cfg = scValToNative((await this.view(id, 'config'))!);
+      // A governor configured for another asset cannot call this SAC's admin functions.
+      if (sac && cfg.asset !== sac) {
+        return { kind: 'contract', address: id, role, minKeys: 1, keys: [], quantumExposed: false, wasmHash, summary: 'Ballast Governor configured for a different asset: review it' };
+      }
       const signers = cfg.signers as { ed25519_pk?: Buffer }[];
       const hybrid = signers.filter((s) => s.ed25519_pk).length;
       const p = cfg.policy;
@@ -273,7 +279,7 @@ export class Reporter {
         adminIsIssuer = adminAddr === issuer;
         if (adminIsIssuer) admin = { ...issuerMed, role: 'SAC admin (the issuer)' };
         else if (adminAddr.startsWith('G')) admin = accountAuthority(adminAddr, await this.account(adminAddr), 'med', 'SAC admin account');
-        else admin = await this.contractAuthority(adminAddr, 'SAC admin contract');
+        else admin = await this.contractAuthority(adminAddr, 'SAC admin contract', contract);
       }
     }
 
@@ -327,7 +333,9 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
   const adminPath = admin && !adminIsIssuer ? admin : undefined;
 
   const mintHolders = uniq([issuerMed, adminPath]);
-  const freezeHolders = flags.authRevocable ? uniq([issuerLow, adminPath]) : [];
+  // Without AUTH_IMMUTABLE the issuer can set AUTH_REVOCABLE (medium) and then freeze (low).
+  const issuerFreeze = flags.authRevocable ? issuerLow : !flags.authImmutable ? (issuerMed.minKeys >= issuerLow.minKeys ? issuerMed : issuerLow) : undefined;
+  const freezeHolders = uniq([issuerFreeze, flags.authRevocable ? adminPath : undefined]);
   const clawHolders = flags.clawbackEnabled ? uniq([issuerMed, adminPath]) : [];
   // Flags, home domain and a SAC set_admin by the issuer need medium; signers and thresholds need high.
   const issuerRules = can(issuerMed) && (!can(issuerHigh) || issuerMed.minKeys <= issuerHigh.minKeys) ? issuerMed : issuerHigh;
@@ -349,14 +357,22 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
       id: 'freeze',
       label: 'Freeze a holder',
       enabled: freezeHolders.length > 0,
-      note: flags.authRevocable ? 'AUTH_REVOCABLE is set' : 'AUTH_REVOCABLE is not set: holders cannot be frozen',
+      note: flags.authRevocable
+        ? 'AUTH_REVOCABLE is set'
+        : flags.authImmutable
+          ? 'AUTH_REVOCABLE is off and flags are immutable: holders cannot be frozen'
+          : 'AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze',
       holders: freezeHolders,
     },
     {
       id: 'clawback',
       label: 'Claw back balances',
       enabled: clawHolders.length > 0,
-      note: flags.clawbackEnabled ? 'AUTH_CLAWBACK_ENABLED is set (for trustlines opened after it)' : 'clawback is not enabled',
+      note: flags.clawbackEnabled
+        ? 'AUTH_CLAWBACK_ENABLED is set (for trustlines opened after it)'
+        : flags.authImmutable
+          ? 'clawback is off and flags are immutable; trustlines opened while it was on (if ever) keep it'
+          : 'clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it',
       holders: clawHolders,
     },
     {

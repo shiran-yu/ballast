@@ -11,7 +11,7 @@ import { go } from '../router.ts';
 const chain = new Chain();
 const EX = chain.net.explorer;
 /** sha256 of public/ballast_governor.wasm; the wizard installs it if testnet has been reset. */
-const WASM_HASH = '5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5';
+const WASM_HASH = '2cc33c89848d95ec37e361cc6d2e45c4f974f28a4ec0349838bb2b5d4d1a2bf4';
 
 interface Step {
   label: string;

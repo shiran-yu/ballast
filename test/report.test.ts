@@ -96,6 +96,14 @@ describe('assess', () => {
     expect(r.powers[0].holders).toHaveLength(2);
   });
 
+  it('counts a freeze the issuer can enable', () => {
+    const open = assess(ISSUER, acct([ed(ISSUER, 1)], [0, 0, 0]), undefined, undefined);
+    expect(open.powers.find((p) => p.id === 'freeze')!.enabled).toBe(true);
+    expect(open.powers.find((p) => p.id === 'freeze')!.note).toMatch(/can turn it on/);
+    const fixed = assess(ISSUER, acct([ed(ISSUER, 1)], [0, 0, 0], flags({ auth_immutable: true })), undefined, undefined);
+    expect(fixed.powers.find((p) => p.id === 'freeze')!.enabled).toBe(false);
+  });
+
   it('reports a missing issuer', () => {
     expect(assess(ISSUER, null, undefined, undefined).level).toBe('no-issuer');
   });
