@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { nativeToScVal, xdr } from '@stellar/stellar-sdk';
 import { type Authority, type ClassicSigner, type HorizonAccount, Reporter, accountAuthority, assess, effective, minSigners } from '../lib/report.ts';
+import { BALLAST_WASM } from '../lib/report.ts';
 
 const ISSUER = 'GACQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKG7N';
 const flags = (o: Partial<HorizonAccount['flags']> = {}) => ({
@@ -247,7 +248,7 @@ const power = (r: ReturnType<typeof assess>, id: string) => r.powers.find((p) =>
 
 describe('Reporter.contractAuthority', () => {
   const SAC = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
-  const V2 = '2cc33c89848d95ec37e361cc6d2e45c4f974f28a4ec0349838bb2b5d4d1a2bf4';
+  const V2 = Object.keys(BALLAST_WASM)[0]; // current release
   const V1 = '5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5';
   const cfg = (threshold: number, n: number) =>
     nativeToScVal({
@@ -265,7 +266,7 @@ describe('Reporter.contractAuthority', () => {
 
   it('recognises the current release and flags a 1-of-1 governor', async () => {
     const two = await stub(V2, cfg(2, 3)).contractAuthority(governor.address, 'SAC admin contract', SAC);
-    expect(two.governor?.release).toBe('ballast-governor 0.2.0');
+    expect(two.governor?.release).toBe(BALLAST_WASM[V2]);
     expect(two.summary).toBe('Ballast Governor: 2 of 3 ML-DSA-65 signers');
     const one = await stub(V2, cfg(1, 1)).contractAuthority(governor.address, 'SAC admin contract', SAC);
     expect(one.summary).toMatch(/1 of 1: a single ML-DSA-65 key/);
