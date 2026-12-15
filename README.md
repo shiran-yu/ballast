@@ -214,7 +214,12 @@ The issuer's classic steps (flags, lock) become an unsigned transaction envelope
 its current Horizon sequence (fee 1,000 stroops per operation, valid one hour), with a link that
 opens it in Stellar Laboratory for review and signing. Soroban steps (deploy the SAC, deploy the
 governor, `set_admin`, the `is_admin` check) need simulation, so they are given as `stellar` CLI
-lines with the asset, contract and network filled in. Ballast never signs or sends anything.
+lines with the asset, contract and network filled in. Ballast never signs or sends anything. The lock
+transaction removes the other signers and zeroes the master weight in one transaction; Stellar
+checks every operation's signatures against the account as it was before the transaction, so a
+multisig issuer signs it once at its high threshold. Checked on testnet with a USDC-like issuer
+(master weight 0, two keys, thresholds 2):
+[`35012145f434…`](https://stellar.expert/explorer/testnet/tx/35012145f434ddfb53499ca3193b5122e31c1183ca277581a3584815a158a6d0).
 
 ## Questions an issuer will ask
 
