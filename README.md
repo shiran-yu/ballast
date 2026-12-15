@@ -18,7 +18,7 @@ Ballast does two things:
 2. **Ballast Governor (Soroban, testnet).** A contract that becomes the SAC admin and needs
    *k-of-n* ML-DSA-65 approvals (FIPS 204, verified natively through CAP-87) for every mint,
    freeze, clawback or admin change. Mints are rate-limited and capped; control changes are
-   timelocked; any one remaining signer can veto a pending change. The issuer then removes every classical
+   timelocked; any one signer the change keeps can veto it. The issuer then removes every classical
    signer from its account (master weight 0, other signers deleted), so no Ed25519 key controls
    the asset any more.
 
@@ -152,11 +152,14 @@ recognises a governor only by that hash, and only when it is configured for the 
 - `propose(signer, action, memo, approval)` opens proposal *n*; the proposer's signature counts as
   the first approval. `approve(n, signer, approval)` adds one. When the threshold is met, a mint,
   clawback or freeze runs at once; `SetAdmin`, `SetPolicy` and `SetSigners` wait for the timelock
-  and then anyone may call `execute(n)`. `cancel(n, signer, approval)` lets one signer veto a
-  proposal that has not executed, with one exception: a signer cannot veto a `SetSigners` that
-  removes it, so one lost or stolen key cannot block its own rotation. As in any k-of-n scheme, k
-  signers acting together therefore control the signer set; the timelock gives everyone else time
-  to see the change coming.
+  and then anyone may call `execute(n)`. The earliest execution time and the expiry are written
+  on the proposal when it is approved, so a later policy change cannot shorten them.
+- `cancel(n, signer, approval)` is a veto for control changes only: any one signer can stop a
+  pending or approved `SetAdmin`, `SetPolicy` or `SetSigners`, except a signer that the change
+  removes or replaces, so one lost or stolen key cannot block its own rotation. A pending mint,
+  freeze or clawback can be withdrawn only by its proposer, so one hostile key cannot hold up
+  incident response. As in any k-of-n scheme, k signers acting together control the signer set;
+  the timelock gives everyone else time to see the change coming.
 - Each approval signs `sha256(XDR(SignedPayload))`, where the payload binds the network id, the
   governor address, the signer-set epoch, the proposal number, the action and the memo. ML-DSA uses
   the FIPS 204 context `ballast:approve:v1` (or `ballast:cancel:v1`), so an approval can never be
@@ -164,8 +167,10 @@ recognises a governor only by that hash, and only when it is configured for the 
 - The client computes the digest itself and refuses to sign unless it equals the contract's
   `digest()`; a lying RPC cannot get a signer to approve something else.
 - Mints count against a rolling window: the sum minted in any `mint_window_secs` never exceeds
-  the limit. A cap bounds net issuance (minted minus clawed back, floored at zero, so clawing back
-  supply that predates the governor frees no headroom). Policy changes need a nonzero timelock.
+  the limit, and at most 64 mints fit in one window. A cap bounds the governor's net issuance:
+  minted minus clawed back, floored at zero, so clawbacks never drive it negative (a clawback of
+  older supply still lowers it while it is above zero). Durations are bounded: window and
+  timelock 60 s to 1 year, proposal lifetime 5 minutes to 1 year.
 - Rotating the signer set bumps an epoch, which invalidates every pending proposal.
 - One ML-DSA-65 verification plus a mint costs about 3 million CPU instructions in the SDK test
   budget (the test asserts it stays under 100 million).
@@ -200,7 +205,7 @@ CAP-85 external reference names the owner who can swap that code.
 
 ```bash
 # contract (Rust 1.87+, target wasm32v1-none, stellar-cli 30)
-cargo test -p ballast-governor          # 27 tests, incl. fixtures shared with test/ (digest, keygen, a TS-made signature)
+cargo test -p ballast-governor          # 29 tests, incl. fixtures shared with test/ (digest, keygen, a TS-made signature)
 stellar contract build --package ballast-governor
 cp target/wasm32v1-none/release/ballast_governor.wasm public/
 
