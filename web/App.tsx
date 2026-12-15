@@ -9,7 +9,7 @@ export function App() {
   const [page, ...rest] = useRoute();
   const tab = page ?? '';
   let body;
-  if (page === 'asset' && rest.length >= 3) body = <AssetReport net={rest[0]} code={rest[1]} issuer={rest[2]} />;
+  if (page === 'asset' && rest.length >= 3) body = <AssetReport key={rest.join('/')} net={rest[0]} code={rest[1]} issuer={rest[2]} />;
   else if (page === 'govern') body = <Govern id={rest[0]} key={rest[0] ?? ''} />;
   else if (page === 'migrate') body = <Migrate />;
   else if (page === 'integrate') body = <Integrate />;
