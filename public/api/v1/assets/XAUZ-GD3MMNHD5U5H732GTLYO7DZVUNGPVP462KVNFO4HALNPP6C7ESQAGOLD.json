@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "XAUZ",
  "issuer": "GD3MMNHD5U5H732GTLYO7DZVUNGPVP462KVNFO4HALNPP6C7ESQAGOLD",
  "contract": "CARXFLJ7DJ27TGS6WDOZATBUFKHEKXV7IXJX2QQDRON3A4SCEBXPXS3N",
- "ledger": 66010763,
+ "ledger": 66011039,
  "level": "single-key",
- "headline": "Supply can be changed by any one of 4 keys (GD3M…GOLD)",
+ "headline": "Any one of 4 keys (GD3M…GOLD) can create supply, freeze holders, claw back balances and change the rules",
  "quantumExposed": true,
  "powers": [
   {

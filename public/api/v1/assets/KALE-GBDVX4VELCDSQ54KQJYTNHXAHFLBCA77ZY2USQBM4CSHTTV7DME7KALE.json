@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "KALE",
  "issuer": "GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE",
  "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
- "ledger": 66010762,
+ "ledger": 66011038,
  "level": "single-key",
- "headline": "Supply can be changed by one Ed25519 key (GBDV…KALE)",
+ "headline": "One Ed25519 key (GBDV…KALE) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
  "powers": [
   {

@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "USDM1",
  "issuer": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
  "contract": "CAC743NYRBMS76L2DCPAXZTOEF6EJPKPVEC5OX2SXY7HOWNXISSLUE2C",
- "ledger": 66010763,
+ "ledger": 66011039,
  "level": "single-key",
- "headline": "Supply can be changed by one Ed25519 key (GDM5…WPKC)",
+ "headline": "One Ed25519 key (GDM5…WPKC) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
  "powers": [
   {

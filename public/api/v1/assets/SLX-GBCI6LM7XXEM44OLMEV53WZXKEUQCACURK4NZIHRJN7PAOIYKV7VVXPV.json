@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "SLX",
  "issuer": "GBCI6LM7XXEM44OLMEV53WZXKEUQCACURK4NZIHRJN7PAOIYKV7VVXPV",
  "contract": "CAPNVCBNSCRMBPEWGKTYIPBGQVSWDJRV67FLH3ILIPXHUFDYIR3UX3FL",
- "ledger": 66010764,
+ "ledger": 66011040,
  "level": "multisig",
  "headline": "Classical multisig: 4 of 4 keys",
  "quantumExposed": true,

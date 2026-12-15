@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "BRC",
  "issuer": "GDEDIFIWXGGDEAGIACWP5PF4DA3BGO7FNZGWGMFRLK3L4H4CZHSGHZND",
  "contract": "CB7TZRLX3RNZEKV75VAMMC7VNXMKZIORJ45RLAHQ76EZM5HVVNCATO7S",
- "ledger": 66010763,
+ "ledger": 66011039,
  "level": "fixed",
  "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
  "quantumExposed": false,

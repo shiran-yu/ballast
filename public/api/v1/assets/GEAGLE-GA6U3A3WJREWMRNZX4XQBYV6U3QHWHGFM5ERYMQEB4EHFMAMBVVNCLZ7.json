@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "GEAGLE",
  "issuer": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
  "contract": "CCFXEHMOS6EYRC2UMZGM4XQIEWJPZGDDU3MGCC3R2ZE6XFMILPAVZNZY",
- "ledger": 66010763,
+ "ledger": 66011039,
  "level": "multisig",
  "headline": "Classical multisig: 2 of 2 keys",
  "quantumExposed": true,

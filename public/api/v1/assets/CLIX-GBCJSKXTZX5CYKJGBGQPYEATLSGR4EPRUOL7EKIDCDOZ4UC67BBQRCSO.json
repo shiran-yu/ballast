@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "CLIX",
  "issuer": "GBCJSKXTZX5CYKJGBGQPYEATLSGR4EPRUOL7EKIDCDOZ4UC67BBQRCSO",
  "contract": "CB3PBCKWT66NKEGKN2F7KY53I7GGRY3SXB2LKYWU6MU3ARC47GQSWWRB",
- "ledger": 66010763,
+ "ledger": 66011039,
  "level": "single-key",
- "headline": "Supply can be changed by one Ed25519 key (GBCJ…RCSO)",
+ "headline": "One Ed25519 key (GBCJ…RCSO) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
  "powers": [
   {

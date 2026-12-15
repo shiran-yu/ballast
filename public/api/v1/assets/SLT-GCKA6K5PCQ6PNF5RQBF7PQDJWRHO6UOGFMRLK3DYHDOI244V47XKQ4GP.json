@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "SLT",
  "issuer": "GCKA6K5PCQ6PNF5RQBF7PQDJWRHO6UOGFMRLK3DYHDOI244V47XKQ4GP",
  "contract": "CBDGSZPJ622XCHROYPRUFV3B3NEZOC23HW7LRBKJUVVWFUH6GE7NV3OD",
- "ledger": 66010764,
+ "ledger": 66011040,
  "level": "single-key",
- "headline": "Supply can be changed by one Ed25519 key (GCKA…Q4GP)",
+ "headline": "One Ed25519 key (GCKA…Q4GP) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
  "powers": [
   {

@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "DXLM",
  "issuer": "GAE6DWVMZDAOBU4IIPGDM2EJ65PWZQ5X7MI7PUURWKTEVZSEJHRYI247",
  "contract": "CAGP7HE5AOKFFPR5AM7ZUHH4VRALZ6OAL46PWQZA45OXQX2PPBIAWE5O",
- "ledger": 66010763,
+ "ledger": 66011039,
  "level": "fixed",
  "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
  "quantumExposed": false,

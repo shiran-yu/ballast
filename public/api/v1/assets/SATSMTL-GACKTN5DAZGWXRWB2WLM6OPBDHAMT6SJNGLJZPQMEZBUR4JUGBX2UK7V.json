@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "SATSMTL",
  "issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
  "contract": "CDISVPOXVHGW3ZX55J3CO2WZ5LQTKTTUBF4MTQPAX5PEEPLOJC4R7F26",
- "ledger": 66010762,
+ "ledger": 66011038,
  "level": "multisig",
  "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
  "quantumExposed": true,

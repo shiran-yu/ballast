@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "SLVR",
  "issuer": "GBZVELEQD3WBN3R3VAG64HVBDOZ76ZL6QPLSFGKWPFED33Q3234NSLVR",
  "contract": "CDHGOVSJY546ZQ23HYWQWGICU3AYU34V5PLB67VQWYNUJIHBI7TAOHYB",
- "ledger": 66010762,
+ "ledger": 66011038,
  "level": "single-key",
- "headline": "Supply can be changed by one Ed25519 key (GBZV…SLVR)",
+ "headline": "One Ed25519 key (GBZV…SLVR) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
  "powers": [
   {

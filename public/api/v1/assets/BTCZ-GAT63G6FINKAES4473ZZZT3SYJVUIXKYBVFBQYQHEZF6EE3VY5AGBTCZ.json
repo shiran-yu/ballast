@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "BTCZ",
  "issuer": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
  "contract": "CCXUNQ7CSTXL2QVCB5W4JMN6OMI6AYX3FEKE7UXELV7WGNDL3Q6K42IP",
- "ledger": 66010762,
+ "ledger": 66011038,
  "level": "single-key",
- "headline": "Supply can be changed by any one of 2 keys (3 signers in total) (GAT6…BTCZ)",
+ "headline": "Any one of 2 keys (3 signers in total) (GAT6…BTCZ) can create supply, freeze holders, claw back balances and change the rules",
  "quantumExposed": true,
  "powers": [
   {

@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "USD",
  "issuer": "GDUKMGUGDZQK6YHYA5Z6AY2G4XDSZPSZ3SW5UN3ARVMO6QSRDWP5YLEX",
  "contract": "CCEBHXWHT2UX6QQ7WZOV6KRGUILICPRFOZD2CEAHZ5AYX7EFW3RG6I2F",
- "ledger": 66010761,
+ "ledger": 66011037,
  "level": "single-key",
- "headline": "Supply can be changed by one Ed25519 key (GDUK…YLEX)",
+ "headline": "One Ed25519 key (GDUK…YLEX) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
  "powers": [
   {

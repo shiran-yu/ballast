@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "GRAT",
  "issuer": "GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II",
  "contract": "CBJYDJCVZOGS72YNNPWEVIYLMUV5GSC6VEJLVYXBPPSKNAHG46YEEHP3",
- "ledger": 66010763,
+ "ledger": 66011039,
  "level": "single-key",
- "headline": "Supply can be changed by one Ed25519 key (GAJ7…R5II)",
+ "headline": "One Ed25519 key (GAJ7…R5II) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
  "powers": [
   {

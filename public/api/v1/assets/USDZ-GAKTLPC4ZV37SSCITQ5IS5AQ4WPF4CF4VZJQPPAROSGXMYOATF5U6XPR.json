@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "USDZ",
  "issuer": "GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR",
  "contract": "CD2QJMIYIUTFU45LOTPXBRQMPVKTW6NZ3GZEAAO3EHIDFKCMYVN7BZMW",
- "ledger": 66010760,
+ "ledger": 66011036,
  "level": "single-key",
- "headline": "Supply can be changed by any one of 4 keys (GAKT…6XPR)",
+ "headline": "Any one of 4 keys (GAKT…6XPR) can create supply, freeze holders, claw back balances and change the rules",
  "quantumExposed": true,
  "powers": [
   {

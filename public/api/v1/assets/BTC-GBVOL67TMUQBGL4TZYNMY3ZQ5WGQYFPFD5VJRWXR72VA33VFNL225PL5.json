@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "BTC",
  "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
  "contract": "CAIRIR3ITE2KNBWHRIAOBBZ2AHIKU5BVTKFTW5IYCOAENR4L5T2THGN6",
- "ledger": 66010761,
+ "ledger": 66011037,
  "level": "single-key",
- "headline": "Supply can be changed by any one of 8 keys (GBVO…5PL5)",
+ "headline": "Any one of 8 keys (GBVO…5PL5) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
  "powers": [
   {

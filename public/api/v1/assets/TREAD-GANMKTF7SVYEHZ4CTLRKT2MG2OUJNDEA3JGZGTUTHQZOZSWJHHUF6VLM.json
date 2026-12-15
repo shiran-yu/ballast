@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "TREAD",
  "issuer": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
  "contract": "CC6ND3DVRKSSYAZVNRF63XPZUDMPCQPHCMQSTY6FHNM6ZIAAMDOLRENJ",
- "ledger": 66010764,
+ "ledger": 66011040,
  "level": "single-key",
- "headline": "Supply can be changed by one Ed25519 key (GANM…6VLM)",
+ "headline": "One Ed25519 key (GANM…6VLM) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
  "powers": [
   {

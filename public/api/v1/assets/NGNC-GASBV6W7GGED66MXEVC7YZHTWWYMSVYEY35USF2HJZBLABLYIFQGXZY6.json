@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "NGNC",
  "issuer": "GASBV6W7GGED66MXEVC7YZHTWWYMSVYEY35USF2HJZBLABLYIFQGXZY6",
  "contract": "CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG",
- "ledger": 66010761,
+ "ledger": 66011037,
  "level": "single-key",
- "headline": "Supply can be changed by one Ed25519 key (GASB…XZY6)",
+ "headline": "One Ed25519 key (GASB…XZY6) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
  "powers": [
   {

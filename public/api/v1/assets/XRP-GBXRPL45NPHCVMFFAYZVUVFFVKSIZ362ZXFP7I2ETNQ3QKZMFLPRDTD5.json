@@ -1,14 +1,14 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:32:05.804Z"
+  "at": "2026-12-15T14:55:04.029Z"
  },
  "code": "XRP",
  "issuer": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5",
  "contract": "CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7",
- "ledger": 66010760,
+ "ledger": 66011035,
  "level": "single-key",
- "headline": "Supply can be changed by one Ed25519 key (GBXR…DTD5)",
+ "headline": "One Ed25519 key (GBXR…DTD5) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
  "powers": [
   {
