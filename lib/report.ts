@@ -29,10 +29,9 @@ export const TESTNET_REPORT: ReportNet = {
   explorer: 'https://stellar.expert/explorer/testnet',
 };
 
-/** Wasm hashes of released Ballast Governor builds; an admin running one of these is recognised. */
+/** Wasm hash of the current Ballast Governor release; older builds are reported as custom contracts. */
 export const BALLAST_WASM: Record<string, string> = {
   '2cc33c89848d95ec37e361cc6d2e45c4f974f28a4ec0349838bb2b5d4d1a2bf4': 'ballast-governor 0.2.0',
-  '5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5': 'ballast-governor 0.1.0',
 };
 
 export type SignerType = 'ed25519_public_key' | 'sha256_hash' | 'preauth_tx' | 'ed25519_signed_payload';
@@ -263,7 +262,10 @@ export class Reporter {
     // Code behind a CAP-85 reference can be swapped by its owner, so it is not trusted as Ballast.
     const release = wasmHash && !codeOwner ? BALLAST_WASM[wasmHash] : undefined;
     if (release) {
-      const cfg = scValToNative((await this.view(id, 'config'))!);
+      const v = await this.view(id, 'config');
+      // An RPC failure must not read as a finding; the caller retries.
+      if (!v) throw new Error(`could not read the config of ${id}`);
+      const cfg = scValToNative(v);
       // A governor configured for another asset cannot call this SAC's admin functions.
       if (sac && cfg.asset !== sac) {
         return { kind: 'contract', address: id, role, minKeys: 1, keys: [], quantumExposed: false, wasmHash, summary: 'Ballast Governor configured for a different asset: review it' };
@@ -279,7 +281,10 @@ export class Reporter {
         keys: [],
         quantumExposed: false,
         wasmHash,
-        summary: `Ballast Governor: ${cfg.threshold} of ${signers.length} ML-DSA-65 signers${hybrid ? ` (${hybrid} hybrid)` : ''}`,
+        summary:
+          signers.length === 1
+            ? `Ballast Governor: 1 of 1: a single ML-DSA-65 key${hybrid ? ' (hybrid)' : ''}`
+            : `Ballast Governor: ${cfg.threshold} of ${signers.length} ML-DSA-65 signers${hybrid ? ` (${hybrid} hybrid)` : ''}`,
         governor: {
           release,
           threshold: cfg.threshold,

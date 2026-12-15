@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { type Authority, type ClassicSigner, type HorizonAccount, accountAuthority, assess, effective, minSigners } from '../lib/report.ts';
+import { nativeToScVal, xdr } from '@stellar/stellar-sdk';
+import { type Authority, type ClassicSigner, type HorizonAccount, Reporter, accountAuthority, assess, effective, minSigners } from '../lib/report.ts';
 
 const ISSUER = 'GACQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKG7N';
 const flags = (o: Partial<HorizonAccount['flags']> = {}) => ({
@@ -243,3 +244,38 @@ describe('assess', () => {
 });
 
 const power = (r: ReturnType<typeof assess>, id: string) => r.powers.find((p) => p.id === id)!;
+
+describe('Reporter.contractAuthority', () => {
+  const SAC = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
+  const V2 = '2cc33c89848d95ec37e361cc6d2e45c4f974f28a4ec0349838bb2b5d4d1a2bf4';
+  const V1 = '5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5';
+  const cfg = (threshold: number, n: number) =>
+    nativeToScVal({
+      asset: SAC,
+      threshold: xdr.ScVal.scvU32(threshold),
+      signers: Array.from({ length: n }, () => ({ ml_dsa_pk: Buffer.alloc(32) })),
+      policy: { mint_window_secs: 1n, mint_window_limit: 1n, supply_cap: 1n, timelock_secs: 1n },
+    });
+  // No network: the RPC reads are replaced.
+  const stub = (wasmHash: string, config: xdr.ScVal | null): Reporter => {
+    const r = new Reporter();
+    Object.assign(r, { code: async () => ({ wasmHash }), view: async () => config });
+    return r;
+  };
+
+  it('recognises the current release and flags a 1-of-1 governor', async () => {
+    const two = await stub(V2, cfg(2, 3)).contractAuthority(governor.address, 'SAC admin contract', SAC);
+    expect(two.governor?.release).toBe('ballast-governor 0.2.0');
+    expect(two.summary).toBe('Ballast Governor: 2 of 3 ML-DSA-65 signers');
+    const one = await stub(V2, cfg(1, 1)).contractAuthority(governor.address, 'SAC admin contract', SAC);
+    expect(one.summary).toMatch(/1 of 1: a single ML-DSA-65 key/);
+  });
+  it('treats the retired v0.1.0 build as a custom contract', async () => {
+    const a = await stub(V1, cfg(2, 3)).contractAuthority(governor.address, 'SAC admin contract', SAC);
+    expect(a.governor).toBeUndefined();
+    expect(a.summary).toMatch(/custom contract/);
+  });
+  it('fails loudly when the governor config cannot be read', async () => {
+    await expect(stub(V2, null).contractAuthority(governor.address, 'SAC admin contract', SAC)).rejects.toThrow(/config/);
+  });
+});
