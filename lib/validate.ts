@@ -1,6 +1,7 @@
 // Form validation shared by the migration wizard and the console, mirroring the contract's
 // check_policy and check_signers so bad input fails before any transaction.
-import { type Policy, parseAmount } from './governor.ts';
+import { StrKey } from '@stellar/stellar-sdk';
+import { type Policy, type SignerPub, fromHex, parseAmount, toHex } from './governor.ts';
 
 /** Policy bounds of governor v0.4.0 (contracts/governor/src/lib.rs, check_policy). */
 export const MIN_WINDOW_SECS = 60n;
@@ -46,6 +47,32 @@ export function parsePolicy(f: PolicyForm): Policy {
     timelockSecs: field('Timelock', () => parseSecs(f.timelock, MIN_TIMELOCK_SECS)),
     proposalTtlSecs: field('Proposal time to live', () => parseSecs(f.ttl, MIN_TTL_SECS)),
   };
+}
+
+/** ML-DSA-65 public key size (FIPS 204). */
+export const ML_DSA_65_PK_BYTES = 1952;
+
+/**
+ * A signer added by public key only, as a signer on another device sends it: ML-DSA-65 key in hex,
+ * and for a hybrid signer its Ed25519 key in G… form. Duplicates are refused as check_signers does.
+ */
+export function parseSignerPub(mlDsaHex: string, ed25519: string, list: SignerPub[]): SignerPub {
+  const h = mlDsaHex.replace(/\s+/g, '').replace(/^0x/i, '');
+  if (!/^[0-9a-fA-F]*$/.test(h) || h.length % 2) throw new Error('ML-DSA-65 public key: hex digits only, two per byte.');
+  const mlDsaPk = fromHex(h);
+  if (mlDsaPk.length !== ML_DSA_65_PK_BYTES)
+    throw new Error(`ML-DSA-65 public key: ${ML_DSA_65_PK_BYTES} bytes (${ML_DSA_65_PK_BYTES * 2} hex characters) expected; this is ${mlDsaPk.length} bytes.`);
+  const pub: SignerPub = { mlDsaPk };
+  const g = ed25519.trim();
+  if (g) {
+    if (!StrKey.isValidEd25519PublicKey(g)) throw new Error('Ed25519 key: a G… public key of 56 characters, or leave it empty for an ML-DSA-only signer.');
+    pub.ed25519Pk = new Uint8Array(StrKey.decodeEd25519PublicKey(g));
+  }
+  const dup = list.findIndex((s) => toHex(s.mlDsaPk) === toHex(mlDsaPk));
+  if (dup >= 0) throw new Error(`This ML-DSA-65 key is already signer ${dup} in the list.`);
+  const edDup = pub.ed25519Pk ? list.findIndex((s) => s.ed25519Pk && toHex(s.ed25519Pk) === toHex(pub.ed25519Pk!)) : -1;
+  if (edDup >= 0) throw new Error(`This Ed25519 key is already used by signer ${edDup} in the list.`);
+  return pub;
 }
 
 const VALID_FORM: PolicyForm = { window: '60', limit: '1', cap: '1', timelock: '60', ttl: '300' };

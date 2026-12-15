@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { checkMigration, parsePolicy } from '../lib/validate.ts';
+import { StrKey } from '@stellar/stellar-sdk';
+import { checkMigration, parsePolicy, parseSignerPub } from '../lib/validate.ts';
+import { signerFromSeed, toHex } from '../lib/governor.ts';
 
 const policy = { window: '86400', limit: '1000000', cap: '10000000', timelock: '60', ttl: '86400' };
 const form = { code: 'QBOND', signers: 3, operational: 2, control: 3, policy };
@@ -57,5 +59,26 @@ describe('migration input', () => {
     expect(checkMigration({ ...form, policy: { ...policy, limit: '0', cap: '0' } }).errors).toEqual([]);
     expect(() => parsePolicy({ ...policy, limit: '-0' })).toThrow(/^Limit per window: Not an amount/);
     expect(() => parsePolicy({ ...policy, timelock: '0' })).toThrow(/^Timelock: /);
+  });
+});
+
+describe('a signer added by public key', () => {
+  const k = signerFromSeed(new Uint8Array(32).fill(4), true);
+  const g = StrKey.encodeEd25519PublicKey(Buffer.from(k.ed25519Pk!));
+  const other = signerFromSeed(new Uint8Array(32).fill(5));
+
+  it('parses an ML-DSA-65 key, with or without an Ed25519 G… key', () => {
+    expect(parseSignerPub(`0x${toHex(k.mlDsaPk)}\n`, '', [other])).toEqual({ mlDsaPk: k.mlDsaPk });
+    expect(parseSignerPub(toHex(k.mlDsaPk).toUpperCase(), ` ${g} `, [other])).toEqual({ mlDsaPk: k.mlDsaPk, ed25519Pk: k.ed25519Pk });
+  });
+
+  it('rejects a wrong length, bad hex, a bad G… key and duplicates', () => {
+    expect(() => parseSignerPub(toHex(k.mlDsaPk).slice(2), '', [])).toThrow('ML-DSA-65 public key: 1952 bytes (3904 hex characters) expected; this is 1951 bytes.');
+    expect(() => parseSignerPub('zz', '', [])).toThrow(/^ML-DSA-65 public key: hex digits only/);
+    expect(() => parseSignerPub(toHex(k.mlDsaPk), 'GABC', [])).toThrow(/^Ed25519 key: a G… public key/);
+    expect(() => parseSignerPub(toHex(other.mlDsaPk), '', [other])).toThrow('This ML-DSA-65 key is already signer 0 in the list.');
+    expect(() => parseSignerPub(toHex(k.mlDsaPk), g, [other, { mlDsaPk: other.mlDsaPk.slice().reverse(), ed25519Pk: k.ed25519Pk }])).toThrow(
+      'This Ed25519 key is already used by signer 1 in the list.',
+    );
   });
 });
