@@ -138,6 +138,21 @@ risk they describe is a stolen key now, and a forged Ed25519 signature once a la
 computer exists: a Stellar account's address *is* its Ed25519 public key, so every issuer key is
 already public.
 
+## For wallets, exchanges and explorers
+
+The scan is also published as static files next to the app (`npm run publish` regenerates them
+from `public/mainnet-scan.json`; schema `ballast.issuer-control/v1` in `lib/api.ts`):
+
+- `api/v1/index.json`: one compact row per asset (level, headline, powers and who holds them).
+- `api/v1/assets/{CODE}-{ISSUER}.json`: one asset, with evidence links and its live-report path.
+- `badges/{CODE}-{ISSUER}.svg`: a badge ("issuer control: one key / multisig / locked / PQ
+  governed / custom contract") an issuer or explorer can embed.
+
+A wallet can warn before a user adds a trustline to an asset one key can mint; a listing team can
+attach the record to its due-diligence file. The page `#/integrate` shows live examples and the
+embed snippets. Each asset page also lists the **migration plan** for that asset (`lib/plan.ts`):
+the ordered steps, who must sign each one today, and what blocks it.
+
 ## How it works
 
 ```
@@ -167,6 +182,10 @@ recognises a governor only by that hash, and only when it is configured for the 
   freeze or clawback can be withdrawn only by its proposer, so one hostile key cannot hold up
   incident response. As in any k-of-n scheme, k signers acting together control the signer set;
   the timelock gives everyone else time to see the change coming.
+- If a key is lost or stolen, rotate it out first: the key cannot veto its own removal, and the
+  rotation starts a new epoch that voids every pending proposal, including any the stolen key
+  opened. Until then it can veto other control changes and keep its own proposals open, but it
+  cannot execute anything without k approvals.
 - Each approval signs `sha256(XDR(SignedPayload))`, where the payload binds the network id, the
   governor address, the signer-set epoch, the proposal number, the action and the memo. ML-DSA uses
   the FIPS 204 context `ballast:approve:v1` (or `ballast:cancel:v1`), so an approval can never be

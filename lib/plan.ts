@@ -96,7 +96,7 @@ export function migrationPlan(r: Report): PlanStep[] {
         ? 'Already locked.'
         : r.issuerHigh.minKeys === 0
           ? 'The high threshold cannot be reached, so the signers can never be removed; the issuer keeps its lower-threshold powers.'
-          : `One setOptions at the high threshold: master weight 0${others.length ? ` and remove ${others.length} other signer${others.length > 1 ? 's' : ''}` : ''}. Irreversible.`,
+          : `One transaction at the high threshold: master weight 0${others.length ? ` and remove ${others.length} other signer${others.length > 1 ? 's' : ''}` : ''}. Irreversible.`,
   });
   return steps;
 }

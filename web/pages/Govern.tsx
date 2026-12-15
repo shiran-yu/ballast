@@ -24,6 +24,7 @@ import { governor as REFERENCE_GOVERNOR } from '../../deployments/testnet.json';
 import { Addr, Tx, errText, shortAddr } from '../ui.tsx';
 import { feePayer, heldKeys, loadGovs, rememberSeed } from '../keys.ts';
 import { go } from '../router.ts';
+import { BALLAST_WASM } from '../../lib/report.ts';
 
 const chain = new Chain();
 const EX = chain.net.explorer;
@@ -106,6 +107,9 @@ interface State {
   proposals: GovProposal[];
   symbol: string;
   now: number;
+  /** Release name if the on-chain code is the current Ballast build, else undefined. */
+  release?: string;
+  wasmHash?: string;
 }
 
 function Console({ id }: { id: string }) {
@@ -120,16 +124,18 @@ function Console({ id }: { id: string }) {
   const refresh = useCallback(async () => {
     try {
       const cfg = await gov.config();
-      const [mint, admin, proposals, sym, ledger] = await Promise.all([
+      const [mint, admin, proposals, sym, ledger, code] = await Promise.all([
         gov.mintState(),
         gov.isAdmin(),
         gov.proposals(20),
         chain.view(cfg.asset, 'symbol').then((v) => String(scValToNative(v))).catch(() => meta?.code ?? 'units'),
         chain.server.getLatestLedger(),
+        chain.server.getContractInstance(id).then((c) => c.executable).catch(() => undefined),
       ]);
+      const wasmHash = code?.type === 'contractExecutableWasm' ? Buffer.from(code.wasmHash.toBytes()).toString('hex') : undefined;
       // Ledger close time is the clock the contract uses.
       const now = Number((ledger as { closeTime?: string }).closeTime ?? Math.floor(Date.now() / 1000));
-      setSt({ cfg, mint, admin, proposals, symbol: sym.split(':')[0], now });
+      setSt({ cfg, mint, admin, proposals, symbol: sym.split(':')[0], now, wasmHash, release: wasmHash && BALLAST_WASM[wasmHash] });
       setErr(undefined);
     } catch (e) {
       setErr(errText(e));
@@ -207,6 +213,12 @@ function Console({ id }: { id: string }) {
             <a href={`#/asset/testnet/${sym}/${meta.issuer}`}>Control report for {sym}</a>
           )}
         </div>
+        {!st.release && (
+          <p className="status warn" style={{ whiteSpace: 'normal' }}>
+            <span className="g">!</span>This governor does not run the current Ballast build
+            {st.wasmHash ? ` (code ${st.wasmHash.slice(0, 12)}…)` : ''}; this console is written for {Object.values(BALLAST_WASM)[0]} and some fields or rules may not match.
+          </p>
+        )}
       </section>
 
       <div className="stats">

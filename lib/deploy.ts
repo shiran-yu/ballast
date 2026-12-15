@@ -6,6 +6,8 @@ import {
   AuthRevocableFlag,
   Keypair,
   Operation,
+  type Signer,
+  StrKey,
   scValToNative,
   xdr,
 } from '@stellar/stellar-sdk';
@@ -77,11 +79,19 @@ export function handAdminToGovernor(chain: Chain, issuer: Keypair, sac: string, 
   return chain.invoke(issuer, sac, 'set_admin', [new Address(governor).toScVal()]);
 }
 
-/** Irreversible: the issuer's own key loses all weight, so only the SAC admin can act. */
-/** Remove every classical signer: the other Ed25519 signers listed, then the master key. */
+/** Signer to remove, from its StrKey: G… Ed25519, X… sha256 hash, T… pre-authorised tx, P… signed payload. */
+export function signerToRemove(k: string): Signer.Ed25519PublicKey | Signer.Sha256Hash | Signer.PreAuthTx | Signer.Ed25519SignedPayload {
+  if (k.startsWith('G')) return { ed25519PublicKey: k };
+  if (k.startsWith('X')) return { sha256Hash: Buffer.from(StrKey.decodeSha256Hash(k)) };
+  if (k.startsWith('T')) return { preAuthTx: Buffer.from(StrKey.decodePreAuthTx(k)) };
+  if (k.startsWith('P')) return { ed25519SignedPayload: k };
+  throw new Error(`unknown signer key type: ${k}`);
+}
+
+/** Irreversible: remove every other signer (any type), then set the master weight to 0, in one transaction. */
 export function lockIssuer(chain: Chain, issuer: Keypair, otherSigners: string[] = []): Promise<Sent> {
   return classic(chain, issuer, [
-    ...otherSigners.map((k) => Operation.setOptions({ signer: { ed25519PublicKey: k, weight: 0 } })),
+    ...otherSigners.map((k) => Operation.setOptions({ signer: { ...signerToRemove(k), weight: 0 } })),
     Operation.setOptions({ masterWeight: 0, lowThreshold: 1, medThreshold: 1, highThreshold: 1 }),
   ]);
 }
