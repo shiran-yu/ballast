@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:13:00.754Z"
+  "at": "2026-12-15T15:49:51.753Z"
  },
  "code": "AFRX",
  "issuer": "GBDTAQDRSX3QOEAQQKYWRGOTFE5FHQTLIH5YAF2HGUY3PBKRXWDKBLHN",
  "contract": "CD2M4CE2QGE4BQGFL3KY5EZNQFQUMK7BGG5NG2JI7T77M6XDPBDQXMFP",
- "ledger": 66011254,
+ "ledger": 66011696,
  "level": "fixed",
  "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
  "quantumExposed": false,

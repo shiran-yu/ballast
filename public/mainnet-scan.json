@@ -1,9 +1,9 @@
 {
- "at": "2026-12-15T15:13:00.754Z",
- "ledger": 66011251,
+ "at": "2026-12-15T15:49:51.753Z",
+ "ledger": 66011693,
  "ledgers": [
-  66011251,
-  66011255
+  66011693,
+  66011697
  ],
  "source": {
   "ranking": "StellarExpert public API, sort=rating",
@@ -25,9 +25,9 @@
   "quantumExposed": 66,
   "allClassical": 57,
   "holders": {
-   "scanned": 4727823,
-   "quantumExposed": 4056363,
-   "singleKeyMint": 735545
+   "scanned": 4738210,
+   "quantumExposed": 4066725,
+   "singleKeyMint": 745821
   },
   "sacDeployed": 68,
   "sacAdminNotIssuer": 10,
@@ -48,11 +48,12 @@
      "contract": "CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:40.480Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:30.022Z",
+    "ledger": 66011693,
     "homeDomain": "ultracapital.xyz",
-    "holders": 54061,
-    "supply": "150899903.9759627",
+    "holders": 54062,
+    "supply": "150897901.8431149",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -386,6 +387,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -418,11 +420,12 @@
      "contract": "CDOFW7HNKLUZRLFZST4EW7V3AV4JI5IHMT6BPXXSY2IEFZ4NE5TWU2P4"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:40.560Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:30.057Z",
+    "ledger": 66011693,
     "homeDomain": "ultracapital.xyz",
     "holders": 34893,
-    "supply": "3294154.3465566",
+    "supply": "3294181.1357835",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -756,6 +759,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -788,11 +792,12 @@
      "contract": "CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:40.894Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:30.353Z",
+    "ledger": 66011693,
     "homeDomain": "fchain.io",
     "holders": 57741,
-    "supply": "104237437.4819802",
+    "supply": "104237421.4885739",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -951,6 +956,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GBXR…DTD5) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -983,11 +989,12 @@
      "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:42.090Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:31.544Z",
+    "ledger": 66011693,
     "homeDomain": "circle.com",
-    "holders": 2696854,
-    "supply": "437931999.2414205",
+    "holders": 2696918,
+    "supply": "431424658.4257163",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -1532,6 +1539,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 2 of 4 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -1568,11 +1576,12 @@
      "contract": "CBHIQPUXLFLC5O44ZJVUTCL5LMZFLVGU5DEIGSYKBSAPFMOGTKOQEPFM"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:41.283Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:30.685Z",
+    "ledger": 66011693,
     "homeDomain": "kbtrading.org",
     "holders": 8912,
-    "supply": "435004049.2107673",
+    "supply": "435089960.5120738",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1731,6 +1740,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GDPK…VBVT) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -1763,11 +1773,12 @@
      "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:41.632Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:31.063Z",
+    "ledger": 66011693,
     "homeDomain": "aqua.network",
-    "holders": 192583,
-    "supply": "85586121185.1263885",
+    "holders": 192584,
+    "supply": "85585857397.7163849",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1851,6 +1862,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -1883,11 +1895,12 @@
      "contract": "CAO7DDJNGMOYQPRYDY5JVZ5YEK4UQBSMGLAEWRCUOTRMDSBMGWSAATDZ"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:42.002Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:31.425Z",
+    "ledger": 66011693,
     "homeDomain": "ultracapital.xyz",
     "holders": 19901,
-    "supply": "82.4507694",
+    "supply": "82.4520612",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -2221,6 +2234,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -2253,11 +2267,12 @@
      "contract": "CBH4M45TQBLDPXOK6L7VYKMEJWFITBOL64BN3WDAIIDT4LNUTWTTOCKF"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:42.417Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:31.778Z",
+    "ledger": 66011693,
     "homeDomain": "ultracapital.xyz",
     "holders": 16309,
-    "supply": "1072.7408724",
+    "supply": "1072.7276325",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -2591,6 +2606,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -2623,11 +2639,12 @@
      "contract": "CDXKEC5ADOVKR7U3BO3FV5DUODEFH5VFYCHZ5IXXQ6FI2VO6A36COPFG"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:42.415Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:31.833Z",
+    "ledger": 66011693,
     "homeDomain": "zeam.money",
     "holders": 181623,
-    "supply": "4917662.4755173",
+    "supply": "4917810.4987637",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -2891,6 +2908,7 @@
     "level": "single-key",
     "headline": "Any one of 4 keys (GARO…BB3U) can create supply, freeze holders, claw back balances and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -2919,11 +2937,12 @@
      "contract": "CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:42.762Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:32.155Z",
+    "ledger": 66011693,
     "homeDomain": "stronghold.co",
     "holders": 95366,
-    "supply": "99623900299.4817963",
+    "supply": "99623998073.3257904",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -3007,6 +3026,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -3039,11 +3059,12 @@
      "contract": "CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:42.772Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:32.210Z",
+    "ledger": 66011693,
     "homeDomain": "sslx.sl8.online",
-    "holders": 21009,
-    "supply": "9345416836.6900158",
+    "holders": 21015,
+    "supply": "9345505295.1295166",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -3127,6 +3148,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -3159,11 +3181,12 @@
      "contract": "CD2QJMIYIUTFU45LOTPXBRQMPVKTW6NZ3GZEAAO3EHIDFKCMYVN7BZMW"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:43.052Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:32.438Z",
+    "ledger": 66011693,
     "homeDomain": "zeam.money",
     "holders": 181237,
-    "supply": "273731.0305364",
+    "supply": "273744.9005905",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -3427,6 +3450,7 @@
     "level": "single-key",
     "headline": "Any one of 4 keys (GAKT…6XPR) can create supply, freeze holders, claw back balances and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -3455,11 +3479,12 @@
      "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:44.109Z",
-    "ledger": 66011251,
+    "exists": true,
+    "at": "2026-12-15T15:49:33.517Z",
+    "ledger": 66011693,
     "homeDomain": "circle.com",
-    "holders": 60967,
-    "supply": "3031191.1882011",
+    "holders": 60979,
+    "supply": "3031193.3354158",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -4004,6 +4029,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 2 of 4 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -4040,11 +4066,12 @@
      "contract": "CDUYP3U6HGTOBUNQD2WTLWNMNADWMENROKZZIHGEVGKIU3ZUDF42CDOK"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:43.384Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:32.795Z",
+    "ledger": 66011693,
     "homeDomain": "mtlf.me",
     "holders": 4759,
-    "supply": "362022.2463605",
+    "supply": "362060.9004212",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -4658,6 +4685,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -4690,8 +4718,9 @@
      "contract": "CDYBK2X5ZEQ7ZNDN7IPWWMOQ6SWEJW4A4UE2PNDFDVCYNAXB64O4FNXX"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:43.752Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:33.155Z",
+    "ledger": 66011693,
     "homeDomain": "kbtrading.org",
     "holders": 8829,
     "supply": "1289605356.4256806",
@@ -4853,6 +4882,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GDPK…VBVT) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -4885,8 +4915,9 @@
      "contract": "CAUXAGXTHTCS4RRJC2XDMP77UQMA75BZP4WTXRRBCJGUIRTXZZPS6XGB"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:44.050Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:33.441Z",
+    "ledger": 66011694,
     "homeDomain": "mtlf.me",
     "holders": 4373,
     "supply": "76953.7443013",
@@ -5421,6 +5452,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -5449,10 +5481,11 @@
      "contract": "CCD6H4LBTHAPY3NGEE6TLLRUSPJGX4K5XI2J6E4MUNDB5TNXEKC23H5B"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:44.387Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:33.793Z",
+    "ledger": 66011694,
     "homeDomain": "api.anclap.com",
-    "holders": 38933,
+    "holders": 38934,
     "supply": "36514734.5024391",
     "flags": {
      "authRequired": false,
@@ -5682,6 +5715,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 2 of 3 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -5714,11 +5748,12 @@
      "contract": "CCRPYMVKZLWGZHEDZ23FOE22E3T3HOCNP5Y2EFZFVRUVIXU5NJ7UNGV2"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:44.457Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:33.859Z",
+    "ledger": 66011694,
     "homeDomain": "pubnet-sep.latamex.com",
     "holders": 328667,
-    "supply": "242364868.6642237",
+    "supply": "242364812.2255091",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -6052,6 +6087,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -6084,11 +6120,12 @@
      "contract": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:45.308Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:34.721Z",
+    "ledger": 66011694,
     "homeDomain": "etherfuse.com",
     "holders": 1466,
-    "supply": "34842290.3955125",
+    "supply": "34842290.9275716",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -6713,6 +6750,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 3 of 5 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -6749,11 +6787,12 @@
      "contract": "CDKLJRIL7E2OWHTPTIHCAXTXI6PEXFOS6PJFAFCDBYWDT3B3QI42EOJA"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:44.837Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:34.222Z",
+    "ledger": 66011694,
     "homeDomain": "mtlf.me",
     "holders": 2657,
-    "supply": "142451.7351532",
+    "supply": "142496.5579457",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -7297,6 +7336,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 3 of 12 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -7329,11 +7369,12 @@
      "contract": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:45.699Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:35.107Z",
+    "ledger": 66011694,
     "homeDomain": "etherfuse.com",
     "holders": 1263,
-    "supply": "11168076.7047515",
+    "supply": "11168076.9594976",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -7958,6 +7999,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 3 of 5 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -7994,11 +8036,12 @@
      "contract": "CB2XMFB6BDIHFOSFB5IXHDOYV3SI3IXMNIZLPDZHC7ENDCXSBEBZAO2Y"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:45.655Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:35.055Z",
+    "ledger": 66011694,
     "homeDomain": "ultracapital.xyz",
     "holders": 4674,
-    "supply": "30.3151472",
+    "supply": "30.3151092",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -8332,6 +8375,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -8364,11 +8408,12 @@
      "contract": "CDYEOOVL6WV4JRY45CXQKOBJFFAPOM5KNQCCDNM333L6RM2L4RO3LKYG"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:46.002Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:35.466Z",
+    "ledger": 66011694,
     "homeDomain": "ultracapital.xyz",
     "holders": 4289,
-    "supply": "521.9754226",
+    "supply": "521.9748685",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -8702,6 +8747,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -8734,11 +8780,12 @@
      "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:46.396Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:35.888Z",
+    "ledger": 66011694,
     "homeDomain": "token-metadata.paxos.com",
-    "holders": 11931,
-    "supply": "67962596.6523010",
+    "holders": 11932,
+    "supply": "67962597.3400438",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -9183,6 +9230,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GDQE…U2V5) can create supply, freeze holders, claw back balances and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -9219,8 +9267,9 @@
      "contract": "CACFQEH2USDRGSBYFOVJMX4DMX7HMRYAYOV2IWR7XEX3DD3HYQEWPAAL"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:46.365Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:35.863Z",
+    "ledger": 66011694,
     "homeDomain": "kbtrading.org",
     "holders": 5331,
     "supply": "8733.4694684",
@@ -9382,6 +9431,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GDPK…VBVT) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -9414,8 +9464,9 @@
      "contract": "CBDRPADR3KIBJNUBNRTTO4P7NO5RVPMYKRJB5YCZUZ6B66RKYK324UJY"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:46.712Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:36.203Z",
+    "ledger": 66011694,
     "homeDomain": "clpx.finance",
     "holders": 5797,
     "supply": "14382500.0525472",
@@ -9577,6 +9628,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GDYS…UX5G) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -9609,10 +9661,11 @@
      "contract": "CCFS6UDFSR5OJIN45RQPUCZ5JTTU5TQOTIS6XKYKNWKC4TVR752BOWOF"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:46.750Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:36.256Z",
+    "ledger": 66011694,
     "homeDomain": "api.anclap.com",
-    "holders": 41444,
+    "holders": 41445,
     "supply": "47891.0321947",
     "flags": {
      "authRequired": false,
@@ -9772,6 +9825,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GA4T…BPEN) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -9804,8 +9858,9 @@
      "contract": "CCEBHXWHT2UX6QQ7WZOV6KRGUILICPRFOZD2CEAHZ5AYX7EFW3RG6I2F"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:47.053Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:36.569Z",
+    "ledger": 66011694,
     "homeDomain": "stablecoin.anchorusd.com",
     "holders": 38113,
     "supply": "1929675.7004170",
@@ -9967,6 +10022,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GDUK…YLEX) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -9999,11 +10055,12 @@
      "contract": "CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:47.699Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:37.255Z",
+    "ledger": 66011694,
     "homeDomain": "ondo.finance",
     "holders": 3516,
-    "supply": "467462819.3916453",
+    "supply": "467462819.6434460",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -10488,6 +10545,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GAJM…DAZ6) can create supply, freeze holders, claw back balances and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -10524,8 +10582,9 @@
      "contract": "CAIRIR3ITE2KNBWHRIAOBBZ2AHIKU5BVTKFTW5IYCOAENR4L5T2THGN6"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:47.403Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:36.931Z",
+    "ledger": 66011694,
     "homeDomain": "stellarport.io",
     "holders": 16040,
     "supply": "33.7434591",
@@ -10932,6 +10991,7 @@
     "level": "single-key",
     "headline": "Any one of 8 keys (GBVO…5PL5) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -10964,8 +11024,9 @@
      "contract": "CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:47.841Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:37.296Z",
+    "ledger": 66011694,
     "homeDomain": "mykobo.co",
     "holders": 12839,
     "supply": "128659.0002653",
@@ -11127,6 +11188,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GAQR…Z7NM) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -11159,10 +11221,11 @@
      "contract": "CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:48.076Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:37.626Z",
+    "ledger": 66011694,
     "homeDomain": "ngnc.online",
-    "holders": 6602,
+    "holders": 6603,
     "supply": "83078383.0290948",
     "flags": {
      "authRequired": false,
@@ -11322,6 +11385,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GASB…XZY6) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -11354,11 +11418,12 @@
      "contract": "CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:48.224Z",
-    "ledger": 66011252,
+    "exists": true,
+    "at": "2026-12-15T15:49:37.617Z",
+    "ledger": 66011694,
     "homeDomain": "scopuly.com",
     "holders": 35151,
-    "supply": "9997297780.2704029",
+    "supply": "9997297140.4581146",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -11442,6 +11507,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -11474,11 +11540,12 @@
      "contract": "CBG4QGCVAAMHJYQJ4RSOOANUWVL72DA4XEXTUQSNKSXRJVKMHIVEAPEP"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:48.375Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:37.905Z",
+    "ledger": 66011694,
     "homeDomain": "sl8.online",
-    "holders": 1058,
-    "supply": "433586963308.7794800",
+    "holders": 1061,
+    "supply": "433603257716.2302856",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -11692,6 +11759,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 3 of 3 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -11720,10 +11788,11 @@
      "contract": "CABRSN5TS2CMUTNTI6IDYREPJSNBPMZHEGKXHVGFIQ5TJYQ2ZA6SCJ3D"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:48.525Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:37.903Z",
+    "ledger": 66011694,
     "homeDomain": "uaf.sl8.online",
-    "holders": 1212,
+    "holders": 1213,
     "supply": "8497665589.9574356",
     "flags": {
      "authRequired": false,
@@ -11797,6 +11866,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -11824,10 +11894,11 @@
      "contract": "CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:48.719Z",
-    "ledger": 66011253,
-    "holders": 43661,
-    "supply": "23958219661.0208817",
+    "exists": true,
+    "at": "2026-12-15T15:49:38.240Z",
+    "ledger": 66011694,
+    "holders": 43662,
+    "supply": "23958855058.3182564",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -11911,6 +11982,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -11943,8 +12015,9 @@
      "contract": "CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:48.859Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:38.277Z",
+    "ledger": 66011694,
     "homeDomain": "stellarport.io",
     "holders": 12210,
     "supply": "1199372.1650232",
@@ -12351,6 +12424,7 @@
     "level": "single-key",
     "headline": "Any one of 8 keys (GBVO…5PL5) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -12383,11 +12457,12 @@
      "contract": "CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:49.051Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:38.584Z",
+    "ledger": 66011694,
     "homeDomain": "afreum.com",
     "holders": 38419,
-    "supply": "5616530372.0897312",
+    "supply": "5616528128.7048655",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -12471,6 +12546,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -12503,8 +12579,9 @@
      "contract": "CDZNTXPXR2I7VFDBYBADK2DE2SSGQ3DTXT5MJDCTYUMNVFK3CWG5NVC7"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:49.187Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:38.677Z",
+    "ledger": 66011694,
     "homeDomain": "stellarport.io",
     "holders": 15722,
     "supply": "978.1717474",
@@ -12911,6 +12988,7 @@
     "level": "single-key",
     "headline": "Any one of 8 keys (GBVO…5PL5) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -12943,8 +13021,9 @@
      "contract": "CDISVPOXVHGW3ZX55J3CO2WZ5LQTKTTUBF4MTQPAX5PEEPLOJC4R7F26"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:49.331Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:38.868Z",
+    "ledger": 66011695,
     "homeDomain": "mtlf.me",
     "holders": 3631,
     "supply": "120013772.5558770",
@@ -13479,6 +13558,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -13507,8 +13587,9 @@
      "contract": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:49.615Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:39.072Z",
+    "ledger": 66011695,
     "homeDomain": "app.glodollar.org",
     "holders": 677,
     "supply": "251245.8514511",
@@ -13687,6 +13768,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GBBS…S6XV) can create supply, freeze holders, claw back balances and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -13719,11 +13801,12 @@
      "contract": "CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:49.768Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:39.223Z",
+    "ledger": 66011695,
     "homeDomain": "dogstarcoin.com",
     "holders": 9554,
-    "supply": "83371351832.6705017",
+    "supply": "83371089504.2061005",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -13807,6 +13890,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -13839,11 +13923,12 @@
      "contract": "CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:49.975Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:39.472Z",
+    "ledger": 66011695,
     "homeDomain": "ixinium.io",
     "holders": 18133,
-    "supply": "266267855.7031827",
+    "supply": "266267726.8285319",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -13927,6 +14012,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -13959,11 +14045,12 @@
      "contract": "CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:50.146Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:39.613Z",
+    "ledger": 66011695,
     "homeDomain": "synt.tech",
     "holders": 1076,
-    "supply": "1498452.6682524",
+    "supply": "1498451.6095809",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -14122,6 +14209,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GCHW…JYIH) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -14154,8 +14242,9 @@
      "contract": "CDRQND5ZVDRBRPVYRS5ZWZO3YCEO5PMCFVRDHEFFJLU4SRMBS2TGYHKF"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:50.373Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:39.862Z",
+    "ledger": 66011695,
     "homeDomain": "brave-token.age-shield.com",
     "holders": 22500,
     "supply": "4800894266.4925461",
@@ -14242,6 +14331,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -14274,11 +14364,12 @@
      "contract": "CBCM675Z2NJGI6T6HT3IJ5B5S2VRJFKLTPOMOAEEJF2AW3WVN7PCZRBP"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:50.426Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:39.890Z",
+    "ledger": 66011695,
     "homeDomain": "zeam.money",
     "holders": 359,
-    "supply": "103037.2329835",
+    "supply": "103048.5954317",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -14507,6 +14598,7 @@
     "level": "single-key",
     "headline": "Any one of 2 keys (3 signers in total) (GAM5…EURZ) can create supply, freeze holders, claw back balances and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -14524,9 +14616,185 @@
    }
   },
   {
+   "code": "KRW",
+   "issuer": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+   "rank": 47,
+   "domain": "kbtrading.org",
+   "report": {
+    "asset": {
+     "code": "KRW",
+     "issuer": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+     "contract": "CALZDNKGQPSPD23YW4SLJRJ75AOSWCWIOYKYFIKJBKXSVMWPFYF74PTV"
+    },
+    "network": "public",
+    "exists": true,
+    "at": "2026-12-15T15:49:40.142Z",
+    "ledger": 66011695,
+    "homeDomain": "kbtrading.org",
+    "holders": 721,
+    "supply": "4391930.1847216",
+    "flags": {
+     "authRequired": false,
+     "authRevocable": false,
+     "authImmutable": false,
+     "clawbackEnabled": false
+    },
+    "issuer": {
+     "kind": "account",
+     "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerLow": {
+     "kind": "account",
+     "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "sac": {
+     "deployed": false
+    },
+    "powers": [
+     {
+      "id": "mint",
+      "label": "Create new supply",
+      "enabled": true,
+      "note": "a payment from the issuer creates supply",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
+     },
+     {
+      "id": "freeze",
+      "label": "Freeze a holder",
+      "enabled": true,
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
+     },
+     {
+      "id": "clawback",
+      "label": "Claw back balances",
+      "enabled": false,
+      "note": "clawback is off; the issuer could enable it for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
+      "holders": []
+     },
+     {
+      "id": "rules",
+      "label": "Change keys, flags or admin",
+      "enabled": true,
+      "note": "flags at the issuer medium threshold; SAC set_admin at the issuer medium threshold once anyone deploys the SAC; signers and thresholds at the high threshold",
+      "holders": [
+       {
+        "kind": "account",
+        "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+        "role": "issuer account",
+        "minKeys": 1,
+        "keys": [
+         {
+          "weight": 1,
+          "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+          "type": "ed25519_public_key"
+         }
+        ],
+        "threshold": 0,
+        "quantumExposed": true,
+        "summary": "one Ed25519 key"
+       }
+      ]
+     }
+    ],
+    "level": "single-key",
+    "headline": "One Ed25519 key (GDPK…VBVT) can create supply, freeze holders and change the rules",
+    "quantumExposed": true,
+    "notes": [],
+    "evidence": [
+     {
+      "label": "Issuer account (Horizon JSON)",
+      "url": "https://horizon.stellar.org/accounts/GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT"
+     },
+     {
+      "label": "Issuer on StellarExpert",
+      "url": "https://stellar.expert/explorer/public/account/GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT"
+     },
+     {
+      "label": "Asset statistics (Horizon JSON)",
+      "url": "https://horizon.stellar.org/assets?asset_code=KRW&asset_issuer=GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT"
+     }
+    ]
+   }
+  },
+  {
    "code": "LSP",
    "issuer": "GAB7STHVD5BDH3EEYXPI3OM7PCS4V443PYB5FNT6CFGJVPDLMKDM24WK",
-   "rank": 47,
+   "rank": 48,
    "domain": "lumenswap.io",
    "report": {
     "asset": {
@@ -14535,11 +14803,12 @@
      "contract": "CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:50.743Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:40.232Z",
+    "ledger": 66011695,
     "homeDomain": "lumenswap.io",
     "holders": 19406,
-    "supply": "620168097.3840755",
+    "supply": "620168104.4007306",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -14623,6 +14892,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -14646,7 +14916,7 @@
   {
    "code": "LTC",
    "issuer": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
-   "rank": 48,
+   "rank": 49,
    "domain": "stellarport.io",
    "report": {
     "asset": {
@@ -14655,8 +14925,9 @@
      "contract": "CDHG3SIDGBS4A4ZEV55DYRBUVBJGQVUSNQ2U34BHMFJUVBKLCUOUD6YT"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:50.788Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:40.564Z",
+    "ledger": 66011695,
     "homeDomain": "stellarport.io",
     "holders": 5960,
     "supply": "762.7028715",
@@ -15063,6 +15334,7 @@
     "level": "single-key",
     "headline": "Any one of 8 keys (GBVO…5PL5) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -15086,7 +15358,7 @@
   {
    "code": "MOBI",
    "issuer": "GA6HCMBLTZS5VYYBCATRBRZ3BZJMAFUDKYYF6AH6MVCMGWMRDNSWJPIH",
-   "rank": 49,
+   "rank": 50,
    "domain": "mobius.network",
    "report": {
     "asset": {
@@ -15095,11 +15367,12 @@
      "contract": "CATHRLMZW3JUIYSXYE4YAI3SBBBQGXYAP674RINGUBQLNFTCZHMI5XZJ"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:51.029Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:40.562Z",
+    "ledger": 66011695,
     "homeDomain": "mobius.network",
-    "holders": 38274,
-    "supply": "753514632.7860594",
+    "holders": 38275,
+    "supply": "753514619.6401732",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -15361,6 +15634,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 3 of 5 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -15380,7 +15654,7 @@
   {
    "code": "TFT",
    "issuer": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
-   "rank": 50,
+   "rank": 51,
    "domain": "threefold.io",
    "report": {
     "asset": {
@@ -15389,8 +15663,9 @@
      "contract": "CCXY3CNHSU2DPUOZFKNNH67IVRMBRCATX4SABDSLBY5LAJI66LRLHTJQ"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:51.111Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:40.939Z",
+    "ledger": 66011695,
     "homeDomain": "threefold.io",
     "holders": 20155,
     "supply": "979166439.8731370",
@@ -15902,6 +16177,7 @@
     "level": "single-key",
     "headline": "Any one of 3 keys (11 signers in total) (GBOV…AC47) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -15925,7 +16201,7 @@
   {
    "code": "USDT0",
    "issuer": "GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q",
-   "rank": 51,
+   "rank": 52,
    "domain": "usdt0.to",
    "report": {
     "asset": {
@@ -15934,10 +16210,11 @@
      "contract": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:51.824Z",
-    "ledger": 66011253,
-    "holders": 47742,
-    "supply": "12574225.5903728",
+    "exists": true,
+    "at": "2026-12-15T15:49:41.424Z",
+    "ledger": 66011695,
+    "holders": 47757,
+    "supply": "12574225.7706634",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -16330,6 +16607,7 @@
     "level": "custom-contract",
     "headline": "Controlled by a custom contract; review its code",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -16357,7 +16635,7 @@
   {
    "code": "ACT",
    "issuer": "GAHHULDPDVGB5WS5PH7BCGLJ7ZHECDBIIMKB62UPVDUOCHNFL7HX3FS7",
-   "rank": 52,
+   "rank": 53,
    "domain": "authentic-payment.com",
    "report": {
     "asset": {
@@ -16366,8 +16644,9 @@
      "contract": "CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:51.473Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:41.338Z",
+    "ledger": 66011695,
     "homeDomain": "authentic-payment.com",
     "holders": 1933,
     "supply": "11346895.8832307",
@@ -16454,6 +16733,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -16477,7 +16757,7 @@
   {
    "code": "FRED",
    "issuer": "GCA73U2PZFWAXJSNVMEVPNPPJCZGETWPWZC6E4DJAIWP3ZW3BAGYZLV6",
-   "rank": 53,
+   "rank": 54,
    "domain": "fredenergy.org",
    "report": {
     "asset": {
@@ -16486,11 +16766,12 @@
      "contract": "CDGLDM5N34GBRCALDBKVVV4ACVS2TWZLUSMILM32FPIMPHLUUIIRTCNF"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:51.823Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:41.669Z",
+    "ledger": 66011695,
     "homeDomain": "fredenergy.org",
     "holders": 11775,
-    "supply": "367907336.0736994",
+    "supply": "367897017.3257307",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -16574,6 +16855,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -16597,7 +16879,7 @@
   {
    "code": "FUCKELON",
    "issuer": "GAZEUTFGMAIQEBAYRGUJASC25UVXOBVNN6KB7RQFZOIPFFX34IM5RAKB",
-   "rank": 54,
+   "rank": 55,
    "domain": "sl8.online",
    "report": {
     "asset": {
@@ -16606,10 +16888,11 @@
      "contract": "CBUVKIBD4MKD634RQ3P4WUZVINNGKRUOP35QDXCZ673J7XVGSWI3COVH"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:52.104Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:41.730Z",
+    "ledger": 66011695,
     "homeDomain": "sl8.online",
-    "holders": 580,
+    "holders": 581,
     "supply": "9954708321.3989544",
     "flags": {
      "authRequired": false,
@@ -16752,6 +17035,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GAZE…RAKB) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -16771,7 +17055,7 @@
   {
    "code": "GOLD",
    "issuer": "GBC5ZGK6MQU3XG5Y72SXPA7P5R5NHYT2475SNEJB2U3EQ6J56QLVGOLD",
-   "rank": 55,
+   "rank": 56,
    "domain": "mintx.co",
    "report": {
     "asset": {
@@ -16780,8 +17064,9 @@
      "contract": "CAZJNGLR7KI3BLUY5L46OJFHZEP6ERAF6DXNENKCUCTH4AIXTJNYXVGC"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:52.181Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:42.106Z",
+    "ledger": 66011695,
     "homeDomain": "mintx.co",
     "holders": 13738,
     "supply": "24999870.3394581",
@@ -16943,6 +17228,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GBC5…GOLD) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -16966,7 +17252,7 @@
   {
    "code": "KALE",
    "issuer": "GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE",
-   "rank": 56,
+   "rank": 57,
    "domain": "kalepail.com",
    "report": {
     "asset": {
@@ -16975,11 +17261,12 @@
      "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:52.582Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:42.224Z",
+    "ledger": 66011695,
     "homeDomain": "kalepail.com",
     "holders": 11228,
-    "supply": "278819183.5816136",
+    "supply": "278829883.9558993",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -17121,7 +17408,7 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": true,
-      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze; the SAC admin can freeze once it is on",
       "holders": [
        {
         "kind": "account",
@@ -17138,6 +17425,33 @@
         "threshold": 0,
         "quantumExposed": true,
         "summary": "one Ed25519 key"
+       },
+       {
+        "kind": "contract",
+        "address": "CDL74RF5BLYR2YBLCCI7F5FB6TPSCLKEJUBSD2RSVWZ4YHF3VMFAIGWA",
+        "role": "SAC admin contract, once the issuer turns on AUTH_REVOCABLE",
+        "minKeys": 1,
+        "keys": [],
+        "quantumExposed": false,
+        "wasmHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
+        "summary": "custom contract (exports upgrade)",
+        "inspection": {
+         "codeHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
+         "functions": [
+          "__check_auth",
+          "__constructor",
+          "harvest",
+          "pause",
+          "plant",
+          "remove_block",
+          "unpause",
+          "upgrade",
+          "work"
+         ],
+         "upgradeable": true,
+         "roles": [],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -17203,6 +17517,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GBDV…KALE) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -17228,180 +17543,6 @@
    }
   },
   {
-   "code": "KRW",
-   "issuer": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-   "rank": 57,
-   "domain": "kbtrading.org",
-   "report": {
-    "asset": {
-     "code": "KRW",
-     "issuer": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-     "contract": "CALZDNKGQPSPD23YW4SLJRJ75AOSWCWIOYKYFIKJBKXSVMWPFYF74PTV"
-    },
-    "network": "public",
-    "at": "2026-12-15T15:12:52.471Z",
-    "ledger": 66011253,
-    "homeDomain": "kbtrading.org",
-    "holders": 721,
-    "supply": "4391930.1847216",
-    "flags": {
-     "authRequired": false,
-     "authRevocable": false,
-     "authImmutable": false,
-     "clawbackEnabled": false
-    },
-    "issuer": {
-     "kind": "account",
-     "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-     "role": "issuer account",
-     "minKeys": 1,
-     "keys": [
-      {
-       "weight": 1,
-       "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-       "type": "ed25519_public_key"
-      }
-     ],
-     "threshold": 0,
-     "quantumExposed": true,
-     "summary": "one Ed25519 key"
-    },
-    "issuerLow": {
-     "kind": "account",
-     "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-     "role": "issuer account",
-     "minKeys": 1,
-     "keys": [
-      {
-       "weight": 1,
-       "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-       "type": "ed25519_public_key"
-      }
-     ],
-     "threshold": 0,
-     "quantumExposed": true,
-     "summary": "one Ed25519 key"
-    },
-    "issuerHigh": {
-     "kind": "account",
-     "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-     "role": "issuer account",
-     "minKeys": 1,
-     "keys": [
-      {
-       "weight": 1,
-       "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-       "type": "ed25519_public_key"
-      }
-     ],
-     "threshold": 0,
-     "quantumExposed": true,
-     "summary": "one Ed25519 key"
-    },
-    "sac": {
-     "deployed": false
-    },
-    "powers": [
-     {
-      "id": "mint",
-      "label": "Create new supply",
-      "enabled": true,
-      "note": "a payment from the issuer creates supply",
-      "holders": [
-       {
-        "kind": "account",
-        "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-        "role": "issuer account",
-        "minKeys": 1,
-        "keys": [
-         {
-          "weight": 1,
-          "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-          "type": "ed25519_public_key"
-         }
-        ],
-        "threshold": 0,
-        "quantumExposed": true,
-        "summary": "one Ed25519 key"
-       }
-      ]
-     },
-     {
-      "id": "freeze",
-      "label": "Freeze a holder",
-      "enabled": true,
-      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
-      "holders": [
-       {
-        "kind": "account",
-        "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-        "role": "issuer account",
-        "minKeys": 1,
-        "keys": [
-         {
-          "weight": 1,
-          "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-          "type": "ed25519_public_key"
-         }
-        ],
-        "threshold": 0,
-        "quantumExposed": true,
-        "summary": "one Ed25519 key"
-       }
-      ]
-     },
-     {
-      "id": "clawback",
-      "label": "Claw back balances",
-      "enabled": false,
-      "note": "clawback is off; the issuer could enable it for trustlines opened later. Trustlines opened while it was on (if ever) keep it",
-      "holders": []
-     },
-     {
-      "id": "rules",
-      "label": "Change keys, flags or admin",
-      "enabled": true,
-      "note": "flags at the issuer medium threshold; SAC set_admin at the issuer medium threshold once anyone deploys the SAC; signers and thresholds at the high threshold",
-      "holders": [
-       {
-        "kind": "account",
-        "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-        "role": "issuer account",
-        "minKeys": 1,
-        "keys": [
-         {
-          "weight": 1,
-          "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
-          "type": "ed25519_public_key"
-         }
-        ],
-        "threshold": 0,
-        "quantumExposed": true,
-        "summary": "one Ed25519 key"
-       }
-      ]
-     }
-    ],
-    "level": "single-key",
-    "headline": "One Ed25519 key (GDPK…VBVT) can create supply, freeze holders and change the rules",
-    "quantumExposed": true,
-    "evidence": [
-     {
-      "label": "Issuer account (Horizon JSON)",
-      "url": "https://horizon.stellar.org/accounts/GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT"
-     },
-     {
-      "label": "Issuer on StellarExpert",
-      "url": "https://stellar.expert/explorer/public/account/GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT"
-     },
-     {
-      "label": "Asset statistics (Horizon JSON)",
-      "url": "https://horizon.stellar.org/assets?asset_code=KRW&asset_issuer=GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT"
-     }
-    ]
-   }
-  },
-  {
    "code": "SLVR",
    "issuer": "GBZVELEQD3WBN3R3VAG64HVBDOZ76ZL6QPLSFGKWPFED33Q3234NSLVR",
    "rank": 58,
@@ -17413,11 +17554,12 @@
      "contract": "CDHGOVSJY546ZQ23HYWQWGICU3AYU34V5PLB67VQWYNUJIHBI7TAOHYB"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:52.828Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:42.463Z",
+    "ledger": 66011695,
     "homeDomain": "mintx.co",
     "holders": 13513,
-    "supply": "1999989129.5640702",
+    "supply": "1999989129.0585740",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -17576,6 +17718,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GBZV…SLVR) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -17608,11 +17751,12 @@
      "contract": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:53.457Z",
-    "ledger": 66011253,
+    "exists": true,
+    "at": "2026-12-15T15:49:43.135Z",
+    "ledger": 66011695,
     "homeDomain": "etherfuse.com",
     "holders": 258,
-    "supply": "878056.5051714",
+    "supply": "878056.5327615",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -18237,6 +18381,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 3 of 5 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -18273,11 +18418,12 @@
      "contract": "CACXKRVCW7I6CWX6RS6ANFDKVCOUI2PB6LTDUROL3J3FMJCRZ4ZLQRF6"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:53.182Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:42.823Z",
+    "ledger": 66011695,
     "homeDomain": "audd.digital",
     "holders": 1568,
-    "supply": "2751034.0695819",
+    "supply": "2746621.8292845",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -18646,6 +18792,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 3 of 7 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -18678,8 +18825,9 @@
      "contract": "CAIDUWYDM25GBIQVQQ5C7EFVLL2AKX35L6265ZOW2UKINZ6X6IYPDLZ4"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:53.534Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:43.150Z",
+    "ledger": 66011695,
     "homeDomain": "authenticpayment.stellarmint.io",
     "holders": 3296,
     "supply": "811599801.0354302",
@@ -18766,6 +18914,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -18798,8 +18947,9 @@
      "contract": "CCDS7YKKOOEQQ3IYBFBGKN5F5NE7P77CT7JDUG44NV7IUPF2AIN5KXKI"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:53.817Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:43.561Z",
+    "ledger": 66011695,
     "homeDomain": "beer.stellarmint.io",
     "holders": 11069,
     "supply": "4721347149.2866907",
@@ -18886,6 +19036,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -18918,11 +19069,12 @@
      "contract": "CCXUNQ7CSTXL2QVCB5W4JMN6OMI6AYX3FEKE7UXELV7WGNDL3Q6K42IP"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:53.915Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:43.483Z",
+    "ledger": 66011695,
     "homeDomain": "zeam.money",
     "holders": 282,
-    "supply": "163822249.8785959",
+    "supply": "163819944.1294716",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -19151,6 +19303,7 @@
     "level": "single-key",
     "headline": "Any one of 2 keys (3 signers in total) (GAT6…BTCZ) can create supply, freeze holders, claw back balances and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -19179,11 +19332,12 @@
      "contract": "CDCO5HYSILSY6CERDA53OIN7CKVWBTCF2U5NLQLFTDU5H6AWBOZRDLS5"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:54.127Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:43.883Z",
+    "ledger": 66011696,
     "homeDomain": "zeam.money",
     "holders": 130,
-    "supply": "72287.9834937",
+    "supply": "72290.8363465",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -19412,6 +19566,7 @@
     "level": "single-key",
     "headline": "Any one of 3 keys (GCTG…GBPZ) can create supply, freeze holders, claw back balances and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -19440,8 +19595,9 @@
      "contract": "CBSXKOWTT4HXIN6TD6CBTCKMGYNZ7VO7PH5EHPNB4Z6AE5MONW6EJVU6"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:54.195Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:43.884Z",
+    "ledger": 66011696,
     "homeDomain": "mtlf.me",
     "holders": 210,
     "supply": "580473.8125593",
@@ -19976,6 +20132,7 @@
     "level": "multisig",
     "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -20004,11 +20161,12 @@
      "contract": "CDJXADCJHQJDAQQMUJU4TTRXS4ZAEFIA5F5RG4HP7M42CKQIZCXTCDR2"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:54.477Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:44.390Z",
+    "ledger": 66011696,
     "homeDomain": "luxpayband.io",
     "holders": 3342,
-    "supply": "1385519802.9711978",
+    "supply": "1385515795.1614540",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -20092,6 +20250,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -20124,8 +20283,9 @@
      "contract": "CAC743NYRBMS76L2DCPAXZTOEF6EJPKPVEC5OX2SXY7HOWNXISSLUE2C"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:55.016Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:45.027Z",
+    "ledger": 66011696,
     "homeDomain": "usdm1.com",
     "holders": 299,
     "supply": "1076530.3421403",
@@ -20436,7 +20596,7 @@
       "id": "freeze",
       "label": "Freeze a holder",
       "enabled": true,
-      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze",
+      "note": "AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze; the SAC admin can freeze once it is on",
       "holders": [
        {
         "kind": "account",
@@ -20453,6 +20613,116 @@
         "threshold": 0,
         "quantumExposed": true,
         "summary": "one Ed25519 key"
+       },
+       {
+        "kind": "contract",
+        "address": "CDWTSHMDQO5NOWVBWMBUKBOXXUIWSQZVRWOOS4WIHOA63WEAGH66SG76",
+        "role": "SAC admin contract, once the issuer turns on AUTH_REVOCABLE",
+        "minKeys": 1,
+        "keys": [],
+        "quantumExposed": false,
+        "wasmHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
+        "summary": "custom contract (exports upgrade; operator: one Ed25519 key; administrator: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
+         "functions": [
+          "__constructor",
+          "accept_administrator",
+          "accept_usdm_token_admin",
+          "add_collateral",
+          "add_trusted_signer",
+          "assert_contract_version",
+          "assign_beneficiary",
+          "assign_operator",
+          "assign_usdm0",
+          "assign_usdm1",
+          "build_burn_permit_digest",
+          "build_deposit_permit_digest",
+          "build_mint_authorization_digest",
+          "build_price_attestation_digest",
+          "build_queue_redeem_permit_digest",
+          "build_queue_redemption_digest",
+          "build_redeem_permit_digest",
+          "build_swap_permit_digest",
+          "cancel_redemption",
+          "clear_redemption_limit",
+          "compute_feed_id",
+          "deposit",
+          "disable_collateral",
+          "effective_redemption_limit",
+          "enable_collateral",
+          "get_administrator",
+          "get_base_deposit_fee_bps",
+          "get_base_redemption_fee_bps",
+          "get_beneficiary",
+          "get_ccxp_burn_permit",
+          "get_ccxp_config",
+          "get_ccxp_mint",
+          "get_ccxp_transwarp",
+          "get_collateral_config",
+          "get_collaterals",
+          "get_config",
+          "get_contract_version",
+          "get_default_redemption_limits",
+          "get_operator",
+          "get_pending_redemption_id",
+          "get_redemption",
+          "get_redemption_limit",
+          "get_trusted_signers",
+          "get_usdm0",
+          "get_usdm1",
+          "initialize_ccxp",
+          "is_paused",
+          "is_trusted_signer",
+          "migrate_to_v2",
+          "migrate_to_v3",
+          "pause",
+          "process_redemption",
+          "queue_redemption",
+          "redeem",
+          "redemption_pool_balance",
+          "remaining_daily_redemption_limit",
+          "remove_collateral",
+          "remove_trusted_signer",
+          "reset_usdm_token_admin",
+          "rotate_administrator",
+          "set_base_fees",
+          "set_ccxp_enabled",
+          "set_ccxp_signer",
+          "set_ccxp_transwarp",
+          "set_collateral_disabled",
+          "set_collateral_fees",
+          "set_default_redemption_limits",
+          "set_redemption_limit",
+          "swap_tokens",
+          "sweep",
+          "transwarp_engage",
+          "transwarp_initiate",
+          "unpause",
+          "upgrade",
+          "verify_signature"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_operator",
+           "address": "GAO7JPIIUF6NNBT4BAVBJTUUVHKAJK5VF22S33GUMTTV2YPRARRV7L7U",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_administrator",
+           "address": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -20601,6 +20871,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GDM5…WPKC) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -20637,11 +20908,12 @@
      "contract": "CANBKHJ6QH45HLE5UT45HNEQTEWORC5THHXNDG26W5UJDDCM4G2INAKP"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:54.822Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:44.769Z",
+    "ledger": 66011696,
     "homeDomain": "wxt.wirexapp.com",
     "holders": 6325,
-    "supply": "698202703.8335661",
+    "supply": "698204814.3539054",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -20725,6 +20997,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -20757,8 +21030,9 @@
      "contract": "CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:55.184Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:45.162Z",
+    "ledger": 66011696,
     "homeDomain": "xau.cl",
     "holders": 971,
     "supply": "23485904359.8333435",
@@ -20845,6 +21119,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -20877,11 +21152,12 @@
      "contract": "CARXFLJ7DJ27TGS6WDOZATBUFKHEKXV7IXJX2QQDRON3A4SCEBXPXS3N"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:55.323Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:45.581Z",
+    "ledger": 66011696,
     "homeDomain": "zeam.money",
     "holders": 692,
-    "supply": "11.2295031",
+    "supply": "11.2297444",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -21145,6 +21421,7 @@
     "level": "single-key",
     "headline": "Any one of 4 keys (GD3M…GOLD) can create supply, freeze holders, claw back balances and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -21173,8 +21450,9 @@
      "contract": "CDTWNCTYO7B2AKGYGJLXVIKIGE2WKPIZ243XFVQG4OSL2TCU26CNVCBZ"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:55.524Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:45.651Z",
+    "ledger": 66011696,
     "homeDomain": "stellargold.net",
     "holders": 17977,
     "supply": "783540428.5733118",
@@ -21250,6 +21528,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -21278,8 +21557,9 @@
      "contract": "CBBEPK2EKUTFPHU3T5MYEOME25P2RTIRSNPR6VSOMU3SZ3HXIMORBNZU"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:55.804Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:45.868Z",
+    "ledger": 66011696,
     "homeDomain": "kbtrading.org",
     "holders": 333,
     "supply": "5115.8121971",
@@ -21424,6 +21704,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GDPK…VBVT) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -21452,11 +21733,12 @@
      "contract": "CD2M4CE2QGE4BQGFL3KY5EZNQFQUMK7BGG5NG2JI7T77M6XDPBDQXMFP"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:55.980Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:46.065Z",
+    "ledger": 66011696,
     "homeDomain": "afreum.com",
     "holders": 4914,
-    "supply": "20397851.2370042",
+    "supply": "20397851.2370272",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -21529,6 +21811,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -21557,8 +21840,9 @@
      "contract": "CDYBAPMSFHT3KRBCJH3SMCK3XQCHHKP2OSOHVNBNK6JZJRWW5KU7EGCX"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:56.095Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:46.249Z",
+    "ledger": 66011696,
     "homeDomain": "afreum.com",
     "holders": 5433,
     "supply": "191386437.8537534",
@@ -21634,6 +21918,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -21662,11 +21947,12 @@
      "contract": "CB3PBCKWT66NKEGKN2F7KY53I7GGRY3SXB2LKYWU6MU3ARC47GQSWWRB"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:56.265Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:46.365Z",
+    "ledger": 66011696,
     "homeDomain": "clic.world",
     "holders": 3554,
-    "supply": "987633677.6142166",
+    "supply": "987633749.4389933",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -21808,6 +22094,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GBCJ…RCSO) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -21836,8 +22123,9 @@
      "contract": "CAGP7HE5AOKFFPR5AM7ZUHH4VRALZ6OAL46PWQZA45OXQX2PPBIAWE5O"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:56.409Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:46.887Z",
+    "ledger": 66011696,
     "homeDomain": "dogelumens.com",
     "holders": 2496,
     "supply": "133564529956.0089874",
@@ -21924,6 +22212,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -21956,8 +22245,9 @@
      "contract": "CAWY2NJVGFNRLA4OSGEKKJSS2JN5RHC4WXFQYPVTJ3QXSOR3AHCSLFBL"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:56.611Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:47.274Z",
+    "ledger": 66011696,
     "homeDomain": "dicinu.xmint.io",
     "holders": 1792,
     "supply": "5936031888.1114302",
@@ -22044,6 +22334,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -22076,11 +22367,12 @@
      "contract": "CCFXEHMOS6EYRC2UMZGM4XQIEWJPZGDDU3MGCC3R2ZE6XFMILPAVZNZY"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:56.695Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:47.330Z",
+    "ledger": 66011696,
     "homeDomain": "sl8.online",
-    "holders": 752,
-    "supply": "20.7223011",
+    "holders": 754,
+    "supply": "20.7293970",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -22258,6 +22550,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 2 of 2 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -22286,8 +22579,9 @@
      "contract": "CC27CHV3XRKCQNPQ64CVZUKRQ6Y5BQYVH34ICR3HE5GN5BHD7ZX5NU5I"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:56.902Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:47.653Z",
+    "ledger": 66011696,
     "homeDomain": "ldex.lumendex.online",
     "holders": 2706,
     "supply": "99757212710.3625336",
@@ -22432,6 +22726,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GCBM…SGWI) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -22460,8 +22755,9 @@
      "contract": "CACM6ROBLOU4FAXBP2SQYZFVPNN6UKEAXADEMA5XVDOXM6M4X6Z65N37"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:56.980Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:47.655Z",
+    "ledger": 66011696,
     "homeDomain": "solsbank.com",
     "holders": 5349,
     "supply": "6544692803.1516781",
@@ -22537,6 +22833,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -22565,8 +22862,9 @@
      "contract": "CCQHJZVWSJFPDR3COZHHPMH5CLXX3L6DS2CP7KK7YJ7A2QHOWOHBLMYR"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:57.199Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:47.934Z",
+    "ledger": 66011696,
     "homeDomain": "unitoken.web.app",
     "holders": 319,
     "supply": "9982502877.8980560",
@@ -22642,6 +22940,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -22670,8 +22969,9 @@
      "contract": "CAIWTXVH4HG6ZSA3PA6PDKZVMMPUFTX3XREWF7KDBH7N65OFLLZDF7S3"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:57.396Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:47.994Z",
+    "ledger": 66011696,
     "homeDomain": "vend.stellarmint.io",
     "holders": 7907,
     "supply": "4999604112.5407686",
@@ -22816,6 +23116,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GBZW…7E2I) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -22844,8 +23145,9 @@
      "contract": "CCNYGZUY5XO2OL3PXE6EM3JKF7ZMRWV5FHPJFQ4J5PM7BEYAX5BTJWOR"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:57.511Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:48.218Z",
+    "ledger": 66011696,
     "homeDomain": "cleanshave.org",
     "holders": 338,
     "supply": "33183.1121054",
@@ -22921,6 +23223,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -22949,8 +23252,9 @@
      "contract": "CCWF6SICG6NH2A6HZLLTDJXLSRCZKF2266UC56CKMNFHZXSV6B5Q4TVL"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:57.725Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:48.319Z",
+    "ledger": 66011697,
     "homeDomain": "neurotems-coin.site",
     "holders": 3201,
     "supply": "305894.8026805",
@@ -23037,6 +23341,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -23069,8 +23374,9 @@
      "contract": "CBLFF4WPDYHCXLYQC32JT3FUPHBT5AWBF2MG3N3B23CXWNENMOSAQZ2Y"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:57.796Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:48.640Z",
+    "ledger": 66011697,
     "homeDomain": "afreum.com",
     "holders": 33970,
     "supply": "270945158.9310737",
@@ -23146,6 +23452,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -23174,8 +23481,9 @@
      "contract": "CCSBHTGLR557BW4NWFZR7KQQSVIFEODLDWYXBGHDUGQWKNMDUHYUA6TQ"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:58.093Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:48.782Z",
+    "ledger": 66011697,
     "homeDomain": "afreum.com",
     "holders": 2226,
     "supply": "40064233.5966184",
@@ -23251,6 +23559,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -23279,8 +23588,9 @@
      "contract": "CB7TZRLX3RNZEKV75VAMMC7VNXMKZIORJ45RLAHQ76EZM5HVVNCATO7S"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:58.169Z",
-    "ledger": 66011254,
+    "exists": true,
+    "at": "2026-12-15T15:49:49.101Z",
+    "ledger": 66011697,
     "homeDomain": "coin.bravepay.net",
     "holders": 1505,
     "supply": "99933446.6011787",
@@ -23367,6 +23677,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -23399,8 +23710,9 @@
      "contract": "CBX33QSOVIMWX2HFG7DGZVCZGF3FQON4GEFLT6QAAXPMY3IHPOSKZBOM"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:58.497Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:49.130Z",
+    "ledger": 66011697,
     "homeDomain": "xau.cl",
     "holders": 434,
     "supply": "2237631325.6673560",
@@ -23487,6 +23799,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -23519,8 +23832,9 @@
      "contract": "CBJYDJCVZOGS72YNNPWEVIYLMUV5GSC6VEJLVYXBPPSKNAHG46YEEHP3"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:58.467Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:49.413Z",
+    "ledger": 66011697,
     "homeDomain": "gratz.io",
     "holders": 2197,
     "supply": "991770695.6693558",
@@ -23665,6 +23979,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GAJ7…R5II) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -23693,8 +24008,9 @@
      "contract": "CDRAGD2HAI6EDPK626ENJLNMHB4QUVVW6BFYO34P26DBMP2ZB3CF6MDK"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:58.859Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:49.470Z",
+    "ledger": 66011697,
     "homeDomain": "lovecoin.stellarmint.io",
     "holders": 1871,
     "supply": "7638519277.4214344",
@@ -23856,6 +24172,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GCLE…B3GS) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -23888,8 +24205,9 @@
      "contract": "CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:58.903Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:50.018Z",
+    "ledger": 66011697,
     "homeDomain": "nafuloo.com",
     "holders": 1847,
     "supply": "5298325142.8119802",
@@ -23976,6 +24294,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -24008,8 +24327,9 @@
      "contract": "CBH2J5CSQU76SGAHGLI3FUM2LMFUHGMTQH6SGYOSULNZCAMQZRIJDBDN"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:59.331Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:50.089Z",
+    "ledger": 66011697,
     "homeDomain": "mintx.co",
     "holders": 6340,
     "supply": "249945.7110815",
@@ -24171,6 +24491,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GCQ5…PALL) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -24203,10 +24524,11 @@
      "contract": "CA3DKSW4TPNNNFVIQCPUI7ESC7VA44EXBXUHOCW7WBRH3INW5CXNG3QZ"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:59.325Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:50.297Z",
+    "ledger": 66011697,
     "homeDomain": "cashpappa.com",
-    "holders": 6212,
+    "holders": 6213,
     "supply": "999986909545.0245361",
     "flags": {
      "authRequired": false,
@@ -24280,6 +24602,7 @@
     "level": "fixed",
     "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
     "quantumExposed": false,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -24308,8 +24631,9 @@
      "contract": "CA2WTAY2BJADT7ERS2DGZFN2FPI2LYDBQHAPILWMA3F7OOA2YSPA45ZM"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:59.748Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:50.671Z",
+    "ledger": 66011697,
     "homeDomain": "paybo.club",
     "holders": 2072,
     "supply": "977159537.4975822",
@@ -24471,6 +24795,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GDNU…XD3D) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -24503,8 +24828,9 @@
      "contract": "CCIIWFVTXWBUMZKYQIMBENXOEKSZ2JLFCZ7RNXARJCRDQYFWDWH6SSKI"
     },
     "network": "public",
-    "at": "2026-12-15T15:12:59.703Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:50.773Z",
+    "ledger": 66011697,
     "homeDomain": "mintx.co",
     "holders": 6736,
     "supply": "249942.5766970",
@@ -24666,6 +24992,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GBIM…PLAT) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -24698,8 +25025,9 @@
      "contract": "CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3"
     },
     "network": "public",
-    "at": "2026-12-15T15:13:00.137Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:51.164Z",
+    "ledger": 66011697,
     "homeDomain": "real8.org",
     "holders": 237,
     "supply": "8648180068.0382538",
@@ -24861,6 +25189,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GBVY…W4CD) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -24893,11 +25222,12 @@
      "contract": "CD24UEGIRX3B3Z2FF4EIXPTB5ZPDNL2FZ2WQHC7MHVAKZ5HIASFCRBTP"
     },
     "network": "public",
-    "at": "2026-12-15T15:13:00.067Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:51.094Z",
+    "ledger": 66011697,
     "homeDomain": "sl8.online",
-    "holders": 719,
-    "supply": "1245.8617447",
+    "holders": 721,
+    "supply": "1245.8630872",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -25075,6 +25405,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 2 of 2 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -25103,8 +25434,9 @@
      "contract": "CBDGSZPJ622XCHROYPRUFV3B3NEZOC23HW7LRBKJUVVWFUH6GE7NV3OD"
     },
     "network": "public",
-    "at": "2026-12-15T15:13:00.353Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:51.385Z",
+    "ledger": 66011697,
     "homeDomain": "smartlands.io",
     "holders": 23863,
     "supply": "1120256.8122358",
@@ -25249,6 +25581,7 @@
     "level": "single-key",
     "headline": "One Ed25519 key (GCKA…Q4GP) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -25277,8 +25610,9 @@
      "contract": "CAPNVCBNSCRMBPEWGKTYIPBGQVSWDJRV67FLH3ILIPXHUFDYIR3UX3FL"
     },
     "network": "public",
-    "at": "2026-12-15T15:13:00.429Z",
-    "ledger": 66011255,
+    "exists": true,
+    "at": "2026-12-15T15:49:51.504Z",
+    "ledger": 66011697,
     "homeDomain": "slx.sl8.online",
     "holders": 282,
     "supply": "48977.2014685",
@@ -25531,6 +25865,7 @@
     "level": "multisig",
     "headline": "Classical multisig: 4 of 4 keys",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
@@ -25548,22 +25883,23 @@
    }
   },
   {
-   "code": "TREAD",
-   "issuer": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+   "code": "StellarNFT",
+   "issuer": "GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ",
    "rank": 100,
-   "domain": "donttreadtoken.com",
+   "domain": "stellarnft.stellarmint.io",
    "report": {
     "asset": {
-     "code": "TREAD",
-     "issuer": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
-     "contract": "CC6ND3DVRKSSYAZVNRF63XPZUDMPCQPHCMQSTY6FHNM6ZIAAMDOLRENJ"
+     "code": "StellarNFT",
+     "issuer": "GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ",
+     "contract": "CAWSVMCGBT4YEDH4PK64TZ3IRTXDHZJ6PDSSUARFLKRG2H3MUBLTVQ6C"
     },
     "network": "public",
-    "at": "2026-12-15T15:13:00.751Z",
-    "ledger": 66011255,
-    "homeDomain": "donttreadtoken.com",
-    "holders": 432,
-    "supply": "24999947230.4771194",
+    "exists": true,
+    "at": "2026-12-15T15:49:51.751Z",
+    "ledger": 66011697,
+    "homeDomain": "stellarnft.io",
+    "holders": 10704,
+    "supply": "99272394567.2952728",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -25572,13 +25908,13 @@
     },
     "issuer": {
      "kind": "account",
-     "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+     "address": "GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ",
      "role": "issuer account",
      "minKeys": 1,
      "keys": [
       {
        "weight": 1,
-       "key": "GB35ZIXTWFVYZ64EXTW3ULQKIREF2L7OK72LMY4GRSUNHKTUWAGJ5IRK",
+       "key": "GAQTONZH3TY34TJCGLI3FWOIS7BCOPZLYQDGSIHNHQMOAS5SVXXPYER5",
        "type": "ed25519_public_key"
       }
      ],
@@ -25588,13 +25924,13 @@
     },
     "issuerLow": {
      "kind": "account",
-     "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+     "address": "GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ",
      "role": "issuer account",
      "minKeys": 1,
      "keys": [
       {
        "weight": 1,
-       "key": "GB35ZIXTWFVYZ64EXTW3ULQKIREF2L7OK72LMY4GRSUNHKTUWAGJ5IRK",
+       "key": "GAQTONZH3TY34TJCGLI3FWOIS7BCOPZLYQDGSIHNHQMOAS5SVXXPYER5",
        "type": "ed25519_public_key"
       }
      ],
@@ -25604,13 +25940,13 @@
     },
     "issuerHigh": {
      "kind": "account",
-     "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+     "address": "GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ",
      "role": "issuer account",
      "minKeys": 1,
      "keys": [
       {
        "weight": 1,
-       "key": "GB35ZIXTWFVYZ64EXTW3ULQKIREF2L7OK72LMY4GRSUNHKTUWAGJ5IRK",
+       "key": "GAQTONZH3TY34TJCGLI3FWOIS7BCOPZLYQDGSIHNHQMOAS5SVXXPYER5",
        "type": "ed25519_public_key"
       }
      ],
@@ -25622,13 +25958,13 @@
      "deployed": true,
      "admin": {
       "kind": "account",
-      "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+      "address": "GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ",
       "role": "SAC admin (the issuer)",
       "minKeys": 1,
       "keys": [
        {
         "weight": 1,
-        "key": "GB35ZIXTWFVYZ64EXTW3ULQKIREF2L7OK72LMY4GRSUNHKTUWAGJ5IRK",
+        "key": "GAQTONZH3TY34TJCGLI3FWOIS7BCOPZLYQDGSIHNHQMOAS5SVXXPYER5",
         "type": "ed25519_public_key"
        }
       ],
@@ -25647,13 +25983,13 @@
       "holders": [
        {
         "kind": "account",
-        "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+        "address": "GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ",
         "role": "issuer account",
         "minKeys": 1,
         "keys": [
          {
           "weight": 1,
-          "key": "GB35ZIXTWFVYZ64EXTW3ULQKIREF2L7OK72LMY4GRSUNHKTUWAGJ5IRK",
+          "key": "GAQTONZH3TY34TJCGLI3FWOIS7BCOPZLYQDGSIHNHQMOAS5SVXXPYER5",
           "type": "ed25519_public_key"
          }
         ],
@@ -25671,13 +26007,13 @@
       "holders": [
        {
         "kind": "account",
-        "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+        "address": "GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ",
         "role": "issuer account",
         "minKeys": 1,
         "keys": [
          {
           "weight": 1,
-          "key": "GB35ZIXTWFVYZ64EXTW3ULQKIREF2L7OK72LMY4GRSUNHKTUWAGJ5IRK",
+          "key": "GAQTONZH3TY34TJCGLI3FWOIS7BCOPZLYQDGSIHNHQMOAS5SVXXPYER5",
           "type": "ed25519_public_key"
          }
         ],
@@ -25702,13 +26038,13 @@
       "holders": [
        {
         "kind": "account",
-        "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+        "address": "GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ",
         "role": "issuer account",
         "minKeys": 1,
         "keys": [
          {
           "weight": 1,
-          "key": "GB35ZIXTWFVYZ64EXTW3ULQKIREF2L7OK72LMY4GRSUNHKTUWAGJ5IRK",
+          "key": "GAQTONZH3TY34TJCGLI3FWOIS7BCOPZLYQDGSIHNHQMOAS5SVXXPYER5",
           "type": "ed25519_public_key"
          }
         ],
@@ -25720,24 +26056,25 @@
      }
     ],
     "level": "single-key",
-    "headline": "One Ed25519 key (GANM…6VLM) can create supply, freeze holders and change the rules",
+    "headline": "One Ed25519 key (GALZ…IOZJ) can create supply, freeze holders and change the rules",
     "quantumExposed": true,
+    "notes": [],
     "evidence": [
      {
       "label": "Issuer account (Horizon JSON)",
-      "url": "https://horizon.stellar.org/accounts/GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM"
+      "url": "https://horizon.stellar.org/accounts/GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ"
      },
      {
       "label": "Issuer on StellarExpert",
-      "url": "https://stellar.expert/explorer/public/account/GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM"
+      "url": "https://stellar.expert/explorer/public/account/GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ"
      },
      {
       "label": "Asset statistics (Horizon JSON)",
-      "url": "https://horizon.stellar.org/assets?asset_code=TREAD&asset_issuer=GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM"
+      "url": "https://horizon.stellar.org/assets?asset_code=StellarNFT&asset_issuer=GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ"
      },
      {
       "label": "Stellar Asset Contract",
-      "url": "https://stellar.expert/explorer/public/contract/CC6ND3DVRKSSYAZVNRF63XPZUDMPCQPHCMQSTY6FHNM6ZIAAMDOLRENJ"
+      "url": "https://stellar.expert/explorer/public/contract/CAWSVMCGBT4YEDH4PK64TZ3IRTXDHZJ6PDSSUARFLKRG2H3MUBLTVQ6C"
      }
     ]
    }

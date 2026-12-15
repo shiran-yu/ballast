@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:13:00.754Z"
+  "at": "2026-12-15T15:49:51.753Z"
  },
  "code": "XTAR",
  "issuer": "GAORYJ3KBDGIM7FFSKVUJHJ5NEFWIRDIAGGBJBJS7TY6ECZS53257IG4",
  "contract": "CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY",
- "ledger": 66011253,
+ "ledger": 66011695,
  "level": "fixed",
  "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
  "quantumExposed": false,

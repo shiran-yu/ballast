@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:13:00.754Z"
+  "at": "2026-12-15T15:49:51.753Z"
  },
  "code": "yXLM",
  "issuer": "GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55",
  "contract": "CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC",
- "ledger": 66011251,
+ "ledger": 66011693,
  "level": "multisig",
  "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
  "quantumExposed": true,

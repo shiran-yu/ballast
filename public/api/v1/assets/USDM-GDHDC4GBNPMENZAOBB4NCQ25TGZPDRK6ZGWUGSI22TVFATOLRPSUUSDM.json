@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:13:00.754Z"
+  "at": "2026-12-15T15:49:51.753Z"
  },
  "code": "USDM",
  "issuer": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
  "contract": "CDKLJRIL7E2OWHTPTIHCAXTXI6PEXFOS6PJFAFCDBYWDT3B3QI42EOJA",
- "ledger": 66011252,
+ "ledger": 66011694,
  "level": "multisig",
  "headline": "Classical multisig: at least 3 of 12 keys (weights differ)",
  "quantumExposed": true,

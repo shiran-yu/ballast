@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:13:00.754Z"
+  "at": "2026-12-15T15:49:51.753Z"
  },
  "code": "ZARZ",
  "issuer": "GAROH4EV3WVVTRQKEY43GZK3XSRBEYETRVZ7SVG5LHWOAANSMCTJBB3U",
  "contract": "CDXKEC5ADOVKR7U3BO3FV5DUODEFH5VFYCHZ5IXXQ6FI2VO6A36COPFG",
- "ledger": 66011251,
+ "ledger": 66011693,
  "level": "single-key",
  "headline": "Any one of 4 keys (GARO…BB3U) can create supply, freeze holders, claw back balances and change the rules",
  "quantumExposed": true,

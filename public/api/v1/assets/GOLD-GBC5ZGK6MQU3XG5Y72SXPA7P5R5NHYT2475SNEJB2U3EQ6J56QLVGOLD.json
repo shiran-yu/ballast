@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:13:00.754Z"
+  "at": "2026-12-15T15:49:51.753Z"
  },
  "code": "GOLD",
  "issuer": "GBC5ZGK6MQU3XG5Y72SXPA7P5R5NHYT2475SNEJB2U3EQ6J56QLVGOLD",
  "contract": "CAZJNGLR7KI3BLUY5L46OJFHZEP6ERAF6DXNENKCUCTH4AIXTJNYXVGC",
- "ledger": 66011253,
+ "ledger": 66011695,
  "level": "single-key",
  "headline": "One Ed25519 key (GBC5…GOLD) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
