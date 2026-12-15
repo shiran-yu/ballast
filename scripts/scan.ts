@@ -1,0 +1,105 @@
+// Scan the top-rated Stellar mainnet assets and write the Issuer Control Report for each.
+// Only the ranking comes from the public StellarExpert API (its market-cap figures are not used:
+// they are unreliable for thin assets); every control finding and holder count comes from
+// Horizon and Stellar RPC through lib/report.ts.
+// Usage: npx tsx scripts/scan.ts [--top 100] [--out data/mainnet-scan.json]
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { Reporter, type Report } from '../lib/report.ts';
+
+const arg = (n: string, d: string) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : d);
+const TOP = Number(arg('--top', '100'));
+const OUT = arg('--out', 'data/mainnet-scan.json');
+
+interface Ranked {
+  code: string;
+  issuer: string;
+  rank: number;
+  domain?: string;
+}
+
+async function ranking(n: number): Promise<Ranked[]> {
+  const out: Ranked[] = [];
+  let url = `https://api.stellar.expert/explorer/public/asset?sort=rating&order=desc&limit=50`;
+  while (out.length < n) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`stellar.expert ${r.status}`);
+    const j = await r.json();
+    const recs = j._embedded.records as { asset: string; domain?: string }[];
+    if (!recs.length) break;
+    for (const rec of recs) {
+      const [code, issuer] = rec.asset.split('-');
+      if (!issuer) continue; // XLM
+      out.push({ code, issuer, rank: out.length + 1, domain: rec.domain });
+    }
+    url = `https://api.stellar.expert${j._links.next.href}`;
+  }
+  return out.slice(0, n);
+}
+
+async function pool<T, R>(items: T[], k: number, f: (t: T) => Promise<R>): Promise<R[]> {
+  const res: R[] = new Array(items.length);
+  let i = 0;
+  await Promise.all(
+    Array.from({ length: k }, async () => {
+      while (i < items.length) {
+        const j = i++;
+        res[j] = await f(items[j]);
+      }
+    }),
+  );
+  return res;
+}
+
+const reporter = new Reporter();
+const ranked = await ranking(TOP);
+console.log(`scanning ${ranked.length} assets`);
+const rows = await pool(ranked, 3, async (a) => {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const rep = await reporter.report(a.code, a.issuer);
+      process.stdout.write('.');
+      return { ...a, report: rep };
+    } catch (e) {
+      if (attempt === 2) return { ...a, error: String((e as Error).message) };
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+  }
+  return { ...a, error: 'unreachable' };
+});
+console.log();
+
+const ok = rows.filter((r): r is Ranked & { report: Report } => 'report' in r && !!r.report);
+const by = (l: string) => ok.filter((r) => r.report.level === l);
+const holders = (rs: { report: Report }[]) => rs.reduce((s, r) => s + (r.report.holders ?? 0), 0);
+const mintable = ok.filter((r) => r.report.powers[0].enabled);
+const singleKeyMint = mintable.filter((r) => r.report.powers[0].holders.some((h) => h.kind === 'account' && h.minKeys === 1));
+const exposed = ok.filter((r) => r.report.quantumExposed);
+const summary = {
+  scanned: ok.length,
+  failed: rows.length - ok.length,
+  levels: Object.fromEntries(['single-key', 'multisig', 'custom-contract', 'pq-governed', 'fixed', 'no-issuer'].map((l) => [l, by(l).length])),
+  mintable: mintable.length,
+  singleKeyMint: singleKeyMint.length,
+  quantumExposed: exposed.length,
+  holders: { scanned: holders(ok), quantumExposed: holders(exposed), singleKeyMint: holders(singleKeyMint) },
+  sacDeployed: ok.filter((r) => r.report.sac.deployed).length,
+  sacAdminNotIssuer: ok.filter((r) => r.report.sac.deployed && r.report.sac.adminIsIssuer === false).length,
+};
+mkdirSync(dirname(OUT), { recursive: true });
+writeFileSync(
+  OUT,
+  JSON.stringify(
+    {
+      at: new Date().toISOString(),
+      ledger: ok[0]?.report.ledger,
+      source: { ranking: 'StellarExpert public API, sort=rating', control: 'Horizon + Stellar RPC (mainnet)' },
+      summary,
+      assets: rows,
+    },
+    null,
+    1,
+  ),
+);
+console.log(JSON.stringify(summary, null, 2));
+console.log(`wrote ${OUT}`);

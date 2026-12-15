@@ -173,8 +173,10 @@ export class Reporter {
     try {
       await this.server.getContractInstance(contractId);
       return true;
-    } catch {
-      return false;
+    } catch (e) {
+      // Only "not found" means not deployed; network errors must not read as a finding.
+      if (String((e as Error)?.message).includes('Could not obtain contract instance')) return false;
+      throw e;
     }
   }
 
@@ -262,7 +264,8 @@ export class Reporter {
     let adminIsIssuer: boolean | undefined;
     if (deployed) {
       const v = await this.view(contract, 'admin');
-      const adminAddr = v ? Address.fromScVal(v).toString() : undefined;
+      if (!v) throw new Error(`could not read the SAC admin of ${contract}`);
+      const adminAddr = Address.fromScVal(v).toString();
       if (adminAddr) {
         adminIsIssuer = adminAddr === issuer;
         if (adminIsIssuer) admin = { ...issuerMed, role: 'SAC admin (the issuer)' };
