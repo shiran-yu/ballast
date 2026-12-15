@@ -28,6 +28,10 @@ Ballast does two things:
 A browser wizard runs the whole migration on testnet in about a minute, and a console lets each
 signer propose and approve with an ML-DSA key held in the browser.
 
+![Network report: 42 of the top 100 issued Stellar assets can be minted with one Ed25519 key](docs/network.png)
+
+![Asset report: every power over the asset, who holds it and why](docs/asset-report.png)
+
 ## Try it (5 minutes, no wallet, no account)
 
 From a checkout of this repository (Node 22.12+):
