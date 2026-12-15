@@ -18,9 +18,6 @@ const signWith = (a: Authority) =>
       : `${a.summary} of ${a.address.slice(0, 4)}…${a.address.slice(-4)} (threshold ${a.threshold})`
     : `the contract ${a.address.slice(0, 4)}…${a.address.slice(-4)}`;
 
-const high0 = (r: Report) =>
-  r.powers.find((p) => p.id === 'rules')?.holders.find((h) => h.address === r.asset.issuer && h.kind === 'account') ?? r.issuer;
-
 export function migrationPlan(r: Report): PlanStep[] {
   const steps: PlanStep[] = [];
   if (r.level === 'pq-governed') {
@@ -33,7 +30,7 @@ export function migrationPlan(r: Report): PlanStep[] {
   if (!r.flags.clawbackEnabled || !r.flags.authRevocable) {
     steps.push({
       title: 'Decide on freeze and clawback flags first',
-      signer: signWith(high0(r)),
+      signer: signWith(r.issuer),
       state: r.flags.authImmutable ? 'blocked' : 'note',
       detail: r.flags.authImmutable
         ? 'AUTH_IMMUTABLE is set, so flags cannot change; the governor can only exercise the powers the asset already has.'
@@ -77,11 +74,9 @@ export function migrationPlan(r: Report): PlanStep[] {
   });
 
   const others = r.issuer.keys.filter((k) => k.key !== r.asset.issuer);
-  // Changing flags or signers needs the issuer's high threshold, which the 'rules' power records.
-  const high = high0(r);
   steps.push({
     title: 'Lock the issuer account',
-    signer: signWith(high),
+    signer: signWith(r.issuerHigh),
     state: r.issuer.kind === 'missing' ? 'done' : r.issuer.minKeys === 0 ? 'done' : 'ready',
     detail:
       r.issuer.minKeys === 0

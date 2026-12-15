@@ -2,6 +2,14 @@ import { useEffect, useState } from 'react';
 import { MAINNET, Reporter, TESTNET_REPORT, type Authority, type Report } from '../../lib/report.ts';
 import { Addr, Verdict, errText, fmtInt } from '../ui.tsx';
 import { go } from '../router.ts';
+import { migrationPlan, type PlanStep } from '../../lib/plan.ts';
+
+const STEP: Record<PlanStep['state'], [string, string, string]> = {
+  done: ['good', '✓', 'Done'],
+  ready: ['neutral', '○', 'To do'],
+  note: ['warn', '!', 'Check'],
+  blocked: ['crit', '✕', 'Blocked'],
+};
 
 function Holder({ a, explorer }: { a: Authority; explorer: string }) {
   return (
@@ -160,15 +168,45 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
           </ul>
 
           {r.level !== 'pq-governed' && r.level !== 'fixed' && r.level !== 'no-issuer' && (
-            <div className="note">
-              <p>
-                <strong>Move this control behind post-quantum keys.</strong> The issuer hands the SAC admin to a Ballast Governor (k-of-n ML-DSA-65,
-                mint limits, timelocked changes), checks it, then sets its own key weight to 0.
+            <>
+              <h2>Migration plan for this asset</h2>
+              <p className="muted small" style={{ maxWidth: 820 }}>
+                The steps that would put these powers behind a Ballast Governor, and who has to sign each one today. Not automated on mainnet: the
+                governor is unaudited, and the lock is irreversible.
               </p>
-              <button className="primary" onClick={() => go('/migrate')}>
-                Rehearse the migration on testnet
-              </button>
-            </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th style={{ width: '4%' }}>#</th>
+                    <th style={{ width: '30%' }}>Step</th>
+                    <th style={{ width: '10%' }}>State</th>
+                    <th style={{ width: '22%' }}>Signed by</th>
+                    <th className="hide-sm">Detail</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {migrationPlan(r).map((s, i) => (
+                    <tr key={s.title}>
+                      <td className="mono">{i + 1}</td>
+                      <td>{s.title}</td>
+                      <td>
+                        <span className={`status ${STEP[s.state][0]}`}>
+                          <span className="g">{STEP[s.state][1]}</span>
+                          {STEP[s.state][2]}
+                        </span>
+                      </td>
+                      <td className="small">{s.signer}</td>
+                      <td className="hide-sm small">{s.detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p style={{ marginTop: 12 }}>
+                <button className="primary" onClick={() => go('/migrate')}>
+                  Rehearse the migration on testnet
+                </button>
+              </p>
+            </>
           )}
         </>
       )}

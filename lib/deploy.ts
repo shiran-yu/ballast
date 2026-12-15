@@ -76,6 +76,10 @@ export function handAdminToGovernor(chain: Chain, issuer: Keypair, sac: string, 
 }
 
 /** Irreversible: the issuer's own key loses all weight, so only the SAC admin can act. */
-export function lockIssuer(chain: Chain, issuer: Keypair): Promise<Sent> {
-  return classic(chain, issuer, [Operation.setOptions({ masterWeight: 0, lowThreshold: 1, medThreshold: 1, highThreshold: 1 })]);
+/** Remove every classical signer: the other Ed25519 signers listed, then the master key. */
+export function lockIssuer(chain: Chain, issuer: Keypair, otherSigners: string[] = []): Promise<Sent> {
+  return classic(chain, issuer, [
+    ...otherSigners.map((k) => Operation.setOptions({ signer: { ed25519PublicKey: k, weight: 0 } })),
+    Operation.setOptions({ masterWeight: 0, lowThreshold: 1, medThreshold: 1, highThreshold: 1 }),
+  ]);
 }

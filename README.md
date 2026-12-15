@@ -1,11 +1,12 @@
 # Ballast
 
-**Know who can print your Stellar asset, and make sure a quantum computer never can.**
+**Know who can print your Stellar asset, and move that power behind post-quantum signatures.**
 
-On 2026-12-15 (mainnet ledger 66,010,352), **42 of the 100 top-rated Stellar assets could have new
-supply created by a single Ed25519 key**, and 66 rested entirely on classical keys. Protocol 30
-("Bell", CAP-87) gave Soroban ML-DSA signature verification, but none of those 100 assets uses it
-for issuance yet.
+On 2026-12-15 (mainnet ledgers 66,010,633–66,010,638), **42 of the 100 top-rated issued Stellar
+assets could have new supply created by a single Ed25519 key**. In 66, at least one power over the
+asset can be used with classical keys alone; 57 rest on nothing else. Protocol 30 (CAP-87) gave
+Soroban ML-DSA signature verification, and none of the 100 is governed by a post-quantum contract
+Ballast recognises (10 have custom admin contracts, which Ballast flags but does not analyse).
 
 Ballast does two things:
 
@@ -17,16 +18,18 @@ Ballast does two things:
 2. **Ballast Governor (Soroban, testnet).** A contract that becomes the SAC admin and needs
    *k-of-n* ML-DSA-65 approvals (FIPS 204, verified natively through CAP-87) for every mint,
    freeze, clawback or admin change. Mints are rate-limited and capped; control changes are
-   timelocked; any one signer can veto a pending change. The issuer then sets its own key weight
-   to 0, so the exposed Ed25519 key controls nothing.
+   timelocked; any one signer can veto a pending change. The issuer then removes every classical
+   signer from its account (master weight 0, other signers deleted), so no Ed25519 key controls
+   the asset any more.
 
 A browser wizard runs the whole migration on testnet in about a minute, and a console lets each
 signer propose and approve with an ML-DSA key held in the browser.
 
 ## Try it (5 minutes, no wallet, no account)
 
+From a checkout of this repository (Node 22.12+):
+
 ```bash
-git clone <this repo> ballast && cd ballast
 npm ci
 npm run dev        # http://localhost:5173
 ```
@@ -34,10 +37,11 @@ npm run dev        # http://localhost:5173
 1. **Network report** (`#/`): the 100 assets, their verdict, and who can mint, freeze and claw
    back. Click any row for a live report (e.g. USDC: issuer 2-of-4 Ed25519 keys plus a contract
    admin).
-2. **Migrate** (`#/migrate`): press *Run on testnet*. Nine real transactions: a fresh issuer and
-   holder, flags, trustline, SAC, governor (your signer count and threshold, optional hybrid
-   Ed25519 co-signing), admin handover, `is_admin()` check, issuer lock. Each step links to
-   StellarExpert.
+2. **Migrate** (`#/migrate`): press *Run on testnet*. Nine steps, six of them testnet
+   transactions you can open on StellarExpert (seven if the governor code must be uploaded first):
+   flags, trustline, SAC, governor (your signer count and threshold, optional hybrid Ed25519
+   co-signing), admin handover, issuer lock. The others are friendbot funding and an `is_admin()`
+   read that must pass before the lock.
 3. **Governor console**: propose a mint as signer 0, approve as signer 1, and the mint executes.
    Try a mint above the 24 h limit, a freeze, or an admin handover (timelocked; the wizard defaults
    to 120 s so you can watch it become executable, production would use 48 h).
@@ -69,7 +73,7 @@ Reference run of `scripts/testnet-demo.ts` (record: [`deployments/testnet.json`]
 | Signer 0 proposes #0: mint 250,000 QBOND | [`7c7e3c64100d…`](https://stellar.expert/explorer/testnet/tx/7c7e3c64100d47af3dec4c663d40ecdc71b01fdd4160349311c7b3dd30818033) |
 | Signer 2 approves #0, mint executes | [`223d9a2d659d…`](https://stellar.expert/explorer/testnet/tx/223d9a2d659d560078f3ec34122a1cfafe0f09b500a1ea078859104a480c84e6) |
 | Issuer tries to pay QBOND with its old key | rejected at submission: `txBadAuth` |
-| Issuer tries to call SAC `mint` directly | rejected at submission: `txBadAuth` |
+| Issuer tries to call SAC `mint` directly | rejected at submission: `txBadAuth` (the locked issuer can no longer sign any transaction) |
 | Signer 1 proposes #1: mint 900,000 (over the 1,000,000 per 24 h limit with #0) | [`7f15a37823cd…`](https://stellar.expert/explorer/testnet/tx/7f15a37823cd1623017f8d2646a4e766cc57bb03e8590710b6150027c5aea5e0) |
 | Second approval of #1 | rejected in simulation: governor error 14, `MintWindowExceeded` |
 | Signer 1 proposes #2: freeze the holder | [`f6fa74cbe64d…`](https://stellar.expert/explorer/testnet/tx/f6fa74cbe64d7e88ef40b9e757096ee81337f186477cdaa560d31095eeb844fd) |
@@ -82,24 +86,32 @@ Reference run of `scripts/testnet-demo.ts` (record: [`deployments/testnet.json`]
 | Execute #3 after the veto | rejected in simulation: governor error 12, `NotApproved` |
 
 Check it yourself: `npx tsx scripts/report.ts QBOND GABMDHL5XGOG7JW4BNSUO2G3F5XRV2UZDHVLEBS7RDNYLMTNRIONELYV --testnet`
-prints *pq-governed: Ballast Governor: 2 of 3 ML-DSA-65 signers*.
+prints `verdict: pq-governed  Post-quantum governed: Ballast Governor: 2 of 3 ML-DSA-65 signers`.
+Testnet is reset from time to time; [`deployments/testnet.json`](deployments/testnet.json) keeps
+the record of this run.
 
 ## The mainnet scan
 
 `npx tsx scripts/scan.ts --top 100` writes [`public/mainnet-scan.json`](public/mainnet-scan.json).
-The 100 assets are the top of StellarExpert's public rating; every finding and holder count comes
-from Horizon and Stellar RPC. Snapshot of 2026-12-15, ledger 66,010,352:
+The 100 assets are the top issued assets (XLM excluded) in StellarExpert's public rating; every
+finding and holder count comes from Horizon and Stellar RPC. Snapshot of 2026-12-15, ledgers
+66,010,633–66,010,638:
 
 | Finding | Assets |
 |---|---|
 | Someone can still create supply | 67 |
-| One Ed25519 key can create supply (alone, or any one of several) | 42 (735,520 holders) |
-| Every active power rests on classical keys | 66 |
-| Classical multisig (2 or more keys needed) | 24 |
+| One Ed25519 key can create supply (alone, or any one of several) | 42 |
+| At least one power can be used with classical keys alone | 66 |
+| Every active power rests on classical accounts only | 57 |
+| Classical multisig on the issuer (2 or more keys); 5 of them also have a custom admin contract | 24 |
+| Controlled only by a custom admin contract (USDT0) | 1 |
 | Locked: nobody can mint, freeze, claw back or change the rules | 33 |
 | SAC deployed | 68 |
 | SAC admin is a contract, not the issuer | 10 |
-| Under post-quantum control | 0 |
+| Under a post-quantum governor Ballast recognises | 0 |
+
+The 42 single-key assets have 735,527 holdings between them (trustlines and contract balances,
+summed per asset, so an account holding two of them counts twice).
 
 Ten of these assets, including several stablecoins and tokenised funds, already moved their SAC
 admin to a contract. That is the pattern Ballast builds on; Ballast adds post-quantum signers,
@@ -138,15 +150,19 @@ policy. It has no upgrade function: the code holders verify is the code that run
   replayed as a veto. Hybrid signers also sign `context || digest` with Ed25519.
 - The client computes the digest itself and refuses to sign unless it equals the contract's
   `digest()`; a lying RPC cannot get a signer to approve something else.
-- Mints count against a rolling window limit and a cap on net issuance (minted minus clawed back).
+- Mints count against a fixed window limit (the window restarts with the first mint after it
+  ends, so up to twice the limit can land across a boundary) and a cap on net issuance (minted
+  minus clawed back).
   Rotating the signer set bumps an epoch, which invalidates every pending proposal.
 - One ML-DSA-65 verification plus a mint costs about 3 million CPU instructions in the SDK test
-  budget, a small fraction of a transaction's limit.
+  budget (the test asserts it stays under 100 million).
 
 **Report rules** (`assess()` in `lib/report.ts`): a payment from the issuer creates supply and
 needs the medium threshold; freezing (`SetTrustLineFlags`) needs the low threshold and
 `AUTH_REVOCABLE`; clawback needs the medium threshold and `AUTH_CLAWBACK_ENABLED`; changing
-signers or flags needs the high threshold. A SAC admin other than the issuer adds its own path to
+flags, and `set_admin` on a SAC the issuer administers, need the medium threshold; changing
+signers or thresholds needs the high threshold. Key counts are exact for weighted signers: when
+only some keys can act alone, the report says how many. A SAC admin other than the issuer adds its own path to
 mint, freeze, claw back and `set_admin`. An account admin is assessed like the issuer at its
 medium threshold. A contract admin running a known Ballast Wasm is read through its `config()`;
 any other contract is reported as *custom contract, review its code*, and one running code behind a
@@ -158,8 +174,7 @@ CAP-85 external reference names the owner who can swap that code.
   audit. Locking an issuer is irreversible.
 - **Transactions are still Ed25519.** Stellar transaction envelopes are signed with Ed25519, so
   someone must pay fees with a classical key. In Ballast that key only pays fees; the asset's
-  powers sit behind ML-DSA. Classic accounts themselves are not post-quantum yet (a later protocol
-  phase).
+  powers sit behind ML-DSA. Classic account signers themselves are not post-quantum.
 - **The demo keeps signer seeds in the browser's localStorage.** That is a testnet convenience, not
   a custody design. Production signers would hold ML-DSA keys in an HSM or an offline signer.
 - **Report scope.** Custom admin contracts are flagged, not analysed. Ranking comes from

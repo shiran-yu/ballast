@@ -71,11 +71,12 @@ export function Network() {
     <>
       <section className="hero">
         <div className="big">
-          {s.singleKeyMint} of the {s.scanned} top-rated Stellar assets can be minted with one Ed25519 key.
+          {s.singleKeyMint} of the {s.scanned} top-rated issued Stellar assets can be minted with one Ed25519 key.
         </div>
         <p className="lede">
-          {s.quantumExposed} rest on classical keys that a large quantum computer could forge. None is under post-quantum control yet.
-          Ballast shows who can mint, freeze, claw back or change every asset, and moves that power behind k-of-n ML-DSA signers.
+          In {s.quantumExposed}, at least one power can be used with classical keys alone, which a large quantum computer could forge. None is under a
+          post-quantum governor Ballast recognises. Ballast shows who can mint, freeze, claw back or change every asset, and rehearses moving that
+          power behind k-of-n ML-DSA signers on testnet.
         </p>
         <small>
           Mainnet snapshot, ledger {fmtInt(scan.ledger)}, {date}. Ranking: StellarExpert rating. Findings: Horizon account state and Stellar RPC,
@@ -90,7 +91,7 @@ export function Network() {
         </div>
         <div>
           <div className="n">{fmtInt(s.holders.singleKeyMint)}</div>
-          <small>holders of assets one key can mint</small>
+          <small>holdings (summed per asset) of assets one key can mint</small>
         </div>
         <div>
           <div className="n">{s.sacAdminNotIssuer}</div>

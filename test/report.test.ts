@@ -51,6 +51,16 @@ describe('accountAuthority', () => {
     expect(a.minKeys).toBe(0);
     expect(a.quantumExposed).toBe(false);
   });
+  it('counts only the keys that can act alone', () => {
+    // TFT-like: threshold 5, weights 7,5,5 and eight keys of weight 1
+    const signers = [ed('A', 7), ed('B', 5), ed('C', 5), ...'DEFGHIJK'.split('').map((k) => ed(k, 1))];
+    expect(accountAuthority(ISSUER, acct(signers, [5, 5, 5]), 'med', 'x').summary).toBe('any one of 3 keys (11 signers in total)');
+    expect(accountAuthority(ISSUER, acct([ed('A', 2), ed('B', 1)], [2, 2, 2]), 'med', 'x').summary).toBe('one Ed25519 key alone (2 signers in total)');
+  });
+  it('says "at least" when weights differ', () => {
+    const signers = [ed('A', 10), ed('B', 10), ed('C', 10), ed('D', 1), ed('E', 1), ed('F', 1)];
+    expect(accountAuthority(ISSUER, acct(signers, [20, 20, 20]), 'med', 'x').summary).toBe('at least 2 of 6 keys (weights differ)');
+  });
   it('counts k of n', () => {
     const a = accountAuthority(ISSUER, acct([ed('A', 1), ed('B', 1), ed('C', 1), ed('D', 1)], [2, 2, 2]), 'med', 'issuer account');
     expect(a.summary).toBe('2 of 4 keys');

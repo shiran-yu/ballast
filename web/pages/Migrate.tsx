@@ -121,8 +121,8 @@ export function Migrate() {
     <>
       <h1>Migrate an asset to post-quantum control</h1>
       <p className="lede" style={{ maxWidth: 820, marginTop: 8 }}>
-        This wizard rehearses the whole migration on testnet with a fresh asset, in about a minute. Every step is a real transaction you can open on
-        StellarExpert. On mainnet the issuer signs the same steps with its own wallet; the lock comes last and only after the governor is confirmed as admin.
+        This wizard rehearses the whole migration on testnet with a fresh asset, in about a minute. Each on-chain step is a real testnet transaction you can
+        open on StellarExpert. On mainnet the issuer signs the same steps with its own wallet; the lock comes last and only after the governor is confirmed as admin.
       </p>
 
       <div className="section grid2">

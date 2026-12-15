@@ -1,6 +1,10 @@
 {
- "at": "2026-12-15T13:58:00.875Z",
- "ledger": 66010352,
+ "at": "2026-12-15T14:21:35.242Z",
+ "ledger": 66010633,
+ "ledgers": [
+  66010633,
+  66010638
+ ],
  "source": {
   "ranking": "StellarExpert public API, sort=rating",
   "control": "Horizon + Stellar RPC (mainnet)"
@@ -19,10 +23,11 @@
   "mintable": 67,
   "singleKeyMint": 42,
   "quantumExposed": 66,
+  "allClassical": 57,
   "holders": {
-   "scanned": 4727591,
-   "quantumExposed": 4056169,
-   "singleKeyMint": 735520
+   "scanned": 4727681,
+   "quantumExposed": 4056249,
+   "singleKeyMint": 735527
   },
   "sacDeployed": 68,
   "sacAdminNotIssuer": 10
@@ -40,11 +45,11 @@
      "contract": "CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:43.460Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:11.668Z",
+    "ledger": 66010633,
     "homeDomain": "ultracapital.xyz",
     "holders": 54060,
-    "supply": "150898213.1381456",
+    "supply": "150898005.3762715",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -90,7 +95,48 @@
      ],
      "threshold": 20,
      "quantumExposed": true,
-     "summary": "2 of 6 keys"
+     "summary": "at least 2 of 6 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 20,
+     "quantumExposed": true,
+     "summary": "at least 2 of 6 keys (weights differ)"
     },
     "sac": {
      "deployed": true,
@@ -133,7 +179,7 @@
       ],
       "threshold": 20,
       "quantumExposed": true,
-      "summary": "2 of 6 keys"
+      "summary": "at least 2 of 6 keys (weights differ)"
      },
      "adminIsIssuer": true
     },
@@ -142,7 +188,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -183,7 +229,7 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      },
@@ -205,7 +251,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -246,13 +292,13 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 2 of 6 keys",
+    "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -286,11 +332,11 @@
      "contract": "CDOFW7HNKLUZRLFZST4EW7V3AV4JI5IHMT6BPXXSY2IEFZ4NE5TWU2P4"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:43.494Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:11.702Z",
+    "ledger": 66010633,
     "homeDomain": "ultracapital.xyz",
     "holders": 34893,
-    "supply": "3294143.9541765",
+    "supply": "3294137.2517868",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -336,7 +382,48 @@
      ],
      "threshold": 20,
      "quantumExposed": true,
-     "summary": "2 of 6 keys"
+     "summary": "at least 2 of 6 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GDGTVWSM4MGS4T7Z6W4RPWOCHE2I6RDFCIFZGS3DOA63LWQTRNZNTTFF",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDGTVWSM4MGS4T7Z6W4RPWOCHE2I6RDFCIFZGS3DOA63LWQTRNZNTTFF",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 20,
+     "quantumExposed": true,
+     "summary": "at least 2 of 6 keys (weights differ)"
     },
     "sac": {
      "deployed": true,
@@ -379,7 +466,7 @@
       ],
       "threshold": 20,
       "quantumExposed": true,
-      "summary": "2 of 6 keys"
+      "summary": "at least 2 of 6 keys (weights differ)"
      },
      "adminIsIssuer": true
     },
@@ -388,7 +475,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -429,7 +516,7 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      },
@@ -451,7 +538,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -492,13 +579,13 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 2 of 6 keys",
+    "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -532,11 +619,11 @@
      "contract": "CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:43.855Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:12.506Z",
+    "ledger": 66010633,
     "homeDomain": "fchain.io",
-    "holders": 57737,
-    "supply": "104237717.8567193",
+    "holders": 57738,
+    "supply": "104237704.2239034",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -544,6 +631,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5",
      "role": "issuer account",
@@ -584,7 +687,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -622,7 +725,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -678,11 +781,11 @@
      "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:44.085Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:12.680Z",
+    "ledger": 66010633,
     "homeDomain": "circle.com",
-    "holders": 2696716,
-    "supply": "438239204.7172382",
+    "holders": 2696779,
+    "supply": "438234515.6763806",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -690,6 +793,37 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAUKFO2NIYEFO773KJZKLPSPYNQ6M7INPEAIQIJCIH7EEVP2KSVQWGH4",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAXFRO4MH6FSBJMNECVZJ6R3ZXANI7CFCMVN47IDNRQDHII3J5HTOZGB",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GB73YPMX5R5673G35HHAXYUNRS4R4QZEUHCRT3OUAMSH2NUM6KT4N3KO",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GC6ANHZDMCPKU55BUQIJKI3VOYEMETF7Z46HXQRCNONQXPEXQHCVIAFP",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 2,
+     "quantumExposed": true,
+     "summary": "2 of 4 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
      "role": "issuer account",
@@ -739,7 +873,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply; the SAC admin can also call mint()",
       "holders": [
        {
         "kind": "account",
@@ -844,7 +978,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -929,11 +1063,11 @@
      "contract": "CBHIQPUXLFLC5O44ZJVUTCL5LMZFLVGU5DEIGSYKBSAPFMOGTKOQEPFM"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:44.256Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:13.326Z",
+    "ledger": 66010633,
     "homeDomain": "kbtrading.org",
     "holders": 8912,
-    "supply": "435688719.9232286",
+    "supply": "435135875.4410082",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -941,6 +1075,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
      "role": "issuer account",
@@ -981,7 +1131,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -1019,7 +1169,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -1075,11 +1225,11 @@
      "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:44.456Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:13.413Z",
+    "ledger": 66010634,
     "homeDomain": "aqua.network",
-    "holders": 192578,
-    "supply": "85586242388.7718811",
+    "holders": 192581,
+    "supply": "85586275712.2560730",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1087,6 +1237,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
      "role": "issuer account",
@@ -1136,7 +1296,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -1175,11 +1335,11 @@
      "contract": "CAO7DDJNGMOYQPRYDY5JVZ5YEK4UQBSMGLAEWRCUOTRMDSBMGWSAATDZ"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:44.626Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:14.630Z",
+    "ledger": 66010634,
     "homeDomain": "ultracapital.xyz",
     "holders": 19901,
-    "supply": "82.4641442",
+    "supply": "82.4578933",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1225,7 +1385,48 @@
      ],
      "threshold": 20,
      "quantumExposed": true,
-     "summary": "2 of 6 keys"
+     "summary": "at least 2 of 6 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 20,
+     "quantumExposed": true,
+     "summary": "at least 2 of 6 keys (weights differ)"
     },
     "sac": {
      "deployed": true,
@@ -1268,7 +1469,7 @@
       ],
       "threshold": 20,
       "quantumExposed": true,
-      "summary": "2 of 6 keys"
+      "summary": "at least 2 of 6 keys (weights differ)"
      },
      "adminIsIssuer": true
     },
@@ -1277,7 +1478,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -1318,7 +1519,7 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      },
@@ -1340,7 +1541,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -1381,13 +1582,13 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 2 of 6 keys",
+    "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -1421,11 +1622,11 @@
      "contract": "CBH4M45TQBLDPXOK6L7VYKMEJWFITBOL64BN3WDAIIDT4LNUTWTTOCKF"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:44.882Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:14.401Z",
+    "ledger": 66010634,
     "homeDomain": "ultracapital.xyz",
     "holders": 16309,
-    "supply": "1072.8133801",
+    "supply": "1072.7836405",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1471,7 +1672,48 @@
      ],
      "threshold": 20,
      "quantumExposed": true,
-     "summary": "2 of 6 keys"
+     "summary": "at least 2 of 6 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 20,
+     "quantumExposed": true,
+     "summary": "at least 2 of 6 keys (weights differ)"
     },
     "sac": {
      "deployed": true,
@@ -1514,7 +1756,7 @@
       ],
       "threshold": 20,
       "quantumExposed": true,
-      "summary": "2 of 6 keys"
+      "summary": "at least 2 of 6 keys (weights differ)"
      },
      "adminIsIssuer": true
     },
@@ -1523,7 +1765,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -1564,7 +1806,7 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      },
@@ -1586,7 +1828,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -1627,13 +1869,13 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 2 of 6 keys",
+    "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -1667,11 +1909,11 @@
      "contract": "CDXKEC5ADOVKR7U3BO3FV5DUODEFH5VFYCHZ5IXXQ6FI2VO6A36COPFG"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:44.934Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:14.853Z",
+    "ledger": 66010634,
     "homeDomain": "zeam.money",
-    "holders": 181613,
-    "supply": "4917508.9324420",
+    "holders": 181617,
+    "supply": "4917402.4857520",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -1679,6 +1921,37 @@
      "clawbackEnabled": true
     },
     "issuer": {
+     "kind": "account",
+     "address": "GAROH4EV3WVVTRQKEY43GZK3XSRBEYETRVZ7SVG5LHWOAANSMCTJBB3U",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA7RQB3XT5XZLJYRG2UPZMOW3OXC7BW7HUZBJUZMDS7NF3JFZOJM4NIE",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GABW23MJSR6ZO7N3362MVTWBWERT5RY37HCT2GBMQODTZSWHF7RAB43D",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDMP4YI5ZD6AGSKIDMUVA7XCC6PXTV6BAGOWV3Q3UOIGCXSBJSEYHGJW",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDNBMQK5357OJGMZ6RBQPHZHPMSVSQV2RMXNY5FGR2JNB3CNVBMVR5TC",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 1,
+     "quantumExposed": true,
+     "summary": "any one of 4 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GAROH4EV3WVVTRQKEY43GZK3XSRBEYETRVZ7SVG5LHWOAANSMCTJBB3U",
      "role": "issuer account",
@@ -1717,7 +1990,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -1834,7 +2107,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -1901,11 +2174,11 @@
      "contract": "CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:45.247Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:16.742Z",
+    "ledger": 66010634,
     "homeDomain": "stronghold.co",
-    "holders": 95364,
-    "supply": "99624267649.3538208",
+    "holders": 95365,
+    "supply": "99624237631.1959534",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1913,6 +2186,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDSTRSHXHGJ7ZIVRBXEYE5Q74XUVCUSEKEBR7UCHEUUEK72N7I7KJ6JH",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDSTRSHXHGJ7ZIVRBXEYE5Q74XUVCUSEKEBR7UCHEUUEK72N7I7KJ6JH",
      "role": "issuer account",
@@ -1962,7 +2245,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "flags are immutable; keys and SAC admin may still change",
+      "note": "flags are immutable; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -2001,11 +2284,11 @@
      "contract": "CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:45.288Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:15.948Z",
+    "ledger": 66010634,
     "homeDomain": "sslx.sl8.online",
-    "holders": 21000,
-    "supply": "9347227278.3575134",
+    "holders": 21003,
+    "supply": "9347223630.4454441",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -2013,6 +2296,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBHFGY3ZNEJWLNO4LBUKLYOCEK4V7ENEBJGPRHHX7JU47GWHBREH37UR",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBHFGY3ZNEJWLNO4LBUKLYOCEK4V7ENEBJGPRHHX7JU47GWHBREH37UR",
      "role": "issuer account",
@@ -2062,7 +2355,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -2101,11 +2394,11 @@
      "contract": "CD2QJMIYIUTFU45LOTPXBRQMPVKTW6NZ3GZEAAO3EHIDFKCMYVN7BZMW"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:45.543Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:16.738Z",
+    "ledger": 66010634,
     "homeDomain": "zeam.money",
-    "holders": 181234,
-    "supply": "273714.8375617",
+    "holders": 181235,
+    "supply": "273719.8166842",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -2113,6 +2406,37 @@
      "clawbackEnabled": true
     },
     "issuer": {
+     "kind": "account",
+     "address": "GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA7RQB3XT5XZLJYRG2UPZMOW3OXC7BW7HUZBJUZMDS7NF3JFZOJM4NIE",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GABW23MJSR6ZO7N3362MVTWBWERT5RY37HCT2GBMQODTZSWHF7RAB43D",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDMP4YI5ZD6AGSKIDMUVA7XCC6PXTV6BAGOWV3Q3UOIGCXSBJSEYHGJW",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDNBMQK5357OJGMZ6RBQPHZHPMSVSQV2RMXNY5FGR2JNB3CNVBMVR5TC",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 1,
+     "quantumExposed": true,
+     "summary": "any one of 4 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR",
      "role": "issuer account",
@@ -2151,7 +2475,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -2268,7 +2592,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -2335,11 +2659,11 @@
      "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:45.704Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:17.730Z",
+    "ledger": 66010634,
     "homeDomain": "circle.com",
-    "holders": 60941,
-    "supply": "4732608.6392145",
+    "holders": 60951,
+    "supply": "5231493.1272522",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -2347,6 +2671,37 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAAJM2L6ERI3W3V3AICROSXNMBSZ3QMC4WG7ONE5HATYRYXF3KMI4E7A",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBO7BGBUE2SHSDVY3MS7GWNDCJ75J2EIS2P6TAVVHZDTYYNAJSYCFW5H",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GC3LJ74JSWCH4QRJEV6AWQPVBTO7TSSKUPEMH3EIXDYFWHGQQPS4RS7O",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCFP5OXXBEMUMZJFHA7KXKNYI6UKNWMKCPOLQQILCVLRR76MQCJU7MSV",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 2,
+     "quantumExposed": true,
+     "summary": "2 of 4 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
      "role": "issuer account",
@@ -2396,7 +2751,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply; the SAC admin can also call mint()",
       "holders": [
        {
         "kind": "account",
@@ -2501,7 +2856,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -2586,11 +2941,11 @@
      "contract": "CDUYP3U6HGTOBUNQD2WTLWNMNADWMENROKZZIHGEVGKIU3ZUDF42CDOK"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:45.878Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:18.131Z",
+    "ledger": 66010634,
     "homeDomain": "mtlf.me",
     "holders": 4759,
-    "supply": "362030.2406309",
+    "supply": "362021.2166662",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -2676,7 +3031,88 @@
      ],
      "threshold": 54,
      "quantumExposed": true,
-     "summary": "3 of 14 keys"
+     "summary": "at least 3 of 14 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+     "role": "issuer account",
+     "minKeys": 3,
+     "keys": [
+      {
+       "weight": 6,
+       "key": "GAAJMMWVY3RPRV5QVC753KUYWPYC63GNCFNRGEBCIST5YGNXN45OROT7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GB6RYBQP2KUWPJQGJVEFCQJ2R5I4PFV3PEVW7W3K3QDBWJUPP3MR4BY5",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GBEAUKOPIDPMV7KXV3Y25N762S2XSD2EWTWUPHADELZ6EDHNELVUK5UN",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 6,
+       "key": "GBEW6QTULYON3KOXR2NQMCB5RN2SWMKF5KTO26KICAOY6A64XRINDSTL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBHILZAN55BDJVYSU7NKSHEACFVGHQHJ4SYZIYSMB5U23RU6ILZZ4DEP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GBVIX6CZ57SHXHGPA4AL7DACNNZX4I2LCKIAA3VQUOGTGWYQYVYSE5TU",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 18,
+       "key": "GBYH3M3REQM3WQOJY26FYORN23EXY22FWBHVZ74TT5GYOF22IIA7YSOX",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GC6CMCHNOVQGX4STELR7W2HN5H6EGY7LG2ED27DJAFYVFR3PTCG47CWP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCBYFK7FDKGNT4ZSDHE5M42JJT2BJJCJ4QGR2VLEROPF3G5523MFAT5R",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GCPJUXPETZEIJNEAAEO2LGZIA6IQNNWGOHPNP4ZQECDS6IKKIGJO5LFV",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 26,
+       "key": "GCPOWDQQDVSAQGJXZW3EWPPJ5JCF4KTTHBYNB4U54AKQVDLZXLLYMXY7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 14,
+       "key": "GDLTH4KKMA4R2JGKA7XKI5DLHJBUT42D5RHVK6SS6YHZZLHVLCWJAYXI",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 19,
+       "key": "GDUMK6YJZ6ZC72CAMVHLUHLIFTNSLD7WFWO75Q3T2EOEW75XWH4PNSOZ",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 54,
+     "quantumExposed": true,
+     "summary": "at least 3 of 14 keys (weights differ)"
     },
     "sac": {
      "deployed": true,
@@ -2759,7 +3195,7 @@
       ],
       "threshold": 54,
       "quantumExposed": true,
-      "summary": "3 of 14 keys"
+      "summary": "at least 3 of 14 keys (weights differ)"
      },
      "adminIsIssuer": true
     },
@@ -2768,7 +3204,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -2849,7 +3285,7 @@
         ],
         "threshold": 54,
         "quantumExposed": true,
-        "summary": "3 of 14 keys"
+        "summary": "at least 3 of 14 keys (weights differ)"
        }
       ]
      },
@@ -2871,7 +3307,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -2952,13 +3388,13 @@
         ],
         "threshold": 54,
         "quantumExposed": true,
-        "summary": "3 of 14 keys"
+        "summary": "at least 3 of 14 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 3 of 14 keys",
+    "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -2992,8 +3428,8 @@
      "contract": "CDYBK2X5ZEQ7ZNDN7IPWWMOQ6SWEJW4A4UE2PNDFDVCYNAXB64O4FNXX"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:46.030Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:18.468Z",
+    "ledger": 66010635,
     "homeDomain": "kbtrading.org",
     "holders": 8829,
     "supply": "1289605356.4256806",
@@ -3004,6 +3440,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
      "role": "issuer account",
@@ -3044,7 +3496,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -3082,7 +3534,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -3138,8 +3590,8 @@
      "contract": "CAUXAGXTHTCS4RRJC2XDMP77UQMA75BZP4WTXRRBCJGUIRTXZZPS6XGB"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:46.159Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:18.511Z",
+    "ledger": 66010635,
     "homeDomain": "mtlf.me",
     "holders": 4373,
     "supply": "76953.7443013",
@@ -3228,7 +3680,88 @@
      ],
      "threshold": 54,
      "quantumExposed": true,
-     "summary": "3 of 14 keys"
+     "summary": "at least 3 of 14 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+     "role": "issuer account",
+     "minKeys": 3,
+     "keys": [
+      {
+       "weight": 6,
+       "key": "GAAJMMWVY3RPRV5QVC753KUYWPYC63GNCFNRGEBCIST5YGNXN45OROT7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GB6RYBQP2KUWPJQGJVEFCQJ2R5I4PFV3PEVW7W3K3QDBWJUPP3MR4BY5",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GBEAUKOPIDPMV7KXV3Y25N762S2XSD2EWTWUPHADELZ6EDHNELVUK5UN",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 6,
+       "key": "GBEW6QTULYON3KOXR2NQMCB5RN2SWMKF5KTO26KICAOY6A64XRINDSTL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBHILZAN55BDJVYSU7NKSHEACFVGHQHJ4SYZIYSMB5U23RU6ILZZ4DEP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GBVIX6CZ57SHXHGPA4AL7DACNNZX4I2LCKIAA3VQUOGTGWYQYVYSE5TU",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 18,
+       "key": "GBYH3M3REQM3WQOJY26FYORN23EXY22FWBHVZ74TT5GYOF22IIA7YSOX",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GC6CMCHNOVQGX4STELR7W2HN5H6EGY7LG2ED27DJAFYVFR3PTCG47CWP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCBYFK7FDKGNT4ZSDHE5M42JJT2BJJCJ4QGR2VLEROPF3G5523MFAT5R",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GCPJUXPETZEIJNEAAEO2LGZIA6IQNNWGOHPNP4ZQECDS6IKKIGJO5LFV",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 26,
+       "key": "GCPOWDQQDVSAQGJXZW3EWPPJ5JCF4KTTHBYNB4U54AKQVDLZXLLYMXY7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 14,
+       "key": "GDLTH4KKMA4R2JGKA7XKI5DLHJBUT42D5RHVK6SS6YHZZLHVLCWJAYXI",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 19,
+       "key": "GDUMK6YJZ6ZC72CAMVHLUHLIFTNSLD7WFWO75Q3T2EOEW75XWH4PNSOZ",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 54,
+     "quantumExposed": true,
+     "summary": "at least 3 of 14 keys (weights differ)"
     },
     "sac": {
      "deployed": false
@@ -3238,7 +3771,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -3319,7 +3852,7 @@
         ],
         "threshold": 54,
         "quantumExposed": true,
-        "summary": "3 of 14 keys"
+        "summary": "at least 3 of 14 keys (weights differ)"
        }
       ]
      },
@@ -3341,7 +3874,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -3422,13 +3955,13 @@
         ],
         "threshold": 54,
         "quantumExposed": true,
-        "summary": "3 of 14 keys"
+        "summary": "at least 3 of 14 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 3 of 14 keys",
+    "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -3458,8 +3991,8 @@
      "contract": "CCD6H4LBTHAPY3NGEE6TLLRUSPJGX4K5XI2J6E4MUNDB5TNXEKC23H5B"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:46.393Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:18.853Z",
+    "ledger": 66010635,
     "homeDomain": "api.anclap.com",
     "holders": 38933,
     "supply": "36514734.5024391",
@@ -3470,6 +4003,32 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAJL5NLQAL5N36VAMAR6Y3TW53EPZQSTI72E34EEVOG3C75ZVK3VFNNH",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCJSTRLFBRKX3IJP3HNKPE2YCAAEICGN4Y37LDB7XMPVUCHOIUEB6PIL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GD3ORF2OJP7G5SN72TXPT5PFT56VIFQ6DXSCIHQXL4GDMOQVV4ANN4HJ",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 2,
+     "quantumExposed": true,
+     "summary": "2 of 3 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCYE7C77EB5AWAA25R5XMWNI2EDOKTTFTTPZKM2SR5DI4B4WFD52DARS",
      "role": "issuer account",
@@ -3530,7 +4089,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -3578,7 +4137,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -3644,8 +4203,8 @@
      "contract": "CCRPYMVKZLWGZHEDZ23FOE22E3T3HOCNP5Y2EFZFVRUVIXU5NJ7UNGV2"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:46.530Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:19.242Z",
+    "ledger": 66010635,
     "homeDomain": "pubnet-sep.latamex.com",
     "holders": 328667,
     "supply": "242365011.0840458",
@@ -3694,7 +4253,48 @@
      ],
      "threshold": 4,
      "quantumExposed": true,
-     "summary": "2 of 6 keys"
+     "summary": "at least 2 of 6 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GCSAZVWXZKWS4XS223M5F54H2B6XPIIXZZGP7KEAIU6YSL5HDRGCI3DG",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 2,
+       "key": "GANYP5E56Y5K5WGUCSGJMXWCXWRCPNJFDIV6LR55LNTKCTIESYXGUP62",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GCDLSVCT2OJTEAXS7234LILAXSDFSIPO3HKNHJXB33D3UMLRCDWHH6SF",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCSAZVWXZKWS4XS223M5F54H2B6XPIIXZZGP7KEAIU6YSL5HDRGCI3DG",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GD62PAY7NHJQO2PRYDMXSK4LOSACCC5DS372Z5YRYIMLD5OBGHOWEE6Q",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GDCLC6Q2IKVCJYHUCROQB2HKNCATR2ETKGUXYPMP7ZHIE2PBLWMAUUC2",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GDMQSUKTRGFKJ2D525FRDH75X4MW6EBR62MCZBM5XMCQRZMSQZ6BM6AX",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 4,
+     "quantumExposed": true,
+     "summary": "at least 2 of 6 keys (weights differ)"
     },
     "sac": {
      "deployed": true,
@@ -3737,7 +4337,7 @@
       ],
       "threshold": 4,
       "quantumExposed": true,
-      "summary": "2 of 6 keys"
+      "summary": "at least 2 of 6 keys (weights differ)"
      },
      "adminIsIssuer": true
     },
@@ -3746,7 +4346,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -3787,7 +4387,7 @@
         ],
         "threshold": 4,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      },
@@ -3809,7 +4409,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -3850,13 +4450,13 @@
         ],
         "threshold": 4,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 2 of 6 keys",
+    "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -3890,11 +4490,11 @@
      "contract": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:46.786Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:19.425Z",
+    "ledger": 66010635,
     "homeDomain": "etherfuse.com",
     "holders": 1466,
-    "supply": "34842304.8380483",
+    "supply": "34842292.4559413",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -3902,6 +4502,42 @@
      "clawbackEnabled": true
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+     "role": "issuer account",
+     "minKeys": 3,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAENTBJOHXAUUERDKE242SIVUJYDQEUDACHN4MNNTUDZKC6JI6TY4ELZ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAQW5UGB7IFES4R4HZ7PGEX5ZJ336QYX5LKQ6N7K7DPXMJZGKNXB4UHG",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAWR6H5ICMJFHGWX6FQSVMDCZAZAMDZX75YGJGXDMR7K4DVNSGP73VIP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBRQNIKZWPD23DUAPI6T6SZNYRHD3TKOGJSMPJ55VVZWIS65SDPZEQFF",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBY2SK3RV643AJSHHML2M42HHC6OHO6ACKSLTSOY4REZXDN75OSEANVV",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 3,
+     "quantumExposed": true,
+     "summary": "3 of 5 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
      "role": "issuer account",
@@ -3956,7 +4592,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply; the SAC admin can also call mint()",
       "holders": [
        {
         "kind": "account",
@@ -4118,7 +4754,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -4208,11 +4844,11 @@
      "contract": "CDKLJRIL7E2OWHTPTIHCAXTXI6PEXFOS6PJFAFCDBYWDT3B3QI42EOJA"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:46.855Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:19.636Z",
+    "ledger": 66010635,
     "homeDomain": "mtlf.me",
     "holders": 2657,
-    "supply": "142245.4217390",
+    "supply": "142298.3811288",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -4288,7 +4924,78 @@
      ],
      "threshold": 51,
      "quantumExposed": true,
-     "summary": "3 of 12 keys"
+     "summary": "at least 3 of 12 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+     "role": "issuer account",
+     "minKeys": 3,
+     "keys": [
+      {
+       "weight": 6,
+       "key": "GBVIX6CZ57SHXHGPA4AL7DACNNZX4I2LCKIAA3VQUOGTGWYQYVYSE5TU",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 18,
+       "key": "GBYH3M3REQM3WQOJY26FYORN23EXY22FWBHVZ74TT5GYOF22IIA7YSOX",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 17,
+       "key": "GC6CMCHNOVQGX4STELR7W2HN5H6EGY7LG2ED27DJAFYVFR3PTCG47CWP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GCDCZXYJZH3KTOFZPUCSPKNFSV3YVHN3WKFPVQCAEL66EEZJXNDZ3RIF",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 16,
+       "key": "GCFPBTWRJ5TDZFZZ4JCPLWSMGYM4ZCM5IFXFRXMG5GPCRSYSAGZKNQEZ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCNFNURZYVTCDHPNF4FX645DXWE5SN6MUQEEBTEYRKPMDJUS2TAYFKKP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 6,
+       "key": "GCPOWDQQDVSAQGJXZW3EWPPJ5JCF4KTTHBYNB4U54AKQVDLZXLLYMXY7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GD5QTFWVPWYKL7ZQT43FA6ZWBWHSN5ZLIXZZNXFHOKMAOINKBQCVXPWN",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GD6QRDKVRICHONLP6EMAJIY4WXSQ7C7BSABT3JOMB33BICCQEHFXDWFL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GDKE3TNWTMU2BEQW54NQVVUG4TX2T5ER7YMAIGYCJBPIJTDEGXUWFNHY",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 20,
+       "key": "GDLTH4KKMA4R2JGKA7XKI5DLHJBUT42D5RHVK6SS6YHZZLHVLCWJAYXI",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 51,
+     "quantumExposed": true,
+     "summary": "at least 3 of 12 keys (weights differ)"
     },
     "sac": {
      "deployed": true,
@@ -4361,7 +5068,7 @@
       ],
       "threshold": 51,
       "quantumExposed": true,
-      "summary": "3 of 12 keys"
+      "summary": "at least 3 of 12 keys (weights differ)"
      },
      "adminIsIssuer": true
     },
@@ -4370,7 +5077,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -4441,7 +5148,7 @@
         ],
         "threshold": 51,
         "quantumExposed": true,
-        "summary": "3 of 12 keys"
+        "summary": "at least 3 of 12 keys (weights differ)"
        }
       ]
      },
@@ -4463,7 +5170,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -4534,13 +5241,13 @@
         ],
         "threshold": 51,
         "quantumExposed": true,
-        "summary": "3 of 12 keys"
+        "summary": "at least 3 of 12 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 3 of 12 keys",
+    "headline": "Classical multisig: at least 3 of 12 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -4574,11 +5281,11 @@
      "contract": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:47.192Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:19.841Z",
+    "ledger": 66010635,
     "homeDomain": "etherfuse.com",
     "holders": 1263,
-    "supply": "11168076.9716731",
+    "supply": "11168076.6009780",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -4586,6 +5293,42 @@
      "clawbackEnabled": true
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+     "role": "issuer account",
+     "minKeys": 3,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAENTBJOHXAUUERDKE242SIVUJYDQEUDACHN4MNNTUDZKC6JI6TY4ELZ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAQW5UGB7IFES4R4HZ7PGEX5ZJ336QYX5LKQ6N7K7DPXMJZGKNXB4UHG",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAWR6H5ICMJFHGWX6FQSVMDCZAZAMDZX75YGJGXDMR7K4DVNSGP73VIP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBRQNIKZWPD23DUAPI6T6SZNYRHD3TKOGJSMPJ55VVZWIS65SDPZEQFF",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBY2SK3RV643AJSHHML2M42HHC6OHO6ACKSLTSOY4REZXDN75OSEANVV",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 3,
+     "quantumExposed": true,
+     "summary": "3 of 5 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
      "role": "issuer account",
@@ -4640,7 +5383,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply; the SAC admin can also call mint()",
       "holders": [
        {
         "kind": "account",
@@ -4802,7 +5545,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -4892,11 +5635,11 @@
      "contract": "CB2XMFB6BDIHFOSFB5IXHDOYV3SI3IXMNIZLPDZHC7ENDCXSBEBZAO2Y"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:47.208Z",
-    "ledger": 66010352,
+    "at": "2026-12-15T14:21:20.012Z",
+    "ledger": 66010635,
     "homeDomain": "ultracapital.xyz",
     "holders": 4674,
-    "supply": "30.3163321",
+    "supply": "30.3162721",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -4942,7 +5685,48 @@
      ],
      "threshold": 20,
      "quantumExposed": true,
-     "summary": "2 of 6 keys"
+     "summary": "at least 2 of 6 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GBUVRNH4RW4VLHP4C5MOF46RRIRZLAVHYGX45MVSTKA2F6TMR7E7L6NW",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBUVRNH4RW4VLHP4C5MOF46RRIRZLAVHYGX45MVSTKA2F6TMR7E7L6NW",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 20,
+     "quantumExposed": true,
+     "summary": "at least 2 of 6 keys (weights differ)"
     },
     "sac": {
      "deployed": true,
@@ -4985,7 +5769,7 @@
       ],
       "threshold": 20,
       "quantumExposed": true,
-      "summary": "2 of 6 keys"
+      "summary": "at least 2 of 6 keys (weights differ)"
      },
      "adminIsIssuer": true
     },
@@ -4994,7 +5778,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -5035,7 +5819,7 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      },
@@ -5057,7 +5841,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -5098,13 +5882,13 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 2 of 6 keys",
+    "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -5138,8 +5922,8 @@
      "contract": "CDYEOOVL6WV4JRY45CXQKOBJFFAPOM5KNQCCDNM333L6RM2L4RO3LKYG"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:47.561Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:20.918Z",
+    "ledger": 66010635,
     "homeDomain": "ultracapital.xyz",
     "holders": 4289,
     "supply": "521.9619823",
@@ -5188,7 +5972,48 @@
      ],
      "threshold": 20,
      "quantumExposed": true,
-     "summary": "2 of 6 keys"
+     "summary": "at least 2 of 6 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GDYQNEF2UWTK4L6HITMT53MZ6F5QWO3Q4UVE6SCGC4OMEQIZQQDERQFD",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA2T6GR7VXXXBETTERSAFETHANSORRYXXXPROTECTEDBYLOBSTRVAULT",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBXEFLHWOXNNUBBYYDNSCK4QBZOUS6TTJGBUNCI5CDG7CRAY27UXVONL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCPKFQUU4LCMRAH6GORRRSY7HF2VKDKC7LXHS7TNLGJZX5RCESQSOWBS",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCQJNA2OAZRULDPN3PE5HIV6KIDUH4YZ7EWNZONZVWJQV43MU7NVM2U7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GDFRPJP7I4KXPDOEIRBKAMYYO2CQHWIMEBESBH57YPAHL6TWB3CV527H",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDYQNEF2UWTK4L6HITMT53MZ6F5QWO3Q4UVE6SCGC4OMEQIZQQDERQFD",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 20,
+     "quantumExposed": true,
+     "summary": "at least 2 of 6 keys (weights differ)"
     },
     "sac": {
      "deployed": true,
@@ -5231,7 +6056,7 @@
       ],
       "threshold": 20,
       "quantumExposed": true,
-      "summary": "2 of 6 keys"
+      "summary": "at least 2 of 6 keys (weights differ)"
      },
      "adminIsIssuer": true
     },
@@ -5240,7 +6065,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -5281,7 +6106,7 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      },
@@ -5303,7 +6128,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -5344,13 +6169,13 @@
         ],
         "threshold": 20,
         "quantumExposed": true,
-        "summary": "2 of 6 keys"
+        "summary": "at least 2 of 6 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 2 of 6 keys",
+    "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -5384,11 +6209,11 @@
      "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:47.629Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:21.025Z",
+    "ledger": 66010635,
     "homeDomain": "token-metadata.paxos.com",
-    "holders": 11929,
-    "supply": "67962596.8841175",
+    "holders": 11930,
+    "supply": "67962596.1294430",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -5396,6 +6221,22 @@
      "clawbackEnabled": true
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
      "role": "issuer account",
@@ -5430,7 +6271,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply; the SAC admin can also call mint()",
       "holders": [
        {
         "kind": "account",
@@ -5532,7 +6373,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -5602,8 +6443,8 @@
      "contract": "CACFQEH2USDRGSBYFOVJMX4DMX7HMRYAYOV2IWR7XEX3DD3HYQEWPAAL"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:47.916Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:21.295Z",
+    "ledger": 66010635,
     "homeDomain": "kbtrading.org",
     "holders": 5331,
     "supply": "8733.4694684",
@@ -5614,6 +6455,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
      "role": "issuer account",
@@ -5654,7 +6511,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -5692,7 +6549,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -5748,8 +6605,8 @@
      "contract": "CBDRPADR3KIBJNUBNRTTO4P7NO5RVPMYKRJB5YCZUZ6B66RKYK324UJY"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:47.950Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:21.468Z",
+    "ledger": 66010635,
     "homeDomain": "clpx.finance",
     "holders": 5797,
     "supply": "14382500.0525472",
@@ -5760,6 +6617,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDYSPBVZHPQTYMGSYNOHRZQNLB3ZWFVQ2F7EP7YBOLRGD42XIC3QUX5G",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDYSPBVZHPQTYMGSYNOHRZQNLB3ZWFVQ2F7EP7YBOLRGD42XIC3QUX5G",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDYSPBVZHPQTYMGSYNOHRZQNLB3ZWFVQ2F7EP7YBOLRGD42XIC3QUX5G",
      "role": "issuer account",
@@ -5800,7 +6673,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -5838,7 +6711,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -5894,8 +6767,8 @@
      "contract": "CCFS6UDFSR5OJIN45RQPUCZ5JTTU5TQOTIS6XKYKNWKC4TVR752BOWOF"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:48.257Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:21.698Z",
+    "ledger": 66010635,
     "homeDomain": "api.anclap.com",
     "holders": 41444,
     "supply": "47891.0321947",
@@ -5906,6 +6779,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN",
      "role": "issuer account",
@@ -5946,7 +6835,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -5984,7 +6873,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -6040,8 +6929,8 @@
      "contract": "CCEBHXWHT2UX6QQ7WZOV6KRGUILICPRFOZD2CEAHZ5AYX7EFW3RG6I2F"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:48.260Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:21.849Z",
+    "ledger": 66010635,
     "homeDomain": "stablecoin.anchorusd.com",
     "holders": 38113,
     "supply": "1929675.7004170",
@@ -6052,6 +6941,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDUKMGUGDZQK6YHYA5Z6AY2G4XDSZPSZ3SW5UN3ARVMO6QSRDWP5YLEX",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDUKMGUGDZQK6YHYA5Z6AY2G4XDSZPSZ3SW5UN3ARVMO6QSRDWP5YLEX",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDUKMGUGDZQK6YHYA5Z6AY2G4XDSZPSZ3SW5UN3ARVMO6QSRDWP5YLEX",
      "role": "issuer account",
@@ -6092,7 +6997,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -6130,7 +7035,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -6186,11 +7091,11 @@
      "contract": "CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:48.657Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:22.150Z",
+    "ledger": 66010635,
     "homeDomain": "ondo.finance",
     "holders": 3516,
-    "supply": "467462819.5540429",
+    "supply": "467462819.3760032",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -6198,6 +7103,22 @@
      "clawbackEnabled": true
     },
     "issuer": {
+     "kind": "account",
+     "address": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
      "role": "issuer account",
@@ -6232,7 +7153,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply; the SAC admin can also call mint()",
       "holders": [
        {
         "kind": "account",
@@ -6334,7 +7255,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -6404,10 +7325,10 @@
      "contract": "CAIRIR3ITE2KNBWHRIAOBBZ2AHIKU5BVTKFTW5IYCOAENR4L5T2THGN6"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:48.612Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:22.222Z",
+    "ledger": 66010635,
     "homeDomain": "stellarport.io",
-    "holders": 16041,
+    "holders": 16040,
     "supply": "33.7434593",
     "flags": {
      "authRequired": false,
@@ -6465,6 +7386,57 @@
      "threshold": 0,
      "quantumExposed": true,
      "summary": "any one of 8 keys"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAQYKUTLL4Q46YQK6CXXJQLM537KEAC5CIQYE2O6SYDGXMLGVN3W7QLH",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAYAD5FW2FZSYJIZ3RDQAX3I6HKBPRK24XS4DPAYTUKGVJSWOWEZ77FC",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBJJIKULHFPUXIOUI33EH3FP2IZ6QHC6RN2ZCYMSEC2CRPQMFM3ZHDWT",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GC3B44KL37F4WYUNOVMWLNPH7KDNWKQ6UEVGDDH2KQZWXEJIPDXIQCXI",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCC72A5OMPHNA2MYMFMROG7Z4DJ72OEFPHRVS36LE5QCCKTN2PHB5KRJ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCTAVATQV7WVU6YGH4JYWWUPQL7UUUR2LT4RHXMVAIDCFPZELUGZQQKG",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDRTM6RN6XUSADPTC4U7FHMH7DIQSO6KO5B2VK2I4TNYAHEAFZYT3VFX",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 10,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key alone (8 signers in total)"
     },
     "sac": {
      "deployed": true,
@@ -6526,7 +7498,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -6599,7 +7571,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -6648,7 +7620,7 @@
           "type": "ed25519_public_key"
          }
         ],
-        "threshold": 10,
+        "threshold": 0,
         "quantumExposed": true,
         "summary": "any one of 8 keys"
        }
@@ -6690,8 +7662,8 @@
      "contract": "CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:48.926Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:22.569Z",
+    "ledger": 66010635,
     "homeDomain": "mykobo.co",
     "holders": 12839,
     "supply": "128659.0002653",
@@ -6702,6 +7674,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
      "role": "issuer account",
@@ -6742,7 +7730,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -6780,7 +7768,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -6836,10 +7824,10 @@
      "contract": "CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:48.975Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:22.669Z",
+    "ledger": 66010635,
     "homeDomain": "ngnc.online",
-    "holders": 6601,
+    "holders": 6602,
     "supply": "83078383.0290948",
     "flags": {
      "authRequired": false,
@@ -6848,6 +7836,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GASBV6W7GGED66MXEVC7YZHTWWYMSVYEY35USF2HJZBLABLYIFQGXZY6",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GASBV6W7GGED66MXEVC7YZHTWWYMSVYEY35USF2HJZBLABLYIFQGXZY6",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GASBV6W7GGED66MXEVC7YZHTWWYMSVYEY35USF2HJZBLABLYIFQGXZY6",
      "role": "issuer account",
@@ -6888,7 +7892,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -6926,7 +7930,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -6982,11 +7986,11 @@
      "contract": "CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:49.242Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:22.950Z",
+    "ledger": 66010635,
     "homeDomain": "scopuly.com",
     "holders": 35151,
-    "supply": "9997298950.8878231",
+    "supply": "9997298525.9055595",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -6994,6 +7998,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GC6OYQJIZF3HFXCYPFCBXYXNGIBQ4TNSFUBUXQJOZWIP6F3YZK4QH3VQ",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GC6OYQJIZF3HFXCYPFCBXYXNGIBQ4TNSFUBUXQJOZWIP6F3YZK4QH3VQ",
      "role": "issuer account",
@@ -7043,7 +8057,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -7082,11 +8096,11 @@
      "contract": "CBG4QGCVAAMHJYQJ4RSOOANUWVL72DA4XEXTUQSNKSXRJVKMHIVEAPEP"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:49.251Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:22.955Z",
+    "ledger": 66010635,
     "homeDomain": "sl8.online",
     "holders": 1054,
-    "supply": "433579119392.3754883",
+    "supply": "433582912040.1098022",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -7094,6 +8108,34 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCPLNANLXTV2G6NPIRDPOLM5NAO5XH2IPYQBZCTTAKPNV4IRTU5X5B4S",
+     "role": "issuer account",
+     "minKeys": 3,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAYMTOTEZZZAA5LVQP53OICEH7V2UJB6FPQSCIZ3MFAKP6RBKUBQCGEG",
+       "type": "ed25519_public_key",
+       "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+      },
+      {
+       "weight": 1,
+       "key": "GCPLNANLXTV2G6NPIRDPOLM5NAO5XH2IPYQBZCTTAKPNV4IRTU5X5B4S",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU",
+       "type": "ed25519_public_key",
+       "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+      }
+     ],
+     "threshold": 3,
+     "quantumExposed": true,
+     "summary": "3 of 3 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCPLNANLXTV2G6NPIRDPOLM5NAO5XH2IPYQBZCTTAKPNV4IRTU5X5B4S",
      "role": "issuer account",
@@ -7129,7 +8171,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -7179,7 +8221,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -7243,11 +8285,11 @@
      "contract": "CABRSN5TS2CMUTNTI6IDYREPJSNBPMZHEGKXHVGFIQ5TJYQ2ZA6SCJ3D"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:49.548Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:23.236Z",
+    "ledger": 66010636,
     "homeDomain": "uaf.sl8.online",
     "holders": 1212,
-    "supply": "8497915589.9574356",
+    "supply": "8497790589.9574356",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -7255,6 +8297,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDT5EUZMXIABSKZAQA4HNTWYOJI2D64DATP6KNVTV4WDZJ3K7FZDRC5E",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDT5EUZMXIABSKZAQA4HNTWYOJI2D64DATP6KNVTV4WDZJ3K7FZDRC5E",
      "role": "issuer account",
@@ -7293,7 +8345,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -7327,10 +8379,10 @@
      "contract": "CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:49.664Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:23.326Z",
+    "ledger": 66010636,
     "holders": 43659,
-    "supply": "23957609824.7736664",
+    "supply": "23957824954.0365982",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -7338,6 +8390,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDM4RQUQQUVSKQA7S6EM7XBZP3FCGH4Q7CL6TABQ7B2BEJ5ERARM2M5M",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDM4RQUQQUVSKQA7S6EM7XBZP3FCGH4Q7CL6TABQ7B2BEJ5ERARM2M5M",
      "role": "issuer account",
@@ -7387,7 +8449,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -7426,8 +8488,8 @@
      "contract": "CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:49.902Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:23.686Z",
+    "ledger": 66010636,
     "homeDomain": "stellarport.io",
     "holders": 12209,
     "supply": "1199363.2311549",
@@ -7488,6 +8550,57 @@
      "quantumExposed": true,
      "summary": "any one of 8 keys"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAQYKUTLL4Q46YQK6CXXJQLM537KEAC5CIQYE2O6SYDGXMLGVN3W7QLH",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAYAD5FW2FZSYJIZ3RDQAX3I6HKBPRK24XS4DPAYTUKGVJSWOWEZ77FC",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBJJIKULHFPUXIOUI33EH3FP2IZ6QHC6RN2ZCYMSEC2CRPQMFM3ZHDWT",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GC3B44KL37F4WYUNOVMWLNPH7KDNWKQ6UEVGDDH2KQZWXEJIPDXIQCXI",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCC72A5OMPHNA2MYMFMROG7Z4DJ72OEFPHRVS36LE5QCCKTN2PHB5KRJ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCTAVATQV7WVU6YGH4JYWWUPQL7UUUR2LT4RHXMVAIDCFPZELUGZQQKG",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDRTM6RN6XUSADPTC4U7FHMH7DIQSO6KO5B2VK2I4TNYAHEAFZYT3VFX",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 10,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key alone (8 signers in total)"
+    },
     "sac": {
      "deployed": true,
      "admin": {
@@ -7548,7 +8661,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -7621,7 +8734,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -7670,7 +8783,7 @@
           "type": "ed25519_public_key"
          }
         ],
-        "threshold": 10,
+        "threshold": 0,
         "quantumExposed": true,
         "summary": "any one of 8 keys"
        }
@@ -7712,11 +8825,11 @@
      "contract": "CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:50.030Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:23.720Z",
+    "ledger": 66010636,
     "homeDomain": "afreum.com",
     "holders": 38419,
-    "supply": "5616856576.4414406",
+    "supply": "5616856359.7783642",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -7724,6 +8837,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBX6YI45VU7WNAAKA3RBFDR3I3UKNFHTJPQ5F6KOOKSGYIAM4TRQN54W",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBX6YI45VU7WNAAKA3RBFDR3I3UKNFHTJPQ5F6KOOKSGYIAM4TRQN54W",
      "role": "issuer account",
@@ -7773,7 +8896,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -7812,8 +8935,8 @@
      "contract": "CDZNTXPXR2I7VFDBYBADK2DE2SSGQ3DTXT5MJDCTYUMNVFK3CWG5NVC7"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:50.319Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:24.077Z",
+    "ledger": 66010636,
     "homeDomain": "stellarport.io",
     "holders": 15722,
     "supply": "978.1717474",
@@ -7874,6 +8997,57 @@
      "quantumExposed": true,
      "summary": "any one of 8 keys"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAQYKUTLL4Q46YQK6CXXJQLM537KEAC5CIQYE2O6SYDGXMLGVN3W7QLH",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAYAD5FW2FZSYJIZ3RDQAX3I6HKBPRK24XS4DPAYTUKGVJSWOWEZ77FC",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBJJIKULHFPUXIOUI33EH3FP2IZ6QHC6RN2ZCYMSEC2CRPQMFM3ZHDWT",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GC3B44KL37F4WYUNOVMWLNPH7KDNWKQ6UEVGDDH2KQZWXEJIPDXIQCXI",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCC72A5OMPHNA2MYMFMROG7Z4DJ72OEFPHRVS36LE5QCCKTN2PHB5KRJ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCTAVATQV7WVU6YGH4JYWWUPQL7UUUR2LT4RHXMVAIDCFPZELUGZQQKG",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDRTM6RN6XUSADPTC4U7FHMH7DIQSO6KO5B2VK2I4TNYAHEAFZYT3VFX",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 10,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key alone (8 signers in total)"
+    },
     "sac": {
      "deployed": true,
      "admin": {
@@ -7934,7 +9108,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -8007,7 +9181,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -8056,7 +9230,7 @@
           "type": "ed25519_public_key"
          }
         ],
-        "threshold": 10,
+        "threshold": 0,
         "quantumExposed": true,
         "summary": "any one of 8 keys"
        }
@@ -8098,11 +9272,11 @@
      "contract": "CDISVPOXVHGW3ZX55J3CO2WZ5LQTKTTUBF4MTQPAX5PEEPLOJC4R7F26"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:50.471Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:24.009Z",
+    "ledger": 66010636,
     "homeDomain": "mtlf.me",
     "holders": 3631,
-    "supply": "120324872.5558770",
+    "supply": "120236872.5558770",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -8188,7 +9362,88 @@
      ],
      "threshold": 54,
      "quantumExposed": true,
-     "summary": "3 of 14 keys"
+     "summary": "at least 3 of 14 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+     "role": "issuer account",
+     "minKeys": 3,
+     "keys": [
+      {
+       "weight": 6,
+       "key": "GAAJMMWVY3RPRV5QVC753KUYWPYC63GNCFNRGEBCIST5YGNXN45OROT7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GB6RYBQP2KUWPJQGJVEFCQJ2R5I4PFV3PEVW7W3K3QDBWJUPP3MR4BY5",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GBEAUKOPIDPMV7KXV3Y25N762S2XSD2EWTWUPHADELZ6EDHNELVUK5UN",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 6,
+       "key": "GBEW6QTULYON3KOXR2NQMCB5RN2SWMKF5KTO26KICAOY6A64XRINDSTL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBHILZAN55BDJVYSU7NKSHEACFVGHQHJ4SYZIYSMB5U23RU6ILZZ4DEP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GBVIX6CZ57SHXHGPA4AL7DACNNZX4I2LCKIAA3VQUOGTGWYQYVYSE5TU",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 18,
+       "key": "GBYH3M3REQM3WQOJY26FYORN23EXY22FWBHVZ74TT5GYOF22IIA7YSOX",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GC6CMCHNOVQGX4STELR7W2HN5H6EGY7LG2ED27DJAFYVFR3PTCG47CWP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCBYFK7FDKGNT4ZSDHE5M42JJT2BJJCJ4QGR2VLEROPF3G5523MFAT5R",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GCPJUXPETZEIJNEAAEO2LGZIA6IQNNWGOHPNP4ZQECDS6IKKIGJO5LFV",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 26,
+       "key": "GCPOWDQQDVSAQGJXZW3EWPPJ5JCF4KTTHBYNB4U54AKQVDLZXLLYMXY7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 14,
+       "key": "GDLTH4KKMA4R2JGKA7XKI5DLHJBUT42D5RHVK6SS6YHZZLHVLCWJAYXI",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 19,
+       "key": "GDUMK6YJZ6ZC72CAMVHLUHLIFTNSLD7WFWO75Q3T2EOEW75XWH4PNSOZ",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 54,
+     "quantumExposed": true,
+     "summary": "at least 3 of 14 keys (weights differ)"
     },
     "sac": {
      "deployed": false
@@ -8198,7 +9453,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -8279,7 +9534,7 @@
         ],
         "threshold": 54,
         "quantumExposed": true,
-        "summary": "3 of 14 keys"
+        "summary": "at least 3 of 14 keys (weights differ)"
        }
       ]
      },
@@ -8301,7 +9556,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -8382,13 +9637,13 @@
         ],
         "threshold": 54,
         "quantumExposed": true,
-        "summary": "3 of 14 keys"
+        "summary": "at least 3 of 14 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 3 of 14 keys",
+    "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -8418,8 +9673,8 @@
      "contract": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:50.647Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:24.462Z",
+    "ledger": 66010636,
     "homeDomain": "app.glodollar.org",
     "holders": 677,
     "supply": "251245.8514511",
@@ -8430,6 +9685,22 @@
      "clawbackEnabled": true
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
      "role": "issuer account",
@@ -8470,7 +9741,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -8542,7 +9813,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -8598,11 +9869,11 @@
      "contract": "CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:50.797Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:24.537Z",
+    "ledger": 66010636,
     "homeDomain": "dogstarcoin.com",
     "holders": 9554,
-    "supply": "83371365754.7500916",
+    "supply": "83371351832.6705017",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -8610,6 +9881,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GAORYJ3KBDGIM7FFSKVUJHJ5NEFWIRDIAGGBJBJS7TY6ECZS53257IG4",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GAORYJ3KBDGIM7FFSKVUJHJ5NEFWIRDIAGGBJBJS7TY6ECZS53257IG4",
      "role": "issuer account",
@@ -8659,7 +9940,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "flags are immutable; keys and SAC admin may still change",
+      "note": "flags are immutable; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -8698,11 +9979,11 @@
      "contract": "CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:50.968Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:24.787Z",
+    "ledger": 66010636,
     "homeDomain": "ixinium.io",
     "holders": 18133,
-    "supply": "266267818.4389223",
+    "supply": "266267802.4930507",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -8710,6 +9991,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GC4HS4CQCZULIOTGLLPGRAAMSBDLFRR6Y7HCUQG66LNQDISXKIXXADIM",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GC4HS4CQCZULIOTGLLPGRAAMSBDLFRR6Y7HCUQG66LNQDISXKIXXADIM",
      "role": "issuer account",
@@ -8759,7 +10050,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -8798,11 +10089,11 @@
      "contract": "CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:51.125Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:24.983Z",
+    "ledger": 66010636,
     "homeDomain": "synt.tech",
     "holders": 1075,
-    "supply": "1498453.7393099",
+    "supply": "1498452.8949773",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -8810,6 +10101,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH",
      "role": "issuer account",
@@ -8850,7 +10157,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -8888,7 +10195,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -8944,8 +10251,8 @@
      "contract": "CDRQND5ZVDRBRPVYRS5ZWZO3YCEO5PMCFVRDHEFFJLU4SRMBS2TGYHKF"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:51.293Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:25.258Z",
+    "ledger": 66010636,
     "homeDomain": "brave-token.age-shield.com",
     "holders": 22501,
     "supply": "4800894266.4925461",
@@ -8956,6 +10263,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDREF4TAC3RFYVLHEV24CXN2VBGCEEP74BZOC3T4Q4XJ6SXJFMDPNTJL",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDREF4TAC3RFYVLHEV24CXN2VBGCEEP74BZOC3T4Q4XJ6SXJFMDPNTJL",
      "role": "issuer account",
@@ -9005,7 +10322,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -9044,11 +10361,11 @@
      "contract": "CBCM675Z2NJGI6T6HT3IJ5B5S2VRJFKLTPOMOAEEJF2AW3WVN7PCZRBP"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:51.420Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:25.261Z",
+    "ledger": 66010636,
     "homeDomain": "zeam.money",
     "holders": 358,
-    "supply": "102997.7730502",
+    "supply": "102980.1955554",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -9079,7 +10396,33 @@
      ],
      "threshold": 2,
      "quantumExposed": true,
-     "summary": "any one of 3 keys"
+     "summary": "any one of 2 keys (3 signers in total)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GAM5BKSKTHYS6IE4OUHCISGI6YVH75XIMOCG4RB5TR74KZDJRSNKEURZ",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 2,
+       "key": "GA7RQB3XT5XZLJYRG2UPZMOW3OXC7BW7HUZBJUZMDS7NF3JFZOJM4NIE",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GABW23MJSR6ZO7N3362MVTWBWERT5RY37HCT2GBMQODTZSWHF7RAB43D",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAM5BKSKTHYS6IE4OUHCISGI6YVH75XIMOCG4RB5TR74KZDJRSNKEURZ",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 2,
+     "quantumExposed": true,
+     "summary": "any one of 2 keys (3 signers in total)"
     },
     "sac": {
      "deployed": false
@@ -9089,7 +10432,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -9115,7 +10458,7 @@
         ],
         "threshold": 2,
         "quantumExposed": true,
-        "summary": "any one of 3 keys"
+        "summary": "any one of 2 keys (3 signers in total)"
        }
       ]
      },
@@ -9183,7 +10526,7 @@
         ],
         "threshold": 2,
         "quantumExposed": true,
-        "summary": "any one of 3 keys"
+        "summary": "any one of 2 keys (3 signers in total)"
        }
       ]
      },
@@ -9191,7 +10534,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -9217,13 +10560,13 @@
         ],
         "threshold": 2,
         "quantumExposed": true,
-        "summary": "any one of 3 keys"
+        "summary": "any one of 2 keys (3 signers in total)"
        }
       ]
      }
     ],
     "level": "single-key",
-    "headline": "Supply can be changed by any one of 3 keys (GAM5…EURZ)",
+    "headline": "Supply can be changed by any one of 2 keys (3 signers in total) (GAM5…EURZ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -9253,8 +10596,8 @@
      "contract": "CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:51.662Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:25.929Z",
+    "ledger": 66010636,
     "homeDomain": "lumenswap.io",
     "holders": 19406,
     "supply": "620168097.3840755",
@@ -9265,6 +10608,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GAB7STHVD5BDH3EEYXPI3OM7PCS4V443PYB5FNT6CFGJVPDLMKDM24WK",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GAB7STHVD5BDH3EEYXPI3OM7PCS4V443PYB5FNT6CFGJVPDLMKDM24WK",
      "role": "issuer account",
@@ -9314,7 +10667,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "flags are immutable; keys and SAC admin may still change",
+      "note": "flags are immutable; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -9353,8 +10706,8 @@
      "contract": "CDHG3SIDGBS4A4ZEV55DYRBUVBJGQVUSNQ2U34BHMFJUVBKLCUOUD6YT"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:51.795Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:25.888Z",
+    "ledger": 66010636,
     "homeDomain": "stellarport.io",
     "holders": 5960,
     "supply": "762.7028715",
@@ -9414,6 +10767,57 @@
      "threshold": 0,
      "quantumExposed": true,
      "summary": "any one of 8 keys"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAQYKUTLL4Q46YQK6CXXJQLM537KEAC5CIQYE2O6SYDGXMLGVN3W7QLH",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAYAD5FW2FZSYJIZ3RDQAX3I6HKBPRK24XS4DPAYTUKGVJSWOWEZ77FC",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBJJIKULHFPUXIOUI33EH3FP2IZ6QHC6RN2ZCYMSEC2CRPQMFM3ZHDWT",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBVOL67TMUQBGL4TZYNMY3ZQ5WGQYFPFD5VJRWXR72VA33VFNL225PL5",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GC3B44KL37F4WYUNOVMWLNPH7KDNWKQ6UEVGDDH2KQZWXEJIPDXIQCXI",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCC72A5OMPHNA2MYMFMROG7Z4DJ72OEFPHRVS36LE5QCCKTN2PHB5KRJ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GCTAVATQV7WVU6YGH4JYWWUPQL7UUUR2LT4RHXMVAIDCFPZELUGZQQKG",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDRTM6RN6XUSADPTC4U7FHMH7DIQSO6KO5B2VK2I4TNYAHEAFZYT3VFX",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 10,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key alone (8 signers in total)"
     },
     "sac": {
      "deployed": true,
@@ -9475,7 +10879,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -9548,7 +10952,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -9597,7 +11001,7 @@
           "type": "ed25519_public_key"
          }
         ],
-        "threshold": 10,
+        "threshold": 0,
         "quantumExposed": true,
         "summary": "any one of 8 keys"
        }
@@ -9639,8 +11043,8 @@
      "contract": "CATHRLMZW3JUIYSXYE4YAI3SBBBQGXYAP674RINGUBQLNFTCZHMI5XZJ"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:51.944Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:26.294Z",
+    "ledger": 66010636,
     "homeDomain": "mobius.network",
     "holders": 38274,
     "supply": "753514668.4025736",
@@ -9686,6 +11090,42 @@
      "quantumExposed": true,
      "summary": "3 of 5 keys"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GA6HCMBLTZS5VYYBCATRBRZ3BZJMAFUDKYYF6AH6MVCMGWMRDNSWJPIH",
+     "role": "issuer account",
+     "minKeys": 3,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA2ABADMSTM5ARTSIV4ZDOX4FU6MYCXFF55TNLXEFQGAQJFW4ZH2G6AJ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAKOGXCZWHQU5GDQPJ4TRSX3A7CKMIXW5CFINWNXHZQLKAUAXEPUGTIZ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBMNZARCUBGKPU5NKZKSWZBTCKMUZKHXF652VQ3T75O4J7HUHKH2JOH3",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCQ3CMOJNC2WHOA2JFRM2XSSZ5QNIZAFE3MY4HRWZERRTZ5HQGGLFO7P",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDK32T6YYL3SOUK3XTN4ZPZM262LKZ7F73BVQ7LZSNU5AA5JAZE6GL3V",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 3,
+     "quantumExposed": true,
+     "summary": "3 of 5 keys"
+    },
     "sac": {
      "deployed": false
     },
@@ -9694,7 +11134,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -9752,7 +11192,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -9824,8 +11264,8 @@
      "contract": "CCXY3CNHSU2DPUOZFKNNH67IVRMBRCATX4SABDSLBY5LAJI66LRLHTJQ"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:52.144Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:26.298Z",
+    "ledger": 66010636,
     "homeDomain": "threefold.io",
     "holders": 20155,
     "supply": "979166439.8731370",
@@ -9899,7 +11339,73 @@
      ],
      "threshold": 5,
      "quantumExposed": true,
-     "summary": "any one of 11 keys"
+     "summary": "any one of 3 keys (11 signers in total)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GBHOTUAAW2P4OLSLIQWM6CNAPMQGM36WK3NXR6X4G7LEZBDOCQI3W3DW",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 7,
+       "key": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GC3GJV7S7V5YTIQPXJLQHGRGN5YQCA5RSVMZG7QYTX5KN3X5XUQP73LQ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GC45OOUFHYHOXMARMBAJF2Z7UW6UITC7V3LDEOESWTMWG52DMNEKN5HL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GC7MCG7BHMIR2OVIBF7252VKSM3UM3NSEJGCCAGVIU4JZQGKOPHA2HFZ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCNSRQE2BXAF2IJGLMN5TJESSAZHHYGYCUXSHZGPUWG6KJOWYLHRUDEG",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCQJ7KQU33QXLZHUSNCCPWVOZ6J7YBV2RLF3SQ64E6DHWTA365GORPEA",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 5,
+       "key": "GD52WUHB7ENFX2RK5ZG6TI7QDNWVTXHZJ552IVZCFBLMSRP2BDCZFC5C",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 5,
+       "key": "GDDCULTMR4MGI2ICSTPSPSD7PFFHPGUMMBDC4FSPOYU4FIC3VAZUIJ3O",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDOYJWZAZZF3VWXWCHFF2NQS7YIM2ZSSXGTE3Q7GAAGBNAS2B57FDCTJ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDYE5EXEPBC2BTFHNHYCN6NCIUKUEKCF73GN2PMUDWVQRXYI2BR4IMTR",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 7,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key alone (11 signers in total)"
     },
     "sac": {
      "deployed": true,
@@ -9967,7 +11473,7 @@
       ],
       "threshold": 5,
       "quantumExposed": true,
-      "summary": "any one of 11 keys"
+      "summary": "any one of 3 keys (11 signers in total)"
      },
      "adminIsIssuer": true
     },
@@ -9976,7 +11482,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -10042,7 +11548,7 @@
         ],
         "threshold": 5,
         "quantumExposed": true,
-        "summary": "any one of 11 keys"
+        "summary": "any one of 3 keys (11 signers in total)"
        }
       ]
      },
@@ -10064,7 +11570,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -10128,15 +11634,15 @@
           "type": "ed25519_public_key"
          }
         ],
-        "threshold": 7,
+        "threshold": 5,
         "quantumExposed": true,
-        "summary": "any one of 11 keys"
+        "summary": "any one of 3 keys (11 signers in total)"
        }
       ]
      }
     ],
     "level": "single-key",
-    "headline": "Supply can be changed by any one of 11 keys (GBOV…AC47)",
+    "headline": "Supply can be changed by any one of 3 keys (11 signers in total) (GBOV…AC47)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -10170,10 +11676,10 @@
      "contract": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:52.430Z",
-    "ledger": 66010353,
-    "holders": 47724,
-    "supply": "12574225.7658812",
+    "at": "2026-12-15T14:21:26.755Z",
+    "ledger": 66010636,
+    "holders": 47727,
+    "supply": "12574225.5199131",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -10181,6 +11687,16 @@
      "clawbackEnabled": true
     },
     "issuer": {
+     "kind": "account",
+     "address": "GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q",
      "role": "issuer account",
@@ -10209,7 +11725,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "the issuer key is locked; only the SAC admin can call mint()",
       "holders": [
        {
         "kind": "contract",
@@ -10263,7 +11779,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "contract",
@@ -10317,8 +11833,8 @@
      "contract": "CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:52.470Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:26.673Z",
+    "ledger": 66010636,
     "homeDomain": "authentic-payment.com",
     "holders": 1933,
     "supply": "11346895.8832307",
@@ -10329,6 +11845,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GAHHULDPDVGB5WS5PH7BCGLJ7ZHECDBIIMKB62UPVDUOCHNFL7HX3FS7",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GAHHULDPDVGB5WS5PH7BCGLJ7ZHECDBIIMKB62UPVDUOCHNFL7HX3FS7",
      "role": "issuer account",
@@ -10378,7 +11904,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -10417,8 +11943,8 @@
      "contract": "CDGLDM5N34GBRCALDBKVVV4ACVS2TWZLUSMILM32FPIMPHLUUIIRTCNF"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:52.793Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:27.100Z",
+    "ledger": 66010636,
     "homeDomain": "fredenergy.org",
     "holders": 11775,
     "supply": "367912615.7009057",
@@ -10429,6 +11955,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCA73U2PZFWAXJSNVMEVPNPPJCZGETWPWZC6E4DJAIWP3ZW3BAGYZLV6",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCA73U2PZFWAXJSNVMEVPNPPJCZGETWPWZC6E4DJAIWP3ZW3BAGYZLV6",
      "role": "issuer account",
@@ -10478,7 +12014,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -10517,8 +12053,8 @@
      "contract": "CBUVKIBD4MKD634RQ3P4WUZVINNGKRUOP35QDXCZ673J7XVGSWI3COVH"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:52.754Z",
-    "ledger": 66010353,
+    "at": "2026-12-15T14:21:27.038Z",
+    "ledger": 66010636,
     "homeDomain": "sl8.online",
     "holders": 580,
     "supply": "9954708321.3989544",
@@ -10544,6 +12080,22 @@
      "quantumExposed": true,
      "summary": "one Ed25519 key"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GAZEUTFGMAIQEBAYRGUJASC25UVXOBVNN6KB7RQFZOIPFFX34IM5RAKB",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAZEUTFGMAIQEBAYRGUJASC25UVXOBVNN6KB7RQFZOIPFFX34IM5RAKB",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
     "sac": {
      "deployed": false
     },
@@ -10552,7 +12104,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -10590,7 +12142,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -10642,8 +12194,8 @@
      "contract": "CAZJNGLR7KI3BLUY5L46OJFHZEP6ERAF6DXNENKCUCTH4AIXTJNYXVGC"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:53.126Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:27.591Z",
+    "ledger": 66010636,
     "homeDomain": "mintx.co",
     "holders": 13738,
     "supply": "24999870.3511723",
@@ -10654,6 +12206,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBC5ZGK6MQU3XG5Y72SXPA7P5R5NHYT2475SNEJB2U3EQ6J56QLVGOLD",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GBC5ZGK6MQU3XG5Y72SXPA7P5R5NHYT2475SNEJB2U3EQ6J56QLVGOLD",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBC5ZGK6MQU3XG5Y72SXPA7P5R5NHYT2475SNEJB2U3EQ6J56QLVGOLD",
      "role": "issuer account",
@@ -10694,7 +12262,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -10732,7 +12300,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -10788,11 +12356,11 @@
      "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:53.225Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:27.681Z",
+    "ledger": 66010636,
     "homeDomain": "kalepail.com",
     "holders": 11228,
-    "supply": "278804982.8786204",
+    "supply": "278810935.7133616",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -10800,6 +12368,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBDVX4VELCDSQ54KQJYTNHXAHFLBCA77ZY2USQBM4CSHTTV7DME7KALE",
      "role": "issuer account",
@@ -10834,7 +12418,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply; the SAC admin can also call mint()",
       "holders": [
        {
         "kind": "account",
@@ -10882,7 +12466,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -10952,8 +12536,8 @@
      "contract": "CALZDNKGQPSPD23YW4SLJRJ75AOSWCWIOYKYFIKJBKXSVMWPFYF74PTV"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:53.409Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:27.887Z",
+    "ledger": 66010636,
     "homeDomain": "kbtrading.org",
     "holders": 721,
     "supply": "4391930.1847216",
@@ -10979,6 +12563,22 @@
      "quantumExposed": true,
      "summary": "one Ed25519 key"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
     "sac": {
      "deployed": false
     },
@@ -10987,7 +12587,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -11025,7 +12625,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -11077,8 +12677,8 @@
      "contract": "CDHGOVSJY546ZQ23HYWQWGICU3AYU34V5PLB67VQWYNUJIHBI7TAOHYB"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:53.586Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:28.037Z",
+    "ledger": 66010637,
     "homeDomain": "mintx.co",
     "holders": 13513,
     "supply": "1999989129.6823790",
@@ -11089,6 +12689,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBZVELEQD3WBN3R3VAG64HVBDOZ76ZL6QPLSFGKWPFED33Q3234NSLVR",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GBZVELEQD3WBN3R3VAG64HVBDOZ76ZL6QPLSFGKWPFED33Q3234NSLVR",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBZVELEQD3WBN3R3VAG64HVBDOZ76ZL6QPLSFGKWPFED33Q3234NSLVR",
      "role": "issuer account",
@@ -11129,7 +12745,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -11167,7 +12783,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -11223,11 +12839,11 @@
      "contract": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:53.843Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:28.362Z",
+    "ledger": 66010637,
     "homeDomain": "etherfuse.com",
     "holders": 258,
-    "supply": "878056.3828987",
+    "supply": "878056.2833999",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -11235,6 +12851,42 @@
      "clawbackEnabled": true
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+     "role": "issuer account",
+     "minKeys": 3,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAENTBJOHXAUUERDKE242SIVUJYDQEUDACHN4MNNTUDZKC6JI6TY4ELZ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAQW5UGB7IFES4R4HZ7PGEX5ZJ336QYX5LKQ6N7K7DPXMJZGKNXB4UHG",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAWR6H5ICMJFHGWX6FQSVMDCZAZAMDZX75YGJGXDMR7K4DVNSGP73VIP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBRQNIKZWPD23DUAPI6T6SZNYRHD3TKOGJSMPJ55VVZWIS65SDPZEQFF",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBY2SK3RV643AJSHHML2M42HHC6OHO6ACKSLTSOY4REZXDN75OSEANVV",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 3,
+     "quantumExposed": true,
+     "summary": "3 of 5 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
      "role": "issuer account",
@@ -11289,7 +12941,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply; the SAC admin can also call mint()",
       "holders": [
        {
         "kind": "account",
@@ -11451,7 +13103,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -11541,11 +13193,11 @@
      "contract": "CACXKRVCW7I6CWX6RS6ANFDKVCOUI2PB6LTDUROL3J3FMJCRZ4ZLQRF6"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:53.946Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:28.357Z",
+    "ledger": 66010637,
     "homeDomain": "audd.digital",
     "holders": 1568,
-    "supply": "2750823.3522054",
+    "supply": "2750875.9022054",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -11553,6 +13205,52 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDC7X2MXTYSAKUUGAIQ7J7RPEIM7GXSAIWFYWWH4GLNFECQVJJLB2EEU",
+     "role": "issuer account",
+     "minKeys": 3,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA5HRYDDBS2T2FTJVGPRPQLNJ5CKC3LXR3PQMK3OOWYF7QPHD54QFHQD",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBGYZEDDK6N3NLMUSMGBNJLSG4G6D6KV7ZJVWFREYJWTRC6AH5TOFKMG",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBRZIOOY2AMF7P7WGNO5P7FB3L37XAJPZLOOWHVA57GBAU2VLSLP2255",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCUWBV2XBPIFZXTAGASDNUSEX6ITCWUEUJLFPZBAUFJTA2AZML73SSMJ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GD57UOL23EEBS25NES2MYAP5AFRI6LO2KPRZV555L33QL7GVIZ66UJTZ",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDGD7FEWALMPCZK5UETDOE32OIAOAKYKG72JMT7DQFZ57RM6Y6Z3G2IK",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDLLPRA2RVUAHZCXF45OPXQ5CP4JZRTHZW3XQL5RQJED7BKZUOEY3APU",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 3,
+     "quantumExposed": true,
+     "summary": "3 of 7 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDC7X2MXTYSAKUUGAIQ7J7RPEIM7GXSAIWFYWWH4GLNFECQVJJLB2EEU",
      "role": "issuer account",
@@ -11653,7 +13351,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -11721,7 +13419,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -11807,8 +13505,8 @@
      "contract": "CAIDUWYDM25GBIQVQQ5C7EFVLL2AKX35L6265ZOW2UKINZ6X6IYPDLZ4"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:54.221Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:28.724Z",
+    "ledger": 66010637,
     "homeDomain": "authenticpayment.stellarmint.io",
     "holders": 3296,
     "supply": "811599801.0354302",
@@ -11819,6 +13517,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBDKPRMOLDHTVUFTQATMMFUBKRI372YPUTOSEH5SZAFRAAVADTUGSSMA",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBDKPRMOLDHTVUFTQATMMFUBKRI372YPUTOSEH5SZAFRAAVADTUGSSMA",
      "role": "issuer account",
@@ -11868,7 +13576,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -11907,8 +13615,8 @@
      "contract": "CCDS7YKKOOEQQ3IYBFBGKN5F5NE7P77CT7JDUG44NV7IUPF2AIN5KXKI"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:54.318Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:28.690Z",
+    "ledger": 66010637,
     "homeDomain": "beer.stellarmint.io",
     "holders": 11069,
     "supply": "4721347149.2866907",
@@ -11919,6 +13627,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBL2VH6MT5QGTNQ7P725U2U6HI4MXEAKDCX3NO7OHAM2B6JNZSXLSHNN",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBL2VH6MT5QGTNQ7P725U2U6HI4MXEAKDCX3NO7OHAM2B6JNZSXLSHNN",
      "role": "issuer account",
@@ -11968,7 +13686,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -12007,11 +13725,11 @@
      "contract": "CCXUNQ7CSTXL2QVCB5W4JMN6OMI6AYX3FEKE7UXELV7WGNDL3Q6K42IP"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:54.506Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:29.042Z",
+    "ledger": 66010637,
     "homeDomain": "zeam.money",
     "holders": 280,
-    "supply": "163973590.7511432",
+    "supply": "164002300.3732633",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -12042,7 +13760,33 @@
      ],
      "threshold": 2,
      "quantumExposed": true,
-     "summary": "any one of 3 keys"
+     "summary": "any one of 2 keys (3 signers in total)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 2,
+       "key": "GA7RQB3XT5XZLJYRG2UPZMOW3OXC7BW7HUZBJUZMDS7NF3JFZOJM4NIE",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GABW23MJSR6ZO7N3362MVTWBWERT5RY37HCT2GBMQODTZSWHF7RAB43D",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAT63G6FINKAES4473ZZZT3SYJVUIXKYBVFBQYQHEZF6EE3VY5AGBTCZ",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 2,
+     "quantumExposed": true,
+     "summary": "any one of 2 keys (3 signers in total)"
     },
     "sac": {
      "deployed": false
@@ -12052,7 +13796,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -12078,7 +13822,7 @@
         ],
         "threshold": 2,
         "quantumExposed": true,
-        "summary": "any one of 3 keys"
+        "summary": "any one of 2 keys (3 signers in total)"
        }
       ]
      },
@@ -12146,7 +13890,7 @@
         ],
         "threshold": 2,
         "quantumExposed": true,
-        "summary": "any one of 3 keys"
+        "summary": "any one of 2 keys (3 signers in total)"
        }
       ]
      },
@@ -12154,7 +13898,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -12180,13 +13924,13 @@
         ],
         "threshold": 2,
         "quantumExposed": true,
-        "summary": "any one of 3 keys"
+        "summary": "any one of 2 keys (3 signers in total)"
        }
       ]
      }
     ],
     "level": "single-key",
-    "headline": "Supply can be changed by any one of 3 keys (GAT6…BTCZ)",
+    "headline": "Supply can be changed by any one of 2 keys (3 signers in total) (GAT6…BTCZ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -12216,11 +13960,11 @@
      "contract": "CDCO5HYSILSY6CERDA53OIN7CKVWBTCF2U5NLQLFTDU5H6AWBOZRDLS5"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:54.594Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:29.043Z",
+    "ledger": 66010637,
     "homeDomain": "zeam.money",
     "holders": 130,
-    "supply": "72251.2709820",
+    "supply": "72248.3208562",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -12228,6 +13972,32 @@
      "clawbackEnabled": true
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCTG4YT2ZTYRODK5JCXFJ6V7P6HMQ62L27PPG5UGK57VUFDJ7DFDGBPZ",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA7RQB3XT5XZLJYRG2UPZMOW3OXC7BW7HUZBJUZMDS7NF3JFZOJM4NIE",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GABW23MJSR6ZO7N3362MVTWBWERT5RY37HCT2GBMQODTZSWHF7RAB43D",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCTG4YT2ZTYRODK5JCXFJ6V7P6HMQ62L27PPG5UGK57VUFDJ7DFDGBPZ",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 1,
+     "quantumExposed": true,
+     "summary": "any one of 3 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCTG4YT2ZTYRODK5JCXFJ6V7P6HMQ62L27PPG5UGK57VUFDJ7DFDGBPZ",
      "role": "issuer account",
@@ -12261,7 +14031,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -12363,7 +14133,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -12425,8 +14195,8 @@
      "contract": "CBSXKOWTT4HXIN6TD6CBTCKMGYNZ7VO7PH5EHPNB4Z6AE5MONW6EJVU6"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:54.785Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:29.348Z",
+    "ledger": 66010637,
     "homeDomain": "mtlf.me",
     "holders": 210,
     "supply": "580473.8125593",
@@ -12515,7 +14285,88 @@
      ],
      "threshold": 54,
      "quantumExposed": true,
-     "summary": "3 of 14 keys"
+     "summary": "at least 3 of 14 keys (weights differ)"
+    },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+     "role": "issuer account",
+     "minKeys": 3,
+     "keys": [
+      {
+       "weight": 6,
+       "key": "GAAJMMWVY3RPRV5QVC753KUYWPYC63GNCFNRGEBCIST5YGNXN45OROT7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GB6RYBQP2KUWPJQGJVEFCQJ2R5I4PFV3PEVW7W3K3QDBWJUPP3MR4BY5",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GBEAUKOPIDPMV7KXV3Y25N762S2XSD2EWTWUPHADELZ6EDHNELVUK5UN",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 6,
+       "key": "GBEW6QTULYON3KOXR2NQMCB5RN2SWMKF5KTO26KICAOY6A64XRINDSTL",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GBHILZAN55BDJVYSU7NKSHEACFVGHQHJ4SYZIYSMB5U23RU6ILZZ4DEP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 3,
+       "key": "GBVIX6CZ57SHXHGPA4AL7DACNNZX4I2LCKIAA3VQUOGTGWYQYVYSE5TU",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 18,
+       "key": "GBYH3M3REQM3WQOJY26FYORN23EXY22FWBHVZ74TT5GYOF22IIA7YSOX",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GC6CMCHNOVQGX4STELR7W2HN5H6EGY7LG2ED27DJAFYVFR3PTCG47CWP",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GCBYFK7FDKGNT4ZSDHE5M42JJT2BJJCJ4QGR2VLEROPF3G5523MFAT5R",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GCPJUXPETZEIJNEAAEO2LGZIA6IQNNWGOHPNP4ZQECDS6IKKIGJO5LFV",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 26,
+       "key": "GCPOWDQQDVSAQGJXZW3EWPPJ5JCF4KTTHBYNB4U54AKQVDLZXLLYMXY7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 14,
+       "key": "GDLTH4KKMA4R2JGKA7XKI5DLHJBUT42D5RHVK6SS6YHZZLHVLCWJAYXI",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 2,
+       "key": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 19,
+       "key": "GDUMK6YJZ6ZC72CAMVHLUHLIFTNSLD7WFWO75Q3T2EOEW75XWH4PNSOZ",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 54,
+     "quantumExposed": true,
+     "summary": "at least 3 of 14 keys (weights differ)"
     },
     "sac": {
      "deployed": false
@@ -12525,7 +14376,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -12606,7 +14457,7 @@
         ],
         "threshold": 54,
         "quantumExposed": true,
-        "summary": "3 of 14 keys"
+        "summary": "at least 3 of 14 keys (weights differ)"
        }
       ]
      },
@@ -12628,7 +14479,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -12709,13 +14560,13 @@
         ],
         "threshold": 54,
         "quantumExposed": true,
-        "summary": "3 of 14 keys"
+        "summary": "at least 3 of 14 keys (weights differ)"
        }
       ]
      }
     ],
     "level": "multisig",
-    "headline": "Classical multisig: 3 of 14 keys",
+    "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
     "quantumExposed": true,
     "evidence": [
      {
@@ -12745,8 +14596,8 @@
      "contract": "CDJXADCJHQJDAQQMUJU4TTRXS4ZAEFIA5F5RG4HP7M42CKQIZCXTCDR2"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:55.016Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:29.402Z",
+    "ledger": 66010637,
     "homeDomain": "luxpayband.io",
     "holders": 3342,
     "supply": "1385516823.0998068",
@@ -12757,6 +14608,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBVB43NLVIP2USHXSKI7QQCZKZU2Z6U6A5PAHMIW7LLNVMQJTOX2BZI5",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBVB43NLVIP2USHXSKI7QQCZKZU2Z6U6A5PAHMIW7LLNVMQJTOX2BZI5",
      "role": "issuer account",
@@ -12806,7 +14667,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -12845,8 +14706,8 @@
      "contract": "CAC743NYRBMS76L2DCPAXZTOEF6EJPKPVEC5OX2SXY7HOWNXISSLUE2C"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:55.237Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:29.819Z",
+    "ledger": 66010637,
     "homeDomain": "usdm1.com",
     "holders": 299,
     "supply": "1076530.3421403",
@@ -12857,6 +14718,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
      "role": "issuer account",
@@ -12891,7 +14768,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply; the SAC admin can also call mint()",
       "holders": [
        {
         "kind": "account",
@@ -12939,7 +14816,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -13009,11 +14886,11 @@
      "contract": "CANBKHJ6QH45HLE5UT45HNEQTEWORC5THHXNDG26W5UJDDCM4G2INAKP"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:55.363Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:29.740Z",
+    "ledger": 66010637,
     "homeDomain": "wxt.wirexapp.com",
     "holders": 6325,
-    "supply": "698203086.3799827",
+    "supply": "698203049.2238798",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -13021,6 +14898,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GASBLVHS5FOABSDNW5SPPH3QRJYXY5JHA2AOA2QHH2FJLZBRXSG4SWXT",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GASBLVHS5FOABSDNW5SPPH3QRJYXY5JHA2AOA2QHH2FJLZBRXSG4SWXT",
      "role": "issuer account",
@@ -13070,7 +14957,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -13109,8 +14996,8 @@
      "contract": "CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:55.578Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:30.133Z",
+    "ledger": 66010637,
     "homeDomain": "xau.cl",
     "holders": 971,
     "supply": "23485728518.8025322",
@@ -13121,6 +15008,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU",
      "role": "issuer account",
@@ -13170,7 +15067,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -13209,11 +15106,11 @@
      "contract": "CARXFLJ7DJ27TGS6WDOZATBUFKHEKXV7IXJX2QQDRON3A4SCEBXPXS3N"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:55.701Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:30.134Z",
+    "ledger": 66010637,
     "homeDomain": "zeam.money",
     "holders": 691,
-    "supply": "11.2340706",
+    "supply": "11.2354287",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -13221,6 +15118,37 @@
      "clawbackEnabled": true
     },
     "issuer": {
+     "kind": "account",
+     "address": "GD3MMNHD5U5H732GTLYO7DZVUNGPVP462KVNFO4HALNPP6C7ESQAGOLD",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA7RQB3XT5XZLJYRG2UPZMOW3OXC7BW7HUZBJUZMDS7NF3JFZOJM4NIE",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GABW23MJSR6ZO7N3362MVTWBWERT5RY37HCT2GBMQODTZSWHF7RAB43D",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDMP4YI5ZD6AGSKIDMUVA7XCC6PXTV6BAGOWV3Q3UOIGCXSBJSEYHGJW",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GDNBMQK5357OJGMZ6RBQPHZHPMSVSQV2RMXNY5FGR2JNB3CNVBMVR5TC",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 1,
+     "quantumExposed": true,
+     "summary": "any one of 4 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GD3MMNHD5U5H732GTLYO7DZVUNGPVP462KVNFO4HALNPP6C7ESQAGOLD",
      "role": "issuer account",
@@ -13259,7 +15187,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -13376,7 +15304,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -13443,8 +15371,8 @@
      "contract": "CDTWNCTYO7B2AKGYGJLXVIKIGE2WKPIZ243XFVQG4OSL2TCU26CNVCBZ"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:55.976Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:30.424Z",
+    "ledger": 66010637,
     "homeDomain": "stellargold.net",
     "holders": 17977,
     "supply": "783540428.5733118",
@@ -13455,6 +15383,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCVNN7O5JISPEYUTLK3JYGBDWCPDIHB4MTG4PMSJVIKJCR64NOXWI3YH",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCVNN7O5JISPEYUTLK3JYGBDWCPDIHB4MTG4PMSJVIKJCR64NOXWI3YH",
      "role": "issuer account",
@@ -13493,7 +15431,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -13528,8 +15466,8 @@
      "contract": "CBBEPK2EKUTFPHU3T5MYEOME25P2RTIRSNPR6VSOMU3SZ3HXIMORBNZU"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:55.991Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:30.423Z",
+    "ledger": 66010637,
     "homeDomain": "kbtrading.org",
     "holders": 333,
     "supply": "5115.8121971",
@@ -13555,6 +15493,22 @@
      "quantumExposed": true,
      "summary": "one Ed25519 key"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
     "sac": {
      "deployed": false
     },
@@ -13563,7 +15517,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -13601,7 +15555,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -13653,8 +15607,8 @@
      "contract": "CD2M4CE2QGE4BQGFL3KY5EZNQFQUMK7BGG5NG2JI7T77M6XDPBDQXMFP"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:56.260Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:30.733Z",
+    "ledger": 66010637,
     "homeDomain": "afreum.com",
     "holders": 4914,
     "supply": "20397851.2370042",
@@ -13665,6 +15619,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBDTAQDRSX3QOEAQQKYWRGOTFE5FHQTLIH5YAF2HGUY3PBKRXWDKBLHN",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBDTAQDRSX3QOEAQQKYWRGOTFE5FHQTLIH5YAF2HGUY3PBKRXWDKBLHN",
      "role": "issuer account",
@@ -13703,7 +15667,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -13738,8 +15702,8 @@
      "contract": "CDYBAPMSFHT3KRBCJH3SMCK3XQCHHKP2OSOHVNBNK6JZJRWW5KU7EGCX"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:56.315Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:30.732Z",
+    "ledger": 66010637,
     "homeDomain": "afreum.com",
     "holders": 5433,
     "supply": "191386437.8537534",
@@ -13750,6 +15714,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDNUVPUOMWOF2ML5FA5E4HQDX7EHV3VCJTLLTO563PUMZKMHJUJIJSYI",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDNUVPUOMWOF2ML5FA5E4HQDX7EHV3VCJTLLTO563PUMZKMHJUJIJSYI",
      "role": "issuer account",
@@ -13788,7 +15762,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -13823,8 +15797,8 @@
      "contract": "CB3PBCKWT66NKEGKN2F7KY53I7GGRY3SXB2LKYWU6MU3ARC47GQSWWRB"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:56.563Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:31.009Z",
+    "ledger": 66010637,
     "homeDomain": "clic.world",
     "holders": 3554,
     "supply": "987632693.5637803",
@@ -13850,6 +15824,22 @@
      "quantumExposed": true,
      "summary": "one Ed25519 key"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GBCJSKXTZX5CYKJGBGQPYEATLSGR4EPRUOL7EKIDCDOZ4UC67BBQRCSO",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GBCJSKXTZX5CYKJGBGQPYEATLSGR4EPRUOL7EKIDCDOZ4UC67BBQRCSO",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
     "sac": {
      "deployed": false
     },
@@ -13858,7 +15848,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -13896,7 +15886,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -13948,8 +15938,8 @@
      "contract": "CAGP7HE5AOKFFPR5AM7ZUHH4VRALZ6OAL46PWQZA45OXQX2PPBIAWE5O"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:56.639Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:31.123Z",
+    "ledger": 66010637,
     "homeDomain": "dogelumens.com",
     "holders": 2496,
     "supply": "133564529956.0089874",
@@ -13960,6 +15950,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GAE6DWVMZDAOBU4IIPGDM2EJ65PWZQ5X7MI7PUURWKTEVZSEJHRYI247",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GAE6DWVMZDAOBU4IIPGDM2EJ65PWZQ5X7MI7PUURWKTEVZSEJHRYI247",
      "role": "issuer account",
@@ -14009,7 +16009,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -14048,8 +16048,8 @@
      "contract": "CAWY2NJVGFNRLA4OSGEKKJSS2JN5RHC4WXFQYPVTJ3QXSOR3AHCSLFBL"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:56.991Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:31.343Z",
+    "ledger": 66010637,
     "homeDomain": "dicinu.xmint.io",
     "holders": 1792,
     "supply": "5936034895.9097109",
@@ -14060,6 +16060,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDMNBJWZBNQFCDUDPTG4DFLLUT6WPTMALBNX63OIM2YP5RLULTCFCNEA",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDMNBJWZBNQFCDUDPTG4DFLLUT6WPTMALBNX63OIM2YP5RLULTCFCNEA",
      "role": "issuer account",
@@ -14109,7 +16119,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -14148,11 +16158,11 @@
      "contract": "CCFXEHMOS6EYRC2UMZGM4XQIEWJPZGDDU3MGCC3R2ZE6XFMILPAVZNZY"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:56.989Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:31.505Z",
+    "ledger": 66010637,
     "homeDomain": "sl8.online",
     "holders": 752,
-    "supply": "20.6762733",
+    "supply": "20.7223011",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -14160,6 +16170,28 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAYMTOTEZZZAA5LVQP53OICEH7V2UJB6FPQSCIZ3MFAKP6RBKUBQCGEG",
+       "type": "ed25519_public_key",
+       "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+      }
+     ],
+     "threshold": 2,
+     "quantumExposed": true,
+     "summary": "2 of 2 keys"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
      "role": "issuer account",
@@ -14189,7 +16221,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -14233,7 +16265,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -14291,8 +16323,8 @@
      "contract": "CC27CHV3XRKCQNPQ64CVZUKRQ6Y5BQYVH34ICR3HE5GN5BHD7ZX5NU5I"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:57.346Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:31.674Z",
+    "ledger": 66010637,
     "homeDomain": "ldex.lumendex.online",
     "holders": 2706,
     "supply": "99757212710.3625336",
@@ -14318,6 +16350,22 @@
      "quantumExposed": true,
      "summary": "one Ed25519 key"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GCBMPQ43R2O2PDI7HCAWNOOPIX4NCVYXDER25CVCRR4IFHM3ZCYKSGWI",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GCBMPQ43R2O2PDI7HCAWNOOPIX4NCVYXDER25CVCRR4IFHM3ZCYKSGWI",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
     "sac": {
      "deployed": false
     },
@@ -14326,7 +16374,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -14364,7 +16412,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -14416,11 +16464,11 @@
      "contract": "CACM6ROBLOU4FAXBP2SQYZFVPNN6UKEAXADEMA5XVDOXM6M4X6Z65N37"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:57.347Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:31.786Z",
+    "ledger": 66010637,
     "homeDomain": "solsbank.com",
     "holders": 5349,
-    "supply": "6544597828.0094481",
+    "supply": "6544692803.1516781",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -14428,6 +16476,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GAWTJMZIR4KPCZ7BQZK6QRAJYT6FOIM3YP2MKGWOYHPJYQQOIEJWFRED",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GAWTJMZIR4KPCZ7BQZK6QRAJYT6FOIM3YP2MKGWOYHPJYQQOIEJWFRED",
      "role": "issuer account",
@@ -14466,7 +16524,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -14501,8 +16559,8 @@
      "contract": "CCQHJZVWSJFPDR3COZHHPMH5CLXX3L6DS2CP7KK7YJ7A2QHOWOHBLMYR"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:57.658Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:31.961Z",
+    "ledger": 66010637,
     "homeDomain": "unitoken.web.app",
     "holders": 319,
     "supply": "9982502877.8980560",
@@ -14513,6 +16571,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBQ762VBCVCI3XQARQUZWJ7ZSJVZNBG65XPYDF2DYJW5NSWA2IRUUUNI",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBQ762VBCVCI3XQARQUZWJ7ZSJVZNBG65XPYDF2DYJW5NSWA2IRUUUNI",
      "role": "issuer account",
@@ -14551,7 +16619,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -14586,8 +16654,8 @@
      "contract": "CAIWTXVH4HG6ZSA3PA6PDKZVMMPUFTX3XREWF7KDBH7N65OFLLZDF7S3"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:57.659Z",
-    "ledger": 66010354,
+    "at": "2026-12-15T14:21:32.067Z",
+    "ledger": 66010637,
     "homeDomain": "vend.stellarmint.io",
     "holders": 7907,
     "supply": "4999604112.5407686",
@@ -14613,6 +16681,22 @@
      "quantumExposed": true,
      "summary": "one Ed25519 key"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GBZWXTV66FIXOLM7TINV2H4LD2HSDS6ZK3FANGVK6YCAFBGEN52T7E2I",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDE3SGV5D2Y7G4ZDQSNSARF2ZWSRW3CAZLHY5YZZ64KQNZRER2TMLDR6",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
     "sac": {
      "deployed": false
     },
@@ -14621,7 +16705,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -14659,7 +16743,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -14711,8 +16795,8 @@
      "contract": "CCNYGZUY5XO2OL3PXE6EM3JKF7ZMRWV5FHPJFQ4J5PM7BEYAX5BTJWOR"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:57.977Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:32.245Z",
+    "ledger": 66010637,
     "homeDomain": "cleanshave.org",
     "holders": 338,
     "supply": "33183.1121054",
@@ -14723,6 +16807,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GA6N7EVPWJL4266JTJN52TRIRPDAKMUJWFZ5Q2RN4Z23KXCKPUTURFBF",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GA6N7EVPWJL4266JTJN52TRIRPDAKMUJWFZ5Q2RN4Z23KXCKPUTURFBF",
      "role": "issuer account",
@@ -14761,7 +16855,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -14796,8 +16890,8 @@
      "contract": "CCWF6SICG6NH2A6HZLLTDJXLSRCZKF2266UC56CKMNFHZXSV6B5Q4TVL"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:58.044Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:32.401Z",
+    "ledger": 66010637,
     "homeDomain": "neurotems-coin.site",
     "holders": 3201,
     "supply": "305545.4526805",
@@ -14808,6 +16902,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GB5NWTBDWP4S5YEPLXOPAUFAENOK7KM3Q6ZFZ55TGGQYIZEPFT22OL4S",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GB5NWTBDWP4S5YEPLXOPAUFAENOK7KM3Q6ZFZ55TGGQYIZEPFT22OL4S",
      "role": "issuer account",
@@ -14857,7 +16961,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -14896,8 +17000,8 @@
      "contract": "CBLFF4WPDYHCXLYQC32JT3FUPHBT5AWBF2MG3N3B23CXWNENMOSAQZ2Y"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:58.287Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:32.570Z",
+    "ledger": 66010637,
     "homeDomain": "afreum.com",
     "holders": 33970,
     "supply": "270942897.5370574",
@@ -14908,6 +17012,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ",
      "role": "issuer account",
@@ -14946,7 +17060,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "flags are immutable; keys and SAC admin may still change",
+      "note": "flags are immutable; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -14981,8 +17095,8 @@
      "contract": "CCSBHTGLR557BW4NWFZR7KQQSVIFEODLDWYXBGHDUGQWKNMDUHYUA6TQ"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:58.356Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:32.719Z",
+    "ledger": 66010637,
     "homeDomain": "afreum.com",
     "holders": 2226,
     "supply": "40064233.5966184",
@@ -14993,6 +17107,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCJFH6HI5UPQVTUUOAS7JPOEPCQZCNGM63GWMBL6ULGUL4XUXRIXXIEQ",
      "role": "issuer account",
@@ -15031,7 +17155,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "flags are immutable; keys and SAC admin may still change",
+      "note": "flags are immutable; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -15066,8 +17190,8 @@
      "contract": "CB7TZRLX3RNZEKV75VAMMC7VNXMKZIORJ45RLAHQ76EZM5HVVNCATO7S"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:58.767Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:32.923Z",
+    "ledger": 66010638,
     "homeDomain": "coin.bravepay.net",
     "holders": 1505,
     "supply": "99933446.6011787",
@@ -15078,6 +17202,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDEDIFIWXGGDEAGIACWP5PF4DA3BGO7FNZGWGMFRLK3L4H4CZHSGHZND",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDEDIFIWXGGDEAGIACWP5PF4DA3BGO7FNZGWGMFRLK3L4H4CZHSGHZND",
      "role": "issuer account",
@@ -15127,7 +17261,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -15166,8 +17300,8 @@
      "contract": "CBX33QSOVIMWX2HFG7DGZVCZGF3FQON4GEFLT6QAAXPMY3IHPOSKZBOM"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:58.762Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:33.072Z",
+    "ledger": 66010638,
     "homeDomain": "xau.cl",
     "holders": 434,
     "supply": "2237631325.6673560",
@@ -15178,6 +17312,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 0,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBCB4WO6J4ET55RWK2SVX76LUQ4PQ7TCDHG2YFILQML7D6XR3HACLXAU",
      "role": "issuer account",
@@ -15227,7 +17371,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -15266,8 +17410,8 @@
      "contract": "CBJYDJCVZOGS72YNNPWEVIYLMUV5GSC6VEJLVYXBPPSKNAHG46YEEHP3"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:59.046Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:33.199Z",
+    "ledger": 66010638,
     "homeDomain": "gratz.io",
     "holders": 2197,
     "supply": "991770695.6693558",
@@ -15293,6 +17437,22 @@
      "quantumExposed": true,
      "summary": "one Ed25519 key"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAJ7V3EMD3FRWAPBEJAP7EC4223XI5EACDZ46RFMY5DYOMCIMWEFR5II",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
     "sac": {
      "deployed": false
     },
@@ -15301,7 +17461,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -15356,7 +17516,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -15408,8 +17568,8 @@
      "contract": "CDRAGD2HAI6EDPK626ENJLNMHB4QUVVW6BFYO34P26DBMP2ZB3CF6MDK"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:59.122Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:33.405Z",
+    "ledger": 66010638,
     "homeDomain": "lovecoin.stellarmint.io",
     "holders": 1871,
     "supply": "7638519277.4214344",
@@ -15420,6 +17580,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCLEW3MLTF35AM3GK6LOCAFS4ETKNGHN5IWU23I3IGOSK7IYWYWAB3GS",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAEB2FQLF6XFVRFKUDS6GB6TS3URN6PZD2OFIR6IHDPISQJHBLTIHM3O",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCLEW3MLTF35AM3GK6LOCAFS4ETKNGHN5IWU23I3IGOSK7IYWYWAB3GS",
      "role": "issuer account",
@@ -15460,7 +17636,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -15498,7 +17674,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -15554,11 +17730,11 @@
      "contract": "CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:59.367Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:33.568Z",
+    "ledger": 66010638,
     "homeDomain": "nafuloo.com",
     "holders": 1847,
-    "supply": "5298324581.9220228",
+    "supply": "5298325142.8119802",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -15566,6 +17742,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBHA4FGPHX7KURMP7CZU7SQ2UOAGTAQ22SCHPK5P5XCQHZXCSVXQJFYB",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBHA4FGPHX7KURMP7CZU7SQ2UOAGTAQ22SCHPK5P5XCQHZXCSVXQJFYB",
      "role": "issuer account",
@@ -15615,7 +17801,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -15654,8 +17840,8 @@
      "contract": "CBH2J5CSQU76SGAHGLI3FUM2LMFUHGMTQH6SGYOSULNZCAMQZRIJDBDN"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:59.472Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:33.760Z",
+    "ledger": 66010638,
     "homeDomain": "mintx.co",
     "holders": 6340,
     "supply": "249945.7110815",
@@ -15666,6 +17852,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GCQ5ZYECTNYW6BZ47AZN6M5BXKV7ZZ24XPNHPSYZVUDVK7CIITOMPALL",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GCQ5ZYECTNYW6BZ47AZN6M5BXKV7ZZ24XPNHPSYZVUDVK7CIITOMPALL",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GCQ5ZYECTNYW6BZ47AZN6M5BXKV7ZZ24XPNHPSYZVUDVK7CIITOMPALL",
      "role": "issuer account",
@@ -15706,7 +17908,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -15744,7 +17946,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -15800,8 +18002,8 @@
      "contract": "CA3DKSW4TPNNNFVIQCPUI7ESC7VA44EXBXUHOCW7WBRH3INW5CXNG3QZ"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:59.701Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:33.855Z",
+    "ledger": 66010638,
     "homeDomain": "cashpappa.com",
     "holders": 6209,
     "supply": "999986909545.0245361",
@@ -15812,6 +18014,16 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBBVKKJD7QUAYV6LSHMDV2NIX7CZALCVMLZGITHZG6MG3J3ONWGIGXG3",
+     "role": "issuer account",
+     "minKeys": 0,
+     "keys": [],
+     "threshold": 1,
+     "quantumExposed": false,
+     "summary": "locked: no key combination reaches the threshold"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBBVKKJD7QUAYV6LSHMDV2NIX7CZALCVMLZGITHZG6MG3J3ONWGIGXG3",
      "role": "issuer account",
@@ -15850,7 +18062,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": false,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": []
      }
     ],
@@ -15885,11 +18097,11 @@
      "contract": "CA2WTAY2BJADT7ERS2DGZFN2FPI2LYDBQHAPILWMA3F7OOA2YSPA45ZM"
     },
     "network": "public",
-    "at": "2026-12-15T13:57:59.866Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:34.185Z",
+    "ledger": 66010638,
     "homeDomain": "paybo.club",
     "holders": 2072,
-    "supply": "977159521.9183605",
+    "supply": "977159537.4975822",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -15897,6 +18109,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GDNUDY5LNUVCO55LLK6H2RCOILB6EO7UOVAOGDTV3FB7Y2U45TMAXD3D",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GDNUDY5LNUVCO55LLK6H2RCOILB6EO7UOVAOGDTV3FB7Y2U45TMAXD3D",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GDNUDY5LNUVCO55LLK6H2RCOILB6EO7UOVAOGDTV3FB7Y2U45TMAXD3D",
      "role": "issuer account",
@@ -15937,7 +18165,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -15975,7 +18203,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -16031,8 +18259,8 @@
      "contract": "CCIIWFVTXWBUMZKYQIMBENXOEKSZ2JLFCZ7RNXARJCRDQYFWDWH6SSKI"
     },
     "network": "public",
-    "at": "2026-12-15T13:58:00.064Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:34.187Z",
+    "ledger": 66010638,
     "homeDomain": "mintx.co",
     "holders": 6736,
     "supply": "249942.5766970",
@@ -16043,6 +18271,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBIMVJJJOTAKJYWJIY5YEXDZ4QIWQZLRJ4BXVHKH6EXWQ3WAEYBTPLAT",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GBIMVJJJOTAKJYWJIY5YEXDZ4QIWQZLRJ4BXVHKH6EXWQ3WAEYBTPLAT",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBIMVJJJOTAKJYWJIY5YEXDZ4QIWQZLRJ4BXVHKH6EXWQ3WAEYBTPLAT",
      "role": "issuer account",
@@ -16083,7 +18327,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -16121,7 +18365,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -16177,8 +18421,8 @@
      "contract": "CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3"
     },
     "network": "public",
-    "at": "2026-12-15T13:58:00.233Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:34.548Z",
+    "ledger": 66010638,
     "homeDomain": "real8.org",
     "holders": 237,
     "supply": "8648180068.0382538",
@@ -16189,6 +18433,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD",
      "role": "issuer account",
@@ -16229,7 +18489,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -16267,7 +18527,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -16323,8 +18583,8 @@
      "contract": "CD24UEGIRX3B3Z2FF4EIXPTB5ZPDNL2FZ2WQHC7MHVAKZ5HIASFCRBTP"
     },
     "network": "public",
-    "at": "2026-12-15T13:58:00.339Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:34.475Z",
+    "ledger": 66010638,
     "homeDomain": "sl8.online",
     "holders": 719,
     "supply": "1245.8617447",
@@ -16356,6 +18616,28 @@
      "quantumExposed": true,
      "summary": "2 of 2 keys"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+     "role": "issuer account",
+     "minKeys": 2,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GA6U3A3WJREWMRNZX4XQBYV6U3QHWHGFM5ERYMQEB4EHFMAMBVVNCLZ7",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 1,
+       "key": "GAYMTOTEZZZAA5LVQP53OICEH7V2UJB6FPQSCIZ3MFAKP6RBKUBQCGEG",
+       "type": "ed25519_public_key",
+       "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+      }
+     ],
+     "threshold": 2,
+     "quantumExposed": true,
+     "summary": "2 of 2 keys"
+    },
     "sac": {
      "deployed": false
     },
@@ -16364,7 +18646,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -16408,7 +18690,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -16466,8 +18748,8 @@
      "contract": "CBDGSZPJ622XCHROYPRUFV3B3NEZOC23HW7LRBKJUVVWFUH6GE7NV3OD"
     },
     "network": "public",
-    "at": "2026-12-15T13:58:00.523Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:34.851Z",
+    "ledger": 66010638,
     "homeDomain": "smartlands.io",
     "holders": 23863,
     "supply": "1120256.8122358",
@@ -16493,6 +18775,22 @@
      "quantumExposed": true,
      "summary": "one Ed25519 key"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GCKA6K5PCQ6PNF5RQBF7PQDJWRHO6UOGFMRLK3DYHDOI244V47XKQ4GP",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GAFOTEHSI2CVNMHJU3DVWI6D4SPBDBP7FLSJWPE2BN7KOPK3257N642J",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
     "sac": {
      "deployed": false
     },
@@ -16501,7 +18799,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -16539,7 +18837,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -16591,8 +18889,8 @@
      "contract": "CAPNVCBNSCRMBPEWGKTYIPBGQVSWDJRV67FLH3ILIPXHUFDYIR3UX3FL"
     },
     "network": "public",
-    "at": "2026-12-15T13:58:00.670Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:34.852Z",
+    "ledger": 66010638,
     "homeDomain": "slx.sl8.online",
     "holders": 282,
     "supply": "48977.2014685",
@@ -16636,6 +18934,40 @@
      "quantumExposed": true,
      "summary": "4 of 4 keys"
     },
+    "issuerHigh": {
+     "kind": "account",
+     "address": "GBCI6LM7XXEM44OLMEV53WZXKEUQCACURK4NZIHRJN7PAOIYKV7VVXPV",
+     "role": "issuer account",
+     "minKeys": 4,
+     "keys": [
+      {
+       "weight": 10,
+       "key": "GAYMTOTEZZZAA5LVQP53OICEH7V2UJB6FPQSCIZ3MFAKP6RBKUBQCGEG",
+       "type": "ed25519_public_key",
+       "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+      },
+      {
+       "weight": 10,
+       "key": "GBCI6LM7XXEM44OLMEV53WZXKEUQCACURK4NZIHRJN7PAOIYKV7VVXPV",
+       "type": "ed25519_public_key"
+      },
+      {
+       "weight": 10,
+       "key": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU",
+       "type": "ed25519_public_key",
+       "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+      },
+      {
+       "weight": 10,
+       "key": "GDOB4TOY6IZ76YNQUYKELDTYCTATKCHK42TVDOCEV4ZYNIQBQUXVGV23",
+       "type": "ed25519_public_key",
+       "sponsor": "GDB3RSSWTUXO7MBTNMHUP3DRBIUR3QRV2CVFRAKMN4GM2B4QNGEUT6CU"
+      }
+     ],
+     "threshold": 40,
+     "quantumExposed": true,
+     "summary": "4 of 4 keys"
+    },
     "sac": {
      "deployed": false
     },
@@ -16644,7 +18976,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -16700,7 +19032,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",
@@ -16770,8 +19102,8 @@
      "contract": "CC6ND3DVRKSSYAZVNRF63XPZUDMPCQPHCMQSTY6FHNM6ZIAAMDOLRENJ"
     },
     "network": "public",
-    "at": "2026-12-15T13:58:00.873Z",
-    "ledger": 66010355,
+    "at": "2026-12-15T14:21:35.240Z",
+    "ledger": 66010638,
     "homeDomain": "donttreadtoken.com",
     "holders": 432,
     "supply": "24999947230.4771500",
@@ -16782,6 +19114,22 @@
      "clawbackEnabled": false
     },
     "issuer": {
+     "kind": "account",
+     "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
+     "role": "issuer account",
+     "minKeys": 1,
+     "keys": [
+      {
+       "weight": 1,
+       "key": "GB35ZIXTWFVYZ64EXTW3ULQKIREF2L7OK72LMY4GRSUNHKTUWAGJ5IRK",
+       "type": "ed25519_public_key"
+      }
+     ],
+     "threshold": 0,
+     "quantumExposed": true,
+     "summary": "one Ed25519 key"
+    },
+    "issuerHigh": {
      "kind": "account",
      "address": "GANMKTF7SVYEHZ4CTLRKT2MG2OUJNDEA3JGZGTUTHQZOZSWJHHUF6VLM",
      "role": "issuer account",
@@ -16822,7 +19170,7 @@
       "id": "mint",
       "label": "Create new supply",
       "enabled": true,
-      "note": "issuer payments mint; a SAC admin can call mint()",
+      "note": "a payment from the issuer creates supply",
       "holders": [
        {
         "kind": "account",
@@ -16860,7 +19208,7 @@
       "id": "rules",
       "label": "Change keys, flags or admin",
       "enabled": true,
-      "note": "issuer high threshold or SAC set_admin",
+      "note": "flags and SAC set_admin at the issuer medium threshold; signers and thresholds at the high threshold",
       "holders": [
        {
         "kind": "account",

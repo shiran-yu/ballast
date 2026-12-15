@@ -75,7 +75,11 @@ const by = (l: string) => ok.filter((r) => r.report.level === l);
 const holders = (rs: { report: Report }[]) => rs.reduce((s, r) => s + (r.report.holders ?? 0), 0);
 const mintable = ok.filter((r) => r.report.powers[0].enabled);
 const singleKeyMint = mintable.filter((r) => r.report.powers[0].holders.some((h) => h.kind === 'account' && h.minKeys === 1));
+// quantumExposed: some active power can be used with classical keys alone.
 const exposed = ok.filter((r) => r.report.quantumExposed);
+// allClassical: every active power rests only on classical accounts (no contract path at all).
+const allClassical = exposed.filter((r) => r.report.powers.filter((p) => p.enabled).every((p) => p.holders.every((h) => h.kind === 'account')));
+const ledgers = ok.map((r) => r.report.ledger ?? 0).filter(Boolean);
 const summary = {
   scanned: ok.length,
   failed: rows.length - ok.length,
@@ -83,6 +87,8 @@ const summary = {
   mintable: mintable.length,
   singleKeyMint: singleKeyMint.length,
   quantumExposed: exposed.length,
+  allClassical: allClassical.length,
+  // Holder counts are summed per asset: an account holding two assets counts twice.
   holders: { scanned: holders(ok), quantumExposed: holders(exposed), singleKeyMint: holders(singleKeyMint) },
   sacDeployed: ok.filter((r) => r.report.sac.deployed).length,
   sacAdminNotIssuer: ok.filter((r) => r.report.sac.deployed && r.report.sac.adminIsIssuer === false).length,
@@ -94,6 +100,7 @@ writeFileSync(
     {
       at: new Date().toISOString(),
       ledger: ok[0]?.report.ledger,
+      ledgers: [Math.min(...ledgers), Math.max(...ledgers)],
       source: { ranking: 'StellarExpert public API, sort=rating', control: 'Horizon + Stellar RPC (mainnet)' },
       summary,
       assets: rows,

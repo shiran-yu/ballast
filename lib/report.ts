@@ -77,6 +77,8 @@ export interface Report {
   supply?: string;
   flags: { authRequired: boolean; authRevocable: boolean; authImmutable: boolean; clawbackEnabled: boolean };
   issuer: Authority;
+  /** Issuer at its high threshold: needed to change signers (and so to lock it). */
+  issuerHigh: Authority;
   sac: { deployed: boolean; admin?: Authority; adminIsIssuer?: boolean };
   powers: Power[];
   level: Level;
@@ -115,10 +117,13 @@ export function accountAuthority(address: string, acct: HorizonAccount | null, l
   const k = minSigners(keys, threshold);
   const n = keys.length;
   let summary: string;
+  const solo = keys.filter((s) => s.weight >= Math.max(threshold, 1));
+  const equal = keys.every((s) => s.weight === keys[0].weight);
   if (k === 0) summary = 'locked: no key combination reaches the threshold';
   else if (k === 1 && n === 1) summary = `one ${keyKind(keys[0].type)}`;
-  else if (k === 1) summary = `any one of ${n} keys`;
-  else summary = `${k} of ${n} keys`;
+  else if (k === 1 && solo.length === 1) summary = `one ${keyKind(solo[0].type)} alone (${n} signers in total)`;
+  else if (k === 1) summary = solo.length === n ? `any one of ${n} keys` : `any one of ${solo.length} keys (${n} signers in total)`;
+  else summary = equal ? `${k} of ${n} keys` : `at least ${k} of ${n} keys (weights differ)`;
   return {
     kind: 'account',
     address,
@@ -272,7 +277,7 @@ export class Reporter {
       }
     }
 
-    const { flags, powers, level, headline, quantumExposed } = assess(issuer, acct, admin, adminIsIssuer);
+    const { flags, powers, level, headline, quantumExposed, issuerHigh } = assess(issuer, acct, admin, adminIsIssuer);
 
     const ex = this.net.explorer;
     return {
@@ -285,6 +290,7 @@ export class Reporter {
       supply: stats.supply,
       flags,
       issuer: issuerMed,
+      issuerHigh,
       sac: { deployed, admin, adminIsIssuer },
       powers,
       level,
@@ -323,7 +329,9 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
   const mintHolders = uniq([issuerMed, adminPath]);
   const freezeHolders = flags.authRevocable ? uniq([issuerLow, adminPath]) : [];
   const clawHolders = flags.clawbackEnabled ? uniq([issuerMed, adminPath]) : [];
-  const rulesHolders = uniq([issuerHigh, adminPath]);
+  // Flags, home domain and a SAC set_admin by the issuer need medium; signers and thresholds need high.
+  const issuerRules = can(issuerMed) && (!can(issuerHigh) || issuerMed.minKeys <= issuerHigh.minKeys) ? issuerMed : issuerHigh;
+  const rulesHolders = uniq([issuerRules, adminPath]);
 
   const powers: Power[] = [
     {
@@ -355,7 +363,7 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
       id: 'rules',
       label: 'Change keys, flags or admin',
       enabled: rulesHolders.length > 0,
-      note: flags.authImmutable ? 'flags are immutable; keys and SAC admin may still change' : 'issuer high threshold or SAC set_admin',
+      note: (flags.authImmutable ? 'flags are immutable; ' : 'flags and SAC set_admin at the issuer medium threshold; ') + 'signers and thresholds at the high threshold',
       holders: rulesHolders,
     },
   ];
@@ -367,7 +375,7 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
   let headline: string;
   if (!acct && !admin) {
     level = 'no-issuer';
-    headline = 'Issuer account no longer exists; no one can issue or administer this asset';
+    headline = 'Issuer account was merged; whoever holds its key can recreate it and issue again';
   } else if (!active.length) {
     level = 'fixed';
     headline = 'Locked: no key or contract can mint, freeze, claw back or change the rules';
@@ -387,5 +395,5 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
     headline = `Classical multisig: ${a.summary}`;
   }
 
-  return { flags, powers, level, headline, quantumExposed };
+  return { flags, powers, level, headline, quantumExposed, issuerHigh };
 }
