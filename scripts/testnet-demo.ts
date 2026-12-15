@@ -155,12 +155,14 @@ async function main() {
     holder: holder.publicKey(),
     operator: operator.publicKey(),
     steps: log,
-    // Secrets of throwaway testnet keys, kept only in the git-ignored output file.
-    secrets: { operator: operator.secret(), holder: holder.secret(), signerSeeds: signers.map((s) => toHex(s.seed)) },
   };
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, JSON.stringify(out, null, 2));
-  console.log(`\nwrote ${OUT}`);
+  // Throwaway testnet secrets go only to the git-ignored .ballast/, never next to the public record.
+  const SECRETS = '.ballast/testnet-demo.secrets.json';
+  mkdirSync(dirname(SECRETS), { recursive: true });
+  writeFileSync(SECRETS, JSON.stringify({ governor: g.id, operator: operator.secret(), holder: holder.secret(), signerSeeds: signers.map((s) => toHex(s.seed)) }, null, 2));
+  console.log(`\nwrote ${OUT} (secrets in ${SECRETS})`);
 }
 
 main().catch((e) => {

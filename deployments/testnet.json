@@ -46,7 +46,7 @@
       "hash": "f22483f81b6d2314c33a78faa3d3d64293149cee685a7380f1339115824e2ea6"
     },
     {
-      "step": "signer 0 proposes #0: Mint 250,000 QBOND to GBGZ…WOY6",
+      "step": "signer 0 proposes #0: Mint 250,000 QBOND to GBGZ\u2026WOY6",
       "hash": "47306329e154b8f032a6a402729ea3600de8cf47c54741aa074107fe68e3e0d3",
       "note": "digest matched contract"
     },
@@ -73,7 +73,7 @@
       "note": "tx f4558d84dd8447b16e074a56fec136dca52f0c7f00dbe09a5fedf68a41d82aea FAILED"
     },
     {
-      "step": "signer 1 proposes #1: Mint 900,000 QBOND to GBGZ…WOY6",
+      "step": "signer 1 proposes #1: Mint 900,000 QBOND to GBGZ\u2026WOY6",
       "hash": "24e5c552f27ac9efc55d4869e9728a2dfcd66ff46e7a8ceca7460252ce1f34d8",
       "note": "digest matched contract"
     },
@@ -82,7 +82,7 @@
       "note": "HostError: Error(Contract, #114)"
     },
     {
-      "step": "signer 1 proposes #2: Freeze GBGZ…WOY6",
+      "step": "signer 1 proposes #2: Freeze GBGZ\u2026WOY6",
       "hash": "960371afd75e2b15f92ccfb675a7cec95dcc67bb066b4dc5b58714778f36dd91",
       "note": "digest matched contract"
     },
@@ -95,7 +95,7 @@
       "note": "HostError: Error(Contract, #11)"
     },
     {
-      "step": "signer 1 proposes #3: Unfreeze GBGZ…WOY6",
+      "step": "signer 1 proposes #3: Unfreeze GBGZ\u2026WOY6",
       "hash": "0d8ca4a6c6f21f68c98da7c3a263a086bb5643516e8f27f0f89b3a290bc74dfb",
       "note": "digest matched contract"
     },
@@ -121,7 +121,7 @@
       "hash": "0948a043113388d3629d5c2304d9cead76c2a9cca787ebf2b88f17c7b577feaa"
     },
     {
-      "step": "signer 0 proposes #5: Hand asset admin to GD3Y…DNGV",
+      "step": "signer 0 proposes #5: Hand asset admin to GD3Y\u2026DNGV",
       "hash": "b26f5be218c63df88a42f8515700007caeea1cd7f46e269ad7fe781f5ff96903",
       "note": "digest matched contract"
     },
@@ -145,14 +145,5 @@
       "step": "execute the vetoed handover: rejected as expected",
       "note": "HostError: Error(Contract, #112)"
     }
-  ],
-  "secrets": {
-    "operator": "***REMOVED***",
-    "holder": "***REMOVED***",
-    "signerSeeds": [
-      "***REMOVED***",
-      "***REMOVED***",
-      "***REMOVED***"
-    ]
-  }
+  ]
 }
