@@ -1,0 +1,115 @@
+{
+  "network": "testnet",
+  "at": "2026-12-15T14:10:35.101Z",
+  "asset": {
+    "code": "QBOND",
+    "issuer": "GABMDHL5XGOG7JW4BNSUO2G3F5XRV2UZDHVLEBS7RDNYLMTNRIONELYV",
+    "sac": "CA5AUHILSAVTWKK6GQGY455K3IO45GYWXBSCQE72GDY4LKQOYGEHZOKW"
+  },
+  "governor": "CB2F6PE2A62A4N46DLJZBUZIEC3TTMOJRYSQ56KI5UVKS6MMS7CJUY4E",
+  "wasmHash": "5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5",
+  "holder": "GAOGLHUNFN63K3SDZLA5CELIL4KMZPY66U7YZUHOG3YUTO4U7RBXKTTO",
+  "operator": "GA4FGAFO4CVRP4IAE5V2OZPKUK3YF4J7K5Y3O7NOV2RIARY6HYOEFWBR",
+  "steps": [
+    {
+      "step": "funded issuer, holder and operator with friendbot"
+    },
+    {
+      "step": "issuer sets AUTH_REVOCABLE + AUTH_CLAWBACK_ENABLED",
+      "hash": "86b808f9ff68f0fa642ac95a1464b2b48d0479eccb5cdc3fc528e6346d9830d9"
+    },
+    {
+      "step": "holder opens a QBOND trustline",
+      "hash": "b06c841c54169cc5873fdca397c3af4f10655993aaa13f27465c18b332af7aba"
+    },
+    {
+      "step": "deploy Stellar Asset Contract CA5AUHILSAVTWKK6GQGY455K3IO45GYWXBSCQE72GDY4LKQOYGEHZOKW",
+      "hash": "f275418d98a19a48aa0d5f5f0abbd13ef50777c0aef16037d21ff7f41cbf960e"
+    },
+    {
+      "step": "upload governor wasm 5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5",
+      "hash": "93f714c614251a0e2fae3ca3135d63208e3ef3d1f9d4bffaac5b3f43bed1330e"
+    },
+    {
+      "step": "deploy governor CB2F6PE2A62A4N46DLJZBUZIEC3TTMOJRYSQ56KI5UVKS6MMS7CJUY4E (2-of-3 ML-DSA-65)",
+      "hash": "5f32f8b6e8c16fed89cb25f10c95a74d5c82af786a24eedb67865332da92ff35"
+    },
+    {
+      "step": "issuer hands SAC admin to the governor",
+      "hash": "64e74c52c09be0adb9f51ebff941fc2b5d664167c0dbcca70fdbbd64df5bccd8"
+    },
+    {
+      "step": "governor.is_admin() = true"
+    },
+    {
+      "step": "issuer locks its Ed25519 master key (weight 0)",
+      "hash": "a408eeb0e6cfe769ed1b037740af1bbd9c35f3c186050c1415b6cec8ed3ed94c"
+    },
+    {
+      "step": "signer 0 proposes #0: Mint 250,000 QBOND to GAOG\u2026KTTO",
+      "hash": "7c7e3c64100d47af3dec4c663d40ecdc71b01fdd4160349311c7b3dd30818033",
+      "note": "digest matched contract"
+    },
+    {
+      "step": "signer 2 approves #0 -> Executed",
+      "hash": "223d9a2d659d560078f3ec34122a1cfafe0f09b500a1ea078859104a480c84e6"
+    },
+    {
+      "step": "holder balance = 250000 QBOND"
+    },
+    {
+      "step": "issuer pays QBOND with its locked classic key: rejected as expected",
+      "note": "send failed: txBadAuth"
+    },
+    {
+      "step": "issuer calls SAC mint directly: rejected as expected",
+      "note": "send failed: txBadAuth"
+    },
+    {
+      "step": "signer 1 proposes #1: Mint 900,000 QBOND to GAOG\u2026KTTO",
+      "hash": "7f15a37823cd1623017f8d2646a4e766cc57bb03e8590710b6150027c5aea5e0",
+      "note": "digest matched contract"
+    },
+    {
+      "step": "2nd approval of a mint over the 24h limit: rejected as expected",
+      "note": "HostError: Error(Contract, #14)"
+    },
+    {
+      "step": "signer 1 proposes #2: Freeze GAOG\u2026KTTO",
+      "hash": "f6fa74cbe64d7e88ef40b9e757096ee81337f186477cdaa560d31095eeb844fd",
+      "note": "digest matched contract"
+    },
+    {
+      "step": "signer 0 approves #2 -> Executed",
+      "hash": "cad00c0f8b5f64e77024ac2cb167a69d23d9df256fcb97ae6d5f3906b4168c34"
+    },
+    {
+      "step": "frozen holder transfers: rejected as expected",
+      "note": "HostError: Error(Contract, #11)"
+    },
+    {
+      "step": "signer 0 proposes #3: Hand asset admin to GA4F\u2026FWBR",
+      "hash": "e4c5e35a63a56ce354001c70e3ff909cb8c359786c425ad1c09a82d43b64609b",
+      "note": "digest matched contract"
+    },
+    {
+      "step": "signer 1 approves #3 -> Approved",
+      "hash": "12d2181d014f48700b72d14db1c3a0e956025378009494edf4bcb72baf7044d2"
+    },
+    {
+      "step": "admin handover reached threshold, status Approved (timelocked 48h)"
+    },
+    {
+      "step": "execute handover before the timelock: rejected as expected",
+      "note": "HostError: Error(Contract, #13)"
+    },
+    {
+      "step": "signer 2 vetoes #3",
+      "hash": "c24f73215db4c5ccda09c1c250191f51ed13f75283fe0c2238cb425003304701"
+    },
+    {
+      "step": "execute the vetoed handover: rejected as expected",
+      "note": "HostError: Error(Contract, #12)"
+    }
+  ]
+}
