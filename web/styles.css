@@ -110,6 +110,11 @@ code.snippet { display: block; word-break: break-all; color: var(--ink-2); }
 .chip { font-family: var(--mono); font-size: var(--fs-1); border: 1px solid var(--rule); padding: 0 6px; }
 .chip.on { border-color: var(--good); color: var(--good); }
 
+details > summary { cursor: pointer; color: var(--accent); font-size: var(--fs-1); width: fit-content; }
+.detail { border-left: 2px solid var(--rule); padding-left: 12px; margin: 8px 0; }
+.detail table { margin: 4px 0 8px; }
+.detail table.facts td:first-child { width: 30%; }
+
 .meter { height: 8px; background: var(--wash); border: 1px solid var(--rule); width: 100%; max-width: 200px; position: relative; }
 .meter > span { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Address, scValToNative } from '@stellar/stellar-sdk';
+import { Address, StrKey, scValToNative } from '@stellar/stellar-sdk';
 import { Chain } from '../../lib/net.ts';
 import { GovernorClient, type BundleKind, type GovConfig, type GovProposal, type MintState, type ProposalRow } from '../../lib/client.ts';
 import {
@@ -15,11 +15,13 @@ import {
   fromHex,
   newSigner,
   parseAmount,
+  sameSigner,
   signerFromSeed,
   toHex,
 } from '../../lib/governor.ts';
-import { type Bundle, checkBundle, checkTarget, decodeBundle, encodeBundle, makeBundle, splitBundles } from '../../lib/bundle.ts';
-import { MAX_SIGNERS, type PolicyForm, checkThresholds, field, parsePolicy } from '../../lib/validate.ts';
+import { type ActionDetail, type DetailContext, type Mark, actionDetail } from '../../lib/detail.ts';
+import { type Bundle, checkBundle, checkTarget, decodeBundle, encodeBundle, makeBundle, splitBundles, submitBlocker } from '../../lib/bundle.ts';
+import { MAX_SIGNERS, type PolicyForm, checkThresholds, field, parsePolicy, parseSignerPub } from '../../lib/validate.ts';
 import { governor as REFERENCE_GOVERNOR } from '../../deployments/testnet.json';
 import { Addr, Tx, errText, fmtDur, shortAddr } from '../ui.tsx';
 import { feePayer, heldKeys, loadGovs, rememberSeed } from '../keys.ts';
@@ -32,9 +34,88 @@ const EX = chain.net.explorer;
 type Choice = 'Mint' | 'Freeze' | 'Unfreeze' | 'Clawback' | 'SetAdmin' | 'SetPolicy' | 'SetSigners';
 const NEEDS_ADDR: Choice[] = ['Mint', 'Freeze', 'Unfreeze', 'Clawback', 'SetAdmin'];
 const TIMELOCKED_CHOICES: Choice[] = ['SetAdmin', 'SetPolicy', 'SetSigners'];
-const sameKey = (a: SignerPub, b: SignerPub) => toHex(a.mlDsaPk) === toHex(b.mlDsaPk);
-/** Whole-signer equality, as the contract compares signers when it guards a veto. */
-const sameSigner = (a: SignerPub, b: SignerPub) => sameKey(a, b) && toHex(a.ed25519Pk ?? new Uint8Array()) === toHex(b.ed25519Pk ?? new Uint8Array());
+
+/** Compare a proposal with the current settings only while it can still change them. */
+const detailCtx = (p: GovProposal, cfg: GovConfig, code: string): DetailContext =>
+  p.epoch === cfg.epoch && p.status !== 'Executed' ? { code, current: cfg } : { code };
+
+const MARKS: Record<Mark, { g: string; tone: string; word: string }> = {
+  added: { g: '+', tone: 'good', word: 'added' },
+  removed: { g: '−', tone: 'crit', word: 'removed' },
+  changed: { g: '~', tone: 'warn', word: 'Ed25519 key changes' },
+  kept: { g: '=', tone: 'neutral', word: 'kept' },
+};
+
+const wrap = { overflowWrap: 'anywhere', wordBreak: 'break-all' } as const;
+
+/** Every fact of an action, addresses and keys in full: what a signature covers. */
+function Detail({ a, ctx }: { a: Action; ctx: DetailContext }) {
+  const d: ActionDetail = actionDetail(a, ctx);
+  const compared = !!ctx.current;
+  return (
+    <div className="detail">
+      <table className="facts">
+        <tbody>
+          {d.facts.map((f) => (
+            <tr key={f.label}>
+              <td className="small">{f.label}</td>
+              <td className={f.mono ? 'mono' : undefined} style={f.mono ? wrap : undefined}>
+                {f.was !== undefined && f.was !== f.value && <span className="muted">{f.was} → </span>}
+                {f.value}
+                {f.was !== undefined && f.was === f.value && <span className="muted"> (unchanged)</span>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {d.signers && (
+        <table>
+          <thead>
+            <tr>
+              <th className="num">New #</th>
+              <th>{compared ? 'Against the current set' : 'Change'}</th>
+              <th>Keys: ML-DSA-65 fingerprint; Ed25519 (hybrid)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {d.signers.map((s) => {
+              const m = s.mark && MARKS[s.mark];
+              return (
+                <tr key={`${s.fingerprint}:${s.index ?? 'x'}`}>
+                  <td className="num mono">{s.index ?? '–'}</td>
+                  <td>
+                    {m ? (
+                      <span className={`status ${m.tone}`}>
+                        <span className="g" aria-hidden>
+                          {m.g}
+                        </span>
+                        {m.word}
+                        {s.was !== undefined && s.mark !== 'removed' && s.was !== s.index ? `, was #${s.was}` : ''}
+                        {s.mark === 'removed' ? ` (#${s.was})` : ''}
+                      </span>
+                    ) : (
+                      <span className="muted">not compared</span>
+                    )}
+                  </td>
+                  <td className="mono" style={wrap}>
+                    <div title="first 16 hex of sha256 of the ML-DSA-65 public key">ML-DSA {s.fingerprint}</div>
+                    <div>
+                      Ed25519 {s.mark === 'changed' && <span className="muted">{s.ed25519Was ?? 'none'} → </span>}
+                      {s.ed25519 ?? <span className="muted">none</span>}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+      {(a.kind === 'SetSigners' || a.kind === 'SetPolicy') && !compared && (
+        <small>Not compared with the current settings: this proposal has executed or the signer set has changed since.</small>
+      )}
+    </div>
+  );
+}
 
 /**
  * Who in this browser may cancel an open proposal under governor v0.4.0: its proposer may withdraw it
@@ -196,6 +277,8 @@ function Console({ id }: { id: string }) {
   // The contract drops mints older than the rolling window when it is read.
   const used = mint.mintedInWindow;
   const pct = Number((used * 1000n) / (cfg.policy.mintWindowLimit || 1n)) / 10;
+  // A zero limit or no room under the cap: every mint fails until a policy change.
+  const paused = cfg.policy.mintWindowLimit === 0n ? 'limit per window is 0' : cfg.policy.supplyCap - mint.netIssued <= 0n ? 'supply cap reached' : undefined;
 
   return (
     <>
@@ -248,6 +331,14 @@ function Console({ id }: { id: string }) {
           <div className="meter">
             <span style={{ width: `${Math.min(pct, 100)}%` }} />
           </div>
+          {paused && (
+            <span className="status warn" style={{ whiteSpace: 'normal' }}>
+              <span className="g" aria-hidden>
+                ‖
+              </span>
+              Minting paused: {paused}
+            </span>
+          )}
         </div>
         <div>
           <div className="n">{formatAmount(mint.netIssued)}</div>
@@ -345,21 +436,24 @@ function Console({ id }: { id: string }) {
             const held = keys.flatMap((k, i) => (k ? [i] : []));
             const c = open ? canceller(p, cfg, held) : undefined;
             const toApprove = open && p.status === 'Pending' ? held.filter((i) => !p.approvals.includes(i)) : [];
+            const ctx = detailCtx(p, cfg, sym);
+            const d = actionDetail(p.action, ctx);
+            const counts = (['added', 'changed', 'removed', 'kept'] as Mark[])
+              .map((m) => [m, d.signers?.filter((s) => s.mark === m).length ?? 0] as const)
+              .filter(([, n]) => n > 0);
             return (
               <tr key={String(p.id)}>
                 <td className="num muted">{String(p.id)}</td>
                 <td>
-                  <div>{describe(p.action, sym)}</div>
-                  {p.action.kind === 'SetSigners' && (
-                    <small className="mono">
-                      {p.action.signers
-                        .map((s, j) => `${j}: ${fingerprint(s.mlDsaPk)}${open && !cfg.signers.some((c) => sameKey(c, s)) ? ' (new)' : ''}`)
-                        .join(' · ')}
-                    </small>
-                  )}
+                  <div title={d.address}>{d.summary}</div>
+                  {counts.length > 0 && <small>{counts.map(([m, n]) => `${n} ${m === 'changed' ? 'with a new Ed25519 key' : m}`).join(' · ')}</small>}
                   <div>
                     <small>{p.memo}</small>
                   </div>
+                  <details>
+                    <summary>Details</summary>
+                    <Detail a={p.action} ctx={ctx} />
+                  </details>
                 </td>
                 <td>
                   <span className="chips">
@@ -434,6 +528,8 @@ interface Checked {
   p?: GovProposal;
   /** One verified approval per bundle, in the same order. */
   approvals?: Approval[];
+  /** Ledger close time when checked: the contract's clock. */
+  now?: number;
   error?: string;
 }
 
@@ -465,7 +561,9 @@ function SubmitBundle({ gov, cfg, sym, busy, onDone }: { gov: GovernorClient; cf
       const dup = bs.find((b, i) => bs.findIndex((c) => c.signer === b.signer) !== i);
       if (dup) throw new Error(`Two bundles come from signer ${dup.signer}; each signer approves once.`);
       r.bs = bs;
-      r.p = await gov.proposal(BigInt(first.id), cfg);
+      const [prop, ledger] = await Promise.all([gov.proposal(BigInt(first.id), cfg), chain.server.getLatestLedger()]);
+      r.p = prop;
+      r.now = Number((ledger as { closeTime?: string }).closeTime ?? Math.floor(Date.now() / 1000));
       const p = r.p;
       r.approvals = bs.map((b) => label(`Signer ${b.signer}'s bundle`, () => checkBundle(b, { ...net, proposal: p, signers: cfg.signers }).approval));
     } catch (e) {
@@ -476,23 +574,12 @@ function SubmitBundle({ gov, cfg, sym, busy, onDone }: { gov: GovernorClient; cf
     }
   }
 
-  const { bs, p, approvals } = res ?? {};
+  const { bs, p, approvals, now } = res ?? {};
   const b = bs?.[0];
   const many = (bs?.length ?? 0) > 1;
   const what = b?.kind === 'cancel' ? 'cancellation' : many ? 'approvals' : 'approval';
   const who = bs ? (many ? `signers ${bs.map((x) => x.signer).join(', ')}` : `signer ${bs[0].signer}`) : '';
-  const already = bs && p ? bs.find((x) => x.kind === 'approve' && p.approvals.includes(x.signer)) : undefined;
-  const blocker = !b || !p
-    ? undefined
-    : p.epoch !== cfg.epoch
-      ? `Proposal #${p.id} is stale: the signer set changed after it was made.`
-      : b.kind === 'approve' && p.status !== 'Pending'
-        ? `Proposal #${p.id} is ${p.status.toLowerCase()}, so it takes no more approvals.`
-        : already
-          ? `Signer ${already.signer} has already approved #${p.id}.`
-          : b.kind === 'cancel' && p.status !== 'Pending' && p.status !== 'Approved'
-            ? `Proposal #${p.id} is ${p.status.toLowerCase()}, so there is nothing to cancel.`
-            : undefined;
+  const blocker = bs && p && now !== undefined ? submitBlocker(bs, p, cfg, now) : undefined;
 
   async function submit() {
     if (!bs || !b || !p || !approvals) return;
@@ -518,7 +605,7 @@ function SubmitBundle({ gov, cfg, sym, busy, onDone }: { gov: GovernorClient; cf
 
   const tick = (word: string) => (
     <div>
-      <span className="status good">
+      <span className="status good" style={{ whiteSpace: 'normal' }}>
         <span className="g" aria-hidden>
           ✓
         </span>
@@ -559,6 +646,12 @@ function SubmitBundle({ gov, cfg, sym, busy, onDone }: { gov: GovernorClient; cf
               <td className="small">Proposal on chain</td>
               <td>
                 #{String(p.id)} · {describe(p.action, sym)} · <StatusTag word={p.status} />
+              </td>
+            </tr>
+            <tr>
+              <td className="small">What it does</td>
+              <td>
+                <Detail a={p.action} ctx={detailCtx(p, cfg, sym)} />
               </td>
             </tr>
             <tr>
@@ -658,7 +751,67 @@ function Signers({ cfg, keys, id, onChange }: { cfg: GovConfig; keys: (ReturnTyp
         </button>
       </div>
       {msg && <small>{msg}</small>}
+      <DeviceKey id={id} />
     </div>
+  );
+}
+
+/**
+ * Create a signer key in this browser and show only its public key, for a proposer elsewhere to add
+ * by public key. The seed is kept here, matched by public key, and never shown.
+ */
+function DeviceKey({ id }: { id: string }) {
+  const [key, setKey] = useState<SignerKey>();
+  const [hybrid, setHybrid] = useState(false);
+  const [copied, setCopied] = useState<string>();
+  const create = () => {
+    const k = newSigner(hybrid);
+    rememberSeed(id, k.seed);
+    setKey(k);
+    setCopied(undefined);
+  };
+  const copy = (what: string, text: string) => navigator.clipboard?.writeText(text).then(() => setCopied(what), () => setCopied(undefined));
+  const g = key?.ed25519Pk && StrKey.encodeEd25519PublicKey(Buffer.from(key.ed25519Pk));
+  return (
+    <details style={{ marginTop: 16 }}>
+      <summary>Become a signer from this device</summary>
+      <p className="small">
+        Create a key here and send its public key to a signer who can propose; they add it under Change signers, Paste a public key. The seed stays in
+        this browser and is not shown.
+      </p>
+      <div className="row" style={{ gap: 8 }}>
+        <button onClick={create}>{key ? 'Create another key' : 'Create a key on this device'}</button>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <input type="checkbox" checked={hybrid} onChange={(e) => setHybrid(e.target.checked)} /> hybrid (also Ed25519)
+        </label>
+      </div>
+      {key && (
+        <div style={{ display: 'grid', gap: 8, marginTop: 8 }}>
+          <label>
+            ML-DSA-65 public key, {fingerprint(key.mlDsaPk)} (1952 bytes, hex)
+            <textarea readOnly className="mono" rows={3} value={toHex(key.mlDsaPk)} aria-label="ML-DSA-65 public key" onFocus={(e) => e.currentTarget.select()} />
+          </label>
+          {g && (
+            <label>
+              Ed25519 public key
+              <input readOnly className="mono" value={g} onFocus={(e) => e.currentTarget.select()} />
+            </label>
+          )}
+          <div className="row" style={{ gap: 8 }}>
+            <button onClick={() => copy('ML-DSA-65 key', toHex(key.mlDsaPk))}>Copy ML-DSA-65 key</button>
+            {g && <button onClick={() => copy('Ed25519 key', g)}>Copy Ed25519 key</button>}
+            {copied && (
+              <span className="status good" role="status">
+                <span className="g" aria-hidden>
+                  ✓
+                </span>
+                Copied the {copied}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+    </details>
   );
 }
 
@@ -674,6 +827,8 @@ const policyForm = (p: Policy): PolicyForm => ({
 interface DraftSigner {
   pub: SignerPub;
   fresh?: SignerKey;
+  /** Added by public key; its seed is on another device. */
+  pasted?: boolean;
   was?: number;
 }
 
@@ -731,6 +886,26 @@ function NewProposal({
   };
   const add = () => setDraft((d) => [...d, freshRow(newSigner(hybrid))]);
 
+  const [pasteMl, setPasteMl] = useState('');
+  const [pasteEd, setPasteEd] = useState('');
+  // -1 adds a signer; otherwise the pasted key replaces that row.
+  const [pasteAt, setPasteAt] = useState(-1);
+  const [pasteBad, setPasteBad] = useState<string>();
+  const at = pasteAt < draft.length ? pasteAt : -1;
+  const paste = () => {
+    try {
+      const pub = parseSignerPub(pasteMl, pasteEd, draft.map((r) => r.pub));
+      if (at < 0 && draft.length >= MAX_SIGNERS) throw new Error(`A signer set has at most ${MAX_SIGNERS} signers.`);
+      setDraft((d) => (at < 0 ? [...d, { pub, pasted: true }] : d.map((r, j) => (j === at ? { pub, pasted: true, was: r.was } : r))));
+      setPasteMl('');
+      setPasteEd('');
+      setPasteAt(-1);
+      setPasteBad(undefined);
+    } catch (e) {
+      setPasteBad((e as Error).message);
+    }
+  };
+
   const build = (): Action => {
     if (NEEDS_ADDR.includes(choice) && !GovernorClient.addressOk(addr)) throw new Error('Enter a valid G… or C… address');
     switch (choice) {
@@ -758,7 +933,7 @@ function NewProposal({
           n === cfg.signers.length &&
           opT === cfg.operationalThreshold &&
           ctlT === cfg.controlThreshold &&
-          draft.every((r, i) => !r.fresh && r.was === i);
+          draft.every((r, i) => !r.fresh && !r.pasted && r.was === i);
         if (same) throw new Error('Nothing changes: rotate, add or remove a signer, or change a threshold.');
         return { kind: 'SetSigners', signers: draft.map((r) => r.pub), operationalThreshold: opT, controlThreshold: ctlT };
       }
@@ -779,6 +954,13 @@ function NewProposal({
 
   const timelock = Number(cfg.policy.timelockSecs);
   const ttl = Number(cfg.policy.proposalTtlSecs);
+  // What the proposer would sign; nothing while the form is incomplete.
+  let preview: Action | undefined;
+  try {
+    preview = build();
+  } catch {
+    preview = undefined;
+  }
 
   if (!held.length)
     return (
@@ -858,7 +1040,15 @@ function NewProposal({
                       {fingerprint(r.pub.mlDsaPk)}
                     </td>
                     <td>
-                      {r.fresh ? (r.was !== undefined ? `new key for #${r.was}` : 'new signer') : `current #${r.was}`}
+                      {r.fresh
+                        ? r.was !== undefined
+                          ? `new key for #${r.was}`
+                          : 'new signer'
+                        : r.pasted
+                          ? r.was !== undefined
+                            ? `pasted key for #${r.was}`
+                            : 'pasted key'
+                          : `current #${r.was}`}
                       {r.pub.ed25519Pk ? ', hybrid' : ''}
                     </td>
                     <td>
@@ -884,6 +1074,35 @@ function NewProposal({
               </label>
               <button onClick={resetDraft}>Reset</button>
             </div>
+            <fieldset style={{ marginTop: 16, display: 'grid', gap: 8, border: 0, padding: 0 }}>
+              <legend className="small">Paste a public key, for a signer whose key is on another device</legend>
+              <label>
+                ML-DSA-65 public key (1952 bytes, hex)
+                <textarea className="mono" rows={2} value={pasteMl} onChange={(e) => setPasteMl(e.target.value)} placeholder="3904 hex characters" />
+              </label>
+              <label>
+                Ed25519 public key, hybrid signers only (optional)
+                <input className="mono" value={pasteEd} onChange={(e) => setPasteEd(e.target.value)} placeholder="G…" />
+              </label>
+              <div className="row" style={{ gap: 8 }}>
+                <select value={at} onChange={(e) => setPasteAt(Number(e.target.value))} aria-label="Where the pasted key goes">
+                  <option value={-1}>as a new signer</option>
+                  {draft.map((_, i) => (
+                    <option key={i} value={i}>
+                      replacing #{i}
+                    </option>
+                  ))}
+                </select>
+                <button onClick={paste} disabled={!pasteMl.trim()}>
+                  Add this key
+                </button>
+              </div>
+              {pasteBad && (
+                <p className="fail" role="alert">
+                  {pasteBad}
+                </p>
+              )}
+            </fieldset>
             <label style={{ marginTop: 8 }}>
               Operational approvals (mint, freeze, claw back)
               <select
@@ -914,8 +1133,8 @@ function NewProposal({
               </select>
             </label>
             <small>
-              New keys are generated in this browser and kept with this governor's seeds, matched by public key. Once the change executes, signer
-              numbers follow this list.
+              New keys are generated in this browser and kept with this governor's seeds, matched by public key; a pasted key's seed stays on its
+              own device. Once the change executes, signer numbers follow this list.
             </small>
           </div>
         )}
@@ -942,6 +1161,12 @@ function NewProposal({
             ))}
           </select>
         </label>
+        {preview && (
+          <div>
+            <small>Signer {proposer} signs exactly this, with the memo above:</small>
+            <Detail a={preview} ctx={{ code: sym, current: cfg }} />
+          </div>
+        )}
         <div>
           <button className="primary" disabled={busy} onClick={submit}>
             Sign and propose
