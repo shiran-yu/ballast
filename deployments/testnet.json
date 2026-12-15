@@ -1,58 +1,58 @@
 {
   "network": "testnet",
-  "at": "2026-12-15T14:30:59.756Z",
+  "at": "2026-12-15T14:48:00.219Z",
   "asset": {
     "code": "QBOND",
-    "issuer": "GBAO46DMMEPQHZK6GOMHRJG4PDMRBE2LWWSIC4WFFBGI25R3PHFKPFIC",
-    "sac": "CAUJVOTPPPKUMRYUZNCHDNG3EB7PYMFTCLPMORODPRKZPPMCOVTW4GJK"
+    "issuer": "GDXDVBHPGQT2VJKK2FHS5GKQ4CO7DVNF5FINDY2CEPPG3OVJYBEFSLFD",
+    "sac": "CCIYEH6YTBVQOAZYRWQ2X6QLA3EBZ2DRSCI6PLPHJH6TYAILPZBPAOHA"
   },
-  "governor": "CABDRMG35GA2PA36IMAOJXUGEQCL3PZFZFDFBP3GI53ZGPGYPLTCUOPR",
-  "wasmHash": "2cc33c89848d95ec37e361cc6d2e45c4f974f28a4ec0349838bb2b5d4d1a2bf4",
-  "holder": "GAJAFMMFDU3VQBSOAB2OECR5Y7N226PTWUENJRUBCDAUFPXRFAMFOXEH",
-  "operator": "GCEM46WNBURYC5Z2DCS7JATP7X2M7KZY4UGS3WYKAGTMQVFFBLF2XBQM",
+  "governor": "CA3QS7AYY3QSSXQSGKBPBWQGUPCFMPDL7YGZMDZVOFOLVK6G5I6U6ZB5",
+  "wasmHash": "35273b653de70c9bc6d58219f5f5e82259368f4ed985298362e470e49cda1448",
+  "holder": "GDPC7WHHENVH5OYGQLR46WI52GZ5MPA67KKKSJJLKDGHZYUBRZ4P6PDJ",
+  "operator": "GBXZ36X5KDNZI2GQ5DUHMESVLIE3F6J32AEFHDLV2AUSRE4HERTH7VKC",
   "steps": [
     {
       "step": "funded issuer, holder and operator with friendbot"
     },
     {
       "step": "issuer sets AUTH_REVOCABLE + AUTH_CLAWBACK_ENABLED",
-      "hash": "80f1ff5798371e72165f1533d6ddb2ce14cebdb2ede8a95988d58cff18c99dcd"
+      "hash": "a53e0c3ae742356130a82263e9aa26e9f5755a48e86ee14971074266d5052e27"
     },
     {
       "step": "holder opens a QBOND trustline",
-      "hash": "9a605f63ae191282c49699de6a8969d89e355c86833c7068867536fae9341861"
+      "hash": "43eb8ee19e548f9f334e87001731e680f147ffa0614a26f8897ddbf20a9a78ea"
     },
     {
-      "step": "deploy Stellar Asset Contract CAUJVOTPPPKUMRYUZNCHDNG3EB7PYMFTCLPMORODPRKZPPMCOVTW4GJK",
-      "hash": "3c581a76460e70a3d00364e4b70e1693d5c4987e4760a4c6ec5cd90d12f2e049"
+      "step": "deploy Stellar Asset Contract CCIYEH6YTBVQOAZYRWQ2X6QLA3EBZ2DRSCI6PLPHJH6TYAILPZBPAOHA",
+      "hash": "4c7b4183ac8f28c9b178b68555ae993714c501852c1f07ad6c3f461ca8c6392a"
     },
     {
-      "step": "upload governor wasm 2cc33c89848d95ec37e361cc6d2e45c4f974f28a4ec0349838bb2b5d4d1a2bf4",
-      "hash": "ae10795a084e666232391acc535ab0ebc57eed4d2fcf71640e1a7986e0f04818"
+      "step": "upload governor wasm 35273b653de70c9bc6d58219f5f5e82259368f4ed985298362e470e49cda1448",
+      "hash": "12e94a1ef5585d6b0b31453a78caeecab02ae4281697d33e5610cb59448766b3"
     },
     {
-      "step": "deploy governor CABDRMG35GA2PA36IMAOJXUGEQCL3PZFZFDFBP3GI53ZGPGYPLTCUOPR (2-of-3 ML-DSA-65)",
-      "hash": "9aefc8b887d620bfb51a208157ff8fd9ecb28a9dfb4bd5ea7be38076ec2d87d7"
+      "step": "deploy governor CA3QS7AYY3QSSXQSGKBPBWQGUPCFMPDL7YGZMDZVOFOLVK6G5I6U6ZB5 (2-of-3 ML-DSA-65)",
+      "hash": "38e3ab49403129cfe2fd5a65facaa0753299dd0d3ec03d879e05290958ea8332"
     },
     {
       "step": "issuer hands SAC admin to the governor",
-      "hash": "b5bc0115df0d517145c61040c2342265a9a65908540c9bd1fc4119f8d1e2b9ea"
+      "hash": "fc04b25e2ea67ae5bda27daf9dd00418b710279cb1466578280f20f6f541f8a5"
     },
     {
       "step": "governor.is_admin() = true"
     },
     {
       "step": "issuer locks its Ed25519 master key (weight 0)",
-      "hash": "104c64245a516d986fa8953e66327e0eb9495ddf46ca61eda27f607f24fdb861"
+      "hash": "8db1fe6b28010208c835d2840428ca7fc8e5a6a4e2dbf7bae1c7d59431b06b8b"
     },
     {
-      "step": "signer 0 proposes #0: Mint 250,000 QBOND to GAJA\u2026OXEH",
-      "hash": "98e13ad9958628452da7d0a3b5adeb22002b1f70797dae7c7ce3f17286c0409f",
+      "step": "signer 0 proposes #0: Mint 250,000 QBOND to GDPC\u20266PDJ",
+      "hash": "1965bb0189cb021d8989e00a5198e0ed9732e7df48c4f41cee4a46e09459e101",
       "note": "digest matched contract"
     },
     {
       "step": "signer 2 approves #0 -> Executed",
-      "hash": "0adf8a687154b8fd8b383bd31e21ee086126a91e80310f790df475026870719c"
+      "hash": "dbeb93bc1cc8587e572452c2f33fe116c696cb03965ab478218e9220100c2dfa"
     },
     {
       "step": "holder balance = 250000 QBOND"
@@ -66,8 +66,12 @@
       "note": "send failed: txBadAuth"
     },
     {
-      "step": "signer 1 proposes #1: Mint 900,000 QBOND to GAJA\u2026OXEH",
-      "hash": "75b45381e1cfad6bd2ec10ea887bdbd8b4fb213808d43ab854409f35e0b85e49",
+      "step": "an account that is not the SAC admin calls mint: rejected as expected",
+      "note": "tx 1ca5ce7647ba495c24a22edfeaf53272ce119ece57b594c0b87528b0ca3b3295 FAILED"
+    },
+    {
+      "step": "signer 1 proposes #1: Mint 900,000 QBOND to GDPC\u20266PDJ",
+      "hash": "c5b58e28bf876f27d340f4593ba71529da4225fbc116281c48ed0b81cf788d9a",
       "note": "digest matched contract"
     },
     {
@@ -75,26 +79,39 @@
       "note": "HostError: Error(Contract, #14)"
     },
     {
-      "step": "signer 1 proposes #2: Freeze GAJA\u2026OXEH",
-      "hash": "92a4c144e5531015825f23196237bae7ed1414c03bac072c8bfe3ce1b4356744",
+      "step": "signer 1 proposes #2: Freeze GDPC\u20266PDJ",
+      "hash": "2653ac97764f167ac8c26cc2b852cf4677398ea53fa256f04acc40c0707df80e",
       "note": "digest matched contract"
     },
     {
       "step": "signer 0 approves #2 -> Executed",
-      "hash": "a8144dc825b2540b6dc5af4c64497f0271187f0e092ca88f237f512a2521f64f"
+      "hash": "5055cbd8bdf8012b729f03048732121ac0efd857d9a3a02a0801d90dba1dc8ac"
     },
     {
       "step": "frozen holder transfers: rejected as expected",
       "note": "HostError: Error(Contract, #11)"
     },
     {
-      "step": "signer 0 proposes #3: Hand asset admin to GCEM\u2026XBQM",
-      "hash": "e5a6baee817324cccff4bec019b852dfa4b74103c577ce15c057937d3fefd7b5",
+      "step": "signer 1 proposes #3: Unfreeze GDPC\u20266PDJ",
+      "hash": "ed8800c6adf0cd6c50fc39f1455207a9250ce38e925b6ae2b4954d8ccdb7c367",
       "note": "digest matched contract"
     },
     {
-      "step": "signer 1 approves #3 -> Approved",
-      "hash": "3101d555be97ec2ceadd2ee25e70795076358947be8e526107041086f7757304"
+      "step": "signer 2 cancels #3, proposed by signer 1: rejected as expected",
+      "note": "HostError: Error(Contract, #20)"
+    },
+    {
+      "step": "signer 1 withdraws its own #3",
+      "hash": "3dc371de87f61af870eae93a55ee7f9dd3efd0f3bdd33cfa1129b4a7e64d1cc4"
+    },
+    {
+      "step": "signer 0 proposes #4: Hand asset admin to GBXZ\u20267VKC",
+      "hash": "4b31fa4ad9c9774ada64d459c9641050403c429d91437cd4412842d302578b0e",
+      "note": "digest matched contract"
+    },
+    {
+      "step": "signer 1 approves #4 -> Approved",
+      "hash": "9a7988af41a60ffb024531dfbb6d7278d6c0b1cd9e615732ab8b8d5a77080acc"
     },
     {
       "step": "admin handover reached threshold, status Approved (timelocked 48h)"
@@ -104,8 +121,8 @@
       "note": "HostError: Error(Contract, #13)"
     },
     {
-      "step": "signer 2 vetoes #3",
-      "hash": "0da308a6d6cc34fddd84790b0143b5759e3536c4bf04e361de52a63d1b431a9f"
+      "step": "signer 2 vetoes #4",
+      "hash": "97ad67d8d31167c5d1b2bd300ebb8ab95524fad6864bea96abf437ab7c5e8d2a"
     },
     {
       "step": "execute the vetoed handover: rejected as expected",

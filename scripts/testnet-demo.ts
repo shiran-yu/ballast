@@ -89,6 +89,9 @@ async function main() {
   await expectFail('issuer calls SAC mint directly', () =>
     chain.invoke(issuer, sac.id, 'mint', [new Address(holder.publicKey()).toScVal(), i128(1n)]),
   );
+  await expectFail('an account that is not the SAC admin calls mint', () =>
+    chain.invoke(operator, sac.id, 'mint', [new Address(holder.publicKey()).toScVal(), i128(1n)]),
+  );
   const id1 = await propose(1, { kind: 'Mint', to: holder.publicKey(), amount: 900_000n * UNIT }, 'over the daily limit');
   await expectFail('2nd approval of a mint over the 24h limit', () => approve(id1, 0));
 
@@ -97,6 +100,11 @@ async function main() {
   await expectFail('frozen holder transfers', () =>
     chain.invoke(holder, sac.id, 'transfer', [new Address(holder.publicKey()).toScVal(), new Address(operator.publicKey()).toScVal(), i128(1n)]),
   );
+
+  // Operational actions cannot be vetoed by another signer, only withdrawn by their proposer.
+  const idU = await propose(1, { kind: 'SetAuthorized', id: holder.publicKey(), authorized: true }, 'unfreeze (withdrawn below)');
+  await expectFail(`signer 2 cancels #${idU}, proposed by signer 1`, () => gov.cancel(operator, idU, 2, signers[2]));
+  step(`signer 1 withdraws its own #${idU}`, (await gov.cancel(operator, idU, 1, signers[1])).hash);
 
   const id3 = await propose(0, { kind: 'SetAdmin', admin: operator.publicKey() }, 'attempted admin handover');
   const st = await approve(id3, 1);
