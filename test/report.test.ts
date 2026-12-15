@@ -242,6 +242,10 @@ describe('assess', () => {
     expect(r.quantumExposed).toBe(false);
     expect(r.headline).toMatch(/^A pre-authorised transaction \(content unknown\)/);
     expect(r.notes.join(' ')).toMatch(/only its hash is on the ledger/);
+    // A custom-contract SAC admin does not hide a pre-auth signer that acts alone.
+    const custom: Authority = { kind: 'contract', address: governor.address, role: 'SAC admin contract', minKeys: 1, keys: [], quantumExposed: false, summary: 'custom contract' };
+    const withAdmin = assess(ISSUER, acct([ed(ISSUER, 0), preauth('TPRE', 1)], [1, 1, 1]), custom, false);
+    expect(withAdmin.level).toBe('single-key');
   });
 
   it('does not call a set with a hash-preimage signer classical or Ed25519', () => {

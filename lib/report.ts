@@ -675,7 +675,7 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
   } else if (active.every((a) => a.governor)) {
     level = 'pq-governed';
     headline = `Post-quantum governed: ${active[0].summary}`;
-  } else if (active.some((a) => a.kind === 'contract' && !a.governor) && !quantumExposed) {
+  } else if (active.some((a) => a.kind === 'contract' && !a.governor) && !quantumExposed && !active.some(soloKey)) {
     level = 'custom-contract';
     headline = 'Controlled by a custom contract; review its code';
   } else if (active.some(soloKey)) {

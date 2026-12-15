@@ -450,7 +450,7 @@ function Console({ id }: { id: string }) {
                   <div>
                     <small>{p.memo}</small>
                   </div>
-                  <details>
+                  <details open={p.status === 'Pending'}>
                     <summary>Details</summary>
                     <Detail a={p.action} ctx={ctx} />
                   </details>

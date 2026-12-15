@@ -193,8 +193,8 @@ lines with the asset, contract and network filled in. Ballast never signs or sen
   timelocked, vetoable `SetAdmin` that the control threshold approves. The governor has no
   upgrade function on purpose: moving to new code is a visible admin change, not a silent swap.
 - **Large quantum computers do not exist yet. Why now?** Two reasons that hold today. An issuer
-  key on Stellar is its public address, so a theft or leak of one key is the whole asset; the
-  governor replaces that with k-of-n approvals, a mint rate limit, a supply cap and a timelock
+  key on Stellar is its public address, and for the 42 single-key assets a theft or leak of that
+  one key is control of the whole asset; the governor replaces that with k-of-n approvals, a mint rate limit, a supply cap and a timelock
   with veto on control changes. And migrating takes time (new keys, new custody, signers to
   coordinate), so doing it before the threat is cheaper than during.
 - **What does it cost to run?** Each approval verifies one ML-DSA-65 signature on chain (about
@@ -249,11 +249,13 @@ is configured for the asset it administers.
   governor address, the signer-set epoch, the proposal number, the action and the memo. ML-DSA uses
   the FIPS 204 context `ballast:approve:v1` (or `ballast:cancel:v1`), so an approval can never be
   replayed as a veto. Hybrid signers also sign `context || digest` with Ed25519.
-- Every proposal row, the proposal form and the bundle submitter show the full action before
-  anything is signed: full addresses, every policy field with units, thresholds old → new, and
+- The proposal form, the bundle submitter and the *Details* view of every proposal row (open by
+  default while a proposal is pending, so the approve buttons sit under it) show the full action:
+  full addresses, every policy field with units, thresholds old → new, and
   for a signer change each signer marked added, removed, kept or changed (a hybrid signer whose
-  Ed25519 key changes is *changed*, not kept). A mint limit or supply cap of 0 is accepted as an
-  emergency pause.
+  Ed25519 key changes is *changed*, not kept). A mint limit or supply cap of 0 is accepted, so a
+  `SetPolicy` can pause minting; like any policy change it needs the control threshold and waits
+  out the timelock.
 - The client signs only the proposal it displayed: it computes that payload's digest itself,
   never re-reads the proposal before signing, and refuses if the contract's `digest()` differs.
   A lying RPC can at worst make the transaction fail; it cannot get a signer to approve a
@@ -289,8 +291,9 @@ is configured for the asset it administers.
 - Key counts are exact for weighted signers: when only some keys can act alone, the report says
   how many. Only Ed25519 keys count as quantum-exposed.
 - A pre-authorised transaction signer counts at its full weight, alone or with keys: only its
-  hash is on the ledger, so the transaction may mint or change signers. An issuer with one is
-  never reported as locked; if it reaches a threshold alone, the verdict is "one key can act". It
+  hash is on the ledger, so the transaction may mint or change signers. An issuer whose
+  thresholds it can reach is not reported as locked; if it reaches a threshold alone, the verdict
+  is "one key can act". It
   is not an Ed25519 key, so it is not counted as quantum-exposed.
 - A hash-preimage signer is labelled as such: a set containing one is not called classical or
   Ed25519 multisig, and it does not count towards "one Ed25519 key". It is not counted as
