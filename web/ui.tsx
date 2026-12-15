@@ -13,14 +13,18 @@ export const LEVELS: Record<Level, { word: string; glyph: string; tone: 'crit' |
 
 export const LEVEL_ORDER: Level[] = ['single-key', 'multisig', 'custom-contract', 'pq-governed', 'fixed', 'no-issuer'];
 
-export function Verdict({ level }: { level: Level }) {
+/** Verdict word; with a headline, a multisig that is not Ed25519 only (hash-preimage or pre-authorised signers) drops "Classical". */
+export const verdictWord = (level: Level, headline?: string) =>
+  level === 'multisig' && headline !== undefined && !headline.startsWith(LEVELS.multisig.word) ? 'Multisig' : LEVELS[level].word;
+
+export function Verdict({ level, headline }: { level: Level; headline?: string }) {
   const l = LEVELS[level];
   return (
     <span className={`status ${l.tone === 'info' ? 'neutral' : l.tone}`}>
       <span className="g" aria-hidden>
         {l.glyph}
       </span>
-      {l.word}
+      {verdictWord(level, headline)}
     </span>
   );
 }

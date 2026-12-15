@@ -161,7 +161,7 @@ export function Network() {
                 </td>
                 <td className="num hide-sm">{fmtInt(r.holders)}</td>
                 <td>
-                  <Verdict level={r.level} />
+                  <Verdict level={r.level} headline={r.headline} />
                 </td>
                 <td className="hide-sm">{who(r, 'mint')}</td>
                 <td className="hide-sm">{who(r, 'freeze')}</td>

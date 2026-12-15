@@ -13,7 +13,9 @@ if (process.argv.includes('--json')) {
   console.log(JSON.stringify(r, null, 2));
 } else {
   console.log(`${r.asset.code} on ${r.network}  (${r.homeDomain ?? 'no home domain'}, ${r.holders ?? '?'} holders)`);
+  if (!r.exists) console.log(`no such asset: no trustline or contract for ${code} issued by ${issuer}; the verdict describes the account only`);
   console.log(`verdict: ${r.level}  ${r.headline}${r.quantumExposed ? '  [quantum-exposed]' : ''}`);
+  for (const note of r.notes ?? []) console.log(`note: ${note}`);
   console.log(`SAC ${r.sac.deployed ? `deployed, admin: ${r.sac.admin?.summary ?? '?'} ${r.sac.admin?.address ?? ''}` : 'not deployed'}`);
   const ins = r.sac.admin?.inspection;
   if (ins) {

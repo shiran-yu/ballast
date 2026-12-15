@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MAINNET, Reporter, TESTNET_REPORT, type Authority, type Report, type RoleHolder } from '../../lib/report.ts';
 import { Addr, Verdict, errText, fmtDur, fmtInt, headlineBody } from '../ui.tsx';
 import { go } from '../router.ts';
-import { migrationPlan, type PlanStep } from '../../lib/plan.ts';
+import { migrationPlan, prepare, type PlanStep, type Prepared } from '../../lib/plan.ts';
 
 const STEP: Record<PlanStep['state'], [string, string, string]> = {
   done: ['good', '✓', 'Done'],
@@ -107,6 +107,117 @@ function AdminContract({ a, explorer }: { a: Authority; explorer: string }) {
   );
 }
 
+/** One migration step; "Prepare" shows its unsigned envelope or CLI lines. Nothing is signed or sent. */
+function StepRow({ r, s, i }: { r: Report; s: PlanStep; i: number }) {
+  const [open, setOpen] = useState(false);
+  const [out, setOut] = useState<Prepared>();
+  const [err, setErr] = useState<string>();
+  const [copied, setCopied] = useState(false);
+  // Only the latest request may fill the panel.
+  const latest = useRef(0);
+  const load = () => {
+    const k = ++latest.current;
+    setOut(undefined);
+    setErr(undefined);
+    setCopied(false);
+    prepare(r, s).then(
+      (x) => k === latest.current && setOut(x),
+      (e) => k === latest.current && setErr(errText(e)),
+    );
+  };
+  const panel = `prepare-${s.id}`;
+  const copy = (text: string) => navigator.clipboard?.writeText(text).then(() => setCopied(true), () => {});
+  const [tone, glyph, word] = STEP[s.state];
+  return (
+    <>
+      <tr>
+        <td className="mono">{i + 1}</td>
+        <td>
+          {s.title}
+          {s.prepare && (
+            <div style={{ marginTop: 4 }}>
+              <button
+                aria-expanded={open}
+                aria-controls={panel}
+                onClick={() => {
+                  if (!open) load();
+                  setOpen(!open);
+                }}
+              >
+                {open ? 'Hide' : 'Prepare'}
+              </button>
+            </div>
+          )}
+        </td>
+        <td>
+          <span className={`status ${tone}`}>
+            <span className="g">{glyph}</span>
+            {word}
+          </span>
+        </td>
+        <td className="small">{s.signer}</td>
+        <td className="hide-sm small">{s.detail}</td>
+      </tr>
+      {open && (
+        <tr id={panel}>
+          <td colSpan={5}>
+            <p className="note small">
+              <strong>Unsigned. Review in your own wallet before signing; Ballast never sees keys.</strong>
+            </p>
+            {err && (
+              <p className="fail">
+                Could not prepare this step: {err} <button onClick={load}>Retry</button>
+              </p>
+            )}
+            {!out && !err && <p className="muted small">Reading the issuer’s current sequence number from Horizon…</p>}
+            {out?.kind === 'xdr' && (
+              <>
+                <p className="small">
+                  Transaction envelope (XDR) from the issuer <Addr a={r.asset.issuer} explorer={netExplorer(r)} />, sequence {(BigInt(out.sequence) + 1n).toString()}, fee
+                  1,000 stroops per operation, valid for one hour, {r.network === 'testnet' ? 'testnet' : 'mainnet'}. Built from the account as it is now, not from the
+                  report.
+                </p>
+                <code className="snippet" tabIndex={0} aria-label="Unsigned transaction envelope, base64 XDR">
+                  {out.xdr}
+                </code>
+                <p className="row" style={{ marginTop: 8 }}>
+                  <button onClick={() => copy(out.xdr)}>Copy XDR</button>
+                  <a href={out.lab} target="_blank" rel="noreferrer">
+                    Review and sign in Stellar Laboratory
+                  </a>
+                  <span role="status" className="small">
+                    {copied ? 'Copied' : ''}
+                  </span>
+                </p>
+              </>
+            )}
+            {out?.kind === 'cli' && (
+              <>
+                <p className="small">
+                  Soroban steps need simulation, so they run from the stellar CLI (v30). <code>--sign-with-lab</code> opens Stellar Laboratory for the
+                  signature; <code>--sign-with-ledger</code> also works. Replace each &lt;PLACEHOLDER&gt; first.
+                </p>
+                {/* Wrapped, so a long command cannot widen the table past the page. */}
+                <pre className="code" tabIndex={0} style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                  {out.lines.join('\n')}
+                </pre>
+                <p className="row">
+                  <button onClick={() => copy(out.lines.join('\n'))}>Copy commands</button>
+                  <span role="status" className="small">
+                    {copied ? 'Copied' : ''}
+                  </span>
+                </p>
+              </>
+            )}
+          </td>
+        </tr>
+      )}
+    </>
+  );
+}
+
+const netExplorer = (r: Report) => (r.network === 'testnet' ? TESTNET_REPORT : MAINNET).explorer;
+
 export function AssetReport({ net, code, issuer }: { net: string; code: string; issuer: string }) {
   const n = net === 'testnet' ? TESTNET_REPORT : MAINNET;
   const [r, setR] = useState<Report>();
@@ -114,12 +225,17 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
+    // An older request must not overwrite the report of a newer route.
+    let live = true;
     setR(undefined);
     setErr(undefined);
     new Reporter(n)
       .report(code, issuer)
-      .then(setR)
-      .catch((e) => setErr(errText(e)));
+      .then((x) => live && setR(x))
+      .catch((e) => live && setErr(errText(e)));
+    return () => {
+      live = false;
+    };
   }, [net, code, issuer, tick]);
 
   // Badge and API file exist only for assets in the published snapshot; checking avoids a 404.
@@ -153,8 +269,15 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
         {!r && !err && <p className="muted">Reading the issuer account and the asset contract live…</p>}
         {r && (
           <>
+            {r.exists === false && (
+              <p className="note">
+                No such asset: no trustline or contract for <strong>{code}</strong> issued by <Addr a={issuer} explorer={n.explorer} />; the issuer facts below
+                describe the account only.
+              </p>
+            )}
+            {r.exists === false && <small>Verdict for the issuer account, not for an asset:</small>}
             <div className="big">
-              <Verdict level={r.level} />
+              <Verdict level={r.level} headline={r.headline} />
             </div>
             <p className="lede">{headlineBody(r.headline, r.level)}.</p>
             <small>
@@ -166,7 +289,7 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
 
       {r && (
         <>
-          <h2>Powers over this asset</h2>
+          <h2>{r.exists === false ? 'Powers the issuer account would hold' : 'Powers over this asset'}</h2>
           <table>
             <thead>
               <tr>
@@ -196,6 +319,11 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
               ))}
             </tbody>
           </table>
+          {r.notes?.map((t) => (
+            <p key={t} className="note small" style={{ maxWidth: 820 }}>
+              {t}
+            </p>
+          ))}
 
           <div className="grid2">
             <div>
@@ -272,12 +400,13 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
             </p>
           )}
 
-          {r.level !== 'pq-governed' && r.level !== 'fixed' && (
+          {r.exists !== false && r.level !== 'pq-governed' && r.level !== 'fixed' && (
             <>
               <h2>Migration plan for this asset</h2>
               <p className="muted small" style={{ maxWidth: 820 }}>
                 The steps that would put these powers behind a Ballast Governor, and who has to sign each one today. Not automated on mainnet: the
-                governor is unaudited, and the lock is irreversible.
+                governor is unaudited, and the lock is irreversible. <em>Prepare</em> builds a step for the signers’ own wallet; Ballast signs and sends
+                nothing.
               </p>
               <table>
                 <thead>
@@ -291,18 +420,7 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
                 </thead>
                 <tbody>
                   {migrationPlan(r).map((s, i) => (
-                    <tr key={s.title}>
-                      <td className="mono">{i + 1}</td>
-                      <td>{s.title}</td>
-                      <td>
-                        <span className={`status ${STEP[s.state][0]}`}>
-                          <span className="g">{STEP[s.state][1]}</span>
-                          {STEP[s.state][2]}
-                        </span>
-                      </td>
-                      <td className="small">{s.signer}</td>
-                      <td className="hide-sm small">{s.detail}</td>
-                    </tr>
+                    <StepRow key={s.id} r={r} s={s} i={i} />
                   ))}
                 </tbody>
               </table>
