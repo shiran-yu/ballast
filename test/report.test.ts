@@ -470,9 +470,12 @@ describe('Reporter failover', () => {
       if (url.startsWith(MAINNET.horizon)) return new Response('', { status: 429 });
       return new Response(JSON.stringify(acct([ed(ISSUER, 1)], [0, 0, 0])), { status: 200 });
     });
-    const a = await withServers().account(ISSUER);
+    const MIRROR = 'https://horizon-mirror.example';
+    const m = new Reporter({ ...MAINNET, horizonMirrors: [MIRROR] });
+    Object.assign(m, { backoffMs: 0 });
+    const a = await m.account(ISSUER);
     expect(a?.signers[0].key).toBe(ISSUER);
-    expect(seen[1].startsWith(MAINNET.horizonMirrors![0])).toBe(true);
+    expect(seen[1].startsWith(MIRROR)).toBe(true);
     vi.stubGlobal('fetch', async () => new Response('', { status: 404 }));
     expect(await withServers().account(ISSUER)).toBeNull();
   });
