@@ -6,7 +6,9 @@ On 2026-12-15 (mainnet ledgers 66,011,035–66,011,040), **42 of the 100 top-rat
 assets could have new supply created by a single Ed25519 key**. In 66, at least one power over the
 asset can be used with classical keys alone; 57 rest on nothing else. Protocol 30 (CAP-87) gave
 Soroban ML-DSA signature verification, and none of the 100 is governed by a post-quantum contract
-Ballast recognises (10 have custom admin contracts, which Ballast flags but does not analyse).
+Ballast recognises. 10 have custom admin contracts; Ballast reads their interfaces: all 10 export
+an `upgrade` function, and every role holder it could read is a classical account or another
+contract.
 
 Ballast does two things:
 
@@ -123,6 +125,7 @@ finding and holder count comes from Horizon and Stellar RPC. Snapshot of 2026-12
 | Locked: nobody can mint, freeze, claw back or change the rules | 33 |
 | SAC deployed | 68 |
 | SAC admin is a contract, not the issuer | 10 |
+| ... of which the admin contract exports `upgrade` (7 distinct codebases) | 10 |
 | Under a post-quantum governor Ballast recognises | 0 |
 
 The 42 single-key assets have 735,541 holdings between them (trustlines and contract balances,
@@ -131,6 +134,14 @@ summed per asset, so an account holding two of them counts twice).
 Ten of these assets, including several stablecoins and tokenised funds, already moved their SAC
 admin to a contract. That is the pattern Ballast builds on; Ballast adds post-quantum signers,
 issuance limits, a timelock and a report anyone can check.
+
+For those ten admin contracts Ballast reads the contract spec, calls each zero-argument role getter
+that returns an address (`get_admin`, `owner`, `get_pauser`, ...) read-only, and resolves the holder
+one level deep. USDC's admin contract, for example, names four roles held by classical accounts:
+admin, owner and pauser are each 2-of-4 Ed25519 multisigs and the blocklister is one Ed25519 key.
+What each role may do is decided by the contract's code, which Ballast does not interpret; the
+report states the role names and holders, and that the contract exports `upgrade`. KALE's admin
+contract has no role getters; USDT0's owner is another contract.
 
 These findings describe on-chain key configuration. They say nothing about how well an issuer
 protects its keys, and a single key in a hardware security module is a normal setup today. The
@@ -222,7 +233,9 @@ recognises a governor only by that hash, and only when it is configured for the 
   contract admin running the current Ballast Wasm, configured for this asset, is read through its
   `config()`; any other contract (including older Ballast builds) is reported as *custom contract,
   review its code*, and one running code behind a CAP-85 external reference names the owner who
-  can swap that code.
+  can swap that code. For a custom contract the report also lists its exported functions, whether
+  it exports an upgrade function, and the holder of each role a zero-argument getter returns
+  (read-only simulation, one level deep). The verdict does not depend on these facts.
 
 ## Limits (read before relying on it)
 
@@ -233,7 +246,8 @@ recognises a governor only by that hash, and only when it is configured for the 
   powers sit behind ML-DSA. Classic account signers themselves are not post-quantum.
 - **The demo keeps signer seeds in the browser's localStorage.** That is a testnet convenience, not
   a custody design. Production signers would hold ML-DSA keys in an HSM or an offline signer.
-- **Report scope.** Custom admin contracts are flagged, not analysed. Ranking comes from
+- **Report scope.** Custom admin contracts are inspected, not analysed: role names come from
+  getter names, and roles behind other functions (such as `get_role_member(role, i)`) are missed. Ranking comes from
   StellarExpert; its market-cap figures are not used anywhere. Clawback applies only to trustlines
   opened after the flag was set; the report notes this rather than checking each trustline.
 - **Mainnet migration** is not automated here: an issuer would sign the same four steps
