@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Level } from '../lib/report.ts';
+import { short } from '../lib/governor.ts';
 
 export const LEVELS: Record<Level, { word: string; glyph: string; tone: 'crit' | 'warn' | 'good' | 'neutral' | 'info' }> = {
   'single-key': { word: 'One key can act', glyph: '!', tone: 'crit' },
@@ -27,8 +28,6 @@ export function Verdict({ level }: { level: Level }) {
 export function Yes({ on, children }: { on: boolean; children?: ReactNode }) {
   return <span className={`status ${on ? 'warn' : 'neutral'}`}>{children ?? (on ? 'Yes' : 'No')}</span>;
 }
-
-import { short } from '../lib/governor.ts';
 
 export const shortAddr = short;
 
