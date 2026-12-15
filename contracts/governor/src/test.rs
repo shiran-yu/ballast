@@ -351,7 +351,8 @@ fn mldsa_verify_cost_is_reported() {
     t.gov.approve(&id, &1, &a);
     let cpu = t.env.cost_estimate().budget().cpu_instruction_cost();
     std::println!("approve+mint cpu instructions: {cpu}");
-    assert!(cpu < 100_000_000);
+    // README quotes "about 3 million"; keep the claim pinned.
+    assert!((2_500_000..3_500_000).contains(&cpu), "cpu {cpu}");
 }
 
 /// Shared with test/governor.test.ts: the TypeScript client must produce the same bytes.

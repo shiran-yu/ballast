@@ -18,9 +18,10 @@ Ballast does two things:
    flags from Horizon, and the Stellar Asset Contract (SAC) and its admin from Stellar RPC. Every
    finding links to the ledger data it came from.
 2. **Ballast Governor (Soroban, testnet).** A contract that becomes the SAC admin and needs
-   *k-of-n* ML-DSA-65 approvals (FIPS 204, verified natively through CAP-87) for every mint,
-   freeze, clawback or admin change. Mints are rate-limited and capped; control changes are
-   timelocked; any one signer the change keeps can veto it. The issuer then removes every classical
+   ML-DSA-65 approvals (FIPS 204, verified natively through CAP-87): *k-of-n* for every mint,
+   freeze or clawback, and a separate, usually higher, threshold for changing the admin, the
+   policy or the signers. Mints are rate-limited and capped; control changes are timelocked; any
+   one signer the change keeps can veto it. The issuer then removes every classical
    signer from its account (master weight 0, other signers deleted), so no Ed25519 key controls
    the asset any more.
 
@@ -180,6 +181,24 @@ its current Horizon sequence (fee 1,000 stroops per operation, valid one hour), 
 opens it in Stellar Laboratory for review and signing. Soroban steps (deploy the SAC, deploy the
 governor, `set_admin`, the `is_admin` check) need simulation, so they are given as `stellar` CLI
 lines with the asset, contract and network filled in. Ballast never signs or sends anything.
+
+## Questions an issuer will ask
+
+- **Is the lock a dead end?** No. The lock removes the issuer account's keys, not the asset's
+  admin. The governor can hand the SAC admin to a newer governor (or any other contract) with a
+  timelocked, vetoable `SetAdmin` that the control threshold approves. The governor has no
+  upgrade function on purpose: moving to new code is a visible admin change, not a silent swap.
+- **Large quantum computers do not exist yet. Why now?** Two reasons that hold today. An issuer
+  key on Stellar is its public address, so a theft or leak of one key is the whole asset; the
+  governor replaces that with k-of-n approvals, a mint rate limit, a supply cap and a timelock
+  with veto on control changes. And migrating takes time (new keys, new custody, signers to
+  coordinate), so doing it before the threat is cheaper than during.
+- **What does it cost to run?** Each approval verifies one ML-DSA-65 signature on chain (about
+  3 million CPU instructions in the contract's tests), well within a Soroban transaction's limits;
+  `approve_batch` puts several approvals in one transaction.
+- **Do signers need special hardware?** Not for the testnet demo, which keeps seeds in the
+  browser. In production a signer holds an ML-DSA-65 key wherever its custody allows (an HSM or
+  an offline machine) and sends approvals as signed bundles; any device can submit them.
 
 ## How it works
 
