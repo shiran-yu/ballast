@@ -43,6 +43,15 @@ describe('actionDetail', () => {
     expect(fact(u, 'Effect')?.value).toMatch(/can send and receive QBOND again/);
   });
 
+  it('PauseMinting and UnpauseMinting: the effect and which threshold and delay apply', () => {
+    const p = actionDetail({ kind: 'PauseMinting' }, { code: 'QBOND' });
+    expect(p.summary).toBe('Pause minting');
+    expect(fact(p, 'Effect')?.value).toBe('Every mint of QBOND fails until an Unpause minting change executes. Freeze and clawback still work.');
+    expect(fact(p, 'Approvals')?.value).toMatch(/^Operational threshold; .* no timelock and no veto/);
+    const u = actionDetail({ kind: 'UnpauseMinting' }, { code: 'QBOND' });
+    expect(fact(u, 'Approvals')?.value).toMatch(/^Control threshold, then the timelock/);
+  });
+
   it('SetAdmin: the full new admin', () => {
     const d = actionDetail({ kind: 'SetAdmin', admin: C });
     expect(fact(d, 'New admin')).toEqual({ label: 'New admin', value: C, mono: true });

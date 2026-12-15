@@ -157,3 +157,72 @@ describe('GovernorClient.approveBatch', () => {
     expect(invoked).toEqual([]);
   });
 });
+
+describe('GovernorClient.openControlChanges', () => {
+  const NOW = 100;
+  const control: Record<number, Record<string, unknown>> = {
+    4: { action: ['SetAdmin', TO], status: ['Approved'], expires_at: 400n },
+    9: { action: ['UnpauseMinting'], status: ['Pending'], expires_at: 400n },
+    12: { action: ['SetAdmin', TO], status: ['Cancelled'], expires_at: 400n },
+    17: { action: ['SetAdmin', TO], status: ['Pending'], expires_at: 50n },
+  };
+  /** 20 proposals, mostly pending mints; counts reads and how many are in flight at once. */
+  function scanChain() {
+    const reads: bigint[] = [];
+    const st = { inFlight: 0, maxInFlight: 0, fail: new Set([2n]) };
+    const config = {
+      asset: GOV,
+      signers: signers.map((s) => ({ ml_dsa_pk: Buffer.from(s.mlDsaPk), ed25519_pk: null })),
+      operational_threshold: 2,
+      control_threshold: 3,
+      policy: { mint_window_secs: 60n, mint_window_limit: 1n, supply_cap: 1n, timelock_secs: 60n, proposal_ttl_secs: 300n },
+      epoch: 0,
+      next_id: 20n,
+      mint_paused: true,
+    };
+    const chain = {
+      net: { passphrase: Networks.TESTNET },
+      async view(_id: string, method: string, args: xdr.ScVal[] = []) {
+        if (method === 'config') return nativeToScVal(config);
+        const id = BigInt(scValToNative(args[0]));
+        reads.push(id);
+        st.inFlight++;
+        st.maxInFlight = Math.max(st.maxInFlight, st.inFlight);
+        await new Promise((r) => setTimeout(r, 2));
+        st.inFlight--;
+        if (st.fail.has(id)) throw new Error('proposal: HostError: Error(Storage, MissingValue)');
+        return nativeToScVal({ ...stored(id, 2), ...control[Number(id)] });
+      },
+    };
+    return { chain: chain as unknown as Chain, reads, st };
+  }
+
+  it('scans every id at most 6 at a time and reads again only open control changes', async () => {
+    const { chain, reads, st } = scanChain();
+    const gov = new GovernorClient(chain, GOV);
+    const cfg = await gov.config();
+    expect(cfg.mintPaused).toBe(true);
+    const cache = new Map();
+    const first = await gov.openControlChanges(cfg, NOW, cache);
+    expect(first.open.map((p) => [p.id, p.action.kind, p.status])).toEqual([
+      [4n, 'SetAdmin', 'Approved'],
+      [9n, 'UnpauseMinting', 'Pending'],
+    ]);
+    expect(first.unreadable).toEqual([2n]);
+    expect(reads).toHaveLength(20);
+    expect(st.maxInFlight).toBe(6);
+    // Mints, the cancelled and the expired change come from the cache; the unreadable id is tried again.
+    reads.length = 0;
+    st.fail.clear();
+    const second = await gov.openControlChanges(cfg, NOW, cache);
+    expect(reads.sort((a, b) => Number(a - b))).toEqual([2n, 4n, 9n]);
+    expect(second.open.map((p) => p.id)).toEqual([4n, 9n]);
+    expect(second.unreadable).toEqual([]);
+  });
+
+  it('pages back from a given id', async () => {
+    const { chain } = scanChain();
+    const rows = await new GovernorClient(chain, GOV).proposals(5, undefined, 7n);
+    expect(rows.map((r) => r.id)).toEqual([7n, 6n, 5n, 4n, 3n]);
+  });
+});

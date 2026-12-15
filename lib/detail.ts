@@ -121,5 +121,21 @@ export function actionDetail(a: Action, ctx: DetailContext = {}): ActionDetail {
       });
       return { summary, facts, signers };
     }
+    case 'PauseMinting':
+      return {
+        summary,
+        facts: [
+          { label: 'Effect', value: `Every mint of ${code} fails until an Unpause minting change executes. Freeze and clawback still work.` },
+          { label: 'Approvals', value: 'Operational threshold; takes effect on the approval that meets it, with no timelock and no veto.' },
+        ],
+      };
+    case 'UnpauseMinting':
+      return {
+        summary,
+        facts: [
+          { label: 'Effect', value: `Mints of ${code} work again, within the mint limit and supply cap.` },
+          { label: 'Approvals', value: 'Control threshold, then the timelock; any signer can veto it until it executes.' },
+        ],
+      };
   }
 }

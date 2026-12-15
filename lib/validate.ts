@@ -3,7 +3,7 @@
 import { StrKey } from '@stellar/stellar-sdk';
 import { type Policy, type SignerPub, fromHex, parseAmount, toHex } from './governor.ts';
 
-/** Policy bounds of governor v0.4.0 (contracts/governor/src/lib.rs, check_policy). */
+/** Policy bounds of governor v0.5.0 (contracts/governor/src/lib.rs, check_policy). */
 export const MIN_WINDOW_SECS = 60n;
 export const MIN_TIMELOCK_SECS = 60n;
 export const MIN_TTL_SECS = 300n;
@@ -54,9 +54,11 @@ export const ML_DSA_65_PK_BYTES = 1952;
 
 /**
  * A signer added by public key only, as a signer on another device sends it: ML-DSA-65 key in hex,
- * and for a hybrid signer its Ed25519 key in G… form. Duplicates are refused as check_signers does.
+ * and for a hybrid signer its Ed25519 key in G… form. Duplicates are refused as check_signers does;
+ * `replacing` is the slot the key goes into, which is not compared, so a slot can keep its ML-DSA key
+ * and gain or change its Ed25519 key.
  */
-export function parseSignerPub(mlDsaHex: string, ed25519: string, list: SignerPub[]): SignerPub {
+export function parseSignerPub(mlDsaHex: string, ed25519: string, list: SignerPub[], replacing = -1): SignerPub {
   const h = mlDsaHex.replace(/\s+/g, '').replace(/^0x/i, '');
   if (!/^[0-9a-fA-F]*$/.test(h) || h.length % 2) throw new Error('ML-DSA-65 public key: hex digits only, two per byte.');
   const mlDsaPk = fromHex(h);
@@ -68,9 +70,9 @@ export function parseSignerPub(mlDsaHex: string, ed25519: string, list: SignerPu
     if (!StrKey.isValidEd25519PublicKey(g)) throw new Error('Ed25519 key: a G… public key of 56 characters, or leave it empty for an ML-DSA-only signer.');
     pub.ed25519Pk = new Uint8Array(StrKey.decodeEd25519PublicKey(g));
   }
-  const dup = list.findIndex((s) => toHex(s.mlDsaPk) === toHex(mlDsaPk));
+  const dup = list.findIndex((s, i) => i !== replacing && toHex(s.mlDsaPk) === toHex(mlDsaPk));
   if (dup >= 0) throw new Error(`This ML-DSA-65 key is already signer ${dup} in the list.`);
-  const edDup = pub.ed25519Pk ? list.findIndex((s) => s.ed25519Pk && toHex(s.ed25519Pk) === toHex(pub.ed25519Pk!)) : -1;
+  const edDup = pub.ed25519Pk ? list.findIndex((s, i) => i !== replacing && s.ed25519Pk && toHex(s.ed25519Pk) === toHex(pub.ed25519Pk!)) : -1;
   if (edDup >= 0) throw new Error(`This Ed25519 key is already used by signer ${edDup} in the list.`);
   return pub;
 }
@@ -93,6 +95,14 @@ export function checkThresholds(n: number, operational: number, control: number)
   if (!Number.isInteger(control) || control < operational || control > n)
     return [`Control approvals: a whole number from ${operational} (the operational approvals) to ${n}.`];
   return [];
+}
+
+/** A warning when control changes need every signer, or undefined. */
+export function controlWarning(n: number, control: number): string | undefined {
+  if (control < n) return undefined;
+  return n === 1
+    ? 'One signer: if its key is lost, no control change (admin, policy, signers, unpause) can ever pass again.'
+    : `Control needs all ${n} signers: one lost key blocks every control change (admin, policy, signers, unpause), including the rotation that would replace it. ${n - 1} of ${n} keeps one key in reserve.`;
 }
 
 /** Every problem with the wizard's input, or the parsed policy when there are none. */

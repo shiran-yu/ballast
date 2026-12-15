@@ -5,6 +5,8 @@ import { ed25519 } from '@noble/curves/ed25519.js';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { Address, hash, xdr } from '@stellar/stellar-sdk';
 
+/** The proposer's own signature (governor v0.5.0); older governors took CTX_APPROVE in `propose`. */
+export const CTX_PROPOSE = new TextEncoder().encode('ballast:propose:v1');
 export const CTX_APPROVE = new TextEncoder().encode('ballast:approve:v1');
 export const CTX_CANCEL = new TextEncoder().encode('ballast:cancel:v1');
 
@@ -14,7 +16,9 @@ export type Action =
   | { kind: 'SetAuthorized'; id: string; authorized: boolean }
   | { kind: 'SetAdmin'; admin: string }
   | { kind: 'SetPolicy'; policy: Policy }
-  | { kind: 'SetSigners'; signers: SignerPub[]; operationalThreshold: number; controlThreshold: number };
+  | { kind: 'SetSigners'; signers: SignerPub[]; operationalThreshold: number; controlThreshold: number }
+  | { kind: 'PauseMinting' }
+  | { kind: 'UnpauseMinting' };
 
 export interface Policy {
   mintWindowSecs: bigint;
@@ -41,9 +45,9 @@ export interface Approval {
 }
 
 /** Control changes: timelocked, and approved against the control threshold. */
-export const TIMELOCKED: Action['kind'][] = ['SetAdmin', 'SetPolicy', 'SetSigners'];
+export const TIMELOCKED: Action['kind'][] = ['SetAdmin', 'SetPolicy', 'SetSigners', 'UnpauseMinting'];
 
-/** Approvals an action needs under the given thresholds (governor v0.4.0). */
+/** Approvals an action needs under the given thresholds (governor v0.5.0). */
 export const thresholdFor = (kind: Action['kind'], t: { operationalThreshold: number; controlThreshold: number }) =>
   TIMELOCKED.includes(kind) ? t.controlThreshold : t.operationalThreshold;
 
@@ -149,6 +153,9 @@ export function actionVal(a: Action): xdr.ScVal {
       return variant('SetPolicy', policyVal(a.policy));
     case 'SetSigners':
       return variant('SetSigners', signersVal(a.signers), u32(a.operationalThreshold), u32(a.controlThreshold));
+    case 'PauseMinting':
+    case 'UnpauseMinting':
+      return variant(a.kind);
   }
 }
 
@@ -201,6 +208,10 @@ export function describe(a: Action, code = 'units'): string {
       return `Change policy: ${formatAmount(a.policy.mintWindowLimit)} per ${a.policy.mintWindowSecs}s, cap ${formatAmount(a.policy.supplyCap)}, timelock ${a.policy.timelockSecs}s, TTL ${a.policy.proposalTtlSecs}s`;
     case 'SetSigners':
       return `Replace signers: ${a.operationalThreshold}-of-${a.signers.length} operational, ${a.controlThreshold}-of-${a.signers.length} control`;
+    case 'PauseMinting':
+      return 'Pause minting';
+    case 'UnpauseMinting':
+      return 'Unpause minting';
   }
 }
 

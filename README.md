@@ -19,9 +19,10 @@ Ballast does two things:
    finding links to the ledger data it came from.
 2. **Ballast Governor (Soroban, testnet).** A contract that becomes the SAC admin and needs
    ML-DSA-65 approvals (FIPS 204, verified natively through CAP-87): *k-of-n* for every mint,
-   freeze or clawback, and a separate, usually higher, threshold for changing the admin, the
-   policy or the signers. Mints are rate-limited and capped; control changes are timelocked; any
-   one signer the change keeps can veto it. The issuer then removes every classical
+   freeze, clawback or pause of minting, and a separate, usually higher, threshold for changing the
+   admin, the policy or the signers, or resuming minting. Mints are rate-limited and capped; a
+   pause takes effect at once; control changes are timelocked; any one signer the change keeps can
+   veto it. The issuer then removes every classical
    signer from its account (master weight 0, other signers deleted), so no Ed25519 key controls
    the asset any more.
 
@@ -46,14 +47,19 @@ npm run dev        # http://localhost:5173
    admin).
 2. **Migrate** (`#/migrate`): press *Run on testnet*. Nine steps, six of them testnet
    transactions you can open on StellarExpert (seven if the governor code must be uploaded first):
-   flags, trustline, SAC, governor (your signer count and threshold, optional hybrid Ed25519
-   co-signing), admin handover, issuer lock. The others are friendbot funding and an `is_admin()`
+   flags, trustline, SAC, governor (4 signers by default, 2 to approve operations and 3 to approve
+   control changes, so one lost key blocks nothing; it warns when control needs every signer;
+   optional hybrid Ed25519 co-signing), admin handover, issuer lock. The others are friendbot funding and an `is_admin()`
    read that must pass before the lock.
 3. **Governor console**: propose a mint as signer 0, approve as signer 1, and the mint executes.
    Try a mint above the 24 h limit, freeze and unfreeze a holder, change the policy, or rotate a
    signer to a fresh ML-DSA key (add, remove, change the threshold). Control changes are
    timelocked; the wizard defaults to 120 s so you can watch them become executable (production
    would use 48 h). After a rotation executes, the old key can no longer approve anything.
+   *Pause minting* takes effect as soon as two signers approve it; *Unpause minting* is a
+   timelocked control change. The list pages back 20 proposals at a time and jumps to any number,
+   and a banner above it lists every open control change, found by reading all proposals, with the
+   time left until it can execute.
 4. **Two devices, no shared seeds**: open the console in a second browser holding only one
    signer's seed, press *Copy approval*, and paste the bundle into the first browser's *Submit an
    approval bundle*. The bundle is checked against the proposal on chain (network, governor,
@@ -254,9 +260,12 @@ test/                 TypeScript tests, incl. conformance with the Rust contract
 
 **Governor.** One instance per asset; its constructor takes the SAC address, the signers (each an
 ML-DSA-65 public key, optionally with an Ed25519 key for hybrid signing), two thresholds and the
-policy. The *operational* threshold covers mint, clawback and freeze; the *control* threshold covers
-`SetAdmin`, `SetPolicy` and `SetSigners`. The contract requires 1 ≤ operational ≤ control ≤ number
-of signers, and only `SetSigners` changes either. It has no upgrade function, so an instance keeps
+policy. The *operational* threshold covers mint, clawback, freeze and `PauseMinting`; the *control*
+threshold covers `SetAdmin`, `SetPolicy`, `SetSigners` and `UnpauseMinting`. The contract requires
+1 ≤ operational ≤ control ≤ number of signers, and only `SetSigners` changes either. Keep control
+below the number of signers (the wizard and the deploy template use 2 and 3 of 4): when control
+needs every signer, one lost key blocks every control change, including the rotation that would
+replace it; the wizard and the console warn about that. It has no upgrade function, so an instance keeps
 the code its Wasm hash names; the report recognises a governor only by that hash, and only when it
 is configured for the asset it administers.
 
@@ -264,14 +273,14 @@ is configured for the asset it administers.
   the first approval, and the proposal records the threshold its action needs. `approve(n, signer,
   approval)` adds one; `approve_batch(n, approvals)` adds several in one transaction, verifies every
   signature and rejects the whole call if one fails or a signer repeats. When the threshold is met,
-  a mint, clawback or freeze runs at once; `SetAdmin`, `SetPolicy` and `SetSigners` wait for the
-  timelock and then anyone may call `execute(n)`. The earliest execution time and the expiry are
+  a mint, clawback, freeze or pause runs at once; `SetAdmin`, `SetPolicy`, `SetSigners` and
+  `UnpauseMinting` wait for the timelock and then anyone may call `execute(n)`. The earliest execution time and the expiry are
   written on the proposal when it is approved, so a later policy change cannot shorten them.
 - `cancel(n, signer, approval)` withdraws or vetoes. The proposer may withdraw its own proposal of
   any kind while it is still pending, even a `SetSigners` that removes it. A control change, pending
   or approved, can also be vetoed by any one signer the change keeps, so one lost or stolen key
-  cannot block its own rotation. A pending mint, freeze or clawback has no veto: only its proposer
-  can withdraw it, so one hostile key cannot hold up incident response. As in any k-of-n scheme,
+  cannot block its own rotation. A pending mint, freeze, clawback or pause has no veto: only its
+  proposer can withdraw it, so one hostile key cannot hold up incident response. As in any k-of-n scheme,
   the control-threshold signers acting together control the signer set; the timelock gives everyone
   else time to see the change coming. An approved `SetSigners` that replaces every signer cannot be
   vetoed by anyone (a control threshold of signers approved it and none is kept), so rotate in
@@ -282,15 +291,28 @@ is configured for the asset it administers.
   cannot execute anything without k approvals.
 - Each approval signs `sha256(XDR(SignedPayload))`, where the payload binds the network id, the
   governor address, the signer-set epoch, the proposal number, the action and the memo. ML-DSA uses
-  the FIPS 204 context `ballast:approve:v1` (or `ballast:cancel:v1`), so an approval can never be
-  replayed as a veto. Hybrid signers also sign `context || digest` with Ed25519.
+  the FIPS 204 context `ballast:propose:v1` for the proposer's own signature, `ballast:approve:v1`
+  for every later approval and `ballast:cancel:v1` for a withdrawal or veto, so no signature can
+  be replayed as another kind: a signer that front-runs a proposal with the same action and number
+  cannot submit the victim's proposal signature as its approval. Hybrid signers also sign
+  `context || digest` with Ed25519.
+- `PauseMinting` is the emergency brake: once the operational threshold approves it, every `Mint`
+  fails with `MintingPaused` (123) until `UnpauseMinting`, a timelocked control change, executes.
+  A mint that failed while paused stays pending and can be approved again afterwards. Freeze and
+  clawback keep working while minting is paused.
+- `SetAdmin` naming the governor itself is refused (`AdminIsGovernor`, 124): the asset would be
+  left with an admin that can never act. The console also warns before proposing a new admin that
+  is neither an existing account (Horizon) nor a deployed contract (RPC).
 - The proposal form, the bundle submitter and the *Details* view of every proposal row (open by
   default while a proposal is pending, so the approve buttons sit under it) show the full action:
   full addresses, every policy field with units, thresholds old → new, and
   for a signer change each signer marked added, removed, kept or changed (a hybrid signer whose
-  Ed25519 key changes is *changed*, not kept). A mint limit or supply cap of 0 is accepted, so a
-  `SetPolicy` can pause minting; like any policy change it needs the control threshold and waits
-  out the timelock.
+  Ed25519 key changes is *changed*, not kept). A mint limit or supply cap of 0 is also accepted,
+  so a `SetPolicy` can stop minting for good; like any policy change it needs the control threshold
+  and waits out the timelock (`PauseMinting` is the immediate path).
+- The console's proposal list shows 20 at a time with *Load older* and *Jump to #*, and above it
+  lists every open (pending or approved) control change, found by reading every proposal id six at
+  a time, so a flood of newer proposals cannot push a timelocked `SetAdmin` out of view.
 - The client signs only the proposal it displayed: it computes that payload's digest itself,
   never re-reads the proposal before signing, and refuses if the contract's `digest()` differs.
   A lying RPC can at worst make the transaction fail; it cannot get a signer to approve a
@@ -381,7 +403,7 @@ is configured for the asset it administers.
 
 ```bash
 # contract (Rust 1.100.0 pinned in rust-toolchain.toml, target wasm32v1-none, stellar-cli 30)
-cargo test -p ballast-governor          # 40 tests, incl. fixtures shared with test/ (digest, keygen, a TS-made signature)
+cargo test -p ballast-governor          # 44 tests, incl. fixtures shared with test/ (digest, keygen, TS-made approve and propose signatures)
 stellar contract build --package ballast-governor
 cp target/wasm32v1-none/release/ballast_governor.wasm public/
 sha256sum public/ballast_governor.wasm   # equals the Wasm hash above and the on-chain code of the governor

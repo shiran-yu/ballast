@@ -90,7 +90,7 @@ export function contractError(n: number, from?: string): string {
   return `Contract error #${n}${where}`;
 }
 
-/** Governor error codes, mirrored from contracts/governor/src/lib.rs (v0.4.0). */
+/** Governor error codes, mirrored from contracts/governor/src/lib.rs (v0.5.0). */
 const GOVERNOR_ERRORS: Record<number, string> = {
   101: 'Thresholds must satisfy 1 ≤ operational ≤ control ≤ number of signers',
   102: 'Too many signers',
@@ -111,9 +111,11 @@ const GOVERNOR_ERRORS: Record<number, string> = {
   117: 'Invalid policy: mint window and timelock 60 s to 1 year, proposal time to live 300 s to 1 year, limit and cap not negative',
   118: 'Memo is longer than 256 bytes',
   119: 'A signer cannot veto a change that removes or replaces it',
-  120: 'Only the signer who proposed a mint, freeze or clawback can withdraw it',
+  120: 'Only the signer who proposed a mint, freeze, clawback or pause can withdraw it',
   121: 'Too many mints in this window (64 at most); wait for older ones to leave the window',
   122: 'No approvals in the batch',
+  123: 'Minting is paused; an Unpause minting control change must execute first',
+  124: 'The governor cannot be its own admin: the asset would have no admin that can act',
 };
 
 /**

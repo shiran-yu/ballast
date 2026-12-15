@@ -9,6 +9,8 @@ import {
   type SignerPub,
   CTX_APPROVE,
   CTX_CANCEL,
+  CTX_PROPOSE,
+  TIMELOCKED,
   actionVal,
   approvalVal,
   payloadDigest,
@@ -24,13 +26,15 @@ export type Status = 'Pending' | 'Approved' | 'Executed' | 'Cancelled';
 export interface GovConfig {
   asset: string;
   signers: SignerPub[];
-  /** Approvals for Mint, Clawback and SetAuthorized. */
+  /** Approvals for Mint, Clawback, SetAuthorized and PauseMinting. */
   operationalThreshold: number;
-  /** Approvals for SetAdmin, SetPolicy and SetSigners; equal to the operational one on a v0.3.0 governor. */
+  /** Approvals for SetAdmin, SetPolicy, SetSigners and UnpauseMinting; equal to the operational one on a v0.3.0 governor. */
   controlThreshold: number;
   policy: Policy;
   epoch: number;
   nextId: bigint;
+  /** Set by PauseMinting (v0.5.0); false on older governors, which have no pause. */
+  mintPaused: boolean;
 }
 
 export interface GovProposal {
@@ -67,6 +71,14 @@ export interface MintState {
 }
 
 const u64 = (n: bigint) => xdr.ScVal.scvU64(xdr.Uint64.fromString(n.toString()));
+const firstLine = (e: unknown) => String((e as Error)?.message ?? e).split('\n')[0];
+
+/** Pending or approved, in the current signer epoch and not past its deadline: the contract still acts on it. */
+export const isOpen = (p: GovProposal, epoch: number, now: number) =>
+  (p.status === 'Pending' || p.status === 'Approved') && p.epoch === epoch && now <= p.expiresAt;
+
+/** An open control change (admin, policy, signers, unpause): what a hostile majority would want to hide. */
+export const isOpenControl = (p: GovProposal, epoch: number, now: number) => isOpen(p, epoch, now) && TIMELOCKED.includes(p.action.kind);
 
 /** Decode an Action from its native (scValToNative) form. */
 export function decodeAction(v: unknown[]): Action {
@@ -85,6 +97,9 @@ export function decodeAction(v: unknown[]): Action {
     case 'SetSigners':
       // v0.3.0 and older carry one threshold; it then applies to both kinds of action.
       return { kind, signers: (f[0] as RawSigner[]).map(decodeSigner), operationalThreshold: Number(f[1]), controlThreshold: Number(f[2] ?? f[1]) };
+    case 'PauseMinting':
+    case 'UnpauseMinting':
+      return { kind };
     default:
       throw new Error(`unknown action ${kind}`);
   }
@@ -125,6 +140,7 @@ export class GovernorClient {
       policy: decodePolicy(c.policy),
       epoch: Number(c.epoch),
       nextId: BigInt(c.next_id),
+      mintPaused: c.mint_paused === true,
     };
   }
 
@@ -168,16 +184,68 @@ export class GovernorClient {
   }
 
   /**
-   * The most recent `n` proposals, newest first. One that cannot be read (archived, missing, or a
-   * failed RPC call) comes back as `{ id, missing }` so the others still show; throws only when none can be read.
+   * Up to `n` proposals, newest first, from id `from` down (default: the newest). One that cannot be read
+   * (archived, missing, or a failed RPC call) comes back as `{ id, missing }` so the others still show;
+   * throws only when none can be read.
    */
-  async proposals(n = 20, cfg?: GovConfig): Promise<ProposalRow[]> {
+  async proposals(n = 20, cfg?: GovConfig, from?: bigint): Promise<ProposalRow[]> {
     const c = cfg ?? (await this.config());
     const ids: bigint[] = [];
-    for (let i = c.nextId - 1n; i >= 0n && ids.length < n; i--) ids.push(i);
+    for (let i = from !== undefined && from < c.nextId ? from : c.nextId - 1n; i >= 0n && ids.length < n; i--) ids.push(i);
     const got = await Promise.allSettled(ids.map((i) => this.proposal(i, c)));
     if (got.length && got.every((r) => r.status === 'rejected')) throw (got[0] as PromiseRejectedResult).reason;
-    return got.map((r, k) => (r.status === 'fulfilled' ? r.value : { id: ids[k], missing: String((r.reason as Error)?.message ?? r.reason).split('\n')[0] }));
+    return got.map((r, k) => (r.status === 'fulfilled' ? r.value : { id: ids[k], missing: firstLine(r.reason) }));
+  }
+
+  /**
+   * Read proposals `ids` in the order given, at most `limit` RPC calls at a time. A proposal in `cache`
+   * for which `reuse` holds is not read again; every proposal read goes into `cache`. One that cannot
+   * be read comes back as `{ id, missing }`.
+   */
+  async readMany(
+    ids: bigint[],
+    cfg: GovConfig,
+    opts: { limit?: number; cache?: Map<bigint, GovProposal>; reuse?: (p: GovProposal) => boolean } = {},
+  ): Promise<ProposalRow[]> {
+    const { limit = 6, cache, reuse = () => false } = opts;
+    const out: ProposalRow[] = new Array(ids.length);
+    let next = 0;
+    const worker = async () => {
+      while (next < ids.length) {
+        const k = next++;
+        const hit = cache?.get(ids[k]);
+        if (hit && reuse(hit)) {
+          out[k] = hit;
+          continue;
+        }
+        try {
+          out[k] = await this.proposal(ids[k], cfg);
+          cache?.set(ids[k], out[k] as GovProposal);
+        } catch (e) {
+          out[k] = { id: ids[k], missing: firstLine(e) };
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(limit, ids.length) }, worker));
+    return out;
+  }
+
+  /**
+   * Every open control change, found by reading all proposal ids 0..nextId-1, `limit` at a time, so
+   * spam cannot push one out of view. With a `cache` kept between calls, only open control changes and
+   * new ids are read again: an operational action never becomes a control change, and a proposal that
+   * is no longer open never reopens. `unreadable` lists ids that could not be read.
+   */
+  async openControlChanges(cfg: GovConfig, now: number, cache = new Map<bigint, GovProposal>(), limit = 6): Promise<{ open: GovProposal[]; unreadable: bigint[] }> {
+    const ids = Array.from({ length: Number(cfg.nextId) }, (_, i) => BigInt(i));
+    const rows = await this.readMany(ids, cfg, { limit, cache, reuse: (p) => !isOpenControl(p, cfg.epoch, now) });
+    const open: GovProposal[] = [];
+    const unreadable: bigint[] = [];
+    for (const r of rows) {
+      if ('missing' in r) unreadable.push(r.id);
+      else if (isOpenControl(r, cfg.epoch, now)) open.push(r);
+    }
+    return { open, unreadable };
   }
 
   digest(cfgEpoch: number, id: bigint, action: Action, memo: string): Uint8Array {
@@ -197,7 +265,7 @@ export class GovernorClient {
     const id = cfg.nextId;
     const d = this.digest(cfg.epoch, id, action, memo);
     await this.checkDigest(id, action, memo, d);
-    const a = sign(key, d, CTX_APPROVE);
+    const a = sign(key, d, CTX_PROPOSE);
     const r = await this.chain.invoke(feePayer, this.id, 'propose', [
       xdr.ScVal.scvU32(signerIndex),
       actionVal(action),

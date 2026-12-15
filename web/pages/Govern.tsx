@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Address, StrKey, scValToNative } from '@stellar/stellar-sdk';
 import { Chain } from '../../lib/net.ts';
-import { GovernorClient, type BundleKind, type GovConfig, type GovProposal, type MintState, type ProposalRow } from '../../lib/client.ts';
+import { GovernorClient, type BundleKind, type GovConfig, type GovProposal, type MintState, type ProposalRow, isOpen } from '../../lib/client.ts';
 import {
   type Action,
   type Approval,
@@ -21,19 +21,33 @@ import {
 } from '../../lib/governor.ts';
 import { type ActionDetail, type DetailContext, type Mark, actionDetail } from '../../lib/detail.ts';
 import { type Bundle, checkBundle, checkTarget, decodeBundle, encodeBundle, makeBundle, splitBundles, submitBlocker } from '../../lib/bundle.ts';
-import { MAX_SIGNERS, type PolicyForm, checkThresholds, field, parsePolicy, parseSignerPub } from '../../lib/validate.ts';
-import { governor as REFERENCE_GOVERNOR } from '../../deployments/testnet.json';
+import { MAX_SIGNERS, type PolicyForm, checkThresholds, controlWarning, field, parsePolicy, parseSignerPub } from '../../lib/validate.ts';
+import { asset as REFERENCE_ASSET, governor as REFERENCE_GOVERNOR } from '../../deployments/testnet.json';
 import { Addr, Tx, errText, fmtDur, shortAddr } from '../ui.tsx';
 import { feePayer, heldKeys, loadGovs, rememberSeed } from '../keys.ts';
 import { go } from '../router.ts';
-import { BALLAST_WASM } from '../../lib/report.ts';
+import { BALLAST_WASM, TESTNET_REPORT } from '../../lib/report.ts';
 
 const chain = new Chain();
 const EX = chain.net.explorer;
+/** Proposals per page of the list. */
+const PAGE = 20;
 
-type Choice = 'Mint' | 'Freeze' | 'Unfreeze' | 'Clawback' | 'SetAdmin' | 'SetPolicy' | 'SetSigners';
+type Choice = 'Mint' | 'Freeze' | 'Unfreeze' | 'Clawback' | 'PauseMinting' | 'SetAdmin' | 'SetPolicy' | 'SetSigners' | 'UnpauseMinting';
 const NEEDS_ADDR: Choice[] = ['Mint', 'Freeze', 'Unfreeze', 'Clawback', 'SetAdmin'];
-const TIMELOCKED_CHOICES: Choice[] = ['SetAdmin', 'SetPolicy', 'SetSigners'];
+const TIMELOCKED_CHOICES: Choice[] = ['SetAdmin', 'SetPolicy', 'SetSigners', 'UnpauseMinting'];
+
+/**
+ * Why handing the admin to `a` looks wrong, or undefined: on testnet it should be an existing account
+ * (Horizon) or a deployed contract (RPC). Read only; a failed lookup also warns.
+ */
+async function adminTargetWarning(a: string): Promise<string | undefined> {
+  const none = `No existing account or deployed contract was found at ${shortAddr(a)} on testnet. Handing the admin to it could leave the asset with an admin nobody controls; check the address before proposing.`;
+  if (a.startsWith('C')) return chain.server.getContractInstance(a).then(() => undefined, () => none);
+  const r = await fetch(`${TESTNET_REPORT.horizon}/accounts/${a}`).catch(() => undefined);
+  if (r?.ok) return undefined;
+  return r?.status === 404 ? none : `Could not check ${shortAddr(a)} on Horizon (${r ? `HTTP ${r.status}` : 'network error'}); make sure it is an existing account before proposing.`;
+}
 
 /** Compare a proposal with the current settings only while it can still change them. */
 const detailCtx = (p: GovProposal, cfg: GovConfig, code: string): DetailContext =>
@@ -118,9 +132,9 @@ function Detail({ a, ctx }: { a: Action; ctx: DetailContext }) {
 }
 
 /**
- * Who in this browser may cancel an open proposal under governor v0.4.0: its proposer may withdraw it
+ * Who in this browser may cancel an open proposal under governor v0.5.0: its proposer may withdraw it
  * while it is pending, whatever it is; a control change, pending or approved, can also be vetoed by any
- * signer the change keeps. A mint, freeze or clawback has no veto.
+ * signer the change keeps. A mint, freeze, clawback or pause has no veto.
  */
 function canceller(p: GovProposal, cfg: GovConfig, held: number[]): { slot: number; label: string } | { reason: string } | undefined {
   if (!held.length) return undefined;
@@ -193,6 +207,8 @@ interface State {
   mint: MintState;
   admin: boolean;
   proposals: ProposalRow[];
+  /** The proposal jumped to by number, when one is. */
+  jumped?: ProposalRow;
   symbol: string;
   now: number;
   /** Release name if the on-chain code is the current Ballast build, else undefined. */
@@ -208,33 +224,56 @@ function Console({ id }: { id: string }) {
   const [last, setLast] = useState<{ msg: string; hash?: string; fail?: boolean }>();
   const [tick, setTick] = useState(0);
   const meta = loadGovs()[id];
+  // The reference governor has no browser metadata; its asset is in the deployment record.
+  const issuer = meta?.issuer ?? (id === REFERENCE_GOVERNOR ? REFERENCE_ASSET.issuer : undefined);
+  // Proposals read so far, by id; one that is no longer open is never read again.
+  const cache = useMemo(() => new Map<bigint, GovProposal>(), [id]);
+  // The list shows the newest `pages` × PAGE proposals, plus one jumped to by number.
+  const [pages, setPages] = useState(1);
+  const [jump, setJump] = useState<bigint>();
+  const [jumpText, setJumpText] = useState('');
+  const [jumpBad, setJumpBad] = useState<string>();
+  const [openCtl, setOpenCtl] = useState<{ open: GovProposal[]; unreadable: bigint[]; scanned: bigint }>();
 
   const refresh = useCallback(async () => {
     try {
-      const cfg = await gov.config();
-      const [mint, admin, proposals, sym, ledger, code] = await Promise.all([
-        gov.mintState(),
-        gov.isAdmin(),
-        gov.proposals(20, cfg),
-        chain.view(cfg.asset, 'symbol').then((v) => String(scValToNative(v))).catch(() => meta?.code ?? 'units'),
-        chain.server.getLatestLedger(),
-        chain.server.getContractInstance(id).then((c) => c.executable).catch(() => undefined),
-      ]);
-      const wasmHash = code?.type === 'contractExecutableWasm' ? Buffer.from(code.wasmHash.toBytes()).toString('hex') : undefined;
+      const [cfg, ledger] = await Promise.all([gov.config(), chain.server.getLatestLedger()]);
       // Ledger close time is the clock the contract uses.
       const now = Number((ledger as { closeTime?: string }).closeTime ?? Math.floor(Date.now() / 1000));
-      setSt({ cfg, mint, admin, proposals, symbol: sym.split(':')[0], now, wasmHash, release: wasmHash && BALLAST_WASM[wasmHash] });
+      const ids: bigint[] = [];
+      for (let i = cfg.nextId - 1n; i >= 0n && ids.length < pages * PAGE; i--) ids.push(i);
+      const reuse = (p: GovProposal) => !isOpen(p, cfg.epoch, now);
+      const [mint, admin, proposals, jumped, sym, code] = await Promise.all([
+        gov.mintState(),
+        gov.isAdmin(),
+        gov.readMany(ids, cfg, { limit: 10, cache, reuse }),
+        jump !== undefined && jump < cfg.nextId ? gov.readMany([jump], cfg, { cache, reuse }).then((r) => r[0]) : undefined,
+        chain.view(cfg.asset, 'symbol').then((v) => String(scValToNative(v))).catch(() => meta?.code ?? 'units'),
+        chain.server.getContractInstance(id).then((c) => c.executable).catch(() => undefined),
+      ]);
+      if (ids.length && proposals.every((r) => 'missing' in r)) throw new Error((proposals[0] as { missing: string }).missing);
+      const wasmHash = code?.type === 'contractExecutableWasm' ? Buffer.from(code.wasmHash.toBytes()).toString('hex') : undefined;
+      setSt({ cfg, mint, admin, proposals, jumped, symbol: sym.split(':')[0], now, wasmHash, release: wasmHash && BALLAST_WASM[wasmHash] });
       setErr(undefined);
+      // Every id, so spam cannot push an open control change out of view; after the first scan only open ones are read.
+      const scan = await gov.openControlChanges(cfg, now, cache);
+      setOpenCtl({ ...scan, scanned: cfg.nextId });
     } catch (e) {
       setErr(errText(e));
     }
-  }, [gov]);
+  }, [gov, cache, pages, jump]);
 
   useEffect(() => {
     refresh();
     const t = setInterval(refresh, 15_000);
     return () => clearInterval(t);
   }, [refresh, tick]);
+
+  // Bring the proposal jumped to into view once it has been read.
+  const jumpedRead = st?.jumped !== undefined || !!st?.proposals.some((r) => r.id === jump);
+  useEffect(() => {
+    if (jump !== undefined && jumpedRead) document.getElementById(`proposal-${jump}`)?.scrollIntoView({ block: 'center' });
+  }, [jump, jumpedRead]);
 
   const keys = st ? heldKeys(meta, st.cfg.signers) : [];
   const [out, setOut] = useState<{ title: string; text: string; copied: boolean }>();
@@ -277,8 +316,143 @@ function Console({ id }: { id: string }) {
   // The contract drops mints older than the rolling window when it is read.
   const used = mint.mintedInWindow;
   const pct = Number((used * 1000n) / (cfg.policy.mintWindowLimit || 1n)) / 10;
-  // A zero limit or no room under the cap: every mint fails until a policy change.
-  const paused = cfg.policy.mintWindowLimit === 0n ? 'limit per window is 0' : cfg.policy.supplyCap - mint.netIssued <= 0n ? 'supply cap reached' : undefined;
+  // Paused by PauseMinting, or a zero limit or no room under the cap: every mint fails until a control change.
+  const paused = cfg.mintPaused
+    ? 'a Pause minting proposal executed; minting resumes only after an Unpause minting control change'
+    : cfg.policy.mintWindowLimit === 0n
+      ? 'limit per window is 0'
+      : cfg.policy.supplyCap - mint.netIssued <= 0n
+        ? 'supply cap reached'
+        : undefined;
+  const ctlWarn = controlWarning(cfg.signers.length, cfg.controlThreshold);
+  const held = keys.flatMap((k, i) => (k ? [i] : []));
+  const shownIds = new Set(st.proposals.map((r) => r.id));
+  const oldest = st.proposals.length ? st.proposals[st.proposals.length - 1].id : 0n;
+
+  const goTo = () => {
+    const t = jumpText.trim().replace(/^#/, '');
+    if (!/^\d+$/.test(t) || BigInt(t) >= cfg.nextId) {
+      setJumpBad(cfg.nextId ? `Enter a proposal number from 0 to ${cfg.nextId - 1n}.` : 'This governor has no proposals yet.');
+      return;
+    }
+    setJumpBad(undefined);
+    setJump(BigInt(t));
+  };
+  const showProposal = (n: bigint) => {
+    setJumpText(String(n));
+    setJumpBad(undefined);
+    setJump(n);
+  };
+
+  /** One row of the proposals table. */
+  const row = (r: ProposalRow) => {
+    if ('missing' in r)
+      return (
+        <tr key={String(r.id)}>
+          <td className="num muted">{String(r.id)}</td>
+          <td colSpan={4}>
+            <StatusTag word="Unreadable" />{' '}
+            <small>
+              Proposal #{String(r.id)} could not be read: its ledger entry may be archived (anyone can restore it) or the RPC call failed. The other
+              proposals are shown. <span className="muted">{r.missing.slice(0, 160)}</span>
+            </small>
+          </td>
+        </tr>
+      );
+    const p = r;
+    const timelocked = TIMELOCKED.includes(p.action.kind);
+    const eta = p.executeAfter;
+    const stale = p.epoch !== cfg.epoch;
+    // Same bounds as the contract, which fixes them on the proposal.
+    const expired = !stale && (p.status === 'Pending' || p.status === 'Approved') && st.now > p.expiresAt;
+    const open = isOpen(p, cfg.epoch, st.now);
+    const canExec = p.status === 'Approved' && open && st.now >= eta;
+    const c = open ? canceller(p, cfg, held) : undefined;
+    const toApprove = open && p.status === 'Pending' ? held.filter((i) => !p.approvals.includes(i)) : [];
+    const ctx = detailCtx(p, cfg, sym);
+    const d = actionDetail(p.action, ctx);
+    const counts = (['added', 'changed', 'removed', 'kept'] as Mark[])
+      .map((m) => [m, d.signers?.filter((s) => s.mark === m).length ?? 0] as const)
+      .filter(([, n]) => n > 0);
+    return (
+      <tr key={String(p.id)} id={`proposal-${p.id}`}>
+        <td className="num muted">{String(p.id)}</td>
+        <td>
+          <div title={d.address}>{d.summary}</div>
+          {counts.length > 0 && <small>{counts.map(([m, n]) => `${n} ${m === 'changed' ? 'with a new Ed25519 key' : m}`).join(' · ')}</small>}
+          <div>
+            <small>{p.memo}</small>
+          </div>
+          <details open={p.status === 'Pending'}>
+            <summary>Details</summary>
+            <Detail a={p.action} ctx={ctx} />
+          </details>
+        </td>
+        <td>
+          <span className="chips">
+            {cfg.signers.map((_, i) => (
+              <span key={i} className={`chip ${p.approvals.includes(i) ? 'on' : ''}`} title={p.approvals.includes(i) ? 'approved' : 'not yet'}>
+                {i}
+              </span>
+            ))}
+          </span>{' '}
+          <small title={timelocked ? 'control threshold, fixed when proposed' : 'operational threshold, fixed when proposed'}>
+            {p.approvals.length}/{p.threshold}
+          </small>
+        </td>
+        <td>
+          <StatusTag word={stale && (p.status === 'Pending' || p.status === 'Approved') ? 'Stale' : p.status} />
+          {open && p.status === 'Pending' && <div className="small">open for {fmtDur(p.expiresAt - st.now)}</div>}
+          {open && p.status === 'Approved' && timelocked && st.now < eta && <div className="small">executable in {fmtDur(eta - st.now)}</div>}
+        </td>
+        <td>
+          <div className="row" style={{ gap: 8 }}>
+            {expired && <StatusTag word="Expired" />}
+            {toApprove.map((i) => (
+              <span key={i} className="row" style={{ gap: 8 }}>
+                <button disabled={!!busy} onClick={() => act(`Approve #${p.id} as signer ${i}`, async () => gov.approve(await feePayer(chain), p, i, keys[i]!))}>
+                  Approve as {i}
+                </button>
+                <button disabled={!!busy} onClick={() => copyBundle(p, i, 'approve')} title="Sign here, submit from any device">
+                  Copy approval as {i}
+                </button>
+              </span>
+            ))}
+            {canExec && (
+              <button className="primary" disabled={!!busy} onClick={() => act(`Execute #${p.id}`, async () => gov.execute(await feePayer(chain), p.id))}>
+                Execute
+              </button>
+            )}
+            {c && 'slot' in c && (
+              <button
+                disabled={!!busy}
+                onClick={() => act(c.label === 'Withdraw' ? `Withdraw #${p.id}` : `Veto #${p.id} as signer ${c.slot}`, async () => gov.cancel(await feePayer(chain), p, c.slot, keys[c.slot]!))}
+              >
+                {c.label}
+              </button>
+            )}
+            {c && 'slot' in c && (
+              <button disabled={!!busy} onClick={() => copyBundle(p, c.slot, 'cancel')} title="Sign here, submit from any device">
+                Copy {c.label === 'Withdraw' ? 'withdrawal' : `veto as ${c.slot}`}
+              </button>
+            )}
+          </div>
+          {c && 'reason' in c && <div className="small">{c.reason}</div>}
+        </td>
+      </tr>
+    );
+  };
+  const head = (
+    <thead>
+      <tr>
+        <th className="num">#</th>
+        <th>Action</th>
+        <th>Approvals</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+  );
 
   return (
     <>
@@ -302,9 +476,7 @@ function Console({ id }: { id: string }) {
               <span className="g">!</span>Not the admin of <Addr a={cfg.asset} explorer={EX} kind="contract" />
             </span>
           )}
-          {meta?.issuer && (
-            <a href={`#/asset/testnet/${sym}/${meta.issuer}`}>Control report for {sym}</a>
-          )}
+          {issuer && <a href={`#/asset/testnet/${sym}/${issuer}`}>Control report for {sym}</a>}
         </div>
         {!st.release && (
           <p className="status warn" style={{ whiteSpace: 'normal' }}>
@@ -320,8 +492,17 @@ function Console({ id }: { id: string }) {
             {cfg.operationalThreshold} of {cfg.signers.length}
           </div>
           <small>
-            ML-DSA-65 approvals to mint, freeze or claw back; {cfg.controlThreshold} of {cfg.signers.length} for admin, policy and signer changes
+            ML-DSA-65 approvals to mint, freeze, claw back or pause minting; {cfg.controlThreshold} of {cfg.signers.length} for admin, policy and
+            signer changes and to unpause
           </small>
+          {ctlWarn && (
+            <span className="status warn" style={{ whiteSpace: 'normal' }}>
+              <span className="g" aria-hidden>
+                !
+              </span>
+              {ctlWarn}
+            </span>
+          )}
         </div>
         <div>
           <div className="n">{formatAmount(used)}</div>
@@ -403,118 +584,62 @@ function Console({ id }: { id: string }) {
       </div>
 
       <h2>Proposals</h2>
+      <OpenControl scan={openCtl} cfg={cfg} now={st.now} sym={sym} onShow={showProposal} />
+      <div className="row" style={{ gap: 8, margin: '8px 0' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          Jump to #
+          <input
+            inputMode="numeric"
+            style={{ width: 96 }}
+            value={jumpText}
+            aria-label="Proposal number"
+            onChange={(e) => setJumpText(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && goTo()}
+          />
+        </label>
+        <button onClick={goTo} disabled={!jumpText.trim()}>
+          Show
+        </button>
+        {jump !== undefined && (
+          <button
+            onClick={() => {
+              setJump(undefined);
+              setJumpText('');
+            }}
+          >
+            Clear
+          </button>
+        )}
+        <small className="muted">
+          Showing the newest {st.proposals.length} of {String(cfg.nextId)}
+        </small>
+      </div>
+      {jumpBad && (
+        <p className="fail" role="alert">
+          {jumpBad}
+        </p>
+      )}
+      {jump !== undefined && st.jumped && !shownIds.has(jump) && (
+        <>
+          <h3>Proposal #{String(jump)}</h3>
+          <table>
+            {head}
+            <tbody>{row(st.jumped)}</tbody>
+          </table>
+        </>
+      )}
       {st.proposals.length === 0 && <p className="muted">No proposals yet.</p>}
       <table>
-        <thead>
-          <tr>
-            <th className="num">#</th>
-            <th>Action</th>
-            <th>Approvals</th>
-            <th>Status</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {st.proposals.map((row) => {
-            if ('missing' in row)
-              return (
-                <tr key={String(row.id)}>
-                  <td className="num muted">{String(row.id)}</td>
-                  <td colSpan={4}>
-                    <StatusTag word="Unreadable" />{' '}
-                    <small>
-                      Proposal #{String(row.id)} could not be read: its ledger entry may be archived (anyone can restore it) or the RPC call failed. The
-                      other proposals are shown. <span className="muted">{row.missing.slice(0, 160)}</span>
-                    </small>
-                  </td>
-                </tr>
-              );
-            const p = row;
-            const timelocked = TIMELOCKED.includes(p.action.kind);
-            const eta = p.executeAfter;
-            const stale = p.epoch !== cfg.epoch;
-            // Same bounds as the contract, which fixes them on the proposal.
-            const expired = !stale && (p.status === 'Pending' || p.status === 'Approved') && st.now > p.expiresAt;
-            const open = (p.status === 'Pending' || p.status === 'Approved') && !stale && !expired;
-            const canExec = p.status === 'Approved' && open && st.now >= eta;
-            const held = keys.flatMap((k, i) => (k ? [i] : []));
-            const c = open ? canceller(p, cfg, held) : undefined;
-            const toApprove = open && p.status === 'Pending' ? held.filter((i) => !p.approvals.includes(i)) : [];
-            const ctx = detailCtx(p, cfg, sym);
-            const d = actionDetail(p.action, ctx);
-            const counts = (['added', 'changed', 'removed', 'kept'] as Mark[])
-              .map((m) => [m, d.signers?.filter((s) => s.mark === m).length ?? 0] as const)
-              .filter(([, n]) => n > 0);
-            return (
-              <tr key={String(p.id)}>
-                <td className="num muted">{String(p.id)}</td>
-                <td>
-                  <div title={d.address}>{d.summary}</div>
-                  {counts.length > 0 && <small>{counts.map(([m, n]) => `${n} ${m === 'changed' ? 'with a new Ed25519 key' : m}`).join(' · ')}</small>}
-                  <div>
-                    <small>{p.memo}</small>
-                  </div>
-                  <details open={p.status === 'Pending'}>
-                    <summary>Details</summary>
-                    <Detail a={p.action} ctx={ctx} />
-                  </details>
-                </td>
-                <td>
-                  <span className="chips">
-                    {cfg.signers.map((_, i) => (
-                      <span key={i} className={`chip ${p.approvals.includes(i) ? 'on' : ''}`} title={p.approvals.includes(i) ? 'approved' : 'not yet'}>
-                        {i}
-                      </span>
-                    ))}
-                  </span>{' '}
-                  <small title={timelocked ? 'control threshold, fixed when proposed' : 'operational threshold, fixed when proposed'}>
-                    {p.approvals.length}/{p.threshold}
-                  </small>
-                </td>
-                <td>
-                  <StatusTag word={stale && (p.status === 'Pending' || p.status === 'Approved') ? 'Stale' : p.status} />
-                  {open && p.status === 'Pending' && <div className="small">open for {fmtDur(p.expiresAt - st.now)}</div>}
-                  {open && p.status === 'Approved' && timelocked && st.now < eta && <div className="small">executable in {fmtDur(eta - st.now)}</div>}
-                </td>
-                <td>
-                  <div className="row" style={{ gap: 8 }}>
-                    {expired && <StatusTag word="Expired" />}
-                    {toApprove.map((i) => (
-                      <span key={i} className="row" style={{ gap: 8 }}>
-                        <button disabled={!!busy} onClick={() => act(`Approve #${p.id} as signer ${i}`, async () => gov.approve(await feePayer(chain), p, i, keys[i]!))}>
-                          Approve as {i}
-                        </button>
-                        <button disabled={!!busy} onClick={() => copyBundle(p, i, 'approve')} title="Sign here, submit from any device">
-                          Copy approval as {i}
-                        </button>
-                      </span>
-                    ))}
-                    {canExec && (
-                      <button className="primary" disabled={!!busy} onClick={() => act(`Execute #${p.id}`, async () => gov.execute(await feePayer(chain), p.id))}>
-                        Execute
-                      </button>
-                    )}
-                    {c && 'slot' in c && (
-                      <button
-                        disabled={!!busy}
-                        onClick={() => act(c.label === 'Withdraw' ? `Withdraw #${p.id}` : `Veto #${p.id} as signer ${c.slot}`, async () => gov.cancel(await feePayer(chain), p, c.slot, keys[c.slot]!))}
-                      >
-                        {c.label}
-                      </button>
-                    )}
-                    {c && 'slot' in c && (
-                      <button disabled={!!busy} onClick={() => copyBundle(p, c.slot, 'cancel')} title="Sign here, submit from any device">
-                        Copy {c.label === 'Withdraw' ? 'withdrawal' : `veto as ${c.slot}`}
-                      </button>
-                    )}
-                  </div>
-                  {c && 'reason' in c && <div className="small">{c.reason}</div>}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
+        {head}
+        <tbody>{st.proposals.map(row)}</tbody>
       </table>
+      {oldest > 0n && (
+        <div className="row" style={{ marginTop: 8 }}>
+          <button onClick={() => setPages((n) => n + 1)}>
+            Load older (#{String(oldest > BigInt(PAGE) ? oldest - BigInt(PAGE) : 0n)} to #{String(oldest - 1n)})
+          </button>
+        </div>
+      )}
       <small>
         Every approval is a FIPS 204 ML-DSA-65 signature over sha256 of the proposal's XDR, bound to this network, this governor, the signer set and the
         proposal number. The browser computes that digest from the proposal as shown on this page, signs exactly that, and refuses if the contract's own{' '}
@@ -524,6 +649,66 @@ function Console({ id }: { id: string }) {
       <SubmitBundle gov={gov} cfg={cfg} sym={sym} busy={!!busy} onDone={() => setTick((t) => t + 1)} />
 
     </>
+  );
+}
+
+/**
+ * Every open control change (pending or approved admin handover, policy, signer set or unpause), found
+ * by reading all proposal ids, so a flood of newer proposals cannot push one out of view.
+ */
+function OpenControl({
+  scan,
+  cfg,
+  now,
+  sym,
+  onShow,
+}: {
+  scan?: { open: GovProposal[]; unreadable: bigint[]; scanned: bigint };
+  cfg: GovConfig;
+  now: number;
+  sym: string;
+  onShow: (id: bigint) => void;
+}) {
+  if (!scan) return <p className="small muted">Checking all {String(cfg.nextId)} proposals for open control changes…</p>;
+  const { open, unreadable, scanned } = scan;
+  const when = (p: GovProposal) =>
+    p.status === 'Pending'
+      ? `pending, ${p.approvals.length} of ${p.threshold} approvals, open for ${fmtDur(p.expiresAt - now)}`
+      : now < p.executeAfter
+        ? `approved, executable in ${fmtDur(p.executeAfter - now)}`
+        : `approved, executable now and for ${fmtDur(p.expiresAt - now)}`;
+  return (
+    <div className={open.length ? 'note' : undefined} role="status">
+      {open.length === 0 ? (
+        <small className="muted">No open control change among all {String(scanned)} proposals (admin handover, policy, signers, unpause).</small>
+      ) : (
+        <>
+          <strong>
+            {open.length} open control change{open.length > 1 ? 's' : ''}
+          </strong>{' '}
+          <small>found by reading all {String(scanned)} proposals. Any signer the change keeps can veto it until it executes.</small>
+          <ul style={{ margin: '8px 0', paddingLeft: 20 }}>
+            {open.map((p) => (
+              <li key={String(p.id)}>
+                <button onClick={() => onShow(p.id)} aria-label={`Show proposal ${p.id}`}>
+                  #{String(p.id)}
+                </button>{' '}
+                {describe(p.action, sym)}: {when(p)}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {unreadable.length > 0 && (
+        <p className="status warn" style={{ whiteSpace: 'normal' }}>
+          <span className="g" aria-hidden>
+            !
+          </span>
+          {unreadable.length} proposal{unreadable.length > 1 ? 's' : ''} could not be read (#{unreadable.slice(0, 8).map(String).join(', #')}
+          {unreadable.length > 8 ? ', …' : ''}); an open control change may be among them.
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -866,6 +1051,19 @@ function NewProposal({
   const [memo, setMemo] = useState('');
   const [bad, setBad] = useState<string>();
 
+  // A new admin should exist: an account on Horizon or a deployed contract. Checked as it is typed.
+  const [adminCheck, setAdminCheck] = useState<{ addr: string; warn?: string }>();
+  useEffect(() => {
+    if (choice !== 'SetAdmin' || addr === govId || !GovernorClient.addressOk(addr)) return;
+    let live = true;
+    const t = setTimeout(() => adminTargetWarning(addr).then((warn) => live && setAdminCheck({ addr, warn })), 400);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [choice, addr, govId]);
+  const adminWarn = choice === 'SetAdmin' && adminCheck?.addr === addr ? adminCheck.warn : undefined;
+
   const [pol, setPol] = useState(() => policyForm(cfg.policy));
   const polKey = Object.values(cfg.policy).join(',');
   useEffect(() => setPol(policyForm(cfg.policy)), [polKey]);
@@ -898,7 +1096,8 @@ function NewProposal({
   const at = pasteAt < draft.length ? pasteAt : -1;
   const paste = () => {
     try {
-      const pub = parseSignerPub(pasteMl, pasteEd, draft.map((r) => r.pub));
+      // A replaced slot is not compared with itself, so it can keep its ML-DSA key and gain an Ed25519 key.
+      const pub = parseSignerPub(pasteMl, pasteEd, draft.map((r) => r.pub), at);
       if (at < 0 && draft.length >= MAX_SIGNERS) throw new Error(`A signer set has at most ${MAX_SIGNERS} signers.`);
       setDraft((d) => (at < 0 ? [...d, { pub, pasted: true }] : d.map((r, j) => (j === at ? { pub, pasted: true, was: r.was } : r))));
       setPasteMl('');
@@ -922,7 +1121,14 @@ function NewProposal({
       case 'Unfreeze':
         return { kind: 'SetAuthorized', id: addr, authorized: true };
       case 'SetAdmin':
+        if (addr === govId) throw new Error('The governor cannot be its own admin: the contract refuses it (AdminIsGovernor).');
         return { kind: 'SetAdmin', admin: new Address(addr).toString() };
+      case 'PauseMinting':
+        if (cfg.mintPaused) throw new Error('Nothing changes: minting is already paused.');
+        return { kind: 'PauseMinting' };
+      case 'UnpauseMinting':
+        if (!cfg.mintPaused) throw new Error('Nothing changes: minting is not paused.');
+        return { kind: 'UnpauseMinting' };
       case 'SetPolicy': {
         const policy = parsePolicy(pol);
         if (Object.values(policy).join(',') === polKey) throw new Error('Nothing changes: edit at least one field.');
@@ -984,9 +1190,11 @@ function NewProposal({
             <option value="Freeze">Freeze a holder</option>
             <option value="Unfreeze">Unfreeze a holder</option>
             <option value="Clawback">Claw back</option>
+            <option value="PauseMinting">Pause minting (at once)</option>
             <option value="SetAdmin">Hand admin to another address (timelocked)</option>
             <option value="SetPolicy">Change policy (timelocked)</option>
             <option value="SetSigners">Change signers (timelocked)</option>
+            <option value="UnpauseMinting">Unpause minting (timelocked)</option>
           </select>
         </label>
         {NEEDS_ADDR.includes(choice) && (
@@ -994,6 +1202,21 @@ function NewProposal({
             {choice === 'Mint' ? 'Recipient' : choice === 'SetAdmin' ? 'New admin' : 'Holder'}
             <input className="wide mono" value={addr} onChange={(e) => setAddr(e.target.value.trim())} placeholder="G… or C…" />
           </label>
+        )}
+        {adminWarn && (
+          <p className="status warn" role="status" style={{ whiteSpace: 'normal' }}>
+            <span className="g" aria-hidden>
+              !
+            </span>
+            {adminWarn}
+          </p>
+        )}
+        {choice === 'PauseMinting' && (
+          <p className="note">
+            Takes effect on the approval that brings it to {cfg.operationalThreshold} of {cfg.signers.length}: no timelock, and no other signer can
+            veto it; you can withdraw it while it is pending. Freeze and clawback keep working. Resuming needs Unpause minting, a control change (
+            {cfg.controlThreshold} of {cfg.signers.length}, then the {fmtDur(timelock)} timelock).
+          </p>
         )}
         {(choice === 'Mint' || choice === 'Clawback') && (
           <label>
@@ -1136,9 +1359,18 @@ function NewProposal({
                 )}
               </select>
             </label>
+            {controlWarning(draft.length, ctlT) && (
+              <p className="status warn" role="status" style={{ whiteSpace: 'normal' }}>
+                <span className="g" aria-hidden>
+                  !
+                </span>
+                {controlWarning(draft.length, ctlT)}
+              </p>
+            )}
             <small>
               New keys are generated in this browser and kept with this governor's seeds, matched by public key; a pasted key's seed stays on its
-              own device. Once the change executes, signer numbers follow this list.
+              own device. To add an Ed25519 key to a signer, paste its current ML-DSA-65 key with the new Ed25519 key, replacing its row. Once the
+              change executes, signer numbers follow this list.
             </small>
           </div>
         )}
