@@ -85,3 +85,12 @@ const CONTRACT_ERRORS: Record<number, string> = {
   20: 'Only the signer who proposed a mint, freeze or clawback can withdraw it',
   21: 'Too many mints in this window (64 at most); wait for older ones to leave the window',
 };
+
+/** Duration in the largest sensible unit. */
+export function fmtDur(s: number): string {
+  if (s <= 0) return 'now';
+  if (s < 120) return `${s} s`;
+  if (s < 7200) return `${Math.round(s / 60)} min`;
+  if (s < 172800) return `${Math.round(s / 3600)} h`;
+  return `${Math.round(s / 86400)} d`;
+}

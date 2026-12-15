@@ -21,7 +21,7 @@ import {
 import { type Bundle, checkBundle, checkTarget, decodeBundle, encodeBundle, makeBundle } from '../../lib/bundle.ts';
 import { MAX_SIGNERS, type PolicyForm, field, parsePolicy } from '../../lib/validate.ts';
 import { governor as REFERENCE_GOVERNOR } from '../../deployments/testnet.json';
-import { Addr, Tx, errText, shortAddr } from '../ui.tsx';
+import { Addr, Tx, errText, fmtDur, shortAddr } from '../ui.tsx';
 import { feePayer, heldKeys, loadGovs, rememberSeed } from '../keys.ts';
 import { go } from '../router.ts';
 import { BALLAST_WASM } from '../../lib/report.ts';
@@ -890,10 +890,3 @@ function StatusTag({ word }: { word: string }) {
   );
 }
 
-function fmtDur(s: number): string {
-  if (s <= 0) return 'now';
-  if (s < 120) return `${s} s`;
-  if (s < 7200) return `${Math.round(s / 60)} min`;
-  if (s < 172800) return `${Math.round(s / 3600)} h`;
-  return `${Math.round(s / 86400)} d`;
-}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MAINNET, Reporter, TESTNET_REPORT, type Authority, type Report, type RoleHolder } from '../../lib/report.ts';
-import { Addr, Verdict, errText, fmtInt } from '../ui.tsx';
+import { Addr, Verdict, errText, fmtDur, fmtInt } from '../ui.tsx';
 import { go } from '../router.ts';
 import { migrationPlan, type PlanStep } from '../../lib/plan.ts';
 
@@ -226,8 +226,8 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
                   )}
                   {r.sac.admin?.governor && (
                     <small>
-                      Policy: mint limit {(Number(r.sac.admin.governor.policy.mintWindowLimit) / 1e7).toLocaleString()} per {Number(r.sac.admin.governor.policy.mintWindowSecs) / 3600} h,
-                      supply cap {(Number(r.sac.admin.governor.policy.supplyCap) / 1e7).toLocaleString()}, timelock {Number(r.sac.admin.governor.policy.timelockSecs) / 60} min.
+                      Policy: mint limit {(Number(r.sac.admin.governor.policy.mintWindowLimit) / 1e7).toLocaleString()} per {fmtDur(Number(r.sac.admin.governor.policy.mintWindowSecs))},
+                      supply cap {(Number(r.sac.admin.governor.policy.supplyCap) / 1e7).toLocaleString()}, timelock {fmtDur(Number(r.sac.admin.governor.policy.timelockSecs))}.
                     </small>
                   )}
                 </>
