@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:55:04.029Z"
+  "at": "2026-12-15T15:03:53.258Z"
  },
  "code": "REAL8",
  "issuer": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD",
  "contract": "CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3",
- "ledger": 66011040,
+ "ledger": 66011145,
  "level": "single-key",
  "headline": "One Ed25519 key (GBVY…W4CD) can create supply, freeze holders and change the rules",
  "quantumExposed": true,

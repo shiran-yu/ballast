@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:55:04.029Z"
+  "at": "2026-12-15T15:03:53.258Z"
  },
  "code": "XCHF",
  "issuer": "GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT",
  "contract": "CACFQEH2USDRGSBYFOVJMX4DMX7HMRYAYOV2IWR7XEX3DD3HYQEWPAAL",
- "ledger": 66011037,
+ "ledger": 66011143,
  "level": "single-key",
  "headline": "One Ed25519 key (GDPK…VBVT) can create supply, freeze holders and change the rules",
  "quantumExposed": true,

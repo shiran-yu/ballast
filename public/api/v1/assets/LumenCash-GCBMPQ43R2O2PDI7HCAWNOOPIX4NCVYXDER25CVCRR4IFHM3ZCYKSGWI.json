@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:55:04.029Z"
+  "at": "2026-12-15T15:03:53.258Z"
  },
  "code": "LumenCash",
  "issuer": "GCBMPQ43R2O2PDI7HCAWNOOPIX4NCVYXDER25CVCRR4IFHM3ZCYKSGWI",
  "contract": "CC27CHV3XRKCQNPQ64CVZUKRQ6Y5BQYVH34ICR3HE5GN5BHD7ZX5NU5I",
- "ledger": 66011039,
+ "ledger": 66011145,
  "level": "single-key",
  "headline": "One Ed25519 key (GCBM…SGWI) can create supply, freeze holders and change the rules",
  "quantumExposed": true,

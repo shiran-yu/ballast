@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:55:04.029Z"
+  "at": "2026-12-15T15:03:53.258Z"
  },
  "code": "PALL",
  "issuer": "GCQ5ZYECTNYW6BZ47AZN6M5BXKV7ZZ24XPNHPSYZVUDVK7CIITOMPALL",
  "contract": "CBH2J5CSQU76SGAHGLI3FUM2LMFUHGMTQH6SGYOSULNZCAMQZRIJDBDN",
- "ledger": 66011039,
+ "ledger": 66011145,
  "level": "single-key",
  "headline": "One Ed25519 key (GCQ5…PALL) can create supply, freeze holders and change the rules",
  "quantumExposed": true,

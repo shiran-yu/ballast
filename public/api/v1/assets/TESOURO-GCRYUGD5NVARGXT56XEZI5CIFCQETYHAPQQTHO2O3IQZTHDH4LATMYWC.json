@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:55:04.029Z"
+  "at": "2026-12-15T15:03:53.258Z"
  },
  "code": "TESOURO",
  "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
  "contract": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
- "ledger": 66011038,
+ "ledger": 66011144,
  "level": "multisig",
  "headline": "Classical multisig: 3 of 5 keys",
  "quantumExposed": true,
@@ -25,7 +25,7 @@
      "kind": "contract",
      "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
      "minKeys": 1,
-     "summary": "custom contract: its code decides; review it"
+     "summary": "custom contract (upgradeable; owner: 3 of 5 keys)"
     }
    ]
   },
@@ -43,7 +43,7 @@
      "kind": "contract",
      "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
      "minKeys": 1,
-     "summary": "custom contract: its code decides; review it"
+     "summary": "custom contract (upgradeable; owner: 3 of 5 keys)"
     }
    ]
   },
@@ -61,7 +61,7 @@
      "kind": "contract",
      "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
      "minKeys": 1,
-     "summary": "custom contract: its code decides; review it"
+     "summary": "custom contract (upgradeable; owner: 3 of 5 keys)"
     }
    ]
   },
@@ -79,7 +79,7 @@
      "kind": "contract",
      "address": "CA5Q7EHAE3ARAKDYBST7VKMKQCF7ST522DV5SIEPFESSUPQDWGQ2XQGE",
      "minKeys": 1,
-     "summary": "custom contract: its code decides; review it"
+     "summary": "custom contract (upgradeable; owner: 3 of 5 keys)"
     }
    ]
   }

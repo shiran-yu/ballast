@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:55:04.029Z"
+  "at": "2026-12-15T15:03:53.258Z"
  },
  "code": "USDGLO",
  "issuer": "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
  "contract": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
- "ledger": 66011038,
+ "ledger": 66011143,
  "level": "single-key",
  "headline": "One Ed25519 key (GBBS…S6XV) can create supply, freeze holders, claw back balances and change the rules",
  "quantumExposed": true,

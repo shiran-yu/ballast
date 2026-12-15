@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:55:04.029Z"
+  "at": "2026-12-15T15:03:53.258Z"
  },
  "code": "FUCKELON",
  "issuer": "GAZEUTFGMAIQEBAYRGUJASC25UVXOBVNN6KB7RQFZOIPFFX34IM5RAKB",
  "contract": "CBUVKIBD4MKD634RQ3P4WUZVINNGKRUOP35QDXCZ673J7XVGSWI3COVH",
- "ledger": 66011038,
+ "ledger": 66011144,
  "level": "single-key",
  "headline": "One Ed25519 key (GAZE…RAKB) can create supply, freeze holders and change the rules",
  "quantumExposed": true,

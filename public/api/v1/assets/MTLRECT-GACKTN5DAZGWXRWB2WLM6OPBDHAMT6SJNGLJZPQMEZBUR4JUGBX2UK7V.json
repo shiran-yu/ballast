@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:55:04.029Z"
+  "at": "2026-12-15T15:03:53.258Z"
  },
  "code": "MTLRECT",
  "issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
  "contract": "CBSXKOWTT4HXIN6TD6CBTCKMGYNZ7VO7PH5EHPNB4Z6AE5MONW6EJVU6",
- "ledger": 66011039,
+ "ledger": 66011144,
  "level": "multisig",
  "headline": "Classical multisig: at least 3 of 14 keys (weights differ)",
  "quantumExposed": true,

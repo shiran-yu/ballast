@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:55:04.029Z"
+  "at": "2026-12-15T15:03:53.258Z"
  },
  "code": "UNI",
  "issuer": "GBQ762VBCVCI3XQARQUZWJ7ZSJVZNBG65XPYDF2DYJW5NSWA2IRUUUNI",
  "contract": "CCQHJZVWSJFPDR3COZHHPMH5CLXX3L6DS2CP7KK7YJ7A2QHOWOHBLMYR",
- "ledger": 66011039,
+ "ledger": 66011145,
  "level": "fixed",
  "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
  "quantumExposed": false,

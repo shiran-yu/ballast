@@ -1,9 +1,9 @@
 {
- "at": "2026-12-15T14:55:04.029Z",
- "ledger": 66011035,
+ "at": "2026-12-15T15:03:53.258Z",
+ "ledger": 66011142,
  "ledgers": [
-  66011035,
-  66011040
+  66011141,
+  66011146
  ],
  "source": {
   "ranking": "StellarExpert public API, sort=rating",
@@ -25,13 +25,15 @@
   "quantumExposed": 66,
   "allClassical": 57,
   "holders": {
-   "scanned": 4727807,
-   "quantumExposed": 4056351,
-   "singleKeyMint": 735541
+   "scanned": 4727785,
+   "quantumExposed": 4056329,
+   "singleKeyMint": 735543
   },
   "sacDeployed": 68,
   "sacAdminNotIssuer": 10,
-  "sacAdminContract": 10
+  "sacAdminContract": 10,
+  "adminContractsUpgradeable": 10,
+  "adminCodebases": 7
  },
  "assets": [
   {
@@ -46,11 +48,11 @@
      "contract": "CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:42.045Z",
-    "ledger": 66011035,
+    "at": "2026-12-15T15:03:33.425Z",
+    "ledger": 66011142,
     "homeDomain": "ultracapital.xyz",
     "holders": 54061,
-    "supply": "150900361.6491716",
+    "supply": "150900640.6174505",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -416,11 +418,11 @@
      "contract": "CDOFW7HNKLUZRLFZST4EW7V3AV4JI5IHMT6BPXXSY2IEFZ4NE5TWU2P4"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:42.031Z",
-    "ledger": 66011035,
+    "at": "2026-12-15T15:03:33.471Z",
+    "ledger": 66011141,
     "homeDomain": "ultracapital.xyz",
     "holders": 34893,
-    "supply": "3294140.6201372",
+    "supply": "3294140.9188987",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -786,11 +788,11 @@
      "contract": "CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:42.401Z",
-    "ledger": 66011035,
+    "at": "2026-12-15T15:03:33.792Z",
+    "ledger": 66011142,
     "homeDomain": "fchain.io",
     "holders": 57740,
-    "supply": "104237566.1444774",
+    "supply": "104237566.9502393",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -981,11 +983,11 @@
      "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:43.023Z",
-    "ledger": 66011035,
+    "at": "2026-12-15T15:03:35.077Z",
+    "ledger": 66011142,
     "homeDomain": "circle.com",
-    "holders": 2696850,
-    "supply": "437943405.7745572",
+    "holders": 2696826,
+    "supply": "437932454.0526608",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -1095,7 +1097,75 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-      "summary": "custom contract: its code decides; review it"
+      "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+      "inspection": {
+       "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
+       "functions": [
+        "__constructor",
+        "accept_admin",
+        "accept_ownership",
+        "blocklist",
+        "configure_minter",
+        "get_admin",
+        "get_blocklister",
+        "get_mint_asset",
+        "get_minter_allow_asset",
+        "get_minter_asset_controller",
+        "get_owner",
+        "get_pauser",
+        "get_pending_admin",
+        "get_pending_owner",
+        "is_blocklisted",
+        "pause",
+        "paused",
+        "remove_minter",
+        "swap_mint",
+        "transfer_admin",
+        "transfer_ownership",
+        "unblocklist",
+        "unpause",
+        "update_blocklister",
+        "update_minter_asset_controller",
+        "update_pauser",
+        "upgrade"
+       ],
+       "upgradeable": true,
+       "roles": [
+        {
+         "name": "get_admin",
+         "address": "GDUCZFFNH744QQOAHL4QXIDY5S5RCDGRLMOS5EUXY32KSCCY5AFA6JVE",
+         "kind": "account",
+         "summary": "2 of 4 keys",
+         "minKeys": 2,
+         "quantumExposed": true
+        },
+        {
+         "name": "get_owner",
+         "address": "GDTBSE4OQZNASLF2LPSLFZ6ARRWQSDGQUY7EDNKV6YJ5USXJ7SZIINOP",
+         "kind": "account",
+         "summary": "2 of 4 keys",
+         "minKeys": 2,
+         "quantumExposed": true
+        },
+        {
+         "name": "get_pauser",
+         "address": "GCTHERMTWQLKMAI5AETB3L2HJ7U27TGCPROAIPA3WIEXMF6Q7RTU2JOK",
+         "kind": "account",
+         "summary": "2 of 4 keys",
+         "minKeys": 2,
+         "quantumExposed": true
+        },
+        {
+         "name": "get_blocklister",
+         "address": "GDXXIU24VDETZWRNH5NPRNK5F36MTFIF5MSSIYQ4CMSHAKLKSDUVCN3C",
+         "kind": "account",
+         "summary": "one Ed25519 key",
+         "minKeys": 1,
+         "quantumExposed": true
+        }
+       ],
+       "sharedWith": 1
+      }
      },
      "adminIsIssuer": false
     },
@@ -1145,7 +1215,75 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
+         "functions": [
+          "__constructor",
+          "accept_admin",
+          "accept_ownership",
+          "blocklist",
+          "configure_minter",
+          "get_admin",
+          "get_blocklister",
+          "get_mint_asset",
+          "get_minter_allow_asset",
+          "get_minter_asset_controller",
+          "get_owner",
+          "get_pauser",
+          "get_pending_admin",
+          "get_pending_owner",
+          "is_blocklisted",
+          "pause",
+          "paused",
+          "remove_minter",
+          "swap_mint",
+          "transfer_admin",
+          "transfer_ownership",
+          "unblocklist",
+          "unpause",
+          "update_blocklister",
+          "update_minter_asset_controller",
+          "update_pauser",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_admin",
+           "address": "GDUCZFFNH744QQOAHL4QXIDY5S5RCDGRLMOS5EUXY32KSCCY5AFA6JVE",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_owner",
+           "address": "GDTBSE4OQZNASLF2LPSLFZ6ARRWQSDGQUY7EDNKV6YJ5USXJ7SZIINOP",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_pauser",
+           "address": "GCTHERMTWQLKMAI5AETB3L2HJ7U27TGCPROAIPA3WIEXMF6Q7RTU2JOK",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_blocklister",
+           "address": "GDXXIU24VDETZWRNH5NPRNK5F36MTFIF5MSSIYQ4CMSHAKLKSDUVCN3C",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 1
+        }
        }
       ]
      },
@@ -1194,7 +1332,75 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
+         "functions": [
+          "__constructor",
+          "accept_admin",
+          "accept_ownership",
+          "blocklist",
+          "configure_minter",
+          "get_admin",
+          "get_blocklister",
+          "get_mint_asset",
+          "get_minter_allow_asset",
+          "get_minter_asset_controller",
+          "get_owner",
+          "get_pauser",
+          "get_pending_admin",
+          "get_pending_owner",
+          "is_blocklisted",
+          "pause",
+          "paused",
+          "remove_minter",
+          "swap_mint",
+          "transfer_admin",
+          "transfer_ownership",
+          "unblocklist",
+          "unpause",
+          "update_blocklister",
+          "update_minter_asset_controller",
+          "update_pauser",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_admin",
+           "address": "GDUCZFFNH744QQOAHL4QXIDY5S5RCDGRLMOS5EUXY32KSCCY5AFA6JVE",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_owner",
+           "address": "GDTBSE4OQZNASLF2LPSLFZ6ARRWQSDGQUY7EDNKV6YJ5USXJ7SZIINOP",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_pauser",
+           "address": "GCTHERMTWQLKMAI5AETB3L2HJ7U27TGCPROAIPA3WIEXMF6Q7RTU2JOK",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_blocklister",
+           "address": "GDXXIU24VDETZWRNH5NPRNK5F36MTFIF5MSSIYQ4CMSHAKLKSDUVCN3C",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 1
+        }
        }
       ]
      },
@@ -1250,7 +1456,75 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
+         "functions": [
+          "__constructor",
+          "accept_admin",
+          "accept_ownership",
+          "blocklist",
+          "configure_minter",
+          "get_admin",
+          "get_blocklister",
+          "get_mint_asset",
+          "get_minter_allow_asset",
+          "get_minter_asset_controller",
+          "get_owner",
+          "get_pauser",
+          "get_pending_admin",
+          "get_pending_owner",
+          "is_blocklisted",
+          "pause",
+          "paused",
+          "remove_minter",
+          "swap_mint",
+          "transfer_admin",
+          "transfer_ownership",
+          "unblocklist",
+          "unpause",
+          "update_blocklister",
+          "update_minter_asset_controller",
+          "update_pauser",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_admin",
+           "address": "GDUCZFFNH744QQOAHL4QXIDY5S5RCDGRLMOS5EUXY32KSCCY5AFA6JVE",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_owner",
+           "address": "GDTBSE4OQZNASLF2LPSLFZ6ARRWQSDGQUY7EDNKV6YJ5USXJ7SZIINOP",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_pauser",
+           "address": "GCTHERMTWQLKMAI5AETB3L2HJ7U27TGCPROAIPA3WIEXMF6Q7RTU2JOK",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_blocklister",
+           "address": "GDXXIU24VDETZWRNH5NPRNK5F36MTFIF5MSSIYQ4CMSHAKLKSDUVCN3C",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 1
+        }
        }
       ]
      }
@@ -1294,11 +1568,11 @@
      "contract": "CBHIQPUXLFLC5O44ZJVUTCL5LMZFLVGU5DEIGSYKBSAPFMOGTKOQEPFM"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:43.112Z",
-    "ledger": 66011035,
+    "at": "2026-12-15T15:03:34.121Z",
+    "ledger": 66011142,
     "homeDomain": "kbtrading.org",
     "holders": 8912,
-    "supply": "435052872.1953169",
+    "supply": "435006635.8420712",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1489,11 +1763,11 @@
      "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:43.730Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:34.479Z",
+    "ledger": 66011142,
     "homeDomain": "aqua.network",
-    "holders": 192582,
-    "supply": "85586226792.0906372",
+    "holders": 192583,
+    "supply": "85586197263.6231842",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1609,11 +1883,11 @@
      "contract": "CAO7DDJNGMOYQPRYDY5JVZ5YEK4UQBSMGLAEWRCUOTRMDSBMGWSAATDZ"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:43.649Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:34.907Z",
+    "ledger": 66011142,
     "homeDomain": "ultracapital.xyz",
     "holders": 19901,
-    "supply": "82.4530903",
+    "supply": "82.4526000",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1979,11 +2253,11 @@
      "contract": "CBH4M45TQBLDPXOK6L7VYKMEJWFITBOL64BN3WDAIIDT4LNUTWTTOCKF"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:44.591Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:35.306Z",
+    "ledger": 66011142,
     "homeDomain": "ultracapital.xyz",
     "holders": 16309,
-    "supply": "1072.7556816",
+    "supply": "1072.7558638",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -2349,11 +2623,11 @@
      "contract": "CDXKEC5ADOVKR7U3BO3FV5DUODEFH5VFYCHZ5IXXQ6FI2VO6A36COPFG"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:44.566Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:35.362Z",
+    "ledger": 66011142,
     "homeDomain": "zeam.money",
-    "holders": 181622,
-    "supply": "4917497.3058033",
+    "holders": 181623,
+    "supply": "4917644.2640260",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -2645,11 +2919,11 @@
      "contract": "CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:45.063Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:35.771Z",
+    "ledger": 66011142,
     "homeDomain": "stronghold.co",
     "holders": 95367,
-    "supply": "99623853779.3009796",
+    "supply": "99623690869.3787842",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -2765,11 +3039,11 @@
      "contract": "CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:45.338Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:35.749Z",
+    "ledger": 66011142,
     "homeDomain": "sslx.sl8.online",
     "holders": 21009,
-    "supply": "9345410717.4690437",
+    "supply": "9345416612.0375195",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -2885,11 +3159,11 @@
      "contract": "CD2QJMIYIUTFU45LOTPXBRQMPVKTW6NZ3GZEAAO3EHIDFKCMYVN7BZMW"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:45.814Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:36.025Z",
+    "ledger": 66011142,
     "homeDomain": "zeam.money",
     "holders": 181237,
-    "supply": "273724.4374475",
+    "supply": "273726.2744331",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -3181,11 +3455,11 @@
      "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:46.548Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:37.232Z",
+    "ledger": 66011142,
     "homeDomain": "circle.com",
     "holders": 60963,
-    "supply": "3031193.9599639",
+    "supply": "3031194.4719713",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -3295,7 +3569,75 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-      "summary": "custom contract: its code decides; review it"
+      "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+      "inspection": {
+       "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
+       "functions": [
+        "__constructor",
+        "accept_admin",
+        "accept_ownership",
+        "blocklist",
+        "configure_minter",
+        "get_admin",
+        "get_blocklister",
+        "get_mint_asset",
+        "get_minter_allow_asset",
+        "get_minter_asset_controller",
+        "get_owner",
+        "get_pauser",
+        "get_pending_admin",
+        "get_pending_owner",
+        "is_blocklisted",
+        "pause",
+        "paused",
+        "remove_minter",
+        "swap_mint",
+        "transfer_admin",
+        "transfer_ownership",
+        "unblocklist",
+        "unpause",
+        "update_blocklister",
+        "update_minter_asset_controller",
+        "update_pauser",
+        "upgrade"
+       ],
+       "upgradeable": true,
+       "roles": [
+        {
+         "name": "get_admin",
+         "address": "GA6RXS3WYT5564QBLEBFLUD7VKOQ7U6DLAMIIJH5FFBZVQTFPCFI3PQ3",
+         "kind": "account",
+         "summary": "2 of 4 keys",
+         "minKeys": 2,
+         "quantumExposed": true
+        },
+        {
+         "name": "get_owner",
+         "address": "GAB3GOQZK74OJSUDDTFRI4FY7W7Y3CZRJXC76VCCLAB5GLOB2GEDCGT2",
+         "kind": "account",
+         "summary": "2 of 4 keys",
+         "minKeys": 2,
+         "quantumExposed": true
+        },
+        {
+         "name": "get_pauser",
+         "address": "GBVNYCOYHB5GDCVY3OBKZKSMER6ETGGYUCIW5BTTJUQG2YJDSCXJP2UN",
+         "kind": "account",
+         "summary": "2 of 4 keys",
+         "minKeys": 2,
+         "quantumExposed": true
+        },
+        {
+         "name": "get_blocklister",
+         "address": "GBEWBMSCUHAVNGJVIEWHOXMJR7IJLJQVUR75TQ62NENNMS7UHRL3MZCF",
+         "kind": "account",
+         "summary": "one Ed25519 key",
+         "minKeys": 1,
+         "quantumExposed": true
+        }
+       ],
+       "sharedWith": 1
+      }
      },
      "adminIsIssuer": false
     },
@@ -3345,7 +3687,75 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
+         "functions": [
+          "__constructor",
+          "accept_admin",
+          "accept_ownership",
+          "blocklist",
+          "configure_minter",
+          "get_admin",
+          "get_blocklister",
+          "get_mint_asset",
+          "get_minter_allow_asset",
+          "get_minter_asset_controller",
+          "get_owner",
+          "get_pauser",
+          "get_pending_admin",
+          "get_pending_owner",
+          "is_blocklisted",
+          "pause",
+          "paused",
+          "remove_minter",
+          "swap_mint",
+          "transfer_admin",
+          "transfer_ownership",
+          "unblocklist",
+          "unpause",
+          "update_blocklister",
+          "update_minter_asset_controller",
+          "update_pauser",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_admin",
+           "address": "GA6RXS3WYT5564QBLEBFLUD7VKOQ7U6DLAMIIJH5FFBZVQTFPCFI3PQ3",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_owner",
+           "address": "GAB3GOQZK74OJSUDDTFRI4FY7W7Y3CZRJXC76VCCLAB5GLOB2GEDCGT2",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_pauser",
+           "address": "GBVNYCOYHB5GDCVY3OBKZKSMER6ETGGYUCIW5BTTJUQG2YJDSCXJP2UN",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_blocklister",
+           "address": "GBEWBMSCUHAVNGJVIEWHOXMJR7IJLJQVUR75TQ62NENNMS7UHRL3MZCF",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 1
+        }
        }
       ]
      },
@@ -3394,7 +3804,75 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
+         "functions": [
+          "__constructor",
+          "accept_admin",
+          "accept_ownership",
+          "blocklist",
+          "configure_minter",
+          "get_admin",
+          "get_blocklister",
+          "get_mint_asset",
+          "get_minter_allow_asset",
+          "get_minter_asset_controller",
+          "get_owner",
+          "get_pauser",
+          "get_pending_admin",
+          "get_pending_owner",
+          "is_blocklisted",
+          "pause",
+          "paused",
+          "remove_minter",
+          "swap_mint",
+          "transfer_admin",
+          "transfer_ownership",
+          "unblocklist",
+          "unpause",
+          "update_blocklister",
+          "update_minter_asset_controller",
+          "update_pauser",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_admin",
+           "address": "GA6RXS3WYT5564QBLEBFLUD7VKOQ7U6DLAMIIJH5FFBZVQTFPCFI3PQ3",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_owner",
+           "address": "GAB3GOQZK74OJSUDDTFRI4FY7W7Y3CZRJXC76VCCLAB5GLOB2GEDCGT2",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_pauser",
+           "address": "GBVNYCOYHB5GDCVY3OBKZKSMER6ETGGYUCIW5BTTJUQG2YJDSCXJP2UN",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_blocklister",
+           "address": "GBEWBMSCUHAVNGJVIEWHOXMJR7IJLJQVUR75TQ62NENNMS7UHRL3MZCF",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 1
+        }
        }
       ]
      },
@@ -3450,7 +3928,75 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
+         "functions": [
+          "__constructor",
+          "accept_admin",
+          "accept_ownership",
+          "blocklist",
+          "configure_minter",
+          "get_admin",
+          "get_blocklister",
+          "get_mint_asset",
+          "get_minter_allow_asset",
+          "get_minter_asset_controller",
+          "get_owner",
+          "get_pauser",
+          "get_pending_admin",
+          "get_pending_owner",
+          "is_blocklisted",
+          "pause",
+          "paused",
+          "remove_minter",
+          "swap_mint",
+          "transfer_admin",
+          "transfer_ownership",
+          "unblocklist",
+          "unpause",
+          "update_blocklister",
+          "update_minter_asset_controller",
+          "update_pauser",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_admin",
+           "address": "GA6RXS3WYT5564QBLEBFLUD7VKOQ7U6DLAMIIJH5FFBZVQTFPCFI3PQ3",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_owner",
+           "address": "GAB3GOQZK74OJSUDDTFRI4FY7W7Y3CZRJXC76VCCLAB5GLOB2GEDCGT2",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_pauser",
+           "address": "GBVNYCOYHB5GDCVY3OBKZKSMER6ETGGYUCIW5BTTJUQG2YJDSCXJP2UN",
+           "kind": "account",
+           "summary": "2 of 4 keys",
+           "minKeys": 2,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_blocklister",
+           "address": "GBEWBMSCUHAVNGJVIEWHOXMJR7IJLJQVUR75TQ62NENNMS7UHRL3MZCF",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 1
+        }
        }
       ]
      }
@@ -3494,8 +4040,8 @@
      "contract": "CDUYP3U6HGTOBUNQD2WTLWNMNADWMENROKZZIHGEVGKIU3ZUDF42CDOK"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:46.578Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:36.360Z",
+    "ledger": 66011142,
     "homeDomain": "mtlf.me",
     "holders": 4759,
     "supply": "362021.2166662",
@@ -4144,8 +4690,8 @@
      "contract": "CDYBK2X5ZEQ7ZNDN7IPWWMOQ6SWEJW4A4UE2PNDFDVCYNAXB64O4FNXX"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:47.163Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:36.884Z",
+    "ledger": 66011142,
     "homeDomain": "kbtrading.org",
     "holders": 8829,
     "supply": "1289605356.4256806",
@@ -4339,8 +4885,8 @@
      "contract": "CAUXAGXTHTCS4RRJC2XDMP77UQMA75BZP4WTXRRBCJGUIRTXZZPS6XGB"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:47.321Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:37.193Z",
+    "ledger": 66011142,
     "homeDomain": "mtlf.me",
     "holders": 4373,
     "supply": "76953.7443013",
@@ -4903,8 +5449,8 @@
      "contract": "CCD6H4LBTHAPY3NGEE6TLLRUSPJGX4K5XI2J6E4MUNDB5TNXEKC23H5B"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:48.277Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:37.528Z",
+    "ledger": 66011142,
     "homeDomain": "api.anclap.com",
     "holders": 38933,
     "supply": "36514734.5024391",
@@ -5168,8 +5714,8 @@
      "contract": "CCRPYMVKZLWGZHEDZ23FOE22E3T3HOCNP5Y2EFZFVRUVIXU5NJ7UNGV2"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:48.314Z",
-    "ledger": 66011036,
+    "at": "2026-12-15T15:03:37.621Z",
+    "ledger": 66011142,
     "homeDomain": "pubnet-sep.latamex.com",
     "holders": 328667,
     "supply": "242365011.0840657",
@@ -5538,8 +6084,8 @@
      "contract": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:49.301Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:38.283Z",
+    "ledger": 66011143,
     "homeDomain": "etherfuse.com",
     "holders": 1466,
     "supply": "34842283.6220339",
@@ -5667,7 +6213,54 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-      "summary": "custom contract: its code decides; review it"
+      "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+      "inspection": {
+       "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+       "functions": [
+        "__constructor",
+        "accept_ownership",
+        "authorizer",
+        "begin_ownership_transfer",
+        "clawback",
+        "extend_instance_ttl",
+        "freeze_ttl_configs",
+        "get_existing_roles",
+        "get_role_admin",
+        "get_role_member",
+        "get_role_member_count",
+        "grant_role",
+        "has_role",
+        "is_ttl_configs_frozen",
+        "migrate",
+        "mint",
+        "owner",
+        "pending_owner",
+        "remove_role_admin",
+        "renounce_ownership",
+        "renounce_role",
+        "revoke_role",
+        "set_admin",
+        "set_authorized",
+        "set_role_admin",
+        "set_ttl_configs",
+        "transfer_ownership",
+        "ttl_configs",
+        "underlying_sac",
+        "upgrade"
+       ],
+       "upgradeable": true,
+       "roles": [
+        {
+         "name": "owner",
+         "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+         "kind": "account",
+         "summary": "3 of 5 keys",
+         "minKeys": 3,
+         "quantumExposed": true
+        }
+       ],
+       "sharedWith": 2
+      }
      },
      "adminIsIssuer": false
     },
@@ -5722,7 +6315,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      },
@@ -5776,7 +6416,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      },
@@ -5830,7 +6517,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      },
@@ -5884,7 +6618,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      }
@@ -5928,8 +6709,8 @@
      "contract": "CDKLJRIL7E2OWHTPTIHCAXTXI6PEXFOS6PJFAFCDBYWDT3B3QI42EOJA"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:49.193Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:37.993Z",
+    "ledger": 66011143,
     "homeDomain": "mtlf.me",
     "holders": 2657,
     "supply": "142383.4051789",
@@ -6508,8 +7289,8 @@
      "contract": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:49.902Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:38.766Z",
+    "ledger": 66011143,
     "homeDomain": "etherfuse.com",
     "holders": 1263,
     "supply": "11168076.4415967",
@@ -6637,7 +7418,54 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-      "summary": "custom contract: its code decides; review it"
+      "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+      "inspection": {
+       "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+       "functions": [
+        "__constructor",
+        "accept_ownership",
+        "authorizer",
+        "begin_ownership_transfer",
+        "clawback",
+        "extend_instance_ttl",
+        "freeze_ttl_configs",
+        "get_existing_roles",
+        "get_role_admin",
+        "get_role_member",
+        "get_role_member_count",
+        "grant_role",
+        "has_role",
+        "is_ttl_configs_frozen",
+        "migrate",
+        "mint",
+        "owner",
+        "pending_owner",
+        "remove_role_admin",
+        "renounce_ownership",
+        "renounce_role",
+        "revoke_role",
+        "set_admin",
+        "set_authorized",
+        "set_role_admin",
+        "set_ttl_configs",
+        "transfer_ownership",
+        "ttl_configs",
+        "underlying_sac",
+        "upgrade"
+       ],
+       "upgradeable": true,
+       "roles": [
+        {
+         "name": "owner",
+         "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+         "kind": "account",
+         "summary": "3 of 5 keys",
+         "minKeys": 3,
+         "quantumExposed": true
+        }
+       ],
+       "sharedWith": 2
+      }
      },
      "adminIsIssuer": false
     },
@@ -6692,7 +7520,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      },
@@ -6746,7 +7621,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      },
@@ -6800,7 +7722,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      },
@@ -6854,7 +7823,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      }
@@ -6898,11 +7914,11 @@
      "contract": "CB2XMFB6BDIHFOSFB5IXHDOYV3SI3IXMNIZLPDZHC7ENDCXSBEBZAO2Y"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:49.890Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:38.663Z",
+    "ledger": 66011143,
     "homeDomain": "ultracapital.xyz",
     "holders": 4674,
-    "supply": "30.3155880",
+    "supply": "30.3151472",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -7268,11 +8284,11 @@
      "contract": "CDYEOOVL6WV4JRY45CXQKOBJFFAPOM5KNQCCDNM333L6RM2L4RO3LKYG"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:50.292Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:39.062Z",
+    "ledger": 66011143,
     "homeDomain": "ultracapital.xyz",
     "holders": 4289,
-    "supply": "521.9619823",
+    "supply": "521.9754312",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -7638,11 +8654,11 @@
      "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:50.385Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:39.496Z",
+    "ledger": 66011143,
     "homeDomain": "token-metadata.paxos.com",
-    "holders": 11930,
-    "supply": "67962595.9456750",
+    "holders": 11931,
+    "supply": "67962596.0052017",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -7707,7 +8723,54 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
-      "summary": "custom contract: its code decides; review it"
+      "summary": "custom contract (upgradeable; admin: one Ed25519 key)",
+      "inspection": {
+       "codeHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
+       "functions": [
+        "__constructor",
+        "accept_admin_transfer",
+        "add_mint_address_to_list",
+        "add_supply_controller",
+        "clawback",
+        "get_admin",
+        "get_all_sc_addresses",
+        "get_remaining_mint_amount",
+        "get_role_admin",
+        "get_role_member",
+        "get_role_member_count",
+        "get_supply_controller_config",
+        "grant_role",
+        "has_role",
+        "mint",
+        "pause",
+        "paused",
+        "remove_mint_address_from_list",
+        "remove_supply_controller",
+        "renounce_admin",
+        "renounce_role",
+        "revoke_role",
+        "set_admin",
+        "set_allow_any_mint_to_address",
+        "set_authorized",
+        "set_role_admin",
+        "transfer_admin_role",
+        "unpause",
+        "update_limit_config",
+        "upgrade"
+       ],
+       "upgradeable": true,
+       "roles": [
+        {
+         "name": "get_admin",
+         "address": "GBBTCFCNG3YHPZSEPOR3RKCW4HFJQDVAEGFQZ5GS6R7SDK3AQZ5Z2LGW",
+         "kind": "account",
+         "summary": "one Ed25519 key",
+         "minKeys": 1,
+         "quantumExposed": true
+        }
+       ],
+       "sharedWith": 0
+      }
      },
      "adminIsIssuer": false
     },
@@ -7742,7 +8805,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; admin: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
+         "functions": [
+          "__constructor",
+          "accept_admin_transfer",
+          "add_mint_address_to_list",
+          "add_supply_controller",
+          "clawback",
+          "get_admin",
+          "get_all_sc_addresses",
+          "get_remaining_mint_amount",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "get_supply_controller_config",
+          "grant_role",
+          "has_role",
+          "mint",
+          "pause",
+          "paused",
+          "remove_mint_address_from_list",
+          "remove_supply_controller",
+          "renounce_admin",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_allow_any_mint_to_address",
+          "set_authorized",
+          "set_role_admin",
+          "transfer_admin_role",
+          "unpause",
+          "update_limit_config",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_admin",
+           "address": "GBBTCFCNG3YHPZSEPOR3RKCW4HFJQDVAEGFQZ5GS6R7SDK3AQZ5Z2LGW",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -7776,7 +8886,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; admin: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
+         "functions": [
+          "__constructor",
+          "accept_admin_transfer",
+          "add_mint_address_to_list",
+          "add_supply_controller",
+          "clawback",
+          "get_admin",
+          "get_all_sc_addresses",
+          "get_remaining_mint_amount",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "get_supply_controller_config",
+          "grant_role",
+          "has_role",
+          "mint",
+          "pause",
+          "paused",
+          "remove_mint_address_from_list",
+          "remove_supply_controller",
+          "renounce_admin",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_allow_any_mint_to_address",
+          "set_authorized",
+          "set_role_admin",
+          "transfer_admin_role",
+          "unpause",
+          "update_limit_config",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_admin",
+           "address": "GBBTCFCNG3YHPZSEPOR3RKCW4HFJQDVAEGFQZ5GS6R7SDK3AQZ5Z2LGW",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -7810,7 +8967,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; admin: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
+         "functions": [
+          "__constructor",
+          "accept_admin_transfer",
+          "add_mint_address_to_list",
+          "add_supply_controller",
+          "clawback",
+          "get_admin",
+          "get_all_sc_addresses",
+          "get_remaining_mint_amount",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "get_supply_controller_config",
+          "grant_role",
+          "has_role",
+          "mint",
+          "pause",
+          "paused",
+          "remove_mint_address_from_list",
+          "remove_supply_controller",
+          "renounce_admin",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_allow_any_mint_to_address",
+          "set_authorized",
+          "set_role_admin",
+          "transfer_admin_role",
+          "unpause",
+          "update_limit_config",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_admin",
+           "address": "GBBTCFCNG3YHPZSEPOR3RKCW4HFJQDVAEGFQZ5GS6R7SDK3AQZ5Z2LGW",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -7844,7 +9048,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; admin: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
+         "functions": [
+          "__constructor",
+          "accept_admin_transfer",
+          "add_mint_address_to_list",
+          "add_supply_controller",
+          "clawback",
+          "get_admin",
+          "get_all_sc_addresses",
+          "get_remaining_mint_amount",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "get_supply_controller_config",
+          "grant_role",
+          "has_role",
+          "mint",
+          "pause",
+          "paused",
+          "remove_mint_address_from_list",
+          "remove_supply_controller",
+          "renounce_admin",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_allow_any_mint_to_address",
+          "set_authorized",
+          "set_role_admin",
+          "transfer_admin_role",
+          "unpause",
+          "update_limit_config",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_admin",
+           "address": "GBBTCFCNG3YHPZSEPOR3RKCW4HFJQDVAEGFQZ5GS6R7SDK3AQZ5Z2LGW",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      }
@@ -7888,8 +9139,8 @@
      "contract": "CACFQEH2USDRGSBYFOVJMX4DMX7HMRYAYOV2IWR7XEX3DD3HYQEWPAAL"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:50.750Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:39.436Z",
+    "ledger": 66011143,
     "homeDomain": "kbtrading.org",
     "holders": 5331,
     "supply": "8733.4694684",
@@ -8083,8 +9334,8 @@
      "contract": "CBDRPADR3KIBJNUBNRTTO4P7NO5RVPMYKRJB5YCZUZ6B66RKYK324UJY"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:50.722Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:39.807Z",
+    "ledger": 66011143,
     "homeDomain": "clpx.finance",
     "holders": 5797,
     "supply": "14382500.0525472",
@@ -8278,8 +9529,8 @@
      "contract": "CCFS6UDFSR5OJIN45RQPUCZ5JTTU5TQOTIS6XKYKNWKC4TVR752BOWOF"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:51.129Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:39.859Z",
+    "ledger": 66011143,
     "homeDomain": "api.anclap.com",
     "holders": 41444,
     "supply": "47891.0321947",
@@ -8473,8 +9724,8 @@
      "contract": "CCEBHXWHT2UX6QQ7WZOV6KRGUILICPRFOZD2CEAHZ5AYX7EFW3RG6I2F"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:51.091Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:40.278Z",
+    "ledger": 66011143,
     "homeDomain": "stablecoin.anchorusd.com",
     "holders": 38113,
     "supply": "1929675.7004170",
@@ -8668,11 +9919,11 @@
      "contract": "CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:51.534Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:40.841Z",
+    "ledger": 66011143,
     "homeDomain": "ondo.finance",
     "holders": 3516,
-    "supply": "467462819.3685504",
+    "supply": "467462819.3728277",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -8737,7 +9988,54 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
-      "summary": "custom contract: its code decides; review it"
+      "summary": "custom contract (upgradeable; owner: one Ed25519 key)",
+      "inspection": {
+       "codeHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
+       "functions": [
+        "__constructor",
+        "accept_ownership",
+        "authorizer",
+        "begin_ownership_transfer",
+        "clawback",
+        "extend_instance_ttl",
+        "freeze_ttl_configs",
+        "get_existing_roles",
+        "get_role_admin",
+        "get_role_member",
+        "get_role_member_count",
+        "grant_role",
+        "has_role",
+        "is_ttl_configs_frozen",
+        "migrate",
+        "mint",
+        "owner",
+        "pending_owner",
+        "remove_role_admin",
+        "renounce_ownership",
+        "renounce_role",
+        "revoke_role",
+        "set_admin",
+        "set_authorized",
+        "set_role_admin",
+        "set_ttl_configs",
+        "transfer_ownership",
+        "ttl_configs",
+        "underlying_sac",
+        "upgrade"
+       ],
+       "upgradeable": true,
+       "roles": [
+        {
+         "name": "owner",
+         "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
+         "kind": "account",
+         "summary": "one Ed25519 key",
+         "minKeys": 1,
+         "quantumExposed": true
+        }
+       ],
+       "sharedWith": 0
+      }
      },
      "adminIsIssuer": false
     },
@@ -8772,7 +10070,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -8806,7 +10151,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -8840,7 +10232,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -8874,7 +10313,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      }
@@ -8918,8 +10404,8 @@
      "contract": "CAIRIR3ITE2KNBWHRIAOBBZ2AHIKU5BVTKFTW5IYCOAENR4L5T2THGN6"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:51.451Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:40.679Z",
+    "ledger": 66011143,
     "homeDomain": "stellarport.io",
     "holders": 16040,
     "supply": "33.7434591",
@@ -9358,8 +10844,8 @@
      "contract": "CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:51.860Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:41.065Z",
+    "ledger": 66011143,
     "homeDomain": "mykobo.co",
     "holders": 12839,
     "supply": "128659.0002653",
@@ -9553,8 +11039,8 @@
      "contract": "CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:51.908Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:41.205Z",
+    "ledger": 66011143,
     "homeDomain": "ngnc.online",
     "holders": 6602,
     "supply": "83078383.0290948",
@@ -9748,11 +11234,11 @@
      "contract": "CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:52.243Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:41.452Z",
+    "ledger": 66011143,
     "homeDomain": "scopuly.com",
     "holders": 35151,
-    "supply": "9997297641.9650230",
+    "supply": "9997297925.9566174",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -9868,11 +11354,11 @@
      "contract": "CBG4QGCVAAMHJYQJ4RSOOANUWVL72DA4XEXTUQSNKSXRJVKMHIVEAPEP"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:52.240Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:41.479Z",
+    "ledger": 66011143,
     "homeDomain": "sl8.online",
     "holders": 1058,
-    "supply": "433578538467.9257813",
+    "supply": "433585630592.0221558",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -10114,8 +11600,8 @@
      "contract": "CABRSN5TS2CMUTNTI6IDYREPJSNBPMZHEGKXHVGFIQ5TJYQ2ZA6SCJ3D"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:52.586Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:41.739Z",
+    "ledger": 66011143,
     "homeDomain": "uaf.sl8.online",
     "holders": 1212,
     "supply": "8497790589.9574356",
@@ -10218,10 +11704,10 @@
      "contract": "CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:52.591Z",
-    "ledger": 66011037,
+    "at": "2026-12-15T15:03:41.823Z",
+    "ledger": 66011143,
     "holders": 43660,
-    "supply": "23958160977.4475975",
+    "supply": "23958159350.0375366",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -10337,8 +11823,8 @@
      "contract": "CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:52.947Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:42.101Z",
+    "ledger": 66011143,
     "homeDomain": "stellarport.io",
     "holders": 12210,
     "supply": "1199372.1650232",
@@ -10777,8 +12263,8 @@
      "contract": "CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:52.945Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:42.173Z",
+    "ledger": 66011143,
     "homeDomain": "afreum.com",
     "holders": 38419,
     "supply": "5616530658.7989540",
@@ -10897,8 +12383,8 @@
      "contract": "CDZNTXPXR2I7VFDBYBADK2DE2SSGQ3DTXT5MJDCTYUMNVFK3CWG5NVC7"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:53.306Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:42.452Z",
+    "ledger": 66011143,
     "homeDomain": "stellarport.io",
     "holders": 15722,
     "supply": "978.1717474",
@@ -11337,8 +12823,8 @@
      "contract": "CDISVPOXVHGW3ZX55J3CO2WZ5LQTKTTUBF4MTQPAX5PEEPLOJC4R7F26"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:53.229Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:42.463Z",
+    "ledger": 66011143,
     "homeDomain": "mtlf.me",
     "holders": 3631,
     "supply": "120104172.5558770",
@@ -11901,8 +13387,8 @@
      "contract": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:53.545Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:42.797Z",
+    "ledger": 66011143,
     "homeDomain": "app.glodollar.org",
     "holders": 677,
     "supply": "251245.8514511",
@@ -12113,8 +13599,8 @@
      "contract": "CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:53.649Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:42.833Z",
+    "ledger": 66011143,
     "homeDomain": "dogstarcoin.com",
     "holders": 9554,
     "supply": "83371351832.6705017",
@@ -12233,11 +13719,11 @@
      "contract": "CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:53.901Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:43.175Z",
+    "ledger": 66011143,
     "homeDomain": "ixinium.io",
     "holders": 18133,
-    "supply": "266267786.1325559",
+    "supply": "266267855.7031827",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -12353,11 +13839,11 @@
      "contract": "CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:53.997Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:43.165Z",
+    "ledger": 66011143,
     "homeDomain": "synt.tech",
     "holders": 1075,
-    "supply": "1498451.3292174",
+    "supply": "1498451.7757974",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -12548,10 +14034,10 @@
      "contract": "CDRQND5ZVDRBRPVYRS5ZWZO3YCEO5PMCFVRDHEFFJLU4SRMBS2TGYHKF"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:54.265Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:43.542Z",
+    "ledger": 66011143,
     "homeDomain": "brave-token.age-shield.com",
-    "holders": 22501,
+    "holders": 22500,
     "supply": "4800894266.4925461",
     "flags": {
      "authRequired": false,
@@ -12668,11 +14154,11 @@
      "contract": "CBCM675Z2NJGI6T6HT3IJ5B5S2VRJFKLTPOMOAEEJF2AW3WVN7PCZRBP"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:54.410Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:43.467Z",
+    "ledger": 66011143,
     "homeDomain": "zeam.money",
     "holders": 359,
-    "supply": "102998.2569018",
+    "supply": "103002.4098536",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -12929,8 +14415,8 @@
      "contract": "CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:54.635Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:43.838Z",
+    "ledger": 66011144,
     "homeDomain": "lumenswap.io",
     "holders": 19406,
     "supply": "620168097.3840755",
@@ -13049,8 +14535,8 @@
      "contract": "CDHG3SIDGBS4A4ZEV55DYRBUVBJGQVUSNQ2U34BHMFJUVBKLCUOUD6YT"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:54.812Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:43.911Z",
+    "ledger": 66011144,
     "homeDomain": "stellarport.io",
     "holders": 5960,
     "supply": "762.7028715",
@@ -13489,8 +14975,8 @@
      "contract": "CATHRLMZW3JUIYSXYE4YAI3SBBBQGXYAP674RINGUBQLNFTCZHMI5XZJ"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:54.964Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:44.128Z",
+    "ledger": 66011144,
     "homeDomain": "mobius.network",
     "holders": 38274,
     "supply": "753514650.2544094",
@@ -13783,8 +15269,8 @@
      "contract": "CCXY3CNHSU2DPUOZFKNNH67IVRMBRCATX4SABDSLBY5LAJI66LRLHTJQ"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:55.195Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:44.252Z",
+    "ledger": 66011144,
     "homeDomain": "threefold.io",
     "holders": 20155,
     "supply": "979166439.8731370",
@@ -14328,10 +15814,10 @@
      "contract": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:55.569Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:44.835Z",
+    "ledger": 66011144,
     "holders": 47739,
-    "supply": "12574225.4748262",
+    "supply": "12574225.4738262",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -14378,7 +15864,53 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
-      "summary": "custom contract: its code decides; review it"
+      "summary": "custom contract (upgradeable; owner: contract with code 7f59b1e8…)",
+      "inspection": {
+       "codeHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
+       "functions": [
+        "__constructor",
+        "accept_ownership",
+        "authorizer",
+        "begin_ownership_transfer",
+        "clawback",
+        "extend_instance_ttl",
+        "freeze_ttl_configs",
+        "get_existing_roles",
+        "get_role_admin",
+        "get_role_member",
+        "get_role_member_count",
+        "grant_role",
+        "has_role",
+        "is_ttl_configs_frozen",
+        "migrate",
+        "mint",
+        "owner",
+        "pending_owner",
+        "remove_role_admin",
+        "renounce_ownership",
+        "renounce_role",
+        "revoke_role",
+        "set_admin",
+        "set_authorized",
+        "set_role_admin",
+        "set_ttl_configs",
+        "transfer_ownership",
+        "ttl_configs",
+        "underlying_sac",
+        "upgrade"
+       ],
+       "upgradeable": true,
+       "roles": [
+        {
+         "name": "owner",
+         "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
+         "kind": "contract",
+         "summary": "contract with code 7f59b1e8…",
+         "wasmHash": "7f59b1e8865ffd1bfb3437707ac5b12d87a3a828827e200e3ac9418809195945"
+        }
+       ],
+       "sharedWith": 0
+      }
      },
      "adminIsIssuer": false
     },
@@ -14397,7 +15929,53 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: contract with code 7f59b1e8…)",
+        "inspection": {
+         "codeHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
+           "kind": "contract",
+           "summary": "contract with code 7f59b1e8…",
+           "wasmHash": "7f59b1e8865ffd1bfb3437707ac5b12d87a3a828827e200e3ac9418809195945"
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -14415,7 +15993,53 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: contract with code 7f59b1e8…)",
+        "inspection": {
+         "codeHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
+           "kind": "contract",
+           "summary": "contract with code 7f59b1e8…",
+           "wasmHash": "7f59b1e8865ffd1bfb3437707ac5b12d87a3a828827e200e3ac9418809195945"
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -14433,7 +16057,53 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: contract with code 7f59b1e8…)",
+        "inspection": {
+         "codeHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
+           "kind": "contract",
+           "summary": "contract with code 7f59b1e8…",
+           "wasmHash": "7f59b1e8865ffd1bfb3437707ac5b12d87a3a828827e200e3ac9418809195945"
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -14451,7 +16121,53 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: contract with code 7f59b1e8…)",
+        "inspection": {
+         "codeHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
+           "kind": "contract",
+           "summary": "contract with code 7f59b1e8…",
+           "wasmHash": "7f59b1e8865ffd1bfb3437707ac5b12d87a3a828827e200e3ac9418809195945"
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      }
@@ -14495,8 +16211,8 @@
      "contract": "CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:55.523Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:44.608Z",
+    "ledger": 66011144,
     "homeDomain": "authentic-payment.com",
     "holders": 1933,
     "supply": "11346895.8832307",
@@ -14615,8 +16331,8 @@
      "contract": "CDGLDM5N34GBRCALDBKVVV4ACVS2TWZLUSMILM32FPIMPHLUUIIRTCNF"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:55.928Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:44.988Z",
+    "ledger": 66011144,
     "homeDomain": "fredenergy.org",
     "holders": 11775,
     "supply": "367912625.5682644",
@@ -14735,8 +16451,8 @@
      "contract": "CBUVKIBD4MKD634RQ3P4WUZVINNGKRUOP35QDXCZ673J7XVGSWI3COVH"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:55.857Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:45.125Z",
+    "ledger": 66011144,
     "homeDomain": "sl8.online",
     "holders": 580,
     "supply": "9954708321.3989544",
@@ -14909,11 +16625,11 @@
      "contract": "CAZJNGLR7KI3BLUY5L46OJFHZEP6ERAF6DXNENKCUCTH4AIXTJNYXVGC"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:56.207Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:45.344Z",
+    "ledger": 66011144,
     "homeDomain": "mintx.co",
     "holders": 13738,
-    "supply": "24999870.3511723",
+    "supply": "24999870.3394581",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -15104,11 +16820,11 @@
      "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:56.488Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:45.612Z",
+    "ledger": 66011144,
     "homeDomain": "kalepail.com",
     "holders": 11228,
-    "supply": "278816740.5226930",
+    "supply": "278817821.4263004",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -15173,7 +16889,24 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
-      "summary": "custom contract: its code decides; review it"
+      "summary": "custom contract (upgradeable)",
+      "inspection": {
+       "codeHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
+       "functions": [
+        "__check_auth",
+        "__constructor",
+        "harvest",
+        "pause",
+        "plant",
+        "remove_block",
+        "unpause",
+        "upgrade",
+        "work"
+       ],
+       "upgradeable": true,
+       "roles": [],
+       "sharedWith": 0
+      }
      },
      "adminIsIssuer": false
     },
@@ -15208,7 +16941,24 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable)",
+        "inspection": {
+         "codeHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
+         "functions": [
+          "__check_auth",
+          "__constructor",
+          "harvest",
+          "pause",
+          "plant",
+          "remove_block",
+          "unpause",
+          "upgrade",
+          "work"
+         ],
+         "upgradeable": true,
+         "roles": [],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -15273,7 +17023,24 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable)",
+        "inspection": {
+         "codeHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
+         "functions": [
+          "__check_auth",
+          "__constructor",
+          "harvest",
+          "pause",
+          "plant",
+          "remove_block",
+          "unpause",
+          "upgrade",
+          "work"
+         ],
+         "upgradeable": true,
+         "roles": [],
+         "sharedWith": 0
+        }
        }
       ]
      }
@@ -15317,8 +17084,8 @@
      "contract": "CALZDNKGQPSPD23YW4SLJRJ75AOSWCWIOYKYFIKJBKXSVMWPFYF74PTV"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:56.490Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:45.615Z",
+    "ledger": 66011144,
     "homeDomain": "kbtrading.org",
     "holders": 721,
     "supply": "4391930.1847216",
@@ -15491,8 +17258,8 @@
      "contract": "CDHGOVSJY546ZQ23HYWQWGICU3AYU34V5PLB67VQWYNUJIHBI7TAOHYB"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:56.847Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:45.953Z",
+    "ledger": 66011144,
     "homeDomain": "mintx.co",
     "holders": 13513,
     "supply": "1999989129.5640702",
@@ -15686,8 +17453,8 @@
      "contract": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:56.882Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:46.291Z",
+    "ledger": 66011144,
     "homeDomain": "etherfuse.com",
     "holders": 258,
     "supply": "878056.3771721",
@@ -15815,7 +17582,54 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-      "summary": "custom contract: its code decides; review it"
+      "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+      "inspection": {
+       "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+       "functions": [
+        "__constructor",
+        "accept_ownership",
+        "authorizer",
+        "begin_ownership_transfer",
+        "clawback",
+        "extend_instance_ttl",
+        "freeze_ttl_configs",
+        "get_existing_roles",
+        "get_role_admin",
+        "get_role_member",
+        "get_role_member_count",
+        "grant_role",
+        "has_role",
+        "is_ttl_configs_frozen",
+        "migrate",
+        "mint",
+        "owner",
+        "pending_owner",
+        "remove_role_admin",
+        "renounce_ownership",
+        "renounce_role",
+        "revoke_role",
+        "set_admin",
+        "set_authorized",
+        "set_role_admin",
+        "set_ttl_configs",
+        "transfer_ownership",
+        "ttl_configs",
+        "underlying_sac",
+        "upgrade"
+       ],
+       "upgradeable": true,
+       "roles": [
+        {
+         "name": "owner",
+         "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+         "kind": "account",
+         "summary": "3 of 5 keys",
+         "minKeys": 3,
+         "quantumExposed": true
+        }
+       ],
+       "sharedWith": 2
+      }
      },
      "adminIsIssuer": false
     },
@@ -15870,7 +17684,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      },
@@ -15924,7 +17785,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      },
@@ -15978,7 +17886,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      },
@@ -16032,7 +17987,54 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "inspection": {
+         "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
+         "functions": [
+          "__constructor",
+          "accept_ownership",
+          "authorizer",
+          "begin_ownership_transfer",
+          "clawback",
+          "extend_instance_ttl",
+          "freeze_ttl_configs",
+          "get_existing_roles",
+          "get_role_admin",
+          "get_role_member",
+          "get_role_member_count",
+          "grant_role",
+          "has_role",
+          "is_ttl_configs_frozen",
+          "migrate",
+          "mint",
+          "owner",
+          "pending_owner",
+          "remove_role_admin",
+          "renounce_ownership",
+          "renounce_role",
+          "revoke_role",
+          "set_admin",
+          "set_authorized",
+          "set_role_admin",
+          "set_ttl_configs",
+          "transfer_ownership",
+          "ttl_configs",
+          "underlying_sac",
+          "upgrade"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 2
+        }
        }
       ]
      }
@@ -16076,11 +18078,11 @@
      "contract": "CACXKRVCW7I6CWX6RS6ANFDKVCOUI2PB6LTDUROL3J3FMJCRZ4ZLQRF6"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:57.221Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:46.319Z",
+    "ledger": 66011144,
     "homeDomain": "audd.digital",
     "holders": 1568,
-    "supply": "2750988.5022054",
+    "supply": "2751013.5022054",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -16481,8 +18483,8 @@
      "contract": "CAIDUWYDM25GBIQVQQ5C7EFVLL2AKX35L6265ZOW2UKINZ6X6IYPDLZ4"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:57.203Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:46.649Z",
+    "ledger": 66011144,
     "homeDomain": "authenticpayment.stellarmint.io",
     "holders": 3296,
     "supply": "811599801.0354302",
@@ -16601,8 +18603,8 @@
      "contract": "CCDS7YKKOOEQQ3IYBFBGKN5F5NE7P77CT7JDUG44NV7IUPF2AIN5KXKI"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:57.593Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:46.659Z",
+    "ledger": 66011144,
     "homeDomain": "beer.stellarmint.io",
     "holders": 11069,
     "supply": "4721347149.2866907",
@@ -16721,11 +18723,11 @@
      "contract": "CCXUNQ7CSTXL2QVCB5W4JMN6OMI6AYX3FEKE7UXELV7WGNDL3Q6K42IP"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:57.515Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:46.925Z",
+    "ledger": 66011144,
     "homeDomain": "zeam.money",
     "holders": 282,
-    "supply": "163879787.3676742",
+    "supply": "163874030.9019096",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -16982,11 +18984,11 @@
      "contract": "CDCO5HYSILSY6CERDA53OIN7CKVWBTCF2U5NLQLFTDU5H6AWBOZRDLS5"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:57.870Z",
-    "ledger": 66011038,
+    "at": "2026-12-15T15:03:46.943Z",
+    "ledger": 66011144,
     "homeDomain": "zeam.money",
     "holders": 130,
-    "supply": "72259.7987386",
+    "supply": "72264.9468475",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -17243,8 +19245,8 @@
      "contract": "CBSXKOWTT4HXIN6TD6CBTCKMGYNZ7VO7PH5EHPNB4Z6AE5MONW6EJVU6"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:57.897Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:47.211Z",
+    "ledger": 66011144,
     "homeDomain": "mtlf.me",
     "holders": 210,
     "supply": "580473.8125593",
@@ -17807,11 +19809,11 @@
      "contract": "CDJXADCJHQJDAQQMUJU4TTRXS4ZAEFIA5F5RG4HP7M42CKQIZCXTCDR2"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:58.337Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:47.316Z",
+    "ledger": 66011144,
     "homeDomain": "luxpayband.io",
     "holders": 3342,
-    "supply": "1385517951.1937158",
+    "supply": "1385519802.9711978",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -17927,8 +19929,8 @@
      "contract": "CAC743NYRBMS76L2DCPAXZTOEF6EJPKPVEC5OX2SXY7HOWNXISSLUE2C"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:58.382Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:48.052Z",
+    "ledger": 66011144,
     "homeDomain": "usdm1.com",
     "holders": 299,
     "supply": "1076530.3421403",
@@ -17996,7 +19998,99 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
-      "summary": "custom contract: its code decides; review it"
+      "summary": "custom contract (upgradeable; operator: one Ed25519 key)",
+      "inspection": {
+       "codeHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
+       "functions": [
+        "__constructor",
+        "accept_administrator",
+        "accept_usdm_token_admin",
+        "add_collateral",
+        "add_trusted_signer",
+        "assert_contract_version",
+        "assign_beneficiary",
+        "assign_operator",
+        "assign_usdm0",
+        "assign_usdm1",
+        "build_burn_permit_digest",
+        "build_deposit_permit_digest",
+        "build_mint_authorization_digest",
+        "build_price_attestation_digest",
+        "build_queue_redeem_permit_digest",
+        "build_queue_redemption_digest",
+        "build_redeem_permit_digest",
+        "build_swap_permit_digest",
+        "cancel_redemption",
+        "clear_redemption_limit",
+        "compute_feed_id",
+        "deposit",
+        "disable_collateral",
+        "effective_redemption_limit",
+        "enable_collateral",
+        "get_administrator",
+        "get_base_deposit_fee_bps",
+        "get_base_redemption_fee_bps",
+        "get_beneficiary",
+        "get_ccxp_burn_permit",
+        "get_ccxp_config",
+        "get_ccxp_mint",
+        "get_ccxp_transwarp",
+        "get_collateral_config",
+        "get_collaterals",
+        "get_config",
+        "get_contract_version",
+        "get_default_redemption_limits",
+        "get_operator",
+        "get_pending_redemption_id",
+        "get_redemption",
+        "get_redemption_limit",
+        "get_trusted_signers",
+        "get_usdm0",
+        "get_usdm1",
+        "initialize_ccxp",
+        "is_paused",
+        "is_trusted_signer",
+        "migrate_to_v2",
+        "migrate_to_v3",
+        "pause",
+        "process_redemption",
+        "queue_redemption",
+        "redeem",
+        "redemption_pool_balance",
+        "remaining_daily_redemption_limit",
+        "remove_collateral",
+        "remove_trusted_signer",
+        "reset_usdm_token_admin",
+        "rotate_administrator",
+        "set_base_fees",
+        "set_ccxp_enabled",
+        "set_ccxp_signer",
+        "set_ccxp_transwarp",
+        "set_collateral_disabled",
+        "set_collateral_fees",
+        "set_default_redemption_limits",
+        "set_redemption_limit",
+        "swap_tokens",
+        "sweep",
+        "transwarp_engage",
+        "transwarp_initiate",
+        "unpause",
+        "upgrade",
+        "verify_signature"
+       ],
+       "upgradeable": true,
+       "roles": [
+        {
+         "name": "get_operator",
+         "address": "GAO7JPIIUF6NNBT4BAVBJTUUVHKAJK5VF22S33GUMTTV2YPRARRV7L7U",
+         "kind": "account",
+         "summary": "one Ed25519 key",
+         "minKeys": 1,
+         "quantumExposed": true
+        }
+       ],
+       "sharedWith": 0
+      }
      },
      "adminIsIssuer": false
     },
@@ -18031,7 +20125,99 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; operator: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
+         "functions": [
+          "__constructor",
+          "accept_administrator",
+          "accept_usdm_token_admin",
+          "add_collateral",
+          "add_trusted_signer",
+          "assert_contract_version",
+          "assign_beneficiary",
+          "assign_operator",
+          "assign_usdm0",
+          "assign_usdm1",
+          "build_burn_permit_digest",
+          "build_deposit_permit_digest",
+          "build_mint_authorization_digest",
+          "build_price_attestation_digest",
+          "build_queue_redeem_permit_digest",
+          "build_queue_redemption_digest",
+          "build_redeem_permit_digest",
+          "build_swap_permit_digest",
+          "cancel_redemption",
+          "clear_redemption_limit",
+          "compute_feed_id",
+          "deposit",
+          "disable_collateral",
+          "effective_redemption_limit",
+          "enable_collateral",
+          "get_administrator",
+          "get_base_deposit_fee_bps",
+          "get_base_redemption_fee_bps",
+          "get_beneficiary",
+          "get_ccxp_burn_permit",
+          "get_ccxp_config",
+          "get_ccxp_mint",
+          "get_ccxp_transwarp",
+          "get_collateral_config",
+          "get_collaterals",
+          "get_config",
+          "get_contract_version",
+          "get_default_redemption_limits",
+          "get_operator",
+          "get_pending_redemption_id",
+          "get_redemption",
+          "get_redemption_limit",
+          "get_trusted_signers",
+          "get_usdm0",
+          "get_usdm1",
+          "initialize_ccxp",
+          "is_paused",
+          "is_trusted_signer",
+          "migrate_to_v2",
+          "migrate_to_v3",
+          "pause",
+          "process_redemption",
+          "queue_redemption",
+          "redeem",
+          "redemption_pool_balance",
+          "remaining_daily_redemption_limit",
+          "remove_collateral",
+          "remove_trusted_signer",
+          "reset_usdm_token_admin",
+          "rotate_administrator",
+          "set_base_fees",
+          "set_ccxp_enabled",
+          "set_ccxp_signer",
+          "set_ccxp_transwarp",
+          "set_collateral_disabled",
+          "set_collateral_fees",
+          "set_default_redemption_limits",
+          "set_redemption_limit",
+          "swap_tokens",
+          "sweep",
+          "transwarp_engage",
+          "transwarp_initiate",
+          "unpause",
+          "upgrade",
+          "verify_signature"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_operator",
+           "address": "GAO7JPIIUF6NNBT4BAVBJTUUVHKAJK5VF22S33GUMTTV2YPRARRV7L7U",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      },
@@ -18096,7 +20282,99 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
-        "summary": "custom contract: its code decides; review it"
+        "summary": "custom contract (upgradeable; operator: one Ed25519 key)",
+        "inspection": {
+         "codeHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
+         "functions": [
+          "__constructor",
+          "accept_administrator",
+          "accept_usdm_token_admin",
+          "add_collateral",
+          "add_trusted_signer",
+          "assert_contract_version",
+          "assign_beneficiary",
+          "assign_operator",
+          "assign_usdm0",
+          "assign_usdm1",
+          "build_burn_permit_digest",
+          "build_deposit_permit_digest",
+          "build_mint_authorization_digest",
+          "build_price_attestation_digest",
+          "build_queue_redeem_permit_digest",
+          "build_queue_redemption_digest",
+          "build_redeem_permit_digest",
+          "build_swap_permit_digest",
+          "cancel_redemption",
+          "clear_redemption_limit",
+          "compute_feed_id",
+          "deposit",
+          "disable_collateral",
+          "effective_redemption_limit",
+          "enable_collateral",
+          "get_administrator",
+          "get_base_deposit_fee_bps",
+          "get_base_redemption_fee_bps",
+          "get_beneficiary",
+          "get_ccxp_burn_permit",
+          "get_ccxp_config",
+          "get_ccxp_mint",
+          "get_ccxp_transwarp",
+          "get_collateral_config",
+          "get_collaterals",
+          "get_config",
+          "get_contract_version",
+          "get_default_redemption_limits",
+          "get_operator",
+          "get_pending_redemption_id",
+          "get_redemption",
+          "get_redemption_limit",
+          "get_trusted_signers",
+          "get_usdm0",
+          "get_usdm1",
+          "initialize_ccxp",
+          "is_paused",
+          "is_trusted_signer",
+          "migrate_to_v2",
+          "migrate_to_v3",
+          "pause",
+          "process_redemption",
+          "queue_redemption",
+          "redeem",
+          "redemption_pool_balance",
+          "remaining_daily_redemption_limit",
+          "remove_collateral",
+          "remove_trusted_signer",
+          "reset_usdm_token_admin",
+          "rotate_administrator",
+          "set_base_fees",
+          "set_ccxp_enabled",
+          "set_ccxp_signer",
+          "set_ccxp_transwarp",
+          "set_collateral_disabled",
+          "set_collateral_fees",
+          "set_default_redemption_limits",
+          "set_redemption_limit",
+          "swap_tokens",
+          "sweep",
+          "transwarp_engage",
+          "transwarp_initiate",
+          "unpause",
+          "upgrade",
+          "verify_signature"
+         ],
+         "upgradeable": true,
+         "roles": [
+          {
+           "name": "get_operator",
+           "address": "GAO7JPIIUF6NNBT4BAVBJTUUVHKAJK5VF22S33GUMTTV2YPRARRV7L7U",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          }
+         ],
+         "sharedWith": 0
+        }
        }
       ]
      }
@@ -18140,8 +20418,8 @@
      "contract": "CANBKHJ6QH45HLE5UT45HNEQTEWORC5THHXNDG26W5UJDDCM4G2INAKP"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:58.671Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:47.691Z",
+    "ledger": 66011144,
     "homeDomain": "wxt.wirexapp.com",
     "holders": 6325,
     "supply": "698202703.8335661",
@@ -18260,11 +20538,11 @@
      "contract": "CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:58.720Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:48.018Z",
+    "ledger": 66011145,
     "homeDomain": "xau.cl",
     "holders": 971,
-    "supply": "23485826234.8353729",
+    "supply": "23485904359.8333435",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -18380,11 +20658,11 @@
      "contract": "CARXFLJ7DJ27TGS6WDOZATBUFKHEKXV7IXJX2QQDRON3A4SCEBXPXS3N"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:58.974Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:48.431Z",
+    "ledger": 66011145,
     "homeDomain": "zeam.money",
     "holders": 692,
-    "supply": "11.2318526",
+    "supply": "11.2295030",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -18676,8 +20954,8 @@
      "contract": "CDTWNCTYO7B2AKGYGJLXVIKIGE2WKPIZ243XFVQG4OSL2TCU26CNVCBZ"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:59.050Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:48.332Z",
+    "ledger": 66011145,
     "homeDomain": "stellargold.net",
     "holders": 17977,
     "supply": "783540428.5733118",
@@ -18781,8 +21059,8 @@
      "contract": "CBBEPK2EKUTFPHU3T5MYEOME25P2RTIRSNPR6VSOMU3SZ3HXIMORBNZU"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:59.254Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:48.643Z",
+    "ledger": 66011145,
     "homeDomain": "kbtrading.org",
     "holders": 333,
     "supply": "5115.8121971",
@@ -18955,8 +21233,8 @@
      "contract": "CD2M4CE2QGE4BQGFL3KY5EZNQFQUMK7BGG5NG2JI7T77M6XDPBDQXMFP"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:59.497Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:48.749Z",
+    "ledger": 66011145,
     "homeDomain": "afreum.com",
     "holders": 4914,
     "supply": "20397851.2370042",
@@ -19060,8 +21338,8 @@
      "contract": "CDYBAPMSFHT3KRBCJH3SMCK3XQCHHKP2OSOHVNBNK6JZJRWW5KU7EGCX"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:59.569Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:48.937Z",
+    "ledger": 66011145,
     "homeDomain": "afreum.com",
     "holders": 5433,
     "supply": "191386437.8537534",
@@ -19165,11 +21443,11 @@
      "contract": "CB3PBCKWT66NKEGKN2F7KY53I7GGRY3SXB2LKYWU6MU3ARC47GQSWWRB"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:59.777Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:49.028Z",
+    "ledger": 66011145,
     "homeDomain": "clic.world",
     "holders": 3554,
-    "supply": "987632734.8453171",
+    "supply": "987633677.6142166",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -19339,8 +21617,8 @@
      "contract": "CAGP7HE5AOKFFPR5AM7ZUHH4VRALZ6OAL46PWQZA45OXQX2PPBIAWE5O"
     },
     "network": "public",
-    "at": "2026-12-15T14:54:59.891Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:49.292Z",
+    "ledger": 66011145,
     "homeDomain": "dogelumens.com",
     "holders": 2496,
     "supply": "133564529956.0089874",
@@ -19459,8 +21737,8 @@
      "contract": "CAWY2NJVGFNRLA4OSGEKKJSS2JN5RHC4WXFQYPVTJ3QXSOR3AHCSLFBL"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:00.121Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:49.439Z",
+    "ledger": 66011145,
     "homeDomain": "dicinu.xmint.io",
     "holders": 1792,
     "supply": "5936031888.1114302",
@@ -19579,8 +21857,8 @@
      "contract": "CCFXEHMOS6EYRC2UMZGM4XQIEWJPZGDDU3MGCC3R2ZE6XFMILPAVZNZY"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:00.206Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:49.574Z",
+    "ledger": 66011145,
     "homeDomain": "sl8.online",
     "holders": 752,
     "supply": "20.7223011",
@@ -19789,8 +22067,8 @@
      "contract": "CC27CHV3XRKCQNPQ64CVZUKRQ6Y5BQYVH34ICR3HE5GN5BHD7ZX5NU5I"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:00.452Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:49.718Z",
+    "ledger": 66011145,
     "homeDomain": "ldex.lumendex.online",
     "holders": 2706,
     "supply": "99757212710.3625336",
@@ -19963,8 +22241,8 @@
      "contract": "CACM6ROBLOU4FAXBP2SQYZFVPNN6UKEAXADEMA5XVDOXM6M4X6Z65N37"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:00.479Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:49.846Z",
+    "ledger": 66011145,
     "homeDomain": "solsbank.com",
     "holders": 5349,
     "supply": "6544692803.1516781",
@@ -20068,8 +22346,8 @@
      "contract": "CCQHJZVWSJFPDR3COZHHPMH5CLXX3L6DS2CP7KK7YJ7A2QHOWOHBLMYR"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:00.777Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:50.021Z",
+    "ledger": 66011145,
     "homeDomain": "unitoken.web.app",
     "holders": 319,
     "supply": "9982502877.8980560",
@@ -20173,8 +22451,8 @@
      "contract": "CAIWTXVH4HG6ZSA3PA6PDKZVMMPUFTX3XREWF7KDBH7N65OFLLZDF7S3"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:00.778Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:50.143Z",
+    "ledger": 66011145,
     "homeDomain": "vend.stellarmint.io",
     "holders": 7907,
     "supply": "4999604112.5407686",
@@ -20347,8 +22625,8 @@
      "contract": "CCNYGZUY5XO2OL3PXE6EM3JKF7ZMRWV5FHPJFQ4J5PM7BEYAX5BTJWOR"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:01.059Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:50.297Z",
+    "ledger": 66011145,
     "homeDomain": "cleanshave.org",
     "holders": 338,
     "supply": "33183.1121054",
@@ -20452,8 +22730,8 @@
      "contract": "CCWF6SICG6NH2A6HZLLTDJXLSRCZKF2266UC56CKMNFHZXSV6B5Q4TVL"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:01.147Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:50.540Z",
+    "ledger": 66011145,
     "homeDomain": "neurotems-coin.site",
     "holders": 3201,
     "supply": "305894.8026805",
@@ -20572,11 +22850,11 @@
      "contract": "CBLFF4WPDYHCXLYQC32JT3FUPHBT5AWBF2MG3N3B23CXWNENMOSAQZ2Y"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:01.345Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:50.574Z",
+    "ledger": 66011145,
     "homeDomain": "afreum.com",
     "holders": 33970,
-    "supply": "270944698.8878006",
+    "supply": "270945158.9310737",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -20677,8 +22955,8 @@
      "contract": "CCSBHTGLR557BW4NWFZR7KQQSVIFEODLDWYXBGHDUGQWKNMDUHYUA6TQ"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:01.476Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:50.823Z",
+    "ledger": 66011145,
     "homeDomain": "afreum.com",
     "holders": 2226,
     "supply": "40064233.5966184",
@@ -20782,8 +23060,8 @@
      "contract": "CB7TZRLX3RNZEKV75VAMMC7VNXMKZIORJ45RLAHQ76EZM5HVVNCATO7S"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:01.762Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:50.919Z",
+    "ledger": 66011145,
     "homeDomain": "coin.bravepay.net",
     "holders": 1505,
     "supply": "99933446.6011787",
@@ -20902,8 +23180,8 @@
      "contract": "CBX33QSOVIMWX2HFG7DGZVCZGF3FQON4GEFLT6QAAXPMY3IHPOSKZBOM"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:01.827Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:51.195Z",
+    "ledger": 66011145,
     "homeDomain": "xau.cl",
     "holders": 434,
     "supply": "2237631325.6673560",
@@ -21022,8 +23300,8 @@
      "contract": "CBJYDJCVZOGS72YNNPWEVIYLMUV5GSC6VEJLVYXBPPSKNAHG46YEEHP3"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:02.054Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:51.204Z",
+    "ledger": 66011145,
     "homeDomain": "gratz.io",
     "holders": 2197,
     "supply": "991770695.6693558",
@@ -21196,8 +23474,8 @@
      "contract": "CDRAGD2HAI6EDPK626ENJLNMHB4QUVVW6BFYO34P26DBMP2ZB3CF6MDK"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:02.170Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:51.547Z",
+    "ledger": 66011145,
     "homeDomain": "lovecoin.stellarmint.io",
     "holders": 1871,
     "supply": "7638519277.4214344",
@@ -21391,8 +23669,8 @@
      "contract": "CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:02.576Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:51.537Z",
+    "ledger": 66011145,
     "homeDomain": "nafuloo.com",
     "holders": 1847,
     "supply": "5298325142.8119802",
@@ -21511,8 +23789,8 @@
      "contract": "CBH2J5CSQU76SGAHGLI3FUM2LMFUHGMTQH6SGYOSULNZCAMQZRIJDBDN"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:02.648Z",
-    "ledger": 66011039,
+    "at": "2026-12-15T15:03:51.909Z",
+    "ledger": 66011145,
     "homeDomain": "mintx.co",
     "holders": 6340,
     "supply": "249945.7110815",
@@ -21706,8 +23984,8 @@
      "contract": "CA3DKSW4TPNNNFVIQCPUI7ESC7VA44EXBXUHOCW7WBRH3INW5CXNG3QZ"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:02.869Z",
-    "ledger": 66011040,
+    "at": "2026-12-15T15:03:51.822Z",
+    "ledger": 66011145,
     "homeDomain": "cashpappa.com",
     "holders": 6211,
     "supply": "999986909545.0245361",
@@ -21811,8 +24089,8 @@
      "contract": "CA2WTAY2BJADT7ERS2DGZFN2FPI2LYDBQHAPILWMA3F7OOA2YSPA45ZM"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:03.032Z",
-    "ledger": 66011040,
+    "at": "2026-12-15T15:03:52.261Z",
+    "ledger": 66011145,
     "homeDomain": "paybo.club",
     "holders": 2072,
     "supply": "977159537.4975822",
@@ -22006,8 +24284,8 @@
      "contract": "CCIIWFVTXWBUMZKYQIMBENXOEKSZ2JLFCZ7RNXARJCRDQYFWDWH6SSKI"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:03.241Z",
-    "ledger": 66011040,
+    "at": "2026-12-15T15:03:52.281Z",
+    "ledger": 66011145,
     "homeDomain": "mintx.co",
     "holders": 6736,
     "supply": "249942.5766970",
@@ -22201,8 +24479,8 @@
      "contract": "CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:03.404Z",
-    "ledger": 66011040,
+    "at": "2026-12-15T15:03:52.662Z",
+    "ledger": 66011145,
     "homeDomain": "real8.org",
     "holders": 237,
     "supply": "8648180068.0382538",
@@ -22396,8 +24674,8 @@
      "contract": "CD24UEGIRX3B3Z2FF4EIXPTB5ZPDNL2FZ2WQHC7MHVAKZ5HIASFCRBTP"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:03.536Z",
-    "ledger": 66011040,
+    "at": "2026-12-15T15:03:52.588Z",
+    "ledger": 66011145,
     "homeDomain": "sl8.online",
     "holders": 719,
     "supply": "1245.8617447",
@@ -22606,8 +24884,8 @@
      "contract": "CBDGSZPJ622XCHROYPRUFV3B3NEZOC23HW7LRBKJUVVWFUH6GE7NV3OD"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:03.685Z",
-    "ledger": 66011040,
+    "at": "2026-12-15T15:03:52.891Z",
+    "ledger": 66011145,
     "homeDomain": "smartlands.io",
     "holders": 23863,
     "supply": "1120256.8122358",
@@ -22780,8 +25058,8 @@
      "contract": "CAPNVCBNSCRMBPEWGKTYIPBGQVSWDJRV67FLH3ILIPXHUFDYIR3UX3FL"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:03.810Z",
-    "ledger": 66011040,
+    "at": "2026-12-15T15:03:52.936Z",
+    "ledger": 66011145,
     "homeDomain": "slx.sl8.online",
     "holders": 282,
     "supply": "48977.2014685",
@@ -23062,8 +25340,8 @@
      "contract": "CC6ND3DVRKSSYAZVNRF63XPZUDMPCQPHCMQSTY6FHNM6ZIAAMDOLRENJ"
     },
     "network": "public",
-    "at": "2026-12-15T14:55:04.025Z",
-    "ledger": 66011040,
+    "at": "2026-12-15T15:03:53.256Z",
+    "ledger": 66011146,
     "homeDomain": "donttreadtoken.com",
     "holders": 432,
     "supply": "24999947230.4771194",

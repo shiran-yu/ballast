@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:55:04.029Z"
+  "at": "2026-12-15T15:03:53.258Z"
  },
  "code": "PAYBO",
  "issuer": "GDNUDY5LNUVCO55LLK6H2RCOILB6EO7UOVAOGDTV3FB7Y2U45TMAXD3D",
  "contract": "CA2WTAY2BJADT7ERS2DGZFN2FPI2LYDBQHAPILWMA3F7OOA2YSPA45ZM",
- "ledger": 66011040,
+ "ledger": 66011145,
  "level": "single-key",
  "headline": "One Ed25519 key (GDNU…XD3D) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
