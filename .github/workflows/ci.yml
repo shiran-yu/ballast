@@ -5,11 +5,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32v1-none
+      - name: Rust toolchain from rust-toolchain.toml
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: stellar-cli 30.0.1
+        run: |
+          curl -sSL https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C /usr/local/bin stellar
+          stellar --version
       - run: cargo test -p ballast-governor
-      - run: cargo build -p ballast-governor --target wasm32v1-none --release
+      - run: stellar contract build --package ballast-governor
+      - name: Shipped Wasm is the one built from this source
+        run: |
+          H=$(sha256sum target/wasm32v1-none/release/ballast_governor.wasm | cut -d' ' -f1)
+          echo "built: $H"
+          test "$H" = "$(sha256sum public/ballast_governor.wasm | cut -d' ' -f1)"
+          grep -q "$H" lib/report.ts
+          grep -q "$H" web/pages/Migrate.tsx
+          grep -q "\"wasmHash\": \"$H\"" deployments/testnet.json
   app:
     runs-on: ubuntu-latest
     steps:

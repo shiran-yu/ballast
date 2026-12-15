@@ -208,6 +208,7 @@ CAP-85 external reference names the owner who can swap that code.
 cargo test -p ballast-governor          # 29 tests, incl. fixtures shared with test/ (digest, keygen, a TS-made signature)
 stellar contract build --package ballast-governor
 cp target/wasm32v1-none/release/ballast_governor.wasm public/
+sha256sum public/ballast_governor.wasm   # equals the Wasm hash above and the on-chain code of the governor
 
 # client, report and app (Node 22.12+)
 npm ci
@@ -220,6 +221,14 @@ npx tsx scripts/testnet-demo.ts          # full migration + governance run, writ
 npx tsx scripts/report.ts USDC GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
 npx tsx scripts/scan.ts --top 100
 ```
+
+## Reproducible build
+
+The toolchain is pinned (`rust-toolchain.toml`: Rust 1.100.0; stellar-cli 30.0.1). CI rebuilds the
+governor from source and fails unless the result is byte-identical to `public/ballast_governor.wasm`,
+to the hash the report recognises (`lib/report.ts`), to the hash the wizard deploys and to the
+`wasmHash` of the testnet deployment record. Anyone can compare that hash with the code hash of the
+governor contract on StellarExpert.
 
 ## AI tools used
 

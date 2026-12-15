@@ -1,0 +1,4 @@
+# Pinned so the governor Wasm rebuilds byte for byte (CI checks its hash).
+[toolchain]
+channel = "1.100.0"
+targets = ["wasm32v1-none"]
