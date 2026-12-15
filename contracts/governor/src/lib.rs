@@ -478,7 +478,7 @@ fn check_signers(env: &Env, signers: &Vec<Signer>, threshold: u32) {
 }
 
 fn check_policy(env: &Env, p: &Policy) {
-    if p.mint_window_secs == 0 || p.mint_window_limit < 0 || p.supply_cap < 0 || p.proposal_ttl_secs == 0 {
+    if p.mint_window_secs == 0 || p.mint_window_limit < 0 || p.supply_cap < 0 || p.proposal_ttl_secs == 0 || p.timelock_secs == 0 {
         panic_with_error!(env, Error::BadPolicy);
     }
 }

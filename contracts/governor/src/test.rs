@@ -416,3 +416,60 @@ fn long_memo_rejected() {
     let a = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
     assert_eq!(code(t.gov.try_propose(&0, &action, &memo, &a)), Some(Error::MemoTooLong as u32));
 }
+
+fn unhex(s: &str) -> std::vec::Vec<u8> {
+    (0..s.len()).step_by(2).map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap()).collect()
+}
+
+#[test]
+fn contract_accepts_typescript_signature() {
+    // fixtures/ts_approval_sig.hex: @noble/post-quantum, deterministic (rnd = 0), seed [1; 32], over FIXTURE_DIGEST.
+    let ts_sig = unhex(include_str!("../fixtures/ts_approval_sig.hex").trim());
+    let rust_sig = Key::new(1, false).ml.expanded_key().sign_deterministic(&unhex(FIXTURE_DIGEST), CTX_APPROVE).unwrap().encode();
+    assert_eq!(ts_sig.as_slice(), rust_sig.as_slice(), "FIPS 204 deterministic signatures differ");
+
+    let env = Env::default();
+    env.cost_estimate().budget().reset_unlimited();
+    env.ledger().set_network_id([7; 32]);
+    let asset = env.register_stellar_asset_contract_v2(Address::generate(&env));
+    let gov = Address::from_str(&env, FIXTURE_GOV);
+    let signers = Vec::from_array(&env, [Key::new(1, false).signer(&env), Key::new(2, false).signer(&env)]);
+    env.register_at(&gov, Governor, (asset.address(), signers, 2u32, policy()));
+    let action = Action::Mint(Address::from_str(&env, FIXTURE_TO), 5);
+    let approval = Approval { ml_dsa_sig: BytesN::from_array(&env, &ts_sig.try_into().unwrap()), ed25519_sig: None };
+    let client = GovernorClient::new(&env, &gov);
+    assert_eq!(client.propose(&0, &action, &String::from_str(&env, "fixture"), &approval), 0);
+    assert_eq!(client.proposal(&0).approvals, 1);
+}
+
+#[test]
+fn single_signer_cancels_pending_mint() {
+    let t = setup();
+    let to = Address::generate(&t.env);
+    let id = t.propose(0, &Action::Mint(to.clone(), 10), "x");
+    t.gov.cancel(&id, &2, &t.approval(id, 2, CTX_CANCEL));
+    assert_eq!(code(t.gov.try_approve(&id, &1, &t.approval(id, 1, CTX_APPROVE))), Some(Error::NotPending as u32));
+    assert_eq!(t.token.balance(&to), 0);
+}
+
+#[test]
+fn set_policy_is_timelocked_and_applies() {
+    let t = setup();
+    let mut p = policy();
+    p.mint_window_limit = 50;
+    let id = t.propose(0, &Action::SetPolicy(p.clone()), "tighten");
+    assert_eq!(t.approve(id, 1), Status::Approved);
+    assert_eq!(t.gov.config().policy.mint_window_limit, 1_000);
+    t.advance(2 * DAY);
+    t.gov.execute(&id);
+    assert_eq!(t.gov.config().policy, p);
+    let to = Address::generate(&t.env);
+    let id = t.propose(0, &Action::Mint(to, 51), "x");
+    assert_eq!(code(t.gov.try_approve(&id, &1, &t.approval(id, 1, CTX_APPROVE))), Some(Error::MintWindowExceeded as u32));
+    // A zero timelock is refused.
+    let mut z = policy();
+    z.timelock_secs = 0;
+    let d = t.gov.digest(&t.gov.config().next_id, &Action::SetPolicy(z.clone()), &t.memo("x"));
+    let a = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
+    assert_eq!(code(t.gov.try_propose(&0, &Action::SetPolicy(z), &t.memo("x"), &a)), Some(Error::BadPolicy as u32));
+}
