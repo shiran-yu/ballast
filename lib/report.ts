@@ -1,0 +1,367 @@
+// Issuer Control Report: who can mint, freeze, claw back or change the rules of a Stellar
+// asset, and which kind of key each of those powers rests on. Read-only; every finding
+// comes from Horizon (classic account state) or Stellar RPC (the asset's SAC).
+import { Account, Address, Asset, BASE_FEE, Contract, Keypair, Networks, TransactionBuilder, rpc, scValToNative, xdr } from '@stellar/stellar-sdk';
+
+export interface ReportNet {
+  name: 'public' | 'testnet';
+  horizon: string;
+  rpc: string;
+  passphrase: string;
+  explorer: string;
+}
+
+export const MAINNET: ReportNet = {
+  name: 'public',
+  horizon: 'https://horizon.stellar.org',
+  rpc: 'https://mainnet.sorobanrpc.com',
+  passphrase: Networks.PUBLIC,
+  explorer: 'https://stellar.expert/explorer/public',
+};
+
+export const TESTNET_REPORT: ReportNet = {
+  name: 'testnet',
+  horizon: 'https://horizon-testnet.stellar.org',
+  rpc: 'https://soroban-testnet.stellar.org',
+  passphrase: Networks.TESTNET,
+  explorer: 'https://stellar.expert/explorer/testnet',
+};
+
+/** Wasm hashes of released Ballast Governor builds; an admin running one of these is recognised. */
+export const BALLAST_WASM: Record<string, string> = {
+  '5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5': 'ballast-governor 0.1.0',
+};
+
+export type SignerType = 'ed25519_public_key' | 'sha256_hash' | 'preauth_tx' | 'ed25519_signed_payload';
+
+export interface ClassicSigner {
+  key: string;
+  weight: number;
+  type: SignerType;
+}
+
+export interface Authority {
+  kind: 'account' | 'contract' | 'missing';
+  address: string;
+  role: string;
+  /** Fewest keys that together can act; 0 when nobody can. */
+  minKeys: number;
+  /** Keys that could take part in acting. */
+  keys: { key: string; weight: number; type: string }[];
+  threshold?: number;
+  /** True when every way to act needs only Ed25519 (or other classical) signatures. */
+  quantumExposed: boolean;
+  summary: string;
+  wasmHash?: string;
+  governor?: { release: string; threshold: number; signers: number; hybrid: number; policy: Record<string, string> };
+}
+
+export interface Power {
+  id: 'mint' | 'freeze' | 'clawback' | 'rules';
+  label: string;
+  enabled: boolean;
+  note: string;
+  holders: Authority[];
+}
+
+export type Level = 'fixed' | 'pq-governed' | 'single-key' | 'multisig' | 'custom-contract' | 'no-issuer';
+
+export interface Report {
+  asset: { code: string; issuer: string; contract: string };
+  network: string;
+  at: string;
+  ledger?: number;
+  homeDomain?: string;
+  holders?: number;
+  supply?: string;
+  flags: { authRequired: boolean; authRevocable: boolean; authImmutable: boolean; clawbackEnabled: boolean };
+  issuer: Authority;
+  sac: { deployed: boolean; admin?: Authority; adminIsIssuer?: boolean };
+  powers: Power[];
+  level: Level;
+  headline: string;
+  quantumExposed: boolean;
+  evidence: { label: string; url: string }[];
+}
+
+interface HorizonAccount {
+  signers: ClassicSigner[];
+  thresholds: { low_threshold: number; med_threshold: number; high_threshold: number };
+  flags: { auth_required: boolean; auth_revocable: boolean; auth_immutable: boolean; auth_clawback_enabled: boolean };
+  home_domain?: string;
+}
+
+const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
+
+/** Fewest signers whose weights reach `threshold` (Stellar needs at least weight 1). */
+export function minSigners(signers: { weight: number }[], threshold: number): number {
+  const need = Math.max(threshold, 1);
+  const ws = signers.map((s) => s.weight).filter((w) => w > 0).sort((a, b) => b - a);
+  let sum = 0;
+  for (let i = 0; i < ws.length; i++) {
+    sum += ws[i];
+    if (sum >= need) return i + 1;
+  }
+  return 0;
+}
+
+export function accountAuthority(address: string, acct: HorizonAccount | null, level: 'low' | 'med' | 'high', role: string): Authority {
+  if (!acct) {
+    return { kind: 'missing', address, role, minKeys: 0, keys: [], quantumExposed: false, summary: 'account does not exist (merged)' };
+  }
+  const threshold = acct.thresholds[`${level}_threshold` as const];
+  const keys = acct.signers.filter((s) => s.weight > 0);
+  const k = minSigners(keys, threshold);
+  const n = keys.length;
+  let summary: string;
+  if (k === 0) summary = 'locked: no key combination reaches the threshold';
+  else if (k === 1 && n === 1) summary = `one ${keyKind(keys[0].type)}`;
+  else if (k === 1) summary = `any one of ${n} keys`;
+  else summary = `${k} of ${n} keys`;
+  return {
+    kind: 'account',
+    address,
+    role,
+    minKeys: k,
+    keys,
+    threshold,
+    quantumExposed: k > 0 && keys.some((s) => s.type === 'ed25519_public_key' || s.type === 'ed25519_signed_payload'),
+    summary,
+  };
+}
+
+const keyKind = (t: string) =>
+  t === 'ed25519_public_key' ? 'Ed25519 key' : t === 'sha256_hash' ? 'hash-preimage signer' : t === 'preauth_tx' ? 'pre-authorised transaction' : 'signed-payload key';
+
+export class Reporter {
+  private server: rpc.Server;
+  constructor(readonly net: ReportNet = MAINNET) {
+    this.server = new rpc.Server(net.rpc);
+  }
+
+  async account(address: string): Promise<HorizonAccount | null> {
+    const r = await fetch(`${this.net.horizon}/accounts/${address}`);
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error(`horizon ${r.status} for ${address}`);
+    return (await r.json()) as HorizonAccount;
+  }
+
+  async assetStats(code: string, issuer: string): Promise<{ holders?: number; supply?: string }> {
+    const r = await fetch(`${this.net.horizon}/assets?asset_code=${code}&asset_issuer=${issuer}`);
+    if (!r.ok) return {};
+    const rec = (await r.json())._embedded?.records?.[0];
+    if (!rec) return {};
+    const classic = Number(rec.balances?.authorized ?? 0) + Number(rec.balances?.authorized_to_maintain_liabilities ?? 0);
+    return {
+      holders: (rec.accounts?.authorized ?? 0) + (rec.accounts?.authorized_to_maintain_liabilities ?? 0) + (rec.num_contracts ?? 0),
+      supply: (classic + Number(rec.contracts_amount ?? 0)).toFixed(7),
+    };
+  }
+
+  private async view(contractId: string, method: string, args: xdr.ScVal[] = []): Promise<xdr.ScVal | null> {
+    const src = new Account(Keypair.random().publicKey(), '0');
+    const tx = new TransactionBuilder(src, { fee: BASE_FEE, networkPassphrase: this.net.passphrase })
+      .addOperation(new Contract(contractId).call(method, ...args))
+      .setTimeout(30)
+      .build();
+    const sim = await this.server.simulateTransaction(tx);
+    if (rpc.Api.isSimulationError(sim) || !sim.result) return null;
+    return sim.result.retval;
+  }
+
+  async sacDeployed(contractId: string): Promise<boolean> {
+    try {
+      await this.server.getContractInstance(contractId);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /** Wasm hash a contract runs, resolving CAP-85 external references; notes who can swap the code. */
+  async code(id: string): Promise<{ wasmHash?: string; codeOwner?: string }> {
+    try {
+      const exe = (await this.server.getContractInstance(id)).executable;
+      if (exe.type === 'contractExecutableWasm') return { wasmHash: Buffer.from(exe.wasmHash.toBytes()).toString('hex') };
+      if (exe.type === 'contractExecutableExternalRef') {
+        const h = await this.server.getExternalRefWasmHash(exe.externalRef);
+        return { wasmHash: Buffer.from(h).toString('hex'), codeOwner: Address.fromScAddress(exe.externalRef.executableOwner).toString() };
+      }
+    } catch {
+      // Archived or unreadable instance: reported as a custom contract.
+    }
+    return {};
+  }
+
+  async contractAuthority(id: string, role: string): Promise<Authority> {
+    const { wasmHash, codeOwner } = await this.code(id);
+    // Code behind a CAP-85 reference can be swapped by its owner, so it is not trusted as Ballast.
+    const release = wasmHash && !codeOwner ? BALLAST_WASM[wasmHash] : undefined;
+    if (release) {
+      const cfg = scValToNative((await this.view(id, 'config'))!);
+      const signers = cfg.signers as { ed25519_pk?: Buffer }[];
+      const hybrid = signers.filter((s) => s.ed25519_pk).length;
+      const p = cfg.policy;
+      return {
+        kind: 'contract',
+        address: id,
+        role,
+        minKeys: cfg.threshold,
+        keys: [],
+        quantumExposed: false,
+        wasmHash,
+        summary: `Ballast Governor: ${cfg.threshold} of ${signers.length} ML-DSA-65 signers${hybrid ? ` (${hybrid} hybrid)` : ''}`,
+        governor: {
+          release,
+          threshold: cfg.threshold,
+          signers: signers.length,
+          hybrid,
+          policy: {
+            mintWindowSecs: String(p.mint_window_secs),
+            mintWindowLimit: String(p.mint_window_limit),
+            supplyCap: String(p.supply_cap),
+            timelockSecs: String(p.timelock_secs),
+          },
+        },
+      };
+    }
+    return {
+      kind: 'contract',
+      address: id,
+      role,
+      minKeys: 1,
+      keys: [],
+      quantumExposed: false,
+      wasmHash,
+      summary: codeOwner
+        ? `custom contract whose code ${short(codeOwner)} can replace (CAP-85 reference)`
+        : 'custom contract: its code decides; review it',
+    };
+  }
+
+  async report(code: string, issuer: string): Promise<Report> {
+    const asset = code === 'XLM' ? Asset.native() : new Asset(code, issuer);
+    const contract = asset.contractId(this.net.passphrase);
+    const [acct, stats, deployed, latest] = await Promise.all([
+      this.account(issuer),
+      this.assetStats(code, issuer),
+      this.sacDeployed(contract),
+      this.server.getLatestLedger().catch(() => undefined),
+    ]);
+    const flags = {
+      authRequired: !!acct?.flags.auth_required,
+      authRevocable: !!acct?.flags.auth_revocable,
+      authImmutable: !!acct?.flags.auth_immutable,
+      clawbackEnabled: !!acct?.flags.auth_clawback_enabled,
+    };
+    const issuerMed = accountAuthority(issuer, acct, 'med', 'issuer account');
+    const issuerLow = accountAuthority(issuer, acct, 'low', 'issuer account');
+    const issuerHigh = accountAuthority(issuer, acct, 'high', 'issuer account');
+
+    let admin: Authority | undefined;
+    let adminIsIssuer: boolean | undefined;
+    if (deployed) {
+      const v = await this.view(contract, 'admin');
+      const adminAddr = v ? Address.fromScVal(v).toString() : undefined;
+      if (adminAddr) {
+        adminIsIssuer = adminAddr === issuer;
+        if (adminIsIssuer) admin = { ...issuerMed, role: 'SAC admin (the issuer)' };
+        else if (adminAddr.startsWith('G')) admin = accountAuthority(adminAddr, await this.account(adminAddr), 'med', 'SAC admin account');
+        else admin = await this.contractAuthority(adminAddr, 'SAC admin contract');
+      }
+    }
+
+    const can = (a?: Authority) => !!a && a.minKeys > 0;
+    const uniq = (list: (Authority | undefined)[]) => list.filter((a): a is Authority => can(a));
+    // A SAC admin that is the issuer adds no new path beyond the issuer itself.
+    const adminPath = admin && !adminIsIssuer ? admin : undefined;
+
+    const mintHolders = uniq([issuerMed, adminPath]);
+    const freezeHolders = flags.authRevocable ? uniq([issuerLow, adminPath]) : [];
+    const clawHolders = flags.clawbackEnabled ? uniq([issuerMed, adminPath]) : [];
+    const rulesHolders = uniq([issuerHigh, adminPath]);
+
+    const powers: Power[] = [
+      {
+        id: 'mint',
+        label: 'Create new supply',
+        enabled: mintHolders.length > 0,
+        note: mintHolders.length ? 'issuer payments mint; a SAC admin can call mint()' : 'nobody can issue more: supply is fixed',
+        holders: mintHolders,
+      },
+      {
+        id: 'freeze',
+        label: 'Freeze a holder',
+        enabled: freezeHolders.length > 0,
+        note: flags.authRevocable ? 'AUTH_REVOCABLE is set' : 'AUTH_REVOCABLE is not set: holders cannot be frozen',
+        holders: freezeHolders,
+      },
+      {
+        id: 'clawback',
+        label: 'Claw back balances',
+        enabled: clawHolders.length > 0,
+        note: flags.clawbackEnabled ? 'AUTH_CLAWBACK_ENABLED is set (for trustlines opened after it)' : 'clawback is not enabled',
+        holders: clawHolders,
+      },
+      {
+        id: 'rules',
+        label: 'Change keys, flags or admin',
+        enabled: rulesHolders.length > 0,
+        note: flags.authImmutable ? 'flags are immutable; keys and SAC admin may still change' : 'issuer high threshold or SAC set_admin',
+        holders: rulesHolders,
+      },
+    ];
+
+    const active = powers.filter((p) => p.enabled).flatMap((p) => p.holders);
+    const quantumExposed = active.some((a) => a.quantumExposed);
+    const anyMint = mintHolders.length > 0;
+    let level: Level;
+    let headline: string;
+    if (!acct && !admin) {
+      level = 'no-issuer';
+      headline = 'Issuer account no longer exists; no one can issue or administer this asset';
+    } else if (!active.length) {
+      level = 'fixed';
+      headline = 'Locked: no key or contract can mint, freeze, claw back or change the rules';
+    } else if (active.every((a) => a.governor)) {
+      level = 'pq-governed';
+      headline = `Post-quantum governed: ${active[0].summary}`;
+    } else if (active.some((a) => a.kind === 'contract' && !a.governor) && !quantumExposed) {
+      level = 'custom-contract';
+      headline = 'Controlled by a custom contract; review its code';
+    } else if (active.some((a) => a.kind === 'account' && a.minKeys === 1)) {
+      level = 'single-key';
+      const who = active.find((a) => a.kind === 'account' && a.minKeys === 1)!;
+      headline = `${anyMint ? 'Supply' : 'Holder controls'} can be changed by ${who.summary} (${short(who.address)})`;
+    } else {
+      level = 'multisig';
+      const a = active.find((x) => x.kind === 'account')!;
+      headline = `Classical multisig: ${a.summary}`;
+    }
+
+    const ex = this.net.explorer;
+    return {
+      asset: { code, issuer, contract },
+      network: this.net.name,
+      at: new Date().toISOString(),
+      ledger: latest?.sequence,
+      homeDomain: acct?.home_domain,
+      holders: stats.holders,
+      supply: stats.supply,
+      flags,
+      issuer: issuerMed,
+      sac: { deployed, admin, adminIsIssuer },
+      powers,
+      level,
+      headline,
+      quantumExposed,
+      evidence: [
+        { label: 'Issuer account (Horizon JSON)', url: `${this.net.horizon}/accounts/${issuer}` },
+        { label: 'Issuer on StellarExpert', url: `${ex}/account/${issuer}` },
+        { label: 'Asset statistics (Horizon JSON)', url: `${this.net.horizon}/assets?asset_code=${code}&asset_issuer=${issuer}` },
+        ...(deployed ? [{ label: 'Stellar Asset Contract', url: `${ex}/contract/${contract}` }] : []),
+        ...(admin && !adminIsIssuer ? [{ label: 'SAC admin', url: `${ex}/${admin.kind === 'contract' ? 'contract' : 'account'}/${admin.address}` }] : []),
+      ],
+    };
+  }
+}
