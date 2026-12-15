@@ -2,14 +2,14 @@
 // Only the ranking comes from the public StellarExpert API (its market-cap figures are not used:
 // they are unreliable for thin assets); every control finding and holder count comes from
 // Horizon and Stellar RPC through lib/report.ts.
-// Usage: npx tsx scripts/scan.ts [--top 100] [--out data/mainnet-scan.json]
+// Usage: npx tsx scripts/scan.ts [--top 100] [--out public/mainnet-scan.json]
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { Reporter, type Report } from '../lib/report.ts';
 
 const arg = (n: string, d: string) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : d);
 const TOP = Number(arg('--top', '100'));
-const OUT = arg('--out', 'data/mainnet-scan.json');
+const OUT = arg('--out', 'public/mainnet-scan.json');
 
 interface Ranked {
   code: string;
