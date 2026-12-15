@@ -1,11 +1,11 @@
 //! Ballast Governor: post-quantum, multi-party control of a Stellar asset.
 //!
 //! The governor becomes the admin of a Stellar Asset Contract (SAC). Operational actions (mint,
-//! clawback, freeze) need `operational_threshold` approvals; control changes (admin handover,
-//! policy, signer set) need `control_threshold`. Each approval is an ML-DSA-65 signature
-//! (FIPS 204, CAP-87) and, for hybrid signers, an Ed25519 co-signature over the same digest.
-//! Mints are rate-limited and capped; control changes are timelocked and any signer the change
-//! keeps can veto them before they execute.
+//! clawback, freeze, pause minting) need `operational_threshold` approvals; control changes (admin
+//! handover, policy, signer set, unpause minting) need `control_threshold`. Each approval is an
+//! ML-DSA-65 signature (FIPS 204, CAP-87) and, for hybrid signers, an Ed25519 co-signature over the
+//! same digest. Mints are rate-limited and capped; control changes are timelocked and any signer
+//! the change keeps can veto them before they execute.
 //!
 //! The contract has no upgrade path: the code that governs the asset is the code holders
 //! can verify.
@@ -19,7 +19,9 @@ use soroban_sdk::{
 #[cfg(test)]
 mod test;
 
-/// Domain-separation contexts passed to ML-DSA (FIPS 204 `ctx`).
+/// Domain-separation contexts passed to ML-DSA (FIPS 204 `ctx`). A proposer's signature can never
+/// be replayed as an approval of the same digest, nor an approval as a proposal.
+pub const CTX_PROPOSE: &[u8] = b"ballast:propose:v1";
 pub const CTX_APPROVE: &[u8] = b"ballast:approve:v1";
 pub const CTX_CANCEL: &[u8] = b"ballast:cancel:v1";
 
@@ -57,6 +59,8 @@ pub enum Error {
     OnlyProposerCanCancel = 120,
     TooManyMintsInWindow = 121,
     EmptyBatch = 122,
+    MintingPaused = 123,
+    AdminIsGovernor = 124,
 }
 
 /// One approver. The ML-DSA-65 key is mandatory; an Ed25519 key makes the signer hybrid.
@@ -111,6 +115,10 @@ pub enum Action {
     SetPolicy(Policy),
     /// Replace the signer set, operational threshold and control threshold (timelocked); invalidates pending proposals.
     SetSigners(Vec<Signer>, u32, u32),
+    /// Stop every mint at once (operational threshold, runs on approval, no veto).
+    PauseMinting,
+    /// Allow mints again (control threshold, timelocked, vetoable).
+    UnpauseMinting,
 }
 
 #[contracttype]
@@ -184,13 +192,15 @@ pub struct MintLog {
 pub struct Config {
     pub asset: Address,
     pub signers: Vec<Signer>,
-    /// Approvals for Mint, Clawback and SetAuthorized.
+    /// Approvals for Mint, Clawback, SetAuthorized and PauseMinting.
     pub operational_threshold: u32,
-    /// Approvals for SetAdmin, SetPolicy and SetSigners; never below the operational threshold.
+    /// Approvals for SetAdmin, SetPolicy, SetSigners and UnpauseMinting; never below the operational threshold.
     pub control_threshold: u32,
     pub policy: Policy,
     pub epoch: u32,
     pub next_id: u64,
+    /// Set by PauseMinting, cleared by UnpauseMinting; while set every Mint fails.
+    pub mint_paused: bool,
 }
 
 #[contracttype]
@@ -241,14 +251,14 @@ impl Governor {
     pub fn __constructor(env: Env, asset: Address, signers: Vec<Signer>, operational_threshold: u32, control_threshold: u32, policy: Policy) {
         check_signers(&env, &signers, operational_threshold, control_threshold);
         check_policy(&env, &policy);
-        let cfg = Config { asset, signers, operational_threshold, control_threshold, policy, epoch: 0, next_id: 0 };
+        let cfg = Config { asset, signers, operational_threshold, control_threshold, policy, epoch: 0, next_id: 0, mint_paused: false };
         env.storage().instance().set(&Key::Config, &cfg);
         env.storage().instance().set(&Key::Mint, &MintLog { recent: Vec::new(&env), net_issued: 0 });
         bump_instance(&env);
     }
 
     /// Open a proposal; the proposer's signature counts as the first approval.
-    /// Sign `digest(next_id, action, memo)` with context `ballast:approve:v1`.
+    /// Sign `digest(next_id, action, memo)` with context `ballast:propose:v1`.
     pub fn propose(env: Env, signer: u32, action: Action, memo: String, approval: Approval) -> u64 {
         let mut cfg = load_config(&env);
         if let Action::SetSigners(s, op, ctl) = &action {
@@ -256,6 +266,11 @@ impl Governor {
         }
         if let Action::SetPolicy(p) = &action {
             check_policy(&env, p);
+        }
+        if let Action::SetAdmin(a) = &action {
+            if *a == env.current_contract_address() {
+                panic_with_error!(&env, Error::AdminIsGovernor);
+            }
         }
         check_amount(&env, &action);
         if memo.len() > MAX_MEMO {
@@ -280,7 +295,7 @@ impl Governor {
             status: Status::Pending,
         };
         Proposed { id, signer, action: p.action.clone(), memo: p.memo.clone() }.publish(&env);
-        add_approval(&env, &cfg, id, &mut p, signer, &approval);
+        add_approval(&env, &cfg, id, &mut p, signer, CTX_PROPOSE, &approval);
         complete_if_met(&env, &cfg, id, &mut p);
         save(&env, id, &p);
         bump_instance(&env);
@@ -291,7 +306,7 @@ impl Governor {
     pub fn approve(env: Env, id: u64, signer: u32, approval: Approval) -> Status {
         let cfg = load_config(&env);
         let mut p = load_pending(&env, id);
-        add_approval(&env, &cfg, id, &mut p, signer, &approval);
+        add_approval(&env, &cfg, id, &mut p, signer, CTX_APPROVE, &approval);
         complete_if_met(&env, &cfg, id, &mut p);
         save(&env, id, &p);
         bump_instance(&env);
@@ -308,7 +323,7 @@ impl Governor {
         let cfg = load_config(&env);
         let mut p = load_pending(&env, id);
         for a in approvals.iter() {
-            add_approval(&env, &cfg, id, &mut p, a.signer, &a.approval);
+            add_approval(&env, &cfg, id, &mut p, a.signer, CTX_APPROVE, &a.approval);
         }
         complete_if_met(&env, &cfg, id, &mut p);
         save(&env, id, &p);
@@ -339,9 +354,9 @@ impl Governor {
     }
 
     /// Withdraw or veto. The proposer may withdraw its own proposal of any kind while it is still
-    /// pending. A control change (SetAdmin, SetPolicy, SetSigners), pending or approved, can also be
-    /// vetoed by any signer the change keeps. A pending mint, freeze or clawback can only be withdrawn
-    /// by its proposer, so one hostile key cannot block incident response.
+    /// pending. A control change (SetAdmin, SetPolicy, SetSigners, UnpauseMinting), pending or
+    /// approved, can also be vetoed by any signer the change keeps. A pending mint, freeze, clawback
+    /// or pause can only be withdrawn by its proposer, so one hostile key cannot block incident response.
     /// Sign `digest(id, action, memo)` with context `ballast:cancel:v1`.
     pub fn cancel(env: Env, id: u64, signer: u32, approval: Approval) {
         let cfg = load_config(&env);
@@ -410,10 +425,11 @@ impl Governor {
 }
 
 fn is_timelocked(a: &Action) -> bool {
-    matches!(a, Action::SetAdmin(_) | Action::SetPolicy(_) | Action::SetSigners(..))
+    matches!(a, Action::SetAdmin(_) | Action::SetPolicy(_) | Action::SetSigners(..) | Action::UnpauseMinting)
 }
 
-fn add_approval(env: &Env, cfg: &Config, id: u64, p: &mut Proposal, signer: u32, approval: &Approval) {
+/// `ctx` is CTX_PROPOSE for the proposer's own signature, CTX_APPROVE for every later one.
+fn add_approval(env: &Env, cfg: &Config, id: u64, p: &mut Proposal, signer: u32, ctx: &[u8], approval: &Approval) {
     if p.epoch != cfg.epoch {
         panic_with_error!(env, Error::StaleSignerSet);
     }
@@ -428,7 +444,7 @@ fn add_approval(env: &Env, cfg: &Config, id: u64, p: &mut Proposal, signer: u32,
         panic_with_error!(env, Error::AlreadyApproved);
     }
     let msg = payload_digest(env, p.epoch, id, &p.action, &p.memo);
-    verify(env, cfg, signer, &msg, CTX_APPROVE, approval);
+    verify(env, cfg, signer, &msg, ctx, approval);
     p.approvals |= bit;
     Approved { id, signer, approvals: p.approvals.count_ones() }.publish(env);
 }
@@ -457,6 +473,9 @@ fn run(env: &Env, id: u64, p: &mut Proposal) {
     let sac = StellarAssetClient::new(env, &cfg.asset);
     match &p.action {
         Action::Mint(to, amount) => {
+            if cfg.mint_paused {
+                panic_with_error!(env, Error::MintingPaused);
+            }
             let mut m = load_mints(env, &cfg);
             // Overflow is reported as the limit it would break, never as a host panic.
             let in_window = window_sum(&m).and_then(|s| s.checked_add(*amount));
@@ -493,6 +512,10 @@ fn run(env: &Env, id: u64, p: &mut Proposal) {
             cfg.operational_threshold = *op;
             cfg.control_threshold = *ctl;
             cfg.epoch += 1;
+            env.storage().instance().set(&Key::Config, &cfg);
+        }
+        Action::PauseMinting | Action::UnpauseMinting => {
+            cfg.mint_paused = p.action == Action::PauseMinting;
             env.storage().instance().set(&Key::Config, &cfg);
         }
     }

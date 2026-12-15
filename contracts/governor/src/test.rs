@@ -102,7 +102,7 @@ impl T<'_> {
         let id = self.gov.config().next_id;
         let m = self.memo(memo);
         let d = self.gov.digest(&id, action, &m);
-        let a = self.keys[signer as usize].sign(&self.env, &d, CTX_APPROVE);
+        let a = self.keys[signer as usize].sign(&self.env, &d, CTX_PROPOSE);
         self.gov.propose(&signer, action, &m, &a)
     }
 
@@ -121,7 +121,7 @@ impl T<'_> {
         let id = self.gov.config().next_id;
         let m = self.memo(memo);
         let d = self.gov.digest(&id, action, &m);
-        let a = self.keys[signer as usize].sign(&self.env, &d, CTX_APPROVE);
+        let a = self.keys[signer as usize].sign(&self.env, &d, CTX_PROPOSE);
         code(self.gov.try_propose(&signer, action, &m, &a))
     }
 
@@ -192,7 +192,7 @@ fn signature_bound_to_action() {
     let id = t.gov.config().next_id;
     let m = t.memo("x");
     let d = t.gov.digest(&id, &Action::Mint(to.clone(), 1), &m);
-    let a = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
+    let a = t.keys[0].sign(&t.env, &d, CTX_PROPOSE);
     assert!(t.gov.try_propose(&0, &Action::Mint(to, 1_000), &m, &a).is_err());
 }
 
@@ -337,7 +337,7 @@ fn non_positive_amount_rejected() {
     let id = t.gov.config().next_id;
     let m = t.memo("x");
     let d = t.gov.digest(&id, &a, &m);
-    let ap = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
+    let ap = t.keys[0].sign(&t.env, &d, CTX_PROPOSE);
     assert_eq!(code(t.gov.try_propose(&0, &a, &m, &ap)), Some(Error::BadAmount as u32));
 }
 
@@ -439,7 +439,7 @@ fn long_memo_rejected() {
     let action = Action::Mint(to, 1);
     let memo = t.memo(&"x".repeat(257));
     let d = t.gov.digest(&0, &action, &memo);
-    let a = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
+    let a = t.keys[0].sign(&t.env, &d, CTX_PROPOSE);
     assert_eq!(code(t.gov.try_propose(&0, &action, &memo, &a)), Some(Error::MemoTooLong as u32));
 }
 
@@ -447,25 +447,121 @@ fn unhex(s: &str) -> std::vec::Vec<u8> {
     (0..s.len()).step_by(2).map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap()).collect()
 }
 
-#[test]
-fn contract_accepts_typescript_signature() {
-    // fixtures/ts_approval_sig.hex: @noble/post-quantum, deterministic (rnd = 0), seed [1; 32], over FIXTURE_DIGEST.
-    let ts_sig = unhex(include_str!("../fixtures/ts_approval_sig.hex").trim());
-    let rust_sig = Key::new(1, false).ml.expanded_key().sign_deterministic(&unhex(FIXTURE_DIGEST), CTX_APPROVE).unwrap().encode();
-    assert_eq!(ts_sig.as_slice(), rust_sig.as_slice(), "FIPS 204 deterministic signatures differ");
-
-    let env = Env::default();
+/// The fixture governor (2 of 3) on network [7; 32], and the action and memo FIXTURE_DIGEST covers.
+fn fixture_governor(env: &Env) -> (GovernorClient<'_>, Action, String) {
     env.cost_estimate().budget().reset_unlimited();
     env.ledger().set_network_id([7; 32]);
-    let asset = env.register_stellar_asset_contract_v2(Address::generate(&env));
-    let gov = Address::from_str(&env, FIXTURE_GOV);
-    let signers = Vec::from_array(&env, [Key::new(1, false).signer(&env), Key::new(2, false).signer(&env)]);
-    env.register_at(&gov, Governor, (asset.address(), signers, 2u32, 2u32, policy()));
-    let action = Action::Mint(Address::from_str(&env, FIXTURE_TO), 5);
-    let approval = Approval { ml_dsa_sig: BytesN::from_array(&env, &ts_sig.try_into().unwrap()), ed25519_sig: None };
-    let client = GovernorClient::new(&env, &gov);
-    assert_eq!(client.propose(&0, &action, &String::from_str(&env, "fixture"), &approval), 0);
-    assert_eq!(client.proposal(&0).approvals, 1);
+    let asset = env.register_stellar_asset_contract_v2(Address::generate(env));
+    let gov = Address::from_str(env, FIXTURE_GOV);
+    let signers = Vec::from_array(env, [Key::new(1, false).signer(env), Key::new(2, false).signer(env), Key::new(3, false).signer(env)]);
+    env.register_at(&gov, Governor, (asset.address(), signers, 3u32, 3u32, policy()));
+    (GovernorClient::new(env, &gov), Action::Mint(Address::from_str(env, FIXTURE_TO), 5), String::from_str(env, "fixture"))
+}
+
+/// A fixture file of @noble/post-quantum, deterministic (rnd = 0), seed [1; 32], over FIXTURE_DIGEST; checked against the Rust signer.
+fn ts_fixture(env: &Env, hex_text: &str, ctx: &[u8]) -> Approval {
+    let ts_sig = unhex(hex_text.trim());
+    let rust_sig = Key::new(1, false).ml.expanded_key().sign_deterministic(&unhex(FIXTURE_DIGEST), ctx).unwrap().encode();
+    assert_eq!(ts_sig.as_slice(), rust_sig.as_slice(), "FIPS 204 deterministic signatures differ");
+    Approval { ml_dsa_sig: BytesN::from_array(env, &ts_sig.try_into().unwrap()), ed25519_sig: None }
+}
+
+#[test]
+fn contract_accepts_typescript_signature() {
+    // An approval made by the TypeScript client (fixtures/ts_approval_sig.hex, context ballast:approve:v1).
+    let env = Env::default();
+    let (client, action, memo) = fixture_governor(&env);
+    let d = client.digest(&0, &action, &memo);
+    let first = Key::new(2, false).sign(&env, &d, CTX_PROPOSE);
+    assert_eq!(client.propose(&1, &action, &memo, &first), 0);
+    client.approve(&0, &0, &ts_fixture(&env, include_str!("../fixtures/ts_approval_sig.hex"), CTX_APPROVE));
+    assert_eq!(client.proposal(&0).approvals, 0b011);
+
+    // A proposal signed by the TypeScript client (fixtures/ts_propose_sig.hex, context ballast:propose:v1).
+    let env = Env::default();
+    let (client, action, memo) = fixture_governor(&env);
+    assert_eq!(client.propose(&0, &action, &memo, &ts_fixture(&env, include_str!("../fixtures/ts_propose_sig.hex"), CTX_PROPOSE)), 0);
+    assert_eq!(client.proposal(&0).approvals, 0b001);
+}
+
+#[test]
+fn propose_and_approve_signatures_do_not_replay() {
+    let t = setup();
+    let to = Address::generate(&t.env);
+    let action = Action::Mint(to, 1);
+    let m = t.memo("x");
+    let id = t.gov.config().next_id;
+    let d = t.gov.digest(&id, &action, &m);
+    // Signer 0 signs a proposal; signer 1 front-runs it with the same action at the same id...
+    let victim = t.keys[0].sign(&t.env, &d, CTX_PROPOSE);
+    assert_eq!(t.propose(1, &action, "x"), id);
+    // ...but signer 0's proposal signature does not count as its approval of #id.
+    assert!(t.gov.try_approve(&id, &0, &victim).is_err());
+    assert_eq!(t.gov.proposal(&id).approvals, 0b010);
+    // Nor does an approval signature open a proposal.
+    let id = t.gov.config().next_id;
+    let d = t.gov.digest(&id, &action, &m);
+    let approval = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
+    assert!(t.gov.try_propose(&0, &action, &m, &approval).is_err());
+    assert_eq!(t.gov.config().next_id, id);
+}
+
+#[test]
+fn pause_is_instant_and_unpause_is_a_control_change() {
+    let t = setup_full(std::vec![Key::new(1, false), Key::new(2, false), Key::new(3, false), Key::new(4, false)], 2, 3, policy());
+    let holder = Address::generate(&t.env);
+    let id = t.propose(0, &Action::Mint(holder.clone(), 500), "issue");
+    t.approve(id, 1);
+    // Pause: operational threshold, runs on the approval that meets it, no timelock.
+    let pause = t.propose(2, &Action::PauseMinting, "incident 9");
+    assert_eq!(t.gov.proposal(&pause).threshold, 2);
+    assert!(!t.gov.config().mint_paused);
+    assert_eq!(t.approve(pause, 3), Status::Executed);
+    assert!(t.gov.config().mint_paused);
+    // Every mint now fails, at its threshold approval.
+    let mint = t.propose(0, &Action::Mint(holder.clone(), 1), "while paused");
+    assert_eq!(code(t.gov.try_approve(&mint, &1, &t.approval(mint, 1, CTX_APPROVE))), Some(Error::MintingPaused as u32));
+    // Freeze and clawback still work.
+    let id = t.propose(0, &Action::SetAuthorized(holder.clone(), false), "freeze");
+    assert_eq!(t.approve(id, 1), Status::Executed);
+    let id = t.propose(0, &Action::Clawback(holder.clone(), 200), "clawback");
+    assert_eq!(t.approve(id, 1), Status::Executed);
+    assert_eq!(t.token.balance(&holder), 300);
+    let id = t.propose(0, &Action::SetAuthorized(holder.clone(), true), "unfreeze");
+    t.approve(id, 1);
+    // Unpause: control threshold, timelocked, and a kept signer can veto it.
+    let unpause = t.propose(0, &Action::UnpauseMinting, "incident 9 closed");
+    assert_eq!(t.gov.proposal(&unpause).threshold, 3);
+    assert_eq!(t.approve(unpause, 1), Status::Pending);
+    assert_eq!(t.approve(unpause, 2), Status::Approved);
+    assert_eq!(code(t.gov.try_execute(&unpause)), Some(Error::Timelocked as u32));
+    assert_eq!(t.cancel_code(unpause, 3), None);
+    assert!(t.gov.config().mint_paused);
+    let unpause = t.propose(0, &Action::UnpauseMinting, "incident 9 closed");
+    t.gov.approve_batch(&unpause, &t.batch(unpause, &[1, 2]));
+    t.advance(2 * DAY);
+    t.gov.execute(&unpause);
+    assert!(!t.gov.config().mint_paused);
+    // The mint that failed while paused is still pending and now executes.
+    assert_eq!(t.approve(mint, 1), Status::Executed);
+    assert_eq!(t.token.balance(&holder), 301);
+}
+
+#[test]
+fn pause_has_no_veto_but_its_proposer_may_withdraw() {
+    let t = setup_full(std::vec![Key::new(1, false), Key::new(2, false), Key::new(3, false)], 2, 3, policy());
+    let id = t.propose(0, &Action::PauseMinting, "pause");
+    assert_eq!(t.cancel_code(id, 1), Some(Error::OnlyProposerCanCancel as u32));
+    assert_eq!(t.cancel_code(id, 0), None);
+    assert_eq!(t.gov.proposal(&id).status, Status::Cancelled);
+}
+
+#[test]
+fn governor_cannot_be_its_own_admin() {
+    let t = setup();
+    let me = t.gov.address.clone();
+    assert_eq!(t.try_propose(0, &Action::SetAdmin(me), "self"), Some(Error::AdminIsGovernor as u32));
+    assert_eq!(t.try_propose(0, &Action::SetAdmin(Address::generate(&t.env)), "other"), None);
 }
 
 #[test]
@@ -511,7 +607,7 @@ fn policy_bounds_and_hybrid_duplicates_rejected() {
         let a = Action::SetPolicy(p);
         let id = t.gov.config().next_id;
         let d = t.gov.digest(&id, &a, &t.memo("x"));
-        let sig = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
+        let sig = t.keys[0].sign(&t.env, &d, CTX_PROPOSE);
         assert_eq!(code(t.gov.try_propose(&0, &a, &t.memo("x"), &sig)), Some(Error::BadPolicy as u32));
     }
     let mut s1 = Key::new(7, true).signer(&t.env);
@@ -520,7 +616,7 @@ fn policy_bounds_and_hybrid_duplicates_rejected() {
     let a = Action::SetSigners(Vec::from_array(&t.env, [s1, s2]), 1, 1);
     let id = t.gov.config().next_id;
     let d = t.gov.digest(&id, &a, &t.memo("x"));
-    let sig = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
+    let sig = t.keys[0].sign(&t.env, &d, CTX_PROPOSE);
     assert_eq!(code(t.gov.try_propose(&0, &a, &t.memo("x"), &sig)), Some(Error::DuplicateSigner as u32));
 }
 
@@ -542,7 +638,7 @@ fn set_policy_is_timelocked_and_applies() {
     let mut z = policy();
     z.timelock_secs = 0;
     let d = t.gov.digest(&t.gov.config().next_id, &Action::SetPolicy(z.clone()), &t.memo("x"));
-    let a = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
+    let a = t.keys[0].sign(&t.env, &d, CTX_PROPOSE);
     assert_eq!(code(t.gov.try_propose(&0, &Action::SetPolicy(z), &t.memo("x"), &a)), Some(Error::BadPolicy as u32));
 }
 
@@ -620,6 +716,7 @@ fn error_codes_start_at_101() {
     assert_eq!(Error::BadThreshold as u32, 101);
     assert_eq!(Error::TooManyMintsInWindow as u32, 121);
     assert_eq!(Error::EmptyBatch as u32, 122);
+    assert_eq!(Error::AdminIsGovernor as u32, 124);
 }
 
 #[test]
