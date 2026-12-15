@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Networks } from '@stellar/stellar-sdk';
-import { checkBundle, decodeBundle, encodeBundle, makeBundle, splitBundles, type Bundle } from '../lib/bundle.ts';
-import type { Shown } from '../lib/client.ts';
+import { checkBundle, decodeBundle, encodeBundle, makeBundle, splitBundles, submitBlocker, type Bundle } from '../lib/bundle.ts';
+import type { GovProposal, Shown } from '../lib/client.ts';
 import { CTX_APPROVE, CTX_CANCEL, payloadDigest, sign, signerFromSeed } from '../lib/governor.ts';
 
 const GOV = 'CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L';
@@ -73,5 +73,60 @@ describe('approval bundles', () => {
     expect(() => decodeBundle('ballast1.!!!')).toThrow(/damaged/);
     const text = encodeBundle({ ...bundle(0), kind: 'execute' as 'approve' });
     expect(() => decodeBundle(text)).toThrow(/damaged or from an unknown version/);
+  });
+});
+
+describe('submitBlocker mirrors the contract', () => {
+  const s2 = signerFromSeed(new Uint8Array(32).fill(9));
+  const cfg = { epoch: 0, signers: [s0, s1, s2] };
+  const base: GovProposal = {
+    ...shown,
+    createdAt: 1_000,
+    approvals: [0],
+    threshold: 2,
+    approvedAt: 0,
+    proposer: 0,
+    executeAfter: 0,
+    expiresAt: 2_000,
+    status: 'Pending',
+  };
+  const b = (signer: number, kind: 'approve' | 'cancel' = 'approve') => ({ ...bundle(0, kind), signer });
+
+  it('lets an approval through while pending and open', () => {
+    expect(submitBlocker([b(1)], base, cfg, 1_500)).toBeUndefined();
+    expect(submitBlocker([b(1)], base, cfg, 2_000)).toBeUndefined();
+  });
+
+  it('refuses an approval once the proposal has expired by ledger time', () => {
+    expect(submitBlocker([b(1)], base, cfg, 2_001)).toMatch(/^Proposal #3 expired at 1970-01-01 00:33 UTC/);
+  });
+
+  it('refuses stale, closed and repeated approvals', () => {
+    expect(submitBlocker([b(1)], base, { ...cfg, epoch: 1 }, 1_500)).toMatch(/stale/);
+    expect(submitBlocker([b(1)], { ...base, status: 'Approved' }, cfg, 1_500)).toMatch(/is approved, so it takes no more approvals/);
+    expect(submitBlocker([b(1), b(0)], base, cfg, 1_500)).toBe('Signer 0 has already approved #3.');
+  });
+
+  it('cancel: the proposer withdraws while pending; nobody else cancels a mint', () => {
+    expect(submitBlocker([b(0, 'cancel')], base, cfg, 1_500)).toBeUndefined();
+    // The contract has no expiry check on cancel.
+    expect(submitBlocker([b(0, 'cancel')], base, cfg, 9_999)).toBeUndefined();
+    expect(submitBlocker([b(1, 'cancel')], base, cfg, 1_500)).toMatch(/^Only signer 0, who proposed #3, can withdraw it/);
+    expect(submitBlocker([b(0, 'cancel')], { ...base, status: 'Executed' }, cfg, 1_500)).toMatch(/nothing to cancel/);
+  });
+
+  it('cancel: a control change is vetoed only by a signer it keeps, whole', () => {
+    const rotate: GovProposal = {
+      ...base,
+      status: 'Approved',
+      action: { kind: 'SetSigners', signers: [s0, { mlDsaPk: s1.mlDsaPk }], operationalThreshold: 1, controlThreshold: 2 },
+    };
+    // Kept signer 0 may veto, even after approval; the proposer cannot withdraw once approved, but here it is kept.
+    expect(submitBlocker([b(0, 'cancel')], rotate, cfg, 1_500)).toBeUndefined();
+    // Signer 1 keeps its ML-DSA key but loses its Ed25519 key: replaced, so no veto.
+    expect(submitBlocker([b(1, 'cancel')], rotate, cfg, 1_500)).toMatch(/^Signer 1 cannot veto #3: the change removes or replaces it/);
+    expect(submitBlocker([b(2, 'cancel')], rotate, cfg, 1_500)).toMatch(/^Signer 2 cannot veto/);
+    const admin: GovProposal = { ...base, proposer: 1, action: { kind: 'SetAdmin', admin: TO } };
+    expect(submitBlocker([b(2, 'cancel')], admin, cfg, 1_500)).toBeUndefined();
   });
 });

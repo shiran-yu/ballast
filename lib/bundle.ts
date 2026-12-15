@@ -1,8 +1,8 @@
 // Signed approval bundles: one signer's approve or cancel signature as copy-paste text, so
 // signers on different devices cooperate without sharing seeds. Any account can submit one.
 import { sha256 } from '@noble/hashes/sha2.js';
-import type { BundleKind, Shown } from './client.ts';
-import { type Approval, type SignerPub, CTX_APPROVE, CTX_CANCEL, fromHex, payloadDigest, toHex, verifyLocal } from './governor.ts';
+import type { BundleKind, GovConfig, GovProposal, Shown } from './client.ts';
+import { type Approval, type SignerPub, CTX_APPROVE, CTX_CANCEL, TIMELOCKED, fromHex, payloadDigest, sameSigner, toHex, verifyLocal } from './governor.ts';
 
 export const BUNDLE_PREFIX = 'ballast1.';
 
@@ -127,4 +127,30 @@ export function checkBundle(b: Bundle, ctx: BundleContext): { approval: Approval
   }
   if (!good) throw new Error(`The signature does not verify against signer ${b.signer}'s public key.`);
   return { approval, digest: local };
+}
+
+/**
+ * Why governor v0.4.0 would refuse these checked bundles at ledger time `now`, or undefined. Approvals:
+ * the proposal must be pending, in the current epoch, not expired, and not yet approved by the signer.
+ * Cancels: the proposer withdraws while pending; otherwise only a control change can be vetoed, by a
+ * signer the change keeps whole (ML-DSA and Ed25519 keys). The contract has no expiry check on cancel.
+ */
+export function submitBlocker(bs: Bundle[], p: GovProposal, cfg: Pick<GovConfig, 'epoch' | 'signers'>, now: number): string | undefined {
+  const b = bs[0];
+  if (p.epoch !== cfg.epoch) return `Proposal #${p.id} is stale: the signer set changed after it was made.`;
+  if (b.kind === 'approve') {
+    if (p.status !== 'Pending') return `Proposal #${p.id} is ${p.status.toLowerCase()}, so it takes no more approvals.`;
+    if (now > p.expiresAt)
+      return `Proposal #${p.id} expired at ${new Date(p.expiresAt * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC (ledger time); the contract refuses approvals after that.`;
+    const already = bs.find((x) => p.approvals.includes(x.signer));
+    return already ? `Signer ${already.signer} has already approved #${p.id}.` : undefined;
+  }
+  if (p.status !== 'Pending' && p.status !== 'Approved') return `Proposal #${p.id} is ${p.status.toLowerCase()}, so there is nothing to cancel.`;
+  if (p.status === 'Pending' && b.signer === p.proposer) return undefined;
+  if (!TIMELOCKED.includes(p.action.kind))
+    return `Only signer ${p.proposer}, who proposed #${p.id}, can withdraw it, and only while it is pending: a mint, freeze or clawback has no veto.`;
+  const s = cfg.signers[b.signer];
+  if (p.action.kind === 'SetSigners' && s && !p.action.signers.some((n) => sameSigner(n, s)))
+    return `Signer ${b.signer} cannot veto #${p.id}: the change removes or replaces it.${p.status === 'Pending' ? ` Only signer ${p.proposer}, who proposed it, can withdraw it.` : ''}`;
+  return undefined;
 }
