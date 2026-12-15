@@ -175,16 +175,26 @@ recognises a governor only by that hash, and only when it is configured for the 
 - One ML-DSA-65 verification plus a mint costs about 3 million CPU instructions in the SDK test
   budget (the test asserts it stays under 100 million).
 
-**Report rules** (`assess()` in `lib/report.ts`): a payment from the issuer creates supply and
-needs the medium threshold; freezing (`SetTrustLineFlags`) needs the low threshold and
-`AUTH_REVOCABLE`; clawback needs the medium threshold and `AUTH_CLAWBACK_ENABLED`; changing
-flags, and `set_admin` on a SAC the issuer administers, need the medium threshold; changing
-signers or thresholds needs the high threshold. Key counts are exact for weighted signers: when
-only some keys can act alone, the report says how many. A SAC admin other than the issuer adds its own path to
-mint, freeze, claw back and `set_admin`. An account admin is assessed like the issuer at its
-medium threshold. A contract admin running a known Ballast Wasm is read through its `config()`;
-any other contract is reported as *custom contract, review its code*, and one running code behind a
-CAP-85 external reference names the owner who can swap that code.
+**Report rules** (`assess()` in `lib/report.ts`, tested in `test/report.test.ts`):
+
+- A payment from the issuer creates supply and needs the medium threshold; clawback needs medium
+  and `AUTH_CLAWBACK_ENABLED`; freezing (`SetTrustLineFlags`) needs low and `AUTH_REVOCABLE`;
+  setting flags needs medium; changing signers, master weight or thresholds needs high.
+- Thresholds are not independent: whoever reaches the high threshold can lower the others, so
+  each power is credited to the cheaper of its own threshold and the high one (the report says
+  "via the high threshold" when that route wins). If `AUTH_REVOCABLE` is off but flags are not
+  immutable, freezing is still possible for whoever can both set the flag and freeze.
+- Key counts are exact for weighted signers: when only some keys can act alone, the report says
+  how many. Only Ed25519 keys count as quantum-exposed; hash-preimage signers do not, and
+  pre-authorised transactions are listed but not counted as keys.
+- A merged issuer is not "locked": anyone can recreate the account, and its old key then signs
+  with full weight. The report flags it, and the migration plan blocks.
+- A SAC admin other than the issuer adds its own path to mint, freeze, claw back and `set_admin`;
+  only the current admin can call `set_admin`. An account admin is assessed like the issuer. A
+  contract admin running the current Ballast Wasm, configured for this asset, is read through its
+  `config()`; any other contract (including older Ballast builds) is reported as *custom contract,
+  review its code*, and one running code behind a CAP-85 external reference names the owner who
+  can swap that code.
 
 ## Limits (read before relying on it)
 
