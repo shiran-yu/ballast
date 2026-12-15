@@ -5,7 +5,7 @@ import * as deploy from '../../lib/deploy.ts';
 import { GovernorClient } from '../../lib/client.ts';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { type SignerKey, fingerprint, newSigner, toHex } from '../../lib/governor.ts';
-import { checkMigration } from '../../lib/validate.ts';
+import { checkMigration, controlWarning } from '../../lib/validate.ts';
 import { Addr, Tx, errText } from '../ui.tsx';
 import { feePayer, saveGov } from '../keys.ts';
 import { go } from '../router.ts';
@@ -36,9 +36,9 @@ const PLAN = [
 
 export function Migrate() {
   const [code, setCode] = useState('QBOND');
-  const [n, setN] = useState(3);
+  // 2-of-4 operational, 3-of-4 control: one lost key blocks nothing.
+  const [n, setN] = useState(4);
   const [op, setOp] = useState(2);
-  // Defaults to every signer; follows the signer count until edited.
   const [ctl, setCtl] = useState(3);
   const [hybrid, setHybrid] = useState(false);
   const [limit, setLimit] = useState('1000000');
@@ -150,11 +150,7 @@ export function Migrate() {
                 min={1}
                 max={10}
                 value={n}
-                onChange={(e) => {
-                  const v = Number(e.target.value);
-                  setCtl((c) => (c === n ? v : c));
-                  setN(v);
-                }}
+                onChange={(e) => setN(Number(e.target.value))}
                 style={{ width: 96 }}
               />
             </label>
@@ -167,7 +163,18 @@ export function Migrate() {
               <input type="number" min={op} max={n} value={ctl} onChange={(e) => setCtl(Number(e.target.value))} style={{ width: 96 }} />
             </label>
           </div>
-          <small>Operational: mint, freeze, claw back. Control: hand over the admin, change the policy or the signers (also timelocked).</small>
+          <small>
+            Operational: mint, freeze, claw back, pause minting (at once). Control: hand over the admin, change the policy or the signers,
+            unpause minting (also timelocked).
+          </small>
+          {check.errors.length === 0 && controlWarning(n, ctl) && (
+            <p className="status warn" role="status" style={{ whiteSpace: 'normal' }}>
+              <span className="g" aria-hidden>
+                !
+              </span>
+              {controlWarning(n, ctl)}
+            </p>
+          )}
           <label style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <input type="checkbox" checked={hybrid} onChange={(e) => setHybrid(e.target.checked)} /> Hybrid: each signer also needs an Ed25519 signature
           </label>
