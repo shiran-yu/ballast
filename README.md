@@ -70,7 +70,7 @@ npm run dev        # http://localhost:5173
    public key under *Change signers*.
 5. Open **Control report** from the console: the asset now reads *Post-quantum governed*.
 
-![Governor console: the reference governor after a signer rotation and an emergency pause, every proposal with its full details](docs/governor.png)
+![Governor console: the reference governor (2 of 4, 3 of 4 for control) after a signer rotation, an instant pause and a timelocked unpause](docs/governor.png)
 
 No time for the wizard? `#/govern` has *Open the reference governor*: the testnet governor from
 the table below, read-only.
@@ -262,7 +262,7 @@ lib/client.ts         Governor client: read state, propose / approve / execute /
 lib/deploy.ts         The migration steps, shared by the CLI and the wizard
 lib/report.ts         Issuer Control Report engine; assess() is the pure rule set
 web/                  React app (static, hash-routed)
-scripts/              testnet-demo.ts, multisig-lock-check.ts, report.ts, scan.ts, publish.ts
+scripts/              testnet-demo.ts, multisig-lock-check.ts, report.ts, scan.ts, publish.ts, screenshots.ts
 test/                 TypeScript tests, incl. conformance with the Rust contract
 ```
 
