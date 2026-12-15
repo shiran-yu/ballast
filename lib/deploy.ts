@@ -61,7 +61,8 @@ export async function deployGovernor(
   wasmHash: string,
   sac: string,
   signers: SignerPub[],
-  threshold: number,
+  operationalThreshold: number,
+  controlThreshold: number,
   policy: Policy,
 ): Promise<Sent & { id: string }> {
   const b = await chain.builder(payer.publicKey());
@@ -69,7 +70,13 @@ export async function deployGovernor(
     address: new Address(payer.publicKey()),
     wasmHash: Buffer.from(fromHex(wasmHash)),
     salt: Buffer.from(crypto.getRandomValues(new Uint8Array(32))),
-    constructorArgs: [new Address(sac).toScVal(), signersVal(signers), xdr.ScVal.scvU32(threshold), policyVal(policy)],
+    constructorArgs: [
+      new Address(sac).toScVal(),
+      signersVal(signers),
+      xdr.ScVal.scvU32(operationalThreshold),
+      xdr.ScVal.scvU32(controlThreshold),
+      policyVal(policy),
+    ],
   });
   const r = await chain.submit(b.addOperation(op).build(), [payer]);
   return { ...r, id: Address.fromScVal(r.returnValue!).toString() };

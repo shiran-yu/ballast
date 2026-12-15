@@ -2,7 +2,7 @@
 // check_policy and check_signers so bad input fails before any transaction.
 import { type Policy, parseAmount } from './governor.ts';
 
-/** Policy bounds of governor v0.3.0 (contracts/governor/src/lib.rs, check_policy). */
+/** Policy bounds of governor v0.4.0 (contracts/governor/src/lib.rs, check_policy). */
 export const MIN_WINDOW_SECS = 60n;
 export const MIN_TIMELOCK_SECS = 60n;
 export const MIN_TTL_SECS = 300n;
@@ -50,8 +50,19 @@ const VALID_FORM: PolicyForm = { window: '60', limit: '1', cap: '1', timelock: '
 export interface MigrationForm {
   code: string;
   signers: number;
-  threshold: number;
+  /** Approvals for mint, freeze and clawback. */
+  operational: number;
+  /** Approvals for admin, policy and signer changes. */
+  control: number;
   policy: PolicyForm;
+}
+
+/** The contract's rule 1 <= operational <= control <= n (check_signers); `n` must already be valid. */
+export function checkThresholds(n: number, operational: number, control: number): string[] {
+  if (!Number.isInteger(operational) || operational < 1 || operational > n) return [`Operational approvals: a whole number from 1 to ${n}.`];
+  if (!Number.isInteger(control) || control < operational || control > n)
+    return [`Control approvals: a whole number from ${operational} (the operational approvals) to ${n}.`];
+  return [];
 }
 
 /** Every problem with the wizard's input, or the parsed policy when there are none. */
@@ -60,7 +71,7 @@ export function checkMigration(f: MigrationForm): { errors: string[]; policy?: P
   if (!/^[A-Za-z0-9]{1,12}$/.test(f.code)) errors.push('Asset code: 1 to 12 letters or digits.');
   const n = f.signers;
   if (!Number.isInteger(n) || n < 1 || n > MAX_SIGNERS) errors.push(`Signers: a whole number from 1 to ${MAX_SIGNERS}.`);
-  else if (!Number.isInteger(f.threshold) || f.threshold < 1 || f.threshold > n) errors.push(`Approvals needed: a whole number from 1 to ${n}.`);
+  else errors.push(...checkThresholds(n, f.operational, f.control));
   // Parse each policy field on its own so every bad one is reported at once.
   for (const k of Object.keys(f.policy) as (keyof PolicyForm)[]) {
     try {

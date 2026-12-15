@@ -1,7 +1,38 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Level } from '../lib/report.ts';
-import { LEVELS, headlineBody } from '../web/ui.tsx';
+import { LEVELS, errText, headlineBody } from '../web/ui.tsx';
+
+describe('errText', () => {
+  const GOV = 'CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L';
+  const SAC = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
+  // Shape of a simulation failure: host error, then the diagnostic event log, newest first.
+  const hostError = (code: number, chain: string[]) =>
+    new Error(
+      [
+        `HostError: Error(Contract, #${code})`,
+        '',
+        'Event log (newest first):',
+        ...chain.map((c, i) => `   ${i}: [Diagnostic Event] contract:${c}, topics:[error, Error(Contract, #${code})], data:"x"`),
+      ].join('\n'),
+    );
+
+  it('names governor errors by their 101.. codes', () => {
+    expect(errText(hostError(114, [GOV]))).toBe('Mint would exceed the rate limit for this window (governor error #114, from contract CAEQ…TD2L)');
+    expect(errText(new Error('HostError: Error(Contract, #122)'))).toBe('No approvals in the batch (governor error #122)');
+  });
+
+  it('names SAC errors and the contract that raised them', () => {
+    // The governor re-raises the SAC's error; the oldest event is the SAC's.
+    expect(errText(hostError(11, [GOV, SAC]))).toBe('The holder is frozen (balance deauthorized) (asset contract error #11, from contract CDLZ…CYSC)');
+    expect(errText(hostError(13, []))).toMatch(/^The holder has no trustline for this asset \(asset contract error #13\)$/);
+  });
+
+  it('does not guess at unknown codes', () => {
+    expect(errText(new Error('HostError: Error(Contract, #1)'))).toBe('Contract error #1');
+    expect(errText(new Error('HostError: Error(Contract, #99)'))).toBe('Contract error #99');
+  });
+});
 
 const scan = JSON.parse(readFileSync(new URL('../public/mainnet-scan.json', import.meta.url), 'utf8')) as {
   assets: { code: string; report?: { level: Level; headline: string } }[];

@@ -308,10 +308,11 @@ describe('Reporter.contractAuthority', () => {
   const SAC = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
   const V2 = Object.keys(BALLAST_WASM)[0]; // current release
   const V1 = '5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5';
-  const cfg = (threshold: number, n: number) =>
+  const cfg = (threshold: number, n: number, control = threshold) =>
     nativeToScVal({
       asset: SAC,
-      threshold: xdr.ScVal.scvU32(threshold),
+      operational_threshold: xdr.ScVal.scvU32(threshold),
+      control_threshold: xdr.ScVal.scvU32(control),
       signers: Array.from({ length: n }, () => ({ ml_dsa_pk: Buffer.alloc(32) })),
       policy: { mint_window_secs: 1n, mint_window_limit: 1n, supply_cap: 1n, timelock_secs: 1n },
     });
@@ -326,6 +327,10 @@ describe('Reporter.contractAuthority', () => {
     const two = await stub(V2, cfg(2, 3)).contractAuthority(governor.address, 'SAC admin contract', SAC);
     expect(two.governor?.release).toBe(BALLAST_WASM[V2]);
     expect(two.summary).toBe('Ballast Governor: 2 of 3 ML-DSA-65 signers');
+    expect(two.minKeys).toBe(2);
+    const split = await stub(V2, cfg(2, 3, 3)).contractAuthority(governor.address, 'SAC admin contract', SAC);
+    expect(split.summary).toBe('Ballast Governor: 2 of 3 ML-DSA-65 signers, 3 of 3 for admin, policy and signer changes');
+    expect(split.minKeys).toBe(2);
     const one = await stub(V2, cfg(1, 1)).contractAuthority(governor.address, 'SAC admin contract', SAC);
     expect(one.summary).toMatch(/1 of 1: a single ML-DSA-65 key/);
   });

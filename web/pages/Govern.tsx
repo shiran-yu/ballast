@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Address, scValToNative } from '@stellar/stellar-sdk';
 import { Chain } from '../../lib/net.ts';
-import { GovernorClient, type BundleKind, type GovConfig, type GovProposal, type MintState } from '../../lib/client.ts';
+import { GovernorClient, type BundleKind, type GovConfig, type GovProposal, type MintState, type ProposalRow } from '../../lib/client.ts';
 import {
   type Action,
   type Approval,
@@ -18,8 +18,8 @@ import {
   signerFromSeed,
   toHex,
 } from '../../lib/governor.ts';
-import { type Bundle, checkBundle, checkTarget, decodeBundle, encodeBundle, makeBundle } from '../../lib/bundle.ts';
-import { MAX_SIGNERS, type PolicyForm, field, parsePolicy } from '../../lib/validate.ts';
+import { type Bundle, checkBundle, checkTarget, decodeBundle, encodeBundle, makeBundle, splitBundles } from '../../lib/bundle.ts';
+import { MAX_SIGNERS, type PolicyForm, checkThresholds, field, parsePolicy } from '../../lib/validate.ts';
 import { governor as REFERENCE_GOVERNOR } from '../../deployments/testnet.json';
 import { Addr, Tx, errText, fmtDur, shortAddr } from '../ui.tsx';
 import { feePayer, heldKeys, loadGovs, rememberSeed } from '../keys.ts';
@@ -37,16 +37,23 @@ const sameKey = (a: SignerPub, b: SignerPub) => toHex(a.mlDsaPk) === toHex(b.mlD
 const sameSigner = (a: SignerPub, b: SignerPub) => sameKey(a, b) && toHex(a.ed25519Pk ?? new Uint8Array()) === toHex(b.ed25519Pk ?? new Uint8Array());
 
 /**
- * Who in this browser may cancel an open proposal under governor v0.3.0: only its proposer withdraws a
- * mint, freeze or clawback; any signer vetoes a control change, except one the change removes or replaces.
+ * Who in this browser may cancel an open proposal under governor v0.4.0: its proposer may withdraw it
+ * while it is pending, whatever it is; a control change, pending or approved, can also be vetoed by any
+ * signer the change keeps. A mint, freeze or clawback has no veto.
  */
 function canceller(p: GovProposal, cfg: GovConfig, held: number[]): { slot: number; label: string } | { reason: string } | undefined {
   if (!held.length) return undefined;
-  if (!TIMELOCKED.includes(p.action.kind) && p.proposer >= 0)
-    return held.includes(p.proposer) ? { slot: p.proposer, label: 'Withdraw' } : { reason: `Only signer ${p.proposer}, who proposed it, can withdraw it.` };
+  if (p.status === 'Pending' && held.includes(p.proposer)) return { slot: p.proposer, label: 'Withdraw' };
+  if (!TIMELOCKED.includes(p.action.kind)) return p.proposer >= 0 ? { reason: `Only signer ${p.proposer}, who proposed it, can withdraw it.` } : undefined;
   const a = p.action;
   const kept = held.filter((i) => a.kind !== 'SetSigners' || a.signers.some((n) => sameSigner(n, cfg.signers[i])));
-  return kept.length ? { slot: kept[0], label: `Veto as ${kept[0]}` } : { reason: 'This change removes or replaces every signer held here, so none of them can veto it.' };
+  if (kept.length) return { slot: kept[0], label: `Veto as ${kept[0]}` };
+  return {
+    reason:
+      p.status === 'Approved'
+        ? 'Approved, and it removes or replaces every signer held here, so none of them can veto it.'
+        : 'This change removes or replaces every signer held here, so only its proposer can withdraw it.',
+  };
 }
 
 export function Govern({ id }: { id?: string }) {
@@ -104,7 +111,7 @@ interface State {
   cfg: GovConfig;
   mint: MintState;
   admin: boolean;
-  proposals: GovProposal[];
+  proposals: ProposalRow[];
   symbol: string;
   now: number;
   /** Release name if the on-chain code is the current Ballast build, else undefined. */
@@ -127,7 +134,7 @@ function Console({ id }: { id: string }) {
       const [mint, admin, proposals, sym, ledger, code] = await Promise.all([
         gov.mintState(),
         gov.isAdmin(),
-        gov.proposals(20),
+        gov.proposals(20, cfg),
         chain.view(cfg.asset, 'symbol').then((v) => String(scValToNative(v))).catch(() => meta?.code ?? 'units'),
         chain.server.getLatestLedger(),
         chain.server.getContractInstance(id).then((c) => c.executable).catch(() => undefined),
@@ -227,9 +234,11 @@ function Console({ id }: { id: string }) {
       <div className="stats">
         <div>
           <div className="n">
-            {cfg.threshold} of {cfg.signers.length}
+            {cfg.operationalThreshold} of {cfg.signers.length}
           </div>
-          <small>ML-DSA-65 approvals needed</small>
+          <small>
+            ML-DSA-65 approvals to mint, freeze or claw back; {cfg.controlThreshold} of {cfg.signers.length} for admin, policy and signer changes
+          </small>
         </div>
         <div>
           <div className="n">{formatAmount(used)}</div>
@@ -311,7 +320,21 @@ function Console({ id }: { id: string }) {
           </tr>
         </thead>
         <tbody>
-          {st.proposals.map((p) => {
+          {st.proposals.map((row) => {
+            if ('missing' in row)
+              return (
+                <tr key={String(row.id)}>
+                  <td className="num muted">{String(row.id)}</td>
+                  <td colSpan={4}>
+                    <StatusTag word="Unreadable" />{' '}
+                    <small>
+                      Proposal #{String(row.id)} could not be read: its ledger entry may be archived (anyone can restore it) or the RPC call failed. The
+                      other proposals are shown. <span className="muted">{row.missing.slice(0, 160)}</span>
+                    </small>
+                  </td>
+                </tr>
+              );
+            const p = row;
             const timelocked = TIMELOCKED.includes(p.action.kind);
             const eta = p.executeAfter;
             const stale = p.epoch !== cfg.epoch;
@@ -346,8 +369,8 @@ function Console({ id }: { id: string }) {
                       </span>
                     ))}
                   </span>{' '}
-                  <small>
-                    {p.approvals.length}/{cfg.threshold}
+                  <small title={timelocked ? 'control threshold, fixed when proposed' : 'operational threshold, fixed when proposed'}>
+                    {p.approvals.length}/{p.threshold}
                   </small>
                 </td>
                 <td>
@@ -407,13 +430,17 @@ function Console({ id }: { id: string }) {
 }
 
 interface Checked {
-  b?: Bundle;
+  bs?: Bundle[];
   p?: GovProposal;
-  approval?: Approval;
+  /** One verified approval per bundle, in the same order. */
+  approvals?: Approval[];
   error?: string;
 }
 
-/** Paste a bundle signed on another device; check it against the chain's proposal, then submit it as the fee payer. */
+/**
+ * Paste one bundle signed on another device, or several approvals of one proposal; check each against
+ * the chain's proposal, then submit them as the fee payer (several go in one approve_batch transaction).
+ */
 function SubmitBundle({ gov, cfg, sym, busy, onDone }: { gov: GovernorClient; cfg: GovConfig; sym: string; busy: boolean; onDone: () => void }) {
   const [text, setText] = useState('');
   const [res, setRes] = useState<Checked>();
@@ -427,10 +454,20 @@ function SubmitBundle({ gov, cfg, sym, busy, onDone }: { gov: GovernorClient; cf
     setSent(undefined);
     const r: Checked = {};
     try {
-      r.b = decodeBundle(text);
-      checkTarget(r.b, net);
-      r.p = await gov.proposal(BigInt(r.b.id), cfg.policy);
-      r.approval = checkBundle(r.b, { ...net, proposal: r.p, signers: cfg.signers }).approval;
+      const parts = splitBundles(text);
+      // With several bundles, say which one an error is about.
+      const label = <T,>(l: string, f: () => T) => (parts.length > 1 ? field(l, f) : f());
+      const bs = parts.map((t, i) => label(`Bundle ${i + 1}`, () => decodeBundle(t)));
+      bs.forEach((b) => checkTarget(b, net));
+      const first = bs[0];
+      if (bs.some((b) => b.id !== first.id)) throw new Error(`All bundles must sign the same proposal; these sign #${[...new Set(bs.map((b) => b.id))].join(', #')}.`);
+      if (bs.length > 1 && bs.some((b) => b.kind !== 'approve')) throw new Error('Only approvals can be submitted together; submit a cancellation on its own.');
+      const dup = bs.find((b, i) => bs.findIndex((c) => c.signer === b.signer) !== i);
+      if (dup) throw new Error(`Two bundles come from signer ${dup.signer}; each signer approves once.`);
+      r.bs = bs;
+      r.p = await gov.proposal(BigInt(first.id), cfg);
+      const p = r.p;
+      r.approvals = bs.map((b) => label(`Signer ${b.signer}'s bundle`, () => checkBundle(b, { ...net, proposal: p, signers: cfg.signers }).approval));
     } catch (e) {
       r.error = errText(e);
     } finally {
@@ -439,27 +476,35 @@ function SubmitBundle({ gov, cfg, sym, busy, onDone }: { gov: GovernorClient; cf
     }
   }
 
-  const { b, p, approval } = res ?? {};
-  const what = b?.kind === 'cancel' ? 'cancellation' : 'approval';
+  const { bs, p, approvals } = res ?? {};
+  const b = bs?.[0];
+  const many = (bs?.length ?? 0) > 1;
+  const what = b?.kind === 'cancel' ? 'cancellation' : many ? 'approvals' : 'approval';
+  const who = bs ? (many ? `signers ${bs.map((x) => x.signer).join(', ')}` : `signer ${bs[0].signer}`) : '';
+  const already = bs && p ? bs.find((x) => x.kind === 'approve' && p.approvals.includes(x.signer)) : undefined;
   const blocker = !b || !p
     ? undefined
     : p.epoch !== cfg.epoch
       ? `Proposal #${p.id} is stale: the signer set changed after it was made.`
       : b.kind === 'approve' && p.status !== 'Pending'
         ? `Proposal #${p.id} is ${p.status.toLowerCase()}, so it takes no more approvals.`
-        : b.kind === 'approve' && p.approvals.includes(b.signer)
-          ? `Signer ${b.signer} has already approved #${p.id}.`
+        : already
+          ? `Signer ${already.signer} has already approved #${p.id}.`
           : b.kind === 'cancel' && p.status !== 'Pending' && p.status !== 'Approved'
             ? `Proposal #${p.id} is ${p.status.toLowerCase()}, so there is nothing to cancel.`
             : undefined;
 
   async function submit() {
-    if (!b || !p || !approval) return;
-    const label = `Submit signer ${b.signer}'s ${what} of #${p.id}`;
+    if (!bs || !b || !p || !approvals) return;
+    const label = `Submit ${who}'s ${what} of #${p.id}`;
     setWorking('Submitting');
     try {
       const fee = await feePayer(chain);
-      const r = b.kind === 'approve' ? await gov.submitApproval(fee, p.id, b.signer, approval) : await gov.submitCancel(fee, p.id, b.signer, approval);
+      const r = many
+        ? await gov.approveBatch(fee, p, bs)
+        : b.kind === 'approve'
+          ? await gov.submitApproval(fee, p.id, b.signer, approvals[0])
+          : await gov.submitCancel(fee, p.id, b.signer, approvals[0]);
       setSent({ msg: `${label}: done${'status' in r ? `, proposal is ${String(r.status).toLowerCase()}` : ''}`, hash: r.hash });
       setText('');
       setRes(undefined);
@@ -486,15 +531,16 @@ function SubmitBundle({ gov, cfg, sym, busy, onDone }: { gov: GovernorClient; cf
     <div className="section">
       <h2>Submit an approval bundle</h2>
       <p className="muted" style={{ maxWidth: 820 }}>
-        Paste a bundle a signer copied on another device. This browser reads the proposal from the chain, shows it, recomputes its digest and verifies the
-        ML-DSA-65 signature against that signer's public key before anything is sent. The fee payer submits it and gains no authority.
+        Paste a bundle a signer copied on another device, or several approvals of the same proposal, one after another, to submit them together in one
+        transaction. This browser reads the proposal from the chain, shows it, recomputes its digest and verifies each ML-DSA-65 signature against that
+        signer's public key before anything is sent. The fee payer submits them and gains no authority.
       </p>
       <textarea
         className="mono"
         style={{ width: '100%' }}
         rows={3}
-        placeholder="ballast1.…"
-        aria-label="Approval bundle to submit"
+        placeholder="ballast1.…  (one or more)"
+        aria-label="Approval bundles to submit"
         value={text}
         onChange={(e) => {
           setText(e.target.value);
@@ -522,17 +568,27 @@ function SubmitBundle({ gov, cfg, sym, busy, onDone }: { gov: GovernorClient; cf
             <tr>
               <td className="small">Signed by</td>
               <td>
-                signer {b.signer}
-                {cfg.signers[b.signer] && <span className="mono small"> {fingerprint(cfg.signers[b.signer].mlDsaPk)}</span>}, {what}
+                {bs!.map((x, i) => (
+                  <span key={x.signer}>
+                    {i > 0 && ', '}signer {x.signer}
+                    {cfg.signers[x.signer] && <span className="mono small"> {fingerprint(cfg.signers[x.signer].mlDsaPk)}</span>}
+                  </span>
+                ))}
+                , {what}
+                {many && `; with these, ${p.approvals.length + bs!.length} of the ${p.threshold} approvals it needs`}
               </td>
             </tr>
           </tbody>
         </table>
       )}
-      {approval && b && p && (
+      {approvals && bs && b && p && (
         <div style={{ marginTop: 8 }}>
           {tick(`Digest matches proposal #${p.id} as read from the chain (${b.digest.slice(0, 16)}…)`)}
-          {tick(`ML-DSA-65 signature verifies against signer ${b.signer}'s public key${cfg.signers[b.signer]?.ed25519Pk ? ', with its Ed25519 co-signature' : ''}`)}
+          {bs.map((x) => (
+            <div key={x.signer}>
+              {tick(`ML-DSA-65 signature verifies against signer ${x.signer}'s public key${cfg.signers[x.signer]?.ed25519Pk ? ', with its Ed25519 co-signature' : ''}`)}
+            </div>
+          ))}
         </div>
       )}
       {res?.error && (
@@ -540,11 +596,11 @@ function SubmitBundle({ gov, cfg, sym, busy, onDone }: { gov: GovernorClient; cf
           {res.error}
         </p>
       )}
-      {approval && blocker && <p className="fail" style={{ marginTop: 8 }}>{blocker}</p>}
-      {approval && !blocker && (
+      {approvals && blocker && <p className="fail" style={{ marginTop: 8 }}>{blocker}</p>}
+      {approvals && !blocker && (
         <div className="row" style={{ marginTop: 8 }}>
           <button className="primary" onClick={submit} disabled={!!working || busy}>
-            {working === 'Submitting' ? 'Submitting…' : `Submit signer ${b!.signer}'s ${what}`}
+            {working === 'Submitting' ? 'Submitting…' : `Submit ${who}'s ${what}${many ? ' in one transaction' : ''}`}
           </button>
         </div>
       )}
@@ -656,11 +712,13 @@ function NewProposal({
   useEffect(() => setPol(policyForm(cfg.policy)), [polKey]);
 
   const [draft, setDraft] = useState(() => currentDraft(cfg));
-  const [threshold, setThreshold] = useState(cfg.threshold);
+  const [opT, setOpT] = useState(cfg.operationalThreshold);
+  const [ctlT, setCtlT] = useState(cfg.controlThreshold);
   const [hybrid, setHybrid] = useState(false);
   const resetDraft = () => {
     setDraft(currentDraft(cfg));
-    setThreshold(cfg.threshold);
+    setOpT(cfg.operationalThreshold);
+    setCtlT(cfg.controlThreshold);
   };
   // A new epoch means a new signer set: start the draft from it.
   useEffect(resetDraft, [cfg.epoch]);
@@ -668,7 +726,8 @@ function NewProposal({
   const rotate = (i: number) => setDraft((d) => d.map((r, j) => (j === i ? freshRow(newSigner(!!r.pub.ed25519Pk), r.was) : r)));
   const remove = (i: number) => {
     setDraft((d) => d.filter((_, j) => j !== i));
-    setThreshold((t) => Math.min(t, draft.length - 1));
+    setOpT((t) => Math.min(t, draft.length - 1));
+    setCtlT((t) => Math.min(t, draft.length - 1));
   };
   const add = () => setDraft((d) => [...d, freshRow(newSigner(hybrid))]);
 
@@ -693,10 +752,15 @@ function NewProposal({
       case 'SetSigners': {
         const n = draft.length;
         if (n < 1 || n > MAX_SIGNERS) throw new Error(`A signer set has 1 to ${MAX_SIGNERS} signers.`);
-        if (threshold < 1 || threshold > n) throw new Error(`Threshold must be between 1 and ${n}.`);
-        const same = n === cfg.signers.length && threshold === cfg.threshold && draft.every((r, i) => !r.fresh && r.was === i);
-        if (same) throw new Error('Nothing changes: rotate, add or remove a signer, or change the threshold.');
-        return { kind: 'SetSigners', signers: draft.map((r) => r.pub), threshold };
+        const bad = checkThresholds(n, opT, ctlT);
+        if (bad.length) throw new Error(bad[0]);
+        const same =
+          n === cfg.signers.length &&
+          opT === cfg.operationalThreshold &&
+          ctlT === cfg.controlThreshold &&
+          draft.every((r, i) => !r.fresh && r.was === i);
+        if (same) throw new Error('Nothing changes: rotate, add or remove a signer, or change a threshold.');
+        return { kind: 'SetSigners', signers: draft.map((r) => r.pub), operationalThreshold: opT, controlThreshold: ctlT };
       }
     }
   };
@@ -821,13 +885,32 @@ function NewProposal({
               <button onClick={resetDraft}>Reset</button>
             </div>
             <label style={{ marginTop: 8 }}>
-              Approvals needed
-              <select value={threshold} onChange={(e) => setThreshold(Number(e.target.value))}>
+              Operational approvals (mint, freeze, claw back)
+              <select
+                value={opT}
+                onChange={(e) => {
+                  const v = Number(e.target.value);
+                  setOpT(v);
+                  setCtlT((c) => Math.max(c, v));
+                }}
+              >
                 {draft.map((_, i) => (
                   <option key={i} value={i + 1}>
                     {i + 1} of {draft.length}
                   </option>
                 ))}
+              </select>
+            </label>
+            <label style={{ marginTop: 8 }}>
+              Control approvals (admin, policy and signer changes)
+              <select value={ctlT} onChange={(e) => setCtlT(Number(e.target.value))}>
+                {draft.map((_, i) =>
+                  i + 1 < opT ? null : (
+                    <option key={i} value={i + 1}>
+                      {i + 1} of {draft.length}
+                    </option>
+                  ),
+                )}
               </select>
             </label>
             <small>
@@ -838,9 +921,11 @@ function NewProposal({
         )}
         {TIMELOCKED_CHOICES.includes(choice) && (
           <p className="note">
-            Timelocked: after {cfg.threshold} of {cfg.signers.length} signers approve, anyone can execute it once {fmtDur(timelock)} has passed, and
-            within {fmtDur(ttl)} after that. Until then any one signer can veto it
-            {choice === 'SetSigners' ? ', except a signer this change removes. Executing it starts a new signer epoch, so every other open proposal goes stale.' : '.'}
+            Timelocked: after {cfg.controlThreshold} of {cfg.signers.length} signers approve, anyone can execute it once {fmtDur(timelock)} has passed,
+            and within {fmtDur(ttl)} after that. Until then any one signer can veto it
+            {choice === 'SetSigners'
+              ? ', except a signer this change removes; you can withdraw it yourself while it is pending. Once approved, a change that replaces every signer cannot be vetoed by anyone, so rotate in stages if you want a veto window. Executing it starts a new signer epoch, so every other open proposal goes stale.'
+              : '.'}
           </p>
         )}
         <label>
@@ -879,6 +964,7 @@ const STATUS: Record<string, { g: string; tone: string }> = {
   Cancelled: { g: '✕', tone: 'neutral' },
   Stale: { g: '○', tone: 'neutral' },
   Expired: { g: '○', tone: 'neutral' },
+  Unreadable: { g: '!', tone: 'warn' },
 };
 
 function StatusTag({ word }: { word: string }) {

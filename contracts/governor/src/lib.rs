@@ -1,10 +1,11 @@
 //! Ballast Governor: post-quantum, multi-party control of a Stellar asset.
 //!
-//! The governor becomes the admin of a Stellar Asset Contract (SAC). Every privileged
-//! asset operation (mint, clawback, freeze, admin handover) needs `threshold` approvals,
-//! each an ML-DSA-65 signature (FIPS 204, CAP-87) and, for hybrid signers, an Ed25519
-//! co-signature over the same digest. Mints are rate-limited and capped; changes to who
-//! controls the asset are timelocked and any single signer can veto them while pending.
+//! The governor becomes the admin of a Stellar Asset Contract (SAC). Operational actions (mint,
+//! clawback, freeze) need `operational_threshold` approvals; control changes (admin handover,
+//! policy, signer set) need `control_threshold`. Each approval is an ML-DSA-65 signature
+//! (FIPS 204, CAP-87) and, for hybrid signers, an Ed25519 co-signature over the same digest.
+//! Mints are rate-limited and capped; control changes are timelocked and any signer the change
+//! keeps can veto them before they execute.
 //!
 //! The contract has no upgrade path: the code that governs the asset is the code holders
 //! can verify.
@@ -29,35 +30,33 @@ const MAX_MINTS_IN_WINDOW: u32 = 64;
 /// Upper bound for every policy duration (one year), so time arithmetic never overflows.
 const MAX_DURATION: u64 = 365 * 86_400;
 
-const DAY_LEDGERS: u32 = 17_280;
-const INSTANCE_BUMP: u32 = 30 * DAY_LEDGERS;
-const PROPOSAL_BUMP: u32 = 30 * DAY_LEDGERS;
-
+/// Codes start at 101 so they never collide with the SAC's own error codes (2..15).
 #[contracterror]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, PartialOrd, Ord)]
 #[repr(u32)]
 pub enum Error {
-    BadThreshold = 1,
-    TooManySigners = 2,
-    DuplicateSigner = 3,
-    UnknownSigner = 4,
-    MissingEd25519 = 5,
-    UnexpectedEd25519 = 6,
-    NoSuchProposal = 7,
-    NotPending = 8,
-    AlreadyApproved = 9,
-    Expired = 10,
-    StaleSignerSet = 11,
-    NotApproved = 12,
-    Timelocked = 13,
-    MintWindowExceeded = 14,
-    SupplyCapExceeded = 15,
-    BadAmount = 16,
-    BadPolicy = 17,
-    MemoTooLong = 18,
-    CannotVetoOwnRemoval = 19,
-    OnlyProposerCanCancel = 20,
-    TooManyMintsInWindow = 21,
+    BadThreshold = 101,
+    TooManySigners = 102,
+    DuplicateSigner = 103,
+    UnknownSigner = 104,
+    MissingEd25519 = 105,
+    UnexpectedEd25519 = 106,
+    NoSuchProposal = 107,
+    NotPending = 108,
+    AlreadyApproved = 109,
+    Expired = 110,
+    StaleSignerSet = 111,
+    NotApproved = 112,
+    Timelocked = 113,
+    MintWindowExceeded = 114,
+    SupplyCapExceeded = 115,
+    BadAmount = 116,
+    BadPolicy = 117,
+    MemoTooLong = 118,
+    CannotVetoOwnRemoval = 119,
+    OnlyProposerCanCancel = 120,
+    TooManyMintsInWindow = 121,
+    EmptyBatch = 122,
 }
 
 /// One approver. The ML-DSA-65 key is mandatory; an Ed25519 key makes the signer hybrid.
@@ -74,6 +73,14 @@ pub struct Signer {
 pub struct Approval {
     pub ml_dsa_sig: BytesN<3309>,
     pub ed25519_sig: Option<BytesN<64>>,
+}
+
+/// One entry of `approve_batch`: the signer slot and its approval.
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct SignerApproval {
+    pub signer: u32,
+    pub approval: Approval,
 }
 
 #[contracttype]
@@ -102,8 +109,8 @@ pub enum Action {
     SetAdmin(Address),
     /// Replace the policy (timelocked).
     SetPolicy(Policy),
-    /// Replace the signer set and threshold (timelocked); invalidates pending proposals.
-    SetSigners(Vec<Signer>, u32),
+    /// Replace the signer set, operational threshold and control threshold (timelocked); invalidates pending proposals.
+    SetSigners(Vec<Signer>, u32, u32),
 }
 
 #[contracttype]
@@ -124,6 +131,8 @@ pub struct Proposal {
     pub created_at: u64,
     /// Signer index that opened the proposal.
     pub proposer: u32,
+    /// Approvals needed, fixed at creation from the operational or control threshold.
+    pub threshold: u32,
     pub approvals: u32,
     pub approved_at: u64,
     /// Earliest execution time, fixed when the threshold is met (a later policy change cannot shorten it).
@@ -175,7 +184,10 @@ pub struct MintLog {
 pub struct Config {
     pub asset: Address,
     pub signers: Vec<Signer>,
-    pub threshold: u32,
+    /// Approvals for Mint, Clawback and SetAuthorized.
+    pub operational_threshold: u32,
+    /// Approvals for SetAdmin, SetPolicy and SetSigners; never below the operational threshold.
+    pub control_threshold: u32,
     pub policy: Policy,
     pub epoch: u32,
     pub next_id: u64,
@@ -226,10 +238,10 @@ pub struct Governor;
 
 #[contractimpl]
 impl Governor {
-    pub fn __constructor(env: Env, asset: Address, signers: Vec<Signer>, threshold: u32, policy: Policy) {
-        check_signers(&env, &signers, threshold);
+    pub fn __constructor(env: Env, asset: Address, signers: Vec<Signer>, operational_threshold: u32, control_threshold: u32, policy: Policy) {
+        check_signers(&env, &signers, operational_threshold, control_threshold);
         check_policy(&env, &policy);
-        let cfg = Config { asset, signers, threshold, policy, epoch: 0, next_id: 0 };
+        let cfg = Config { asset, signers, operational_threshold, control_threshold, policy, epoch: 0, next_id: 0 };
         env.storage().instance().set(&Key::Config, &cfg);
         env.storage().instance().set(&Key::Mint, &MintLog { recent: Vec::new(&env), net_issued: 0 });
         bump_instance(&env);
@@ -239,8 +251,8 @@ impl Governor {
     /// Sign `digest(next_id, action, memo)` with context `ballast:approve:v1`.
     pub fn propose(env: Env, signer: u32, action: Action, memo: String, approval: Approval) -> u64 {
         let mut cfg = load_config(&env);
-        if let Action::SetSigners(s, t) = &action {
-            check_signers(&env, s, *t);
+        if let Action::SetSigners(s, op, ctl) = &action {
+            check_signers(&env, s, *op, *ctl);
         }
         if let Action::SetPolicy(p) = &action {
             check_policy(&env, p);
@@ -253,12 +265,14 @@ impl Governor {
         cfg.next_id += 1;
         env.storage().instance().set(&Key::Config, &cfg);
 
+        let threshold = if is_timelocked(&action) { cfg.control_threshold } else { cfg.operational_threshold };
         let mut p = Proposal {
             action,
             memo,
             epoch: cfg.epoch,
             created_at: env.ledger().timestamp(),
             proposer: signer,
+            threshold,
             approvals: 0,
             approved_at: 0,
             execute_after: 0,
@@ -267,6 +281,7 @@ impl Governor {
         };
         Proposed { id, signer, action: p.action.clone(), memo: p.memo.clone() }.publish(&env);
         add_approval(&env, &cfg, id, &mut p, signer, &approval);
+        complete_if_met(&env, &cfg, id, &mut p);
         save(&env, id, &p);
         bump_instance(&env);
         id
@@ -275,11 +290,27 @@ impl Governor {
     /// Add one signer's approval. Non-timelocked actions execute as soon as the threshold is met.
     pub fn approve(env: Env, id: u64, signer: u32, approval: Approval) -> Status {
         let cfg = load_config(&env);
-        let mut p = load(&env, id);
-        if p.status != Status::Pending {
-            panic_with_error!(&env, Error::NotPending);
-        }
+        let mut p = load_pending(&env, id);
         add_approval(&env, &cfg, id, &mut p, signer, &approval);
+        complete_if_met(&env, &cfg, id, &mut p);
+        save(&env, id, &p);
+        bump_instance(&env);
+        p.status
+    }
+
+    /// Add several signers' approvals of proposal `id` in one transaction. Every signature is
+    /// verified; one bad signature or repeated signer rejects the whole call. Executes (or starts the
+    /// timelock) once the proposal's threshold is met.
+    pub fn approve_batch(env: Env, id: u64, approvals: Vec<SignerApproval>) -> Status {
+        if approvals.is_empty() {
+            panic_with_error!(&env, Error::EmptyBatch);
+        }
+        let cfg = load_config(&env);
+        let mut p = load_pending(&env, id);
+        for a in approvals.iter() {
+            add_approval(&env, &cfg, id, &mut p, a.signer, &a.approval);
+        }
+        complete_if_met(&env, &cfg, id, &mut p);
         save(&env, id, &p);
         bump_instance(&env);
         p.status
@@ -307,9 +338,10 @@ impl Governor {
         bump_instance(&env);
     }
 
-    /// Veto a timelocked control change (SetAdmin, SetPolicy, SetSigners) before it executes: any one
-    /// signer may, except a signer the change removes or replaces. A pending mint, freeze or clawback
-    /// can only be withdrawn by its proposer, so one hostile key cannot block incident response.
+    /// Withdraw or veto. The proposer may withdraw its own proposal of any kind while it is still
+    /// pending. A control change (SetAdmin, SetPolicy, SetSigners), pending or approved, can also be
+    /// vetoed by any signer the change keeps. A pending mint, freeze or clawback can only be withdrawn
+    /// by its proposer, so one hostile key cannot block incident response.
     /// Sign `digest(id, action, memo)` with context `ballast:cancel:v1`.
     pub fn cancel(env: Env, id: u64, signer: u32, approval: Approval) {
         let cfg = load_config(&env);
@@ -320,13 +352,16 @@ impl Governor {
         if p.epoch != cfg.epoch {
             panic_with_error!(&env, Error::StaleSignerSet);
         }
-        if !is_timelocked(&p.action) && signer != p.proposer {
-            panic_with_error!(&env, Error::OnlyProposerCanCancel);
-        }
-        if let Action::SetSigners(next, _) = &p.action {
-            if let Some(s) = cfg.signers.get(signer) {
-                if !next.iter().any(|n| n == s) {
-                    panic_with_error!(&env, Error::CannotVetoOwnRemoval);
+        let withdraw = p.status == Status::Pending && signer == p.proposer;
+        if !withdraw {
+            if !is_timelocked(&p.action) {
+                panic_with_error!(&env, Error::OnlyProposerCanCancel);
+            }
+            if let Action::SetSigners(next, _, _) = &p.action {
+                if let Some(s) = cfg.signers.get(signer) {
+                    if !next.iter().any(|n| n == s) {
+                        panic_with_error!(&env, Error::CannotVetoOwnRemoval);
+                    }
                 }
             }
         }
@@ -362,7 +397,7 @@ impl Governor {
         let now = env.ledger().timestamp();
         MintState {
             window_start: log.recent.first().map(|e| e.at).unwrap_or(now),
-            minted_in_window: log.recent.iter().map(|e| e.amount).sum(),
+            minted_in_window: window_sum(&log).unwrap_or(i128::MAX),
             net_issued: log.net_issued,
         }
     }
@@ -375,7 +410,7 @@ impl Governor {
 }
 
 fn is_timelocked(a: &Action) -> bool {
-    matches!(a, Action::SetAdmin(_) | Action::SetPolicy(_) | Action::SetSigners(_, _))
+    matches!(a, Action::SetAdmin(_) | Action::SetPolicy(_) | Action::SetSigners(..))
 }
 
 fn add_approval(env: &Env, cfg: &Config, id: u64, p: &mut Proposal, signer: u32, approval: &Approval) {
@@ -395,18 +430,26 @@ fn add_approval(env: &Env, cfg: &Config, id: u64, p: &mut Proposal, signer: u32,
     let msg = payload_digest(env, p.epoch, id, &p.action, &p.memo);
     verify(env, cfg, signer, &msg, CTX_APPROVE, approval);
     p.approvals |= bit;
-    let count = p.approvals.count_ones();
-    Approved { id, signer, approvals: count }.publish(env);
+    Approved { id, signer, approvals: p.approvals.count_ones() }.publish(env);
+}
 
-    if count >= cfg.threshold {
-        p.status = Status::Approved;
-        p.approved_at = env.ledger().timestamp();
-        p.execute_after = p.approved_at + cfg.policy.timelock_secs;
-        p.expires_at = p.execute_after + cfg.policy.proposal_ttl_secs;
-        if !is_timelocked(&p.action) {
-            run(env, id, p);
-        }
+/// Once the proposal's own threshold is met: run an operational action, or start a control change's timelock.
+fn complete_if_met(env: &Env, cfg: &Config, id: u64, p: &mut Proposal) {
+    if p.approvals.count_ones() < p.threshold {
+        return;
     }
+    p.status = Status::Approved;
+    p.approved_at = env.ledger().timestamp();
+    p.execute_after = p.approved_at + cfg.policy.timelock_secs;
+    p.expires_at = p.execute_after + cfg.policy.proposal_ttl_secs;
+    if !is_timelocked(&p.action) {
+        run(env, id, p);
+    }
+}
+
+/// Sum of the mints still in the window; None on overflow.
+fn window_sum(m: &MintLog) -> Option<i128> {
+    m.recent.iter().try_fold(0i128, |s, e| s.checked_add(e.amount))
 }
 
 fn run(env: &Env, id: u64, p: &mut Proposal) {
@@ -415,25 +458,27 @@ fn run(env: &Env, id: u64, p: &mut Proposal) {
     match &p.action {
         Action::Mint(to, amount) => {
             let mut m = load_mints(env, &cfg);
-            let in_window: i128 = m.recent.iter().map(|e| e.amount).sum();
-            if in_window + amount > cfg.policy.mint_window_limit {
+            // Overflow is reported as the limit it would break, never as a host panic.
+            let in_window = window_sum(&m).and_then(|s| s.checked_add(*amount));
+            if in_window.map_or(true, |s| s > cfg.policy.mint_window_limit) {
                 panic_with_error!(env, Error::MintWindowExceeded);
             }
             if m.recent.len() >= MAX_MINTS_IN_WINDOW {
                 panic_with_error!(env, Error::TooManyMintsInWindow);
             }
-            if m.net_issued + amount > cfg.policy.supply_cap {
-                panic_with_error!(env, Error::SupplyCapExceeded);
-            }
+            let net = match m.net_issued.checked_add(*amount) {
+                Some(n) if n <= cfg.policy.supply_cap => n,
+                _ => panic_with_error!(env, Error::SupplyCapExceeded),
+            };
             m.recent.push_back(MintEntry { at: env.ledger().timestamp(), amount: *amount });
-            m.net_issued += amount;
+            m.net_issued = net;
             env.storage().instance().set(&Key::Mint, &m);
             sac.mint(to, amount);
         }
         Action::Clawback(from, amount) => {
             // Clawing back supply minted before the governor must not create new headroom under the cap.
             let mut m = load_mints(env, &cfg);
-            m.net_issued = (m.net_issued - amount).max(0);
+            m.net_issued = m.net_issued.saturating_sub(*amount).max(0);
             env.storage().instance().set(&Key::Mint, &m);
             sac.clawback(from, amount);
         }
@@ -443,9 +488,10 @@ fn run(env: &Env, id: u64, p: &mut Proposal) {
             cfg.policy = policy.clone();
             env.storage().instance().set(&Key::Config, &cfg);
         }
-        Action::SetSigners(signers, threshold) => {
+        Action::SetSigners(signers, op, ctl) => {
             cfg.signers = signers.clone();
-            cfg.threshold = *threshold;
+            cfg.operational_threshold = *op;
+            cfg.control_threshold = *ctl;
             cfg.epoch += 1;
             env.storage().instance().set(&Key::Config, &cfg);
         }
@@ -487,12 +533,13 @@ fn payload_digest(env: &Env, epoch: u32, id: u64, action: &Action, memo: &String
     env.crypto().sha256(&payload.to_xdr(env)).into()
 }
 
-fn check_signers(env: &Env, signers: &Vec<Signer>, threshold: u32) {
+fn check_signers(env: &Env, signers: &Vec<Signer>, op: u32, ctl: u32) {
     let n = signers.len();
     if n > MAX_SIGNERS {
         panic_with_error!(env, Error::TooManySigners);
     }
-    if threshold == 0 || threshold > n {
+    // 1 <= operational <= control <= n.
+    if op == 0 || op > ctl || ctl > n {
         panic_with_error!(env, Error::BadThreshold);
     }
     for i in 0..n {
@@ -544,12 +591,24 @@ fn load(env: &Env, id: u64) -> Proposal {
     }
 }
 
-fn save(env: &Env, id: u64, p: &Proposal) {
-    let k = Key::Proposal(id);
-    env.storage().persistent().set(&k, p);
-    env.storage().persistent().extend_ttl(&k, PROPOSAL_BUMP, PROPOSAL_BUMP);
+fn load_pending(env: &Env, id: u64) -> Proposal {
+    let p = load(env, id);
+    if p.status != Status::Pending {
+        panic_with_error!(env, Error::NotPending);
+    }
+    p
 }
 
+/// Every write extends the entry to the network's maximum TTL once less than half of it is left.
+fn save(env: &Env, id: u64, p: &Proposal) {
+    let k = Key::Proposal(id);
+    let max = env.storage().max_ttl();
+    env.storage().persistent().set(&k, p);
+    env.storage().persistent().extend_ttl(&k, max / 2, max);
+}
+
+/// Extends the instance (config, mint log) and the contract code, as `save` does for a proposal.
 fn bump_instance(env: &Env) {
-    env.storage().instance().extend_ttl(INSTANCE_BUMP, INSTANCE_BUMP);
+    let max = env.storage().max_ttl();
+    env.storage().instance().extend_ttl(max / 2, max);
 }

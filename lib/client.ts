@@ -13,15 +13,21 @@ import {
   approvalVal,
   payloadDigest,
   sign,
+  signerApprovalsVal,
+  thresholdFor,
   toHex,
 } from './governor.ts';
+import { type Bundle, checkBundle } from './bundle.ts';
 
 export type Status = 'Pending' | 'Approved' | 'Executed' | 'Cancelled';
 
 export interface GovConfig {
   asset: string;
   signers: SignerPub[];
-  threshold: number;
+  /** Approvals for Mint, Clawback and SetAuthorized. */
+  operationalThreshold: number;
+  /** Approvals for SetAdmin, SetPolicy and SetSigners; equal to the operational one on a v0.3.0 governor. */
+  controlThreshold: number;
   policy: Policy;
   epoch: number;
   nextId: bigint;
@@ -34,8 +40,10 @@ export interface GovProposal {
   epoch: number;
   createdAt: number;
   approvals: number[]; // signer indices
+  /** Approvals it needs, fixed at creation; derived from the config on governors older than v0.4.0. */
+  threshold: number;
   approvedAt: number;
-  /** Signer index that opened it (only the proposer can withdraw a pending mint, freeze or clawback); -1 on a v0.2.0 governor. */
+  /** Signer index that opened it (it may withdraw the proposal while pending); -1 on a v0.2.0 governor. */
   proposer: number;
   /** Earliest execution time, fixed at approval (0 while pending). */
   executeAfter: number;
@@ -43,6 +51,9 @@ export interface GovProposal {
   expiresAt: number;
   status: Status;
 }
+
+/** A row of `proposals()`: a proposal, or the id of one that could not be read. */
+export type ProposalRow = GovProposal | { id: bigint; missing: string };
 
 /** The part of a proposal a signer reviews and signs. */
 export type Shown = Pick<GovProposal, 'id' | 'epoch' | 'action' | 'memo'>;
@@ -72,7 +83,8 @@ export function decodeAction(v: unknown[]): Action {
     case 'SetPolicy':
       return { kind, policy: decodePolicy(f[0] as Record<string, bigint>) };
     case 'SetSigners':
-      return { kind, signers: (f[0] as RawSigner[]).map(decodeSigner), threshold: Number(f[1]) };
+      // v0.3.0 and older carry one threshold; it then applies to both kinds of action.
+      return { kind, signers: (f[0] as RawSigner[]).map(decodeSigner), operationalThreshold: Number(f[1]), controlThreshold: Number(f[2] ?? f[1]) };
     default:
       throw new Error(`unknown action ${kind}`);
   }
@@ -107,7 +119,9 @@ export class GovernorClient {
     return {
       asset: c.asset,
       signers: (c.signers as RawSigner[]).map(decodeSigner),
-      threshold: Number(c.threshold),
+      // v0.3.0 and older have one `threshold` for every action.
+      operationalThreshold: Number(c.operational_threshold ?? c.threshold),
+      controlThreshold: Number(c.control_threshold ?? c.threshold),
       policy: decodePolicy(c.policy),
       epoch: Number(c.epoch),
       nextId: BigInt(c.next_id),
@@ -123,8 +137,12 @@ export class GovernorClient {
     return scValToNative(await this.chain.view(this.id, 'is_admin')) as boolean;
   }
 
-  /** `policy` fills in the bounds of a v0.2.0 governor, which did not store them on the proposal. */
-  async proposal(id: bigint, policy?: Policy): Promise<GovProposal> {
+  /**
+   * `cfg` fills in what older governors did not store on the proposal: the bounds (v0.2.0) and the
+   * threshold (v0.3.0 and older).
+   */
+  async proposal(id: bigint, cfg?: Pick<GovConfig, 'policy' | 'operationalThreshold' | 'controlThreshold'>): Promise<GovProposal> {
+    const policy = cfg?.policy;
     const p = scValToNative(await this.chain.view(this.id, 'proposal', [u64(id)]));
     const approvals: number[] = [];
     for (let i = 0; i < 32; i++) if ((Number(p.approvals) >>> i) & 1) approvals.push(i);
@@ -132,13 +150,15 @@ export class GovernorClient {
     const approvedAt = Number(p.approved_at);
     const legacyAfter = approvedAt ? approvedAt + Number(policy?.timelockSecs ?? 0n) : 0;
     const ttl = Number(policy?.proposalTtlSecs ?? 0n);
+    const action = decodeAction(p.action);
     return {
       id,
-      action: decodeAction(p.action),
+      action,
       memo: p.memo,
       epoch: Number(p.epoch),
       createdAt: Number(p.created_at),
       approvals,
+      threshold: p.threshold !== undefined ? Number(p.threshold) : cfg ? thresholdFor(action.kind, cfg) : 0,
       approvedAt,
       proposer: p.proposer === undefined ? -1 : Number(p.proposer),
       executeAfter: p.execute_after === undefined ? legacyAfter : Number(p.execute_after),
@@ -147,12 +167,17 @@ export class GovernorClient {
     };
   }
 
-  /** The most recent `n` proposals, newest first. */
-  async proposals(n = 20): Promise<GovProposal[]> {
-    const { nextId, policy } = await this.config();
+  /**
+   * The most recent `n` proposals, newest first. One that cannot be read (archived, missing, or a
+   * failed RPC call) comes back as `{ id, missing }` so the others still show; throws only when none can be read.
+   */
+  async proposals(n = 20, cfg?: GovConfig): Promise<ProposalRow[]> {
+    const c = cfg ?? (await this.config());
     const ids: bigint[] = [];
-    for (let i = nextId - 1n; i >= 0n && ids.length < n; i--) ids.push(i);
-    return Promise.all(ids.map((i) => this.proposal(i, policy)));
+    for (let i = c.nextId - 1n; i >= 0n && ids.length < n; i--) ids.push(i);
+    const got = await Promise.allSettled(ids.map((i) => this.proposal(i, c)));
+    if (got.length && got.every((r) => r.status === 'rejected')) throw (got[0] as PromiseRejectedResult).reason;
+    return got.map((r, k) => (r.status === 'fulfilled' ? r.value : { id: ids[k], missing: String((r.reason as Error)?.message ?? r.reason).split('\n')[0] }));
   }
 
   digest(cfgEpoch: number, id: bigint, action: Action, memo: string): Uint8Array {
@@ -205,6 +230,25 @@ export class GovernorClient {
   /** Submit an approval signed elsewhere; any account can pay the fee. */
   async submitApproval(feePayer: Keypair, id: bigint, signerIndex: number, a: Approval): Promise<Sent & { status: Status }> {
     const r = await this.chain.invoke(feePayer, this.id, 'approve', [u64(id), xdr.ScVal.scvU32(signerIndex), approvalVal(a)]);
+    return { ...r, status: (scValToNative(r.returnValue!) as string[])[0] as Status };
+  }
+
+  /**
+   * Submit several signers' approval bundles for `shown` in one `approve_batch` transaction. Each is
+   * checked as a single bundle is (network, governor, proposal, epoch, digest, signature) before sending.
+   */
+  async approveBatch(feePayer: Keypair, shown: Shown, bundles: Bundle[]): Promise<Sent & { status: Status }> {
+    if (!bundles.length) throw new Error('No approval bundles to submit.');
+    const { signers } = await this.config();
+    const ctx = { networkPassphrase: this.chain.net.passphrase, governor: this.id, proposal: shown, signers };
+    const seen = new Set<number>();
+    const list = bundles.map((b) => {
+      if (b.kind !== 'approve') throw new Error(`Signer ${b.signer}'s bundle is a cancellation; only approvals can be submitted together.`);
+      if (seen.has(b.signer)) throw new Error(`Two bundles come from signer ${b.signer}; each signer approves once.`);
+      seen.add(b.signer);
+      return { signer: b.signer, approval: checkBundle(b, ctx).approval };
+    });
+    const r = await this.chain.invoke(feePayer, this.id, 'approve_batch', [u64(shown.id), signerApprovalsVal(list)]);
     return { ...r, status: (scValToNative(r.returnValue!) as string[])[0] as Status };
   }
 
