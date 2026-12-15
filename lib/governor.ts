@@ -64,6 +64,10 @@ export function newSigner(hybrid = false): SignerKey {
   return signerFromSeed(crypto.getRandomValues(new Uint8Array(32)), hybrid);
 }
 
+/** Whole-signer equality (ML-DSA and Ed25519 keys), as the contract compares signers when it guards a veto. */
+export const sameSigner = (a: SignerPub, b: SignerPub) =>
+  toHex(a.mlDsaPk) === toHex(b.mlDsaPk) && toHex(a.ed25519Pk ?? new Uint8Array()) === toHex(b.ed25519Pk ?? new Uint8Array());
+
 /** Short fingerprint of a signer's ML-DSA public key, for display. */
 export function fingerprint(pk: Uint8Array): string {
   return toHex(sha256(pk)).slice(0, 16);
