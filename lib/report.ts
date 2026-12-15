@@ -52,7 +52,7 @@ export interface Authority {
   /** Keys that could take part in acting. */
   keys: { key: string; weight: number; type: string }[];
   threshold?: number;
-  /** True when every way to act needs only Ed25519 (or other classical) signatures. */
+  /** True when some way to act needs only Ed25519 signatures, which a quantum computer could forge. */
   quantumExposed: boolean;
   summary: string;
   wasmHash?: string;
@@ -78,7 +78,10 @@ export interface Report {
   holders?: number;
   supply?: string;
   flags: { authRequired: boolean; authRevocable: boolean; authImmutable: boolean; clawbackEnabled: boolean };
+  /** Issuer for medium operations (mint, clawback, flags), counting the high threshold's power to rewrite medium. */
   issuer: Authority;
+  /** Issuer for low operations (freeze), counting the high threshold likewise. */
+  issuerLow: Authority;
   /** Issuer at its high threshold: needed to change signers (and so to lock it). */
   issuerHigh: Authority;
   sac: { deployed: boolean; admin?: Authority; adminIsIssuer?: boolean };
@@ -111,10 +114,23 @@ export function minSigners(signers: { weight: number }[], threshold: number): nu
 
 export function accountAuthority(address: string, acct: HorizonAccount | null, level: 'low' | 'med' | 'high', role: string): Authority {
   if (!acct) {
-    return { kind: 'missing', address, role, minKeys: 0, keys: [], quantumExposed: false, summary: 'account does not exist (merged)' };
+    // Anyone can recreate a merged account (CreateAccount): its own key then has master weight 1 and thresholds 0.
+    return {
+      kind: 'missing',
+      address,
+      role,
+      minKeys: 1,
+      keys: [{ key: address, weight: 1, type: 'ed25519_public_key' }],
+      threshold: 0,
+      quantumExposed: true,
+      summary: 'merged account: anyone can recreate it, then its own Ed25519 key signs alone',
+    };
   }
   const threshold = acct.thresholds[`${level}_threshold` as const];
-  const keys = acct.signers.filter((s) => s.weight > 0);
+  const weighted = acct.signers.filter((s) => s.weight > 0);
+  // A pre-authorised tx signs one pre-set transaction only, so it is not a key that can act at will.
+  const keys = weighted.filter((s) => s.type !== 'preauth_tx');
+  const pre = weighted.length - keys.length;
   const k = minSigners(keys, threshold);
   const n = keys.length;
   let summary: string;
@@ -125,16 +141,49 @@ export function accountAuthority(address: string, acct: HorizonAccount | null, l
   else if (k === 1 && solo.length === 1) summary = `one ${keyKind(solo[0].type)} alone (${n} signers in total)`;
   else if (k === 1) summary = solo.length === n ? `any one of ${n} keys` : `any one of ${solo.length} keys (${n} signers in total)`;
   else summary = equal ? `${k} of ${n} keys` : `at least ${k} of ${n} keys (weights differ)`;
+  if (pre) summary += ` (+${pre} pre-authorised tx)`;
+  // Hash-preimage signers resist Shor, so only Ed25519 keys that reach the threshold by themselves are exposed.
+  const ed = keys.filter((s) => s.type === 'ed25519_public_key' || s.type === 'ed25519_signed_payload');
   return {
     kind: 'account',
     address,
     role,
     minKeys: k,
-    keys,
+    keys: weighted,
     threshold,
-    quantumExposed: k > 0 && keys.some((s) => s.type === 'ed25519_public_key' || s.type === 'ed25519_signed_payload'),
+    quantumExposed: minSigners(ed, threshold) > 0,
     summary,
   };
+}
+
+const can = (a?: Authority): a is Authority => !!a && a.minKeys > 0;
+
+/** The reachable authority that needs fewer keys; exposed if either route is. */
+function fewer(a?: Authority, b?: Authority): Authority | undefined {
+  const r = [a, b].filter(can);
+  if (!r.length) return undefined;
+  const best = r.reduce((x, y) => (y.minKeys < x.minKeys ? y : x));
+  return { ...best, quantumExposed: r.some((x) => x.quantumExposed) };
+}
+
+/** Both steps are needed: the one needing more keys, only if both are reachable; exposed only if both are. */
+function harder(a?: Authority, b?: Authority): Authority | undefined {
+  if (!can(a) || !can(b)) return undefined;
+  const best = b.minKeys > a.minKeys ? b : a;
+  return { ...best, quantumExposed: a.quantumExposed && b.quantumExposed };
+}
+
+/**
+ * Authority for an operation at `level`. The high threshold can rewrite the lower thresholds
+ * (SetOptions), so whichever of `level` and high needs fewer keys counts. The medium threshold
+ * cannot change the low one, so it adds nothing to a low operation.
+ */
+export function effective(address: string, acct: HorizonAccount | null, level: 'low' | 'med' | 'high', role: string): Authority {
+  const own = accountAuthority(address, acct, level, role);
+  if (level === 'high') return own;
+  const best = fewer(own, accountAuthority(address, acct, 'high', role));
+  if (!best) return own;
+  return best.threshold === own.threshold && best.minKeys === own.minKeys ? best : { ...best, summary: `${best.summary}, via the high threshold` };
 }
 
 const keyKind = (t: string) =>
@@ -268,7 +317,8 @@ export class Reporter {
       this.sacDeployed(contract),
       this.server.getLatestLedger().catch(() => undefined),
     ]);
-    const issuerMed = accountAuthority(issuer, acct, 'med', 'issuer account');
+    // Soroban authorises a classic account at its medium threshold.
+    const issuerMed = effective(issuer, acct, 'med', 'issuer account');
 
     let admin: Authority | undefined;
     let adminIsIssuer: boolean | undefined;
@@ -279,12 +329,12 @@ export class Reporter {
       if (adminAddr) {
         adminIsIssuer = adminAddr === issuer;
         if (adminIsIssuer) admin = { ...issuerMed, role: 'SAC admin (the issuer)' };
-        else if (adminAddr.startsWith('G')) admin = accountAuthority(adminAddr, await this.account(adminAddr), 'med', 'SAC admin account');
+        else if (adminAddr.startsWith('G')) admin = effective(adminAddr, await this.account(adminAddr), 'med', 'SAC admin account');
         else admin = await this.contractAuthority(adminAddr, 'SAC admin contract', contract);
       }
     }
 
-    const { flags, powers, level, headline, quantumExposed, issuerHigh } = assess(issuer, acct, admin, adminIsIssuer);
+    const { flags, powers, level, headline, quantumExposed, issuerLow, issuerHigh } = assess(issuer, acct, admin, adminIsIssuer);
 
     const ex = this.net.explorer;
     return {
@@ -297,6 +347,7 @@ export class Reporter {
       supply: stats.supply,
       flags,
       issuer: issuerMed,
+      issuerLow,
       issuerHigh,
       sac: { deployed, admin, adminIsIssuer },
       powers,
@@ -314,6 +365,8 @@ export class Reporter {
   }
 }
 
+const VERB: Record<Power['id'], string> = { mint: 'create supply', freeze: 'freeze holders', clawback: 'claw back balances', rules: 'change the rules' };
+
 /**
  * Pure part of the report: which authorities hold which power, and the verdict.
  * `admin` is the resolved SAC admin when the SAC is deployed.
@@ -325,22 +378,38 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
     authImmutable: !!acct?.flags.auth_immutable,
     clawbackEnabled: !!acct?.flags.auth_clawback_enabled,
   };
-  const issuerMed = accountAuthority(issuer, acct, 'med', 'issuer account');
-  const issuerLow = accountAuthority(issuer, acct, 'low', 'issuer account');
-  const issuerHigh = accountAuthority(issuer, acct, 'high', 'issuer account');
-  const can = (a?: Authority) => !!a && a.minKeys > 0;
-  const uniq = (list: (Authority | undefined)[]) => list.filter((a): a is Authority => can(a));
+  // A merged issuer is assessed as the account anyone can recreate: master weight 1, thresholds 0, no flags.
+  const issuerLow = effective(issuer, acct, 'low', 'issuer account');
+  const issuerMed = effective(issuer, acct, 'med', 'issuer account');
+  const issuerHigh = effective(issuer, acct, 'high', 'issuer account');
+  const uniq = (list: (Authority | undefined)[]) => list.filter(can);
   // A SAC admin that is the issuer adds no new path beyond the issuer itself.
   const adminPath = admin && !adminIsIssuer ? admin : undefined;
+  // The issuer administers the SAC when it is deployed with the issuer as admin, or once anyone deploys it.
+  const issuerAdmin = adminIsIssuer !== false;
+  const sacLater = admin === undefined ? ' once anyone deploys the SAC' : '';
 
   const mintHolders = uniq([issuerMed, adminPath]);
-  // Without AUTH_IMMUTABLE the issuer can set AUTH_REVOCABLE (medium) and then freeze (low).
-  const issuerFreeze = flags.authRevocable ? issuerLow : !flags.authImmutable ? (issuerMed.minKeys >= issuerLow.minKeys ? issuerMed : issuerLow) : undefined;
+  // Freezing: SetTrustLineFlags at low, or SAC set_authorized at medium when the issuer is the SAC admin.
+  const freezeStep = fewer(issuerLow, issuerAdmin ? issuerMed : undefined);
+  // Without AUTH_IMMUTABLE the issuer can first set AUTH_REVOCABLE (medium); both steps must be reachable.
+  const issuerFreeze = flags.authRevocable ? freezeStep : !flags.authImmutable ? harder(issuerMed, freezeStep) : undefined;
   const freezeHolders = uniq([issuerFreeze, flags.authRevocable ? adminPath : undefined]);
   const clawHolders = flags.clawbackEnabled ? uniq([issuerMed, adminPath]) : [];
-  // Flags, home domain and a SAC set_admin by the issuer need medium; signers and thresholds need high.
-  const issuerRules = can(issuerMed) && (!can(issuerHigh) || issuerMed.minKeys <= issuerHigh.minKeys) ? issuerMed : issuerHigh;
+  // Flags and the SAC's set_admin (when the issuer is its admin) need medium; signers and thresholds need high.
+  const issuerRules = !flags.authImmutable || issuerAdmin ? issuerMed : issuerHigh;
   const rulesHolders = uniq([issuerRules, adminPath]);
+  const rulesNote = [
+    flags.authImmutable ? 'flags are immutable' : can(issuerMed) ? 'flags at the issuer medium threshold' : 'the issuer can no longer change its flags',
+    issuerAdmin
+      ? can(issuerMed)
+        ? `SAC set_admin at the issuer medium threshold${sacLater}`
+        : 'nobody can call SAC set_admin'
+      : can(adminPath)
+        ? 'SAC set_admin only by the SAC admin'
+        : 'nobody can call SAC set_admin',
+    can(issuerHigh) ? 'signers and thresholds at the high threshold' : 'the issuer signers and thresholds can no longer change',
+  ].join('; ');
 
   const powers: Power[] = [
     {
@@ -350,7 +419,7 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
       note: !mintHolders.length
         ? 'nobody can issue more: supply is fixed'
         : can(issuerMed)
-          ? 'a payment from the issuer creates supply' + (adminPath ? '; the SAC admin can also call mint()' : '')
+          ? 'a payment from the issuer creates supply' + (can(adminPath) ? '; the SAC admin can also call mint()' : '')
           : 'the issuer key is locked; only the SAC admin can call mint()',
       holders: mintHolders,
     },
@@ -359,10 +428,14 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
       label: 'Freeze a holder',
       enabled: freezeHolders.length > 0,
       note: flags.authRevocable
-        ? 'AUTH_REVOCABLE is set'
+        ? freezeHolders.length
+          ? 'AUTH_REVOCABLE is set'
+          : 'AUTH_REVOCABLE is set, but no key or contract can sign a freeze'
         : flags.authImmutable
           ? 'AUTH_REVOCABLE is off and flags are immutable: holders cannot be frozen'
-          : 'AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze',
+          : issuerFreeze
+            ? 'AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze'
+            : 'AUTH_REVOCABLE is off and the issuer can no longer turn it on',
       holders: freezeHolders,
     },
     {
@@ -370,29 +443,34 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
       label: 'Claw back balances',
       enabled: clawHolders.length > 0,
       note: flags.clawbackEnabled
-        ? 'AUTH_CLAWBACK_ENABLED is set (for trustlines opened after it)'
+        ? clawHolders.length
+          ? 'AUTH_CLAWBACK_ENABLED is set (for trustlines opened after it)'
+          : 'AUTH_CLAWBACK_ENABLED is set, but no key or contract can sign a clawback'
         : flags.authImmutable
           ? 'clawback is off and flags are immutable; trustlines opened while it was on (if ever) keep it'
-          : 'clawback is off; the issuer could turn it on for trustlines opened later. Trustlines opened while it was on (if ever) keep it',
+          : can(issuerMed)
+            ? 'clawback is off; the issuer could enable it for trustlines opened later. Trustlines opened while it was on (if ever) keep it'
+            : 'clawback is off and the issuer can no longer enable it; trustlines opened while it was on (if ever) keep it',
       holders: clawHolders,
     },
     {
       id: 'rules',
       label: 'Change keys, flags or admin',
       enabled: rulesHolders.length > 0,
-      note: (flags.authImmutable ? 'flags are immutable; ' : 'flags and SAC set_admin at the issuer medium threshold; ') + 'signers and thresholds at the high threshold',
+      note: rulesNote,
       holders: rulesHolders,
     },
   ];
 
   const active = powers.filter((p) => p.enabled).flatMap((p) => p.holders);
-  const quantumExposed = active.some((a) => a.quantumExposed);
-  const anyMint = mintHolders.length > 0;
+  // A merged issuer's own Ed25519 key regains every classic power once anyone recreates the account.
+  const quantumExposed = !acct || active.some((a) => a.quantumExposed);
+  const soloKey = (a: Authority) => a.kind !== 'contract' && a.minKeys === 1;
   let level: Level;
   let headline: string;
-  if (!acct && !admin) {
+  if (!acct) {
     level = 'no-issuer';
-    headline = 'Issuer account was merged; whoever holds its key can recreate it and issue again';
+    headline = `Issuer account was merged: anyone can recreate it, and its own Ed25519 key (${short(issuer)}) can then mint, freeze and change the rules again`;
   } else if (!active.length) {
     level = 'fixed';
     headline = 'Locked: no key or contract can mint, freeze, claw back or change the rules';
@@ -402,15 +480,18 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
   } else if (active.some((a) => a.kind === 'contract' && !a.governor) && !quantumExposed) {
     level = 'custom-contract';
     headline = 'Controlled by a custom contract; review its code';
-  } else if (active.some((a) => a.kind === 'account' && a.minKeys === 1)) {
+  } else if (active.some(soloKey)) {
     level = 'single-key';
-    const who = active.find((a) => a.kind === 'account' && a.minKeys === 1)!;
-    headline = `${anyMint ? 'Supply' : 'Holder controls'} can be changed by ${who.summary} (${short(who.address)})`;
+    const who = active.find(soloKey)!;
+    // Name the powers this one key holds: supply, freeze and rules can sit at different thresholds.
+    const held = powers.filter((p) => p.enabled && p.holders.some((h) => soloKey(h) && h.address === who.address)).map((p) => VERB[p.id]);
+    const list = held.length > 1 ? `${held.slice(0, -1).join(', ')} and ${held.at(-1)}` : held[0];
+    headline = `${who.summary[0].toUpperCase()}${who.summary.slice(1)} (${short(who.address)}) can ${list}`;
   } else {
     level = 'multisig';
-    const a = active.find((x) => x.kind === 'account')!;
+    const a = active.find((x) => x.kind !== 'contract')!;
     headline = `Classical multisig: ${a.summary}`;
   }
 
-  return { flags, powers, level, headline, quantumExposed, issuerHigh };
+  return { flags, powers, level, headline, quantumExposed, issuer: issuerMed, issuerLow, issuerHigh };
 }

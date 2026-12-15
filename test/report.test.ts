@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type Authority, type HorizonAccount, accountAuthority, assess, minSigners } from '../lib/report.ts';
+import { type Authority, type ClassicSigner, type HorizonAccount, accountAuthority, assess, effective, minSigners } from '../lib/report.ts';
 
 const ISSUER = 'GACQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKG7N';
 const flags = (o: Partial<HorizonAccount['flags']> = {}) => ({
@@ -9,8 +9,10 @@ const flags = (o: Partial<HorizonAccount['flags']> = {}) => ({
   auth_clawback_enabled: false,
   ...o,
 });
-const ed = (key: string, weight: number) => ({ key, weight, type: 'ed25519_public_key' as const });
-const acct = (signers: ReturnType<typeof ed>[], t: [number, number, number], f = flags()): HorizonAccount => ({
+const ed = (key: string, weight: number): ClassicSigner => ({ key, weight, type: 'ed25519_public_key' });
+const hash = (key: string, weight: number): ClassicSigner => ({ key, weight, type: 'sha256_hash' });
+const preauth = (key: string, weight: number): ClassicSigner => ({ key, weight, type: 'preauth_tx' });
+const acct = (signers: ClassicSigner[], t: [number, number, number], f = flags()): HorizonAccount => ({
   signers,
   thresholds: { low_threshold: t[0], med_threshold: t[1], high_threshold: t[2] },
   flags: f,
@@ -23,7 +25,7 @@ const governor: Authority = {
   keys: [],
   quantumExposed: false,
   summary: 'Ballast Governor: 2 of 3 ML-DSA-65 signers',
-  governor: { release: 'ballast-governor 0.1.0', threshold: 2, signers: 3, hybrid: 0, policy: {} },
+  governor: { release: 'ballast-governor 0.2.0', threshold: 2, signers: 3, hybrid: 0, policy: {} },
 };
 
 describe('minSigners', () => {
@@ -64,6 +66,45 @@ describe('accountAuthority', () => {
   it('counts k of n', () => {
     const a = accountAuthority(ISSUER, acct([ed('A', 1), ed('B', 1), ed('C', 1), ed('D', 1)], [2, 2, 2]), 'med', 'issuer account');
     expect(a.summary).toBe('2 of 4 keys');
+  });
+  it('is quantum-exposed only when Ed25519 keys alone reach the threshold', () => {
+    const mixed = acct([ed('A', 1), hash('H', 1)], [2, 2, 2]);
+    expect(accountAuthority(ISSUER, mixed, 'med', 'x').minKeys).toBe(2);
+    expect(accountAuthority(ISSUER, mixed, 'med', 'x').quantumExposed).toBe(false);
+    expect(accountAuthority(ISSUER, acct([ed('A', 1), hash('H', 1)], [1, 1, 1]), 'med', 'x').quantumExposed).toBe(true);
+    expect(accountAuthority(ISSUER, acct([hash('H', 1)], [1, 1, 1]), 'med', 'x').quantumExposed).toBe(false);
+  });
+  it('does not count a pre-authorised transaction as a key', () => {
+    const a = accountAuthority(ISSUER, acct([ed('A', 1), preauth('P', 5)], [2, 2, 2]), 'med', 'x');
+    expect(a.minKeys).toBe(0);
+    expect(a.quantumExposed).toBe(false);
+    expect(a.summary).toMatch(/\+1 pre-authorised tx/);
+    const b = accountAuthority(ISSUER, acct([ed('A', 2), preauth('P', 1)], [2, 2, 2]), 'med', 'x');
+    expect(b.minKeys).toBe(1);
+    expect(b.summary).toBe('one Ed25519 key (+1 pre-authorised tx)');
+  });
+  it('treats a merged account as recreatable by its own key', () => {
+    const a = accountAuthority(ISSUER, null, 'med', 'issuer account');
+    expect(a.kind).toBe('missing');
+    expect(a.minKeys).toBe(1);
+    expect(a.quantumExposed).toBe(true);
+  });
+});
+
+describe('effective', () => {
+  it('uses the high threshold when it needs fewer keys than medium', () => {
+    // Medium unreachable, high reachable: high can lower the medium threshold.
+    const a = effective(ISSUER, acct([ed(ISSUER, 1)], [0, 10, 1]), 'med', 'issuer account');
+    expect(a.minKeys).toBe(1);
+    expect(a.summary).toMatch(/via the high threshold/);
+  });
+  it('keeps medium when it is cheaper', () => {
+    const a = effective(ISSUER, acct([ed('A', 1), ed('B', 1), ed('C', 1)], [1, 1, 3]), 'med', 'x');
+    expect(a.minKeys).toBe(1);
+    expect(a.summary).not.toMatch(/high/);
+  });
+  it('stays locked when no threshold is reachable', () => {
+    expect(effective(ISSUER, acct([ed(ISSUER, 1)], [10, 10, 10]), 'low', 'x').minKeys).toBe(0);
   });
 });
 
@@ -107,4 +148,98 @@ describe('assess', () => {
   it('reports a missing issuer', () => {
     expect(assess(ISSUER, null, undefined, undefined).level).toBe('no-issuer');
   });
+
+  it('flags a merged issuer even when a governor administers the SAC', () => {
+    const r = assess(ISSUER, null, governor, false);
+    expect(r.level).toBe('no-issuer');
+    expect(r.quantumExposed).toBe(true);
+    expect(r.headline).toMatch(/recreate/);
+    expect(power(r, 'mint').holders.some((h) => h.kind === 'missing')).toBe(true);
+    // SAC deployed with the merged issuer as admin.
+    const own = assess(ISSUER, null, accountAuthority(ISSUER, null, 'med', 'SAC admin (the issuer)'), true);
+    expect(own.level).toBe('no-issuer');
+    expect(own.quantumExposed).toBe(true);
+  });
+
+  it('lets the high threshold reach medium powers', () => {
+    // Medium locked, high open: high can rewrite the medium threshold, so supply is not fixed.
+    const r = assess(ISSUER, acct([ed(ISSUER, 1)], [10, 10, 1]), undefined, undefined);
+    expect(power(r, 'mint').enabled).toBe(true);
+    expect(power(r, 'rules').enabled).toBe(true);
+    expect(power(r, 'freeze').enabled).toBe(true);
+    expect(r.level).toBe('single-key');
+  });
+
+  it('does not let an open low threshold freeze when medium is locked', () => {
+    // AUTH_REVOCABLE off, flags mutable, but nobody can reach medium (or high) to set it.
+    const r = assess(ISSUER, acct([ed(ISSUER, 1)], [1, 10, 10]), undefined, undefined);
+    expect(power(r, 'freeze').enabled).toBe(false);
+    expect(power(r, 'freeze').note).not.toMatch(/can turn it on/);
+    // With AUTH_REVOCABLE already set, the low threshold is enough.
+    const rev = assess(ISSUER, acct([ed(ISSUER, 1)], [1, 10, 10], flags({ auth_revocable: true })), undefined, undefined);
+    expect(power(rev, 'freeze').enabled).toBe(true);
+    expect(power(rev, 'freeze').holders[0].minKeys).toBe(1);
+    expect(rev.headline).toMatch(/freeze holders/);
+    expect(rev.headline).not.toMatch(/create supply/);
+  });
+
+  it('needs the harder of medium and low to enable and then freeze', () => {
+    // Low needs 3 keys, medium 1: enabling is cheap but the freeze itself needs 3 (no SAC route: admin is a contract).
+    const signers = [ed('A', 1), ed('B', 1), ed('C', 1)];
+    const r = assess(ISSUER, acct(signers, [3, 1, 3]), governor, false);
+    expect(power(r, 'freeze').holders[0].minKeys).toBe(3);
+    // When the issuer administers the SAC, set_authorized runs at its medium threshold.
+    const sac = assess(ISSUER, acct(signers, [3, 1, 3], flags({ auth_revocable: true })), undefined, undefined);
+    expect(power(sac, 'freeze').holders[0].minKeys).toBe(1);
+  });
+
+  it('keeps flags off when they are immutable', () => {
+    const r = assess(ISSUER, acct([ed(ISSUER, 1)], [0, 0, 0], flags({ auth_immutable: true })), undefined, undefined);
+    expect(power(r, 'freeze').enabled).toBe(false);
+    expect(power(r, 'freeze').note).toMatch(/immutable/);
+    expect(power(r, 'rules').note).toMatch(/flags are immutable/);
+  });
+
+  it('does not claim the issuer can set_admin when another contract is the SAC admin', () => {
+    // USDC-like: multisig issuer, SAC admin is a custom contract.
+    const custom: Authority = { kind: 'contract', address: governor.address, role: 'SAC admin contract', minKeys: 1, keys: [], quantumExposed: false, summary: 'custom contract' };
+    const r = assess(ISSUER, acct([ed('A', 1), ed('B', 1), ed('C', 1)], [2, 2, 2], flags({ auth_revocable: true, auth_clawback_enabled: true })), custom, false);
+    const rules = power(r, 'rules').note;
+    expect(rules).not.toMatch(/set_admin at the issuer/);
+    expect(rules).toMatch(/SAC admin/);
+    const own = assess(ISSUER, acct([ed(ISSUER, 1)], [0, 0, 0]), undefined, true);
+    expect(power(own, 'rules').note).toMatch(/set_admin at the issuer medium threshold/);
+  });
+
+  it('notes the locked issuer of an AQUA-like asset without promising a freeze', () => {
+    const r = assess(ISSUER, acct([ed(ISSUER, 0)], [0, 0, 0]), undefined, undefined);
+    expect(r.level).toBe('fixed');
+    expect(power(r, 'freeze').note).not.toMatch(/can turn it on/);
+    expect(power(r, 'clawback').note).not.toMatch(/could/);
+  });
+
+  it('never writes a note that someone can act on a power with no holders', () => {
+    const custom: Authority = { kind: 'contract', address: governor.address, role: 'SAC admin contract', minKeys: 1, keys: [], quantumExposed: false, summary: 'custom contract' };
+    const lockedAdmin: Authority = { ...custom, kind: 'account', minKeys: 0, summary: 'locked' };
+    const admins: [Authority | undefined, boolean | undefined][] = [[undefined, undefined], [undefined, true], [custom, false], [lockedAdmin, false], [governor, false]];
+    // Enabling clawback for future trustlines is not a clawback of current balances, so that note may stay.
+    const claims = /can turn it on|creates supply|can also call|set_admin at the issuer|set_admin only by/;
+    let checked = 0;
+    for (const w of [0, 1]) {
+      for (const t of [[0, 0, 0], [1, 10, 10], [10, 10, 1], [10, 1, 10], [10, 10, 10]] as [number, number, number][]) {
+        for (const f of [{}, { auth_revocable: true }, { auth_immutable: true }, { auth_revocable: true, auth_clawback_enabled: true }]) {
+          for (const [admin, isIssuer] of admins) {
+            const r = assess(ISSUER, acct([ed(ISSUER, w)], t, flags(f)), admin, isIssuer);
+            for (const p of r.powers) {
+              if (!p.enabled) expect(p.note, `${p.id} w=${w} t=${t} ${JSON.stringify(f)} admin=${admin?.summary}`).not.toMatch(claims);
+              checked++;
+            }
+          }
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(100);
+  });
 });
+
+const power = (r: ReturnType<typeof assess>, id: string) => r.powers.find((p) => p.id === id)!;
