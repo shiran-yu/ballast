@@ -97,6 +97,10 @@ ol.steps li.done::before { content: '✓'; color: var(--good); }
 ol.steps li.run::before { content: '…'; color: var(--accent); }
 ol.steps li.err::before { content: '✕'; color: var(--crit); }
 
+pre.code { font-family: var(--mono); font-size: var(--fs-1); line-height: 1.45; background: var(--wash); border: 1px solid var(--rule); padding: 8px 12px; margin: 8px 0; overflow: auto; max-height: 420px; white-space: pre; }
+pre.code:focus-visible { outline: 1px solid var(--accent); }
+code.snippet { display: block; word-break: break-all; color: var(--ink-2); }
+
 .chips { display: inline-flex; gap: 4px; }
 .chip { font-family: var(--mono); font-size: var(--fs-1); border: 1px solid var(--rule); padding: 0 6px; }
 .chip.on { border-color: var(--good); color: var(--good); }
