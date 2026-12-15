@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Address, scValToNative } from '@stellar/stellar-sdk';
 import { Chain } from '../../lib/net.ts';
-import { GovernorClient, type GovConfig, type GovProposal, type MintState } from '../../lib/client.ts';
+import { GovernorClient, type BundleKind, type GovConfig, type GovProposal, type MintState } from '../../lib/client.ts';
 import {
   type Action,
+  type Approval,
   type Policy,
   type SignerKey,
   type SignerPub,
@@ -17,7 +18,10 @@ import {
   signerFromSeed,
   toHex,
 } from '../../lib/governor.ts';
-import { Addr, Tx, contractError, errText, shortAddr } from '../ui.tsx';
+import { type Bundle, checkBundle, checkTarget, decodeBundle, encodeBundle, makeBundle } from '../../lib/bundle.ts';
+import { MAX_SIGNERS, type PolicyForm, field, parsePolicy } from '../../lib/validate.ts';
+import { governor as REFERENCE_GOVERNOR } from '../../deployments/testnet.json';
+import { Addr, Tx, errText, shortAddr } from '../ui.tsx';
 import { feePayer, heldKeys, loadGovs, rememberSeed } from '../keys.ts';
 import { go } from '../router.ts';
 
@@ -27,11 +31,22 @@ const EX = chain.net.explorer;
 type Choice = 'Mint' | 'Freeze' | 'Unfreeze' | 'Clawback' | 'SetAdmin' | 'SetPolicy' | 'SetSigners';
 const NEEDS_ADDR: Choice[] = ['Mint', 'Freeze', 'Unfreeze', 'Clawback', 'SetAdmin'];
 const TIMELOCKED_CHOICES: Choice[] = ['SetAdmin', 'SetPolicy', 'SetSigners'];
-/** MAX_SIGNERS in contracts/governor/src/lib.rs. */
-const MAX_SIGNERS = 10;
-/** Upper bound for policy durations, so approved_at + timelock + ttl cannot overflow. */
-const MAX_SECS = 10n * 365n * 86_400n;
 const sameKey = (a: SignerPub, b: SignerPub) => toHex(a.mlDsaPk) === toHex(b.mlDsaPk);
+/** Whole-signer equality, as the contract compares signers when it guards a veto. */
+const sameSigner = (a: SignerPub, b: SignerPub) => sameKey(a, b) && toHex(a.ed25519Pk ?? new Uint8Array()) === toHex(b.ed25519Pk ?? new Uint8Array());
+
+/**
+ * Who in this browser may cancel an open proposal under governor v0.3.0: only its proposer withdraws a
+ * mint, freeze or clawback; any signer vetoes a control change, except one the change removes or replaces.
+ */
+function canceller(p: GovProposal, cfg: GovConfig, held: number[]): { slot: number; label: string } | { reason: string } | undefined {
+  if (!held.length) return undefined;
+  if (!TIMELOCKED.includes(p.action.kind) && p.proposer >= 0)
+    return held.includes(p.proposer) ? { slot: p.proposer, label: 'Withdraw' } : { reason: `Only signer ${p.proposer}, who proposed it, can withdraw it.` };
+  const a = p.action;
+  const kept = held.filter((i) => a.kind !== 'SetSigners' || a.signers.some((n) => sameSigner(n, cfg.signers[i])));
+  return kept.length ? { slot: kept[0], label: `Veto as ${kept[0]}` } : { reason: 'This change removes or replaces every signer held here, so none of them can veto it.' };
+}
 
 export function Govern({ id }: { id?: string }) {
   const [input, setInput] = useState(id ?? '');
@@ -42,9 +57,18 @@ export function Govern({ id }: { id?: string }) {
       <>
         <h1>Governor console</h1>
         <p className="muted">Open a Ballast Governor on testnet to see its signers, policy and proposals, and to act as a signer whose key this browser holds.</p>
+        <div className="note row">
+          <button className="primary" onClick={() => go(`/govern/${REFERENCE_GOVERNOR}`)}>
+            Open the reference governor
+          </button>
+          <span>
+            The QBOND governor this repository deployed on testnet (<code>deployments/testnet.json</code>): its signers, policy and proposal
+            history, read-only.
+          </span>
+        </div>
         <div className="row" style={{ margin: '16px 0' }}>
           <input style={{ flex: 1 }} placeholder="Governor contract ID (C…)" value={input} onChange={(e) => setInput(e.target.value.trim())} />
-          <button className="primary" disabled={!GovernorClient.addressOk(input)} onClick={() => go(`/govern/${input}`)}>
+          <button disabled={!GovernorClient.addressOk(input)} onClick={() => go(`/govern/${input}`)}>
             Open
           </button>
         </div>
@@ -119,6 +143,24 @@ function Console({ id }: { id: string }) {
   }, [refresh, tick]);
 
   const keys = st ? heldKeys(meta, st.cfg.signers) : [];
+  const [out, setOut] = useState<{ title: string; text: string; copied: boolean }>();
+
+  /** Sign the proposal as shown and hand the signature over as text, for a submitter on another device. */
+  async function copyBundle(p: GovProposal, slot: number, kind: BundleKind) {
+    const title = `${kind === 'approve' ? 'Approval' : 'Cancellation'} of #${p.id} by signer ${slot}`;
+    setBusy(`Signing the ${title.toLowerCase()}`);
+    setLast(undefined);
+    try {
+      const { digest, approval } = await gov.signShown(p, kind, keys[slot]!);
+      const text = encodeBundle(makeBundle({ networkPassphrase: chain.net.passphrase, governor: id }, p, slot, kind, digest, approval));
+      const copied = await navigator.clipboard?.writeText(text).then(() => true, () => false);
+      setOut({ title, text, copied: !!copied });
+    } catch (e) {
+      setLast({ msg: `${title}: ${errText(e)}`, fail: true });
+    } finally {
+      setBusy(undefined);
+    }
+  }
 
   async function act(label: string, f: () => Promise<{ hash?: string }>) {
     setBusy(label);
@@ -198,7 +240,29 @@ function Console({ id }: { id: string }) {
           {last.msg} <Tx hash={last.hash} explorer={EX} />
         </p>
       )}
-      {busy && <p className="note">{busy}… signing with ML-DSA-65 in this browser and submitting to testnet.</p>}
+      {busy && <p className="note">{busy}… any ML-DSA-65 signing happens in this browser.</p>}
+      {out && (
+        <div className="section" aria-live="polite">
+          <h3>{out.title}</h3>
+          <p className="small">
+            {out.copied ? 'Copied to the clipboard. ' : ''}Send this text to whoever submits it: it carries a signature over this proposal, not a key.
+            Any account can submit it under Submit an approval bundle, below.
+          </p>
+          <textarea readOnly className="mono" style={{ width: '100%' }} rows={4} value={out.text} aria-label="Approval bundle" onFocus={(e) => e.currentTarget.select()} />
+          <div className="row" style={{ gap: 8 }}>
+            <button onClick={() => navigator.clipboard?.writeText(out.text).then(() => setOut({ ...out, copied: true }))}>Copy</button>
+            <button onClick={() => setOut(undefined)}>Close</button>
+            {out.copied && (
+              <span className="status good">
+                <span className="g" aria-hidden>
+                  ✓
+                </span>
+                Copied
+              </span>
+            )}
+          </div>
+        </div>
+      )}
 
       <div className="grid2">
         <Signers cfg={cfg} keys={keys} id={id} onChange={() => setTick((t) => t + 1)} />
@@ -210,7 +274,11 @@ function Console({ id }: { id: string }) {
           defaultTo={meta?.holder}
           busy={!!busy}
           onSubmit={(slot, action, memo) =>
-            act(`Propose: ${describe(action, sym)}`, async () => gov.propose(await feePayer(chain), slot, keys[slot]!, action, memo))
+            act(`Propose: ${describe(action, sym)}`, async () => {
+              const k = keys[slot];
+              if (!k) throw new Error(`this browser holds no key for signer ${slot}`);
+              return gov.propose(await feePayer(chain), slot, k, action, memo);
+            })
           }
         />
       </div>
@@ -236,10 +304,9 @@ function Console({ id }: { id: string }) {
             const expired = !stale && (p.status === 'Pending' || p.status === 'Approved') && st.now > p.expiresAt;
             const open = (p.status === 'Pending' || p.status === 'Approved') && !stale && !expired;
             const canExec = p.status === 'Approved' && open && st.now >= eta;
-            // A signer cannot veto its own removal, so veto with a held key the new set keeps.
-            const removes = (i: number) => p.action.kind === 'SetSigners' && !p.action.signers.some((n) => sameKey(n, cfg.signers[i]));
             const held = keys.flatMap((k, i) => (k ? [i] : []));
-            const vetoer = held.find((i) => !removes(i)) ?? held[0];
+            const c = open ? canceller(p, cfg, held) : undefined;
+            const toApprove = open && p.status === 'Pending' ? held.filter((i) => !p.approvals.includes(i)) : [];
             return (
               <tr key={String(p.id)}>
                 <td className="num muted">{String(p.id)}</td>
@@ -276,33 +343,36 @@ function Console({ id }: { id: string }) {
                 <td>
                   <div className="row" style={{ gap: 8 }}>
                     {expired && <StatusTag word="Expired" />}
-                    {open &&
-                      p.status === 'Pending' &&
-                      keys.map((k, i) =>
-                        k && !p.approvals.includes(i) ? (
-                          <button key={i} disabled={!!busy} onClick={() => act(`Approve #${p.id} as signer ${i}`, async () => gov.approve(await feePayer(chain), p.id, i, k))}>
-                            Approve as {i}
-                          </button>
-                        ) : null,
-                      )}
+                    {toApprove.map((i) => (
+                      <span key={i} className="row" style={{ gap: 8 }}>
+                        <button disabled={!!busy} onClick={() => act(`Approve #${p.id} as signer ${i}`, async () => gov.approve(await feePayer(chain), p, i, keys[i]!))}>
+                          Approve as {i}
+                        </button>
+                        <button disabled={!!busy} onClick={() => copyBundle(p, i, 'approve')} title="Sign here, submit from any device">
+                          Copy approval as {i}
+                        </button>
+                      </span>
+                    ))}
                     {canExec && (
                       <button className="primary" disabled={!!busy} onClick={() => act(`Execute #${p.id}`, async () => gov.execute(await feePayer(chain), p.id))}>
                         Execute
                       </button>
                     )}
-                    {open && vetoer !== undefined && (
+                    {c && 'slot' in c && (
                       <button
                         disabled={!!busy}
-                        onClick={() =>
-                          removes(vetoer)
-                            ? setLast({ msg: `Veto #${p.id} as signer ${vetoer}: ${contractError(19)}`, fail: true })
-                            : act(`Veto #${p.id} as signer ${vetoer}`, async () => gov.cancel(await feePayer(chain), p.id, vetoer, keys[vetoer]!))
-                        }
+                        onClick={() => act(c.label === 'Withdraw' ? `Withdraw #${p.id}` : `Veto #${p.id} as signer ${c.slot}`, async () => gov.cancel(await feePayer(chain), p, c.slot, keys[c.slot]!))}
                       >
-                        Veto as {vetoer}
+                        {c.label}
+                      </button>
+                    )}
+                    {c && 'slot' in c && (
+                      <button disabled={!!busy} onClick={() => copyBundle(p, c.slot, 'cancel')} title="Sign here, submit from any device">
+                        Copy {c.label === 'Withdraw' ? 'withdrawal' : `veto as ${c.slot}`}
                       </button>
                     )}
                   </div>
+                  {c && 'reason' in c && <div className="small">{c.reason}</div>}
                 </td>
               </tr>
             );
@@ -311,9 +381,164 @@ function Console({ id }: { id: string }) {
       </table>
       <small>
         Every approval is a FIPS 204 ML-DSA-65 signature over sha256 of the proposal's XDR, bound to this network, this governor, the signer set and the
-        proposal number. The browser computes that digest itself and refuses to sign if the contract's own <code>digest()</code> differs.
+        proposal number. The browser computes that digest from the proposal as shown on this page, signs exactly that, and refuses if the contract's own{' '}
+        <code>digest()</code> differs.
       </small>
+
+      <SubmitBundle gov={gov} cfg={cfg} sym={sym} busy={!!busy} onDone={() => setTick((t) => t + 1)} />
+
     </>
+  );
+}
+
+interface Checked {
+  b?: Bundle;
+  p?: GovProposal;
+  approval?: Approval;
+  error?: string;
+}
+
+/** Paste a bundle signed on another device; check it against the chain's proposal, then submit it as the fee payer. */
+function SubmitBundle({ gov, cfg, sym, busy, onDone }: { gov: GovernorClient; cfg: GovConfig; sym: string; busy: boolean; onDone: () => void }) {
+  const [text, setText] = useState('');
+  const [res, setRes] = useState<Checked>();
+  const [working, setWorking] = useState<string>();
+  const [sent, setSent] = useState<{ msg: string; hash?: string; fail?: boolean }>();
+  const net = { networkPassphrase: chain.net.passphrase, governor: gov.id };
+
+  async function check() {
+    setWorking('Checking');
+    setRes(undefined);
+    setSent(undefined);
+    const r: Checked = {};
+    try {
+      r.b = decodeBundle(text);
+      checkTarget(r.b, net);
+      r.p = await gov.proposal(BigInt(r.b.id), cfg.policy);
+      r.approval = checkBundle(r.b, { ...net, proposal: r.p, signers: cfg.signers }).approval;
+    } catch (e) {
+      r.error = errText(e);
+    } finally {
+      setRes(r);
+      setWorking(undefined);
+    }
+  }
+
+  const { b, p, approval } = res ?? {};
+  const what = b?.kind === 'cancel' ? 'cancellation' : 'approval';
+  const blocker = !b || !p
+    ? undefined
+    : p.epoch !== cfg.epoch
+      ? `Proposal #${p.id} is stale: the signer set changed after it was made.`
+      : b.kind === 'approve' && p.status !== 'Pending'
+        ? `Proposal #${p.id} is ${p.status.toLowerCase()}, so it takes no more approvals.`
+        : b.kind === 'approve' && p.approvals.includes(b.signer)
+          ? `Signer ${b.signer} has already approved #${p.id}.`
+          : b.kind === 'cancel' && p.status !== 'Pending' && p.status !== 'Approved'
+            ? `Proposal #${p.id} is ${p.status.toLowerCase()}, so there is nothing to cancel.`
+            : undefined;
+
+  async function submit() {
+    if (!b || !p || !approval) return;
+    const label = `Submit signer ${b.signer}'s ${what} of #${p.id}`;
+    setWorking('Submitting');
+    try {
+      const fee = await feePayer(chain);
+      const r = b.kind === 'approve' ? await gov.submitApproval(fee, p.id, b.signer, approval) : await gov.submitCancel(fee, p.id, b.signer, approval);
+      setSent({ msg: `${label}: done${'status' in r ? `, proposal is ${String(r.status).toLowerCase()}` : ''}`, hash: r.hash });
+      setText('');
+      setRes(undefined);
+    } catch (e) {
+      setSent({ msg: `${label}: ${errText(e)}`, fail: true });
+    } finally {
+      setWorking(undefined);
+      onDone();
+    }
+  }
+
+  const tick = (word: string) => (
+    <div>
+      <span className="status good">
+        <span className="g" aria-hidden>
+          ✓
+        </span>
+        {word}
+      </span>
+    </div>
+  );
+
+  return (
+    <div className="section">
+      <h2>Submit an approval bundle</h2>
+      <p className="muted" style={{ maxWidth: 820 }}>
+        Paste a bundle a signer copied on another device. This browser reads the proposal from the chain, shows it, recomputes its digest and verifies the
+        ML-DSA-65 signature against that signer's public key before anything is sent. The fee payer submits it and gains no authority.
+      </p>
+      <textarea
+        className="mono"
+        style={{ width: '100%' }}
+        rows={3}
+        placeholder="ballast1.…"
+        aria-label="Approval bundle to submit"
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          setRes(undefined);
+        }}
+      />
+      <div className="row" style={{ marginTop: 8 }}>
+        <button onClick={check} disabled={!text.trim() || !!working || busy}>
+          {working === 'Checking' ? 'Checking…' : 'Check'}
+        </button>
+      </div>
+      {b && p && (
+        <table style={{ marginTop: 16 }}>
+          <tbody>
+            <tr>
+              <td className="small">Proposal on chain</td>
+              <td>
+                #{String(p.id)} · {describe(p.action, sym)} · <StatusTag word={p.status} />
+              </td>
+            </tr>
+            <tr>
+              <td className="small">Memo</td>
+              <td>{p.memo || <span className="muted">none</span>}</td>
+            </tr>
+            <tr>
+              <td className="small">Signed by</td>
+              <td>
+                signer {b.signer}
+                {cfg.signers[b.signer] && <span className="mono small"> {fingerprint(cfg.signers[b.signer].mlDsaPk)}</span>}, {what}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      )}
+      {approval && b && p && (
+        <div style={{ marginTop: 8 }}>
+          {tick(`Digest matches proposal #${p.id} as read from the chain (${b.digest.slice(0, 16)}…)`)}
+          {tick(`ML-DSA-65 signature verifies against signer ${b.signer}'s public key${cfg.signers[b.signer]?.ed25519Pk ? ', with its Ed25519 co-signature' : ''}`)}
+        </div>
+      )}
+      {res?.error && (
+        <p className="fail" role="alert" style={{ marginTop: 8 }}>
+          {res.error}
+        </p>
+      )}
+      {approval && blocker && <p className="fail" style={{ marginTop: 8 }}>{blocker}</p>}
+      {approval && !blocker && (
+        <div className="row" style={{ marginTop: 8 }}>
+          <button className="primary" onClick={submit} disabled={!!working || busy}>
+            {working === 'Submitting' ? 'Submitting…' : `Submit signer ${b!.signer}'s ${what}`}
+          </button>
+        </div>
+      )}
+      {sent && (
+        <p className={sent.fail ? 'fail' : 'note'} role="status">
+          {sent.msg} <Tx hash={sent.hash} explorer={EX} />
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -366,14 +591,6 @@ function Signers({ cfg, keys, id, onChange }: { cfg: GovConfig; keys: (ReturnTyp
   );
 }
 
-interface PolicyForm {
-  window: string;
-  limit: string;
-  cap: string;
-  timelock: string;
-  ttl: string;
-}
-
 const policyForm = (p: Policy): PolicyForm => ({
   window: String(p.mintWindowSecs),
   limit: formatAmount(p.mintWindowLimit),
@@ -381,32 +598,6 @@ const policyForm = (p: Policy): PolicyForm => ({
   timelock: String(p.timelockSecs),
   ttl: String(p.proposalTtlSecs),
 });
-
-/** Prefix a parse error with the field it came from. */
-function field<T>(label: string, f: () => T): T {
-  try {
-    return f();
-  } catch (e) {
-    throw new Error(`${label}: ${(e as Error).message}`);
-  }
-}
-
-function parseSecs(s: string): bigint {
-  const t = s.trim().replace(/,/g, '');
-  if (!/^\d+$/.test(t) || BigInt(t) < 1n || BigInt(t) > MAX_SECS)
-    throw new Error(`use whole seconds from 1 to ${MAX_SECS.toLocaleString('en-US')} (10 years).`);
-  return BigInt(t);
-}
-
-function parsePolicy(f: PolicyForm): Policy {
-  return {
-    mintWindowSecs: field('Mint window', () => parseSecs(f.window)),
-    mintWindowLimit: field('Limit per window', () => parseAmount(f.limit)),
-    supplyCap: field('Supply cap', () => parseAmount(f.cap)),
-    timelockSecs: field('Timelock', () => parseSecs(f.timelock)),
-    proposalTtlSecs: field('Proposal time to live', () => parseSecs(f.ttl)),
-  };
-}
 
 /** One row of a proposed signer set. `was` is the row's index in the current set. */
 interface DraftSigner {

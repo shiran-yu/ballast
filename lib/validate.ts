@@ -1,0 +1,73 @@
+// Form validation shared by the migration wizard and the console, mirroring the contract's
+// check_policy and check_signers so bad input fails before any transaction.
+import { type Policy, parseAmount } from './governor.ts';
+
+/** Policy bounds of governor v0.3.0 (contracts/governor/src/lib.rs, check_policy). */
+export const MIN_WINDOW_SECS = 60n;
+export const MIN_TIMELOCK_SECS = 60n;
+export const MIN_TTL_SECS = 300n;
+export const MAX_DURATION_SECS = 365n * 86_400n;
+/** MAX_SIGNERS in contracts/governor/src/lib.rs. */
+export const MAX_SIGNERS = 10;
+
+/** Prefix a parse error with the field it came from. */
+export function field<T>(label: string, f: () => T): T {
+  try {
+    return f();
+  } catch (e) {
+    throw new Error(`${label}: ${(e as Error).message}`);
+  }
+}
+
+/** Whole seconds between `min` and one year. */
+export function parseSecs(s: string, min: bigint): bigint {
+  const t = s.trim().replace(/,/g, '');
+  if (!/^\d+$/.test(t) || BigInt(t) < min || BigInt(t) > MAX_DURATION_SECS)
+    throw new Error(`use whole seconds from ${min} to ${MAX_DURATION_SECS.toLocaleString('en-US')} (1 year).`);
+  return BigInt(t);
+}
+
+export interface PolicyForm {
+  window: string;
+  limit: string;
+  cap: string;
+  timelock: string;
+  ttl: string;
+}
+
+export function parsePolicy(f: PolicyForm): Policy {
+  return {
+    mintWindowSecs: field('Mint window', () => parseSecs(f.window, MIN_WINDOW_SECS)),
+    mintWindowLimit: field('Limit per window', () => parseAmount(f.limit)),
+    supplyCap: field('Supply cap', () => parseAmount(f.cap)),
+    timelockSecs: field('Timelock', () => parseSecs(f.timelock, MIN_TIMELOCK_SECS)),
+    proposalTtlSecs: field('Proposal time to live', () => parseSecs(f.ttl, MIN_TTL_SECS)),
+  };
+}
+
+const VALID_FORM: PolicyForm = { window: '60', limit: '1', cap: '1', timelock: '60', ttl: '300' };
+
+export interface MigrationForm {
+  code: string;
+  signers: number;
+  threshold: number;
+  policy: PolicyForm;
+}
+
+/** Every problem with the wizard's input, or the parsed policy when there are none. */
+export function checkMigration(f: MigrationForm): { errors: string[]; policy?: Policy } {
+  const errors: string[] = [];
+  if (!/^[A-Za-z0-9]{1,12}$/.test(f.code)) errors.push('Asset code: 1 to 12 letters or digits.');
+  const n = f.signers;
+  if (!Number.isInteger(n) || n < 1 || n > MAX_SIGNERS) errors.push(`Signers: a whole number from 1 to ${MAX_SIGNERS}.`);
+  else if (!Number.isInteger(f.threshold) || f.threshold < 1 || f.threshold > n) errors.push(`Approvals needed: a whole number from 1 to ${n}.`);
+  // Parse each policy field on its own so every bad one is reported at once.
+  for (const k of Object.keys(f.policy) as (keyof PolicyForm)[]) {
+    try {
+      parsePolicy({ ...VALID_FORM, [k]: f.policy[k] });
+    } catch (e) {
+      errors.push((e as Error).message);
+    }
+  }
+  return errors.length ? { errors } : { errors, policy: parsePolicy(f.policy) };
+}
