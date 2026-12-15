@@ -180,21 +180,29 @@ test/                 TypeScript tests, incl. conformance with the Rust contract
 ```
 
 **Governor.** One instance per asset; its constructor takes the SAC address, the signers (each an
-ML-DSA-65 public key, optionally with an Ed25519 key for hybrid signing), the threshold and the
-policy. It has no upgrade function, so an instance keeps the code its Wasm hash names; the report
-recognises a governor only by that hash, and only when it is configured for the asset it administers.
+ML-DSA-65 public key, optionally with an Ed25519 key for hybrid signing), two thresholds and the
+policy. The *operational* threshold covers mint, clawback and freeze; the *control* threshold covers
+`SetAdmin`, `SetPolicy` and `SetSigners`. The contract requires 1 ≤ operational ≤ control ≤ number
+of signers, and only `SetSigners` changes either. It has no upgrade function, so an instance keeps
+the code its Wasm hash names; the report recognises a governor only by that hash, and only when it
+is configured for the asset it administers.
 
 - `propose(signer, action, memo, approval)` opens proposal *n*; the proposer's signature counts as
-  the first approval. `approve(n, signer, approval)` adds one. When the threshold is met, a mint,
-  clawback or freeze runs at once; `SetAdmin`, `SetPolicy` and `SetSigners` wait for the timelock
-  and then anyone may call `execute(n)`. The earliest execution time and the expiry are written
-  on the proposal when it is approved, so a later policy change cannot shorten them.
-- `cancel(n, signer, approval)` is a veto for control changes only: any one signer can stop a
-  pending or approved `SetAdmin`, `SetPolicy` or `SetSigners`, except a signer that the change
-  removes or replaces, so one lost or stolen key cannot block its own rotation. A pending mint,
-  freeze or clawback can be withdrawn only by its proposer, so one hostile key cannot hold up
-  incident response. As in any k-of-n scheme, k signers acting together control the signer set;
-  the timelock gives everyone else time to see the change coming.
+  the first approval, and the proposal records the threshold its action needs. `approve(n, signer,
+  approval)` adds one; `approve_batch(n, approvals)` adds several in one transaction, verifies every
+  signature and rejects the whole call if one fails or a signer repeats. When the threshold is met,
+  a mint, clawback or freeze runs at once; `SetAdmin`, `SetPolicy` and `SetSigners` wait for the
+  timelock and then anyone may call `execute(n)`. The earliest execution time and the expiry are
+  written on the proposal when it is approved, so a later policy change cannot shorten them.
+- `cancel(n, signer, approval)` withdraws or vetoes. The proposer may withdraw its own proposal of
+  any kind while it is still pending, even a `SetSigners` that removes it. A control change, pending
+  or approved, can also be vetoed by any one signer the change keeps, so one lost or stolen key
+  cannot block its own rotation. A pending mint, freeze or clawback has no veto: only its proposer
+  can withdraw it, so one hostile key cannot hold up incident response. As in any k-of-n scheme,
+  the control-threshold signers acting together control the signer set; the timelock gives everyone
+  else time to see the change coming. An approved `SetSigners` that replaces every signer cannot be
+  vetoed by anyone (a control threshold of signers approved it and none is kept), so rotate in
+  stages if you want a veto window.
 - If a key is lost or stolen, rotate it out first: the key cannot veto its own removal, and the
   rotation starts a new epoch that voids every pending proposal, including any the stolen key
   opened. Until then it can veto other control changes and keep its own proposals open, but it
@@ -211,8 +219,16 @@ recognises a governor only by that hash, and only when it is configured for the 
   `mint_window_secs` never exceeds the limit, and at most 64 mints fit in one window. A cap bounds the governor's net issuance:
   minted minus clawed back, floored at zero, so clawbacks never drive it negative (a clawback of
   older supply still lowers it while it is above zero). Durations are bounded: window and
-  timelock 60 s to 1 year, proposal lifetime 5 minutes to 1 year.
+  timelock 60 s to 1 year, proposal lifetime 5 minutes to 1 year. Mint accounting uses checked
+  arithmetic: an amount that would overflow is refused as exceeding the window limit or the cap,
+  never by a host panic.
 - Rotating the signer set bumps an epoch, which invalidates every pending proposal.
+- Storage rent: every state change extends the touched proposal and the contract instance to the
+  network's maximum TTL (`env.storage().max_ttl()`) once less than half of it is left. An entry
+  left untouched for longer than that is archived, not lost; any account can restore it, and the
+  console still lists the other proposals and marks the unreadable one.
+- Governor error codes start at 101, so they never collide with the Stellar Asset Contract's own
+  codes (2 to 15); the app names which contract an error came from when the host's event log shows it.
 - One ML-DSA-65 verification plus a mint costs about 3 million CPU instructions in the SDK test
   budget (the test asserts it stays under 100 million).
 
