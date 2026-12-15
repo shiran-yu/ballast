@@ -6,7 +6,10 @@ import {
   CTX_APPROVE,
   I128_MAX,
   CTX_CANCEL,
+  CTX_PROPOSE,
+  TIMELOCKED,
   actionVal,
+  describe as describeAction,
   formatAmount,
   parseAmount,
   payloadDigest,
@@ -50,6 +53,13 @@ describe('conformance with the Rust contract', () => {
     expect(toHex(sig)).toBe(fx);
   });
 
+  it('signs a proposal under ballast:propose:v1 like the Rust crate (fixture verified by the contract)', () => {
+    const fx = readFileSync(new URL('../contracts/governor/fixtures/ts_propose_sig.hex', import.meta.url), 'utf8').trim();
+    const sig = ml_dsa65.sign(fromHex(FIXTURE_DIGEST), signerFromSeed(seed(1)).mlDsaSk, { context: CTX_PROPOSE, extraEntropy: false });
+    expect(toHex(sig)).toBe(fx);
+    expect(new TextDecoder().decode(CTX_PROPOSE)).toBe('ballast:propose:v1');
+  });
+
   it('derives the same ML-DSA-65 key from a seed (FIPS 204 KeyGen)', () => {
     expect(toHex(sha256(signerFromSeed(seed(1)).mlDsaPk))).toBe(FIXTURE_PK1_SHA256);
   });
@@ -64,6 +74,9 @@ describe('signatures', () => {
     expect(a.mlDsaSig).toHaveLength(3309);
     expect(verifyLocal(k, d, CTX_APPROVE, a)).toBe(true);
     expect(verifyLocal(k, d, CTX_CANCEL, a)).toBe(false);
+    // A proposer's signature is not an approval, and the other way round.
+    expect(verifyLocal(k, d, CTX_PROPOSE, a)).toBe(false);
+    expect(verifyLocal(k, d, CTX_APPROVE, sign(k, d, CTX_PROPOSE))).toBe(false);
   });
 
   it('requires both halves for a hybrid signer', () => {
@@ -119,6 +132,16 @@ describe('actions', () => {
     // A v0.3.0 SetSigners carries one threshold, which applies to both kinds of action.
     const old = scValToNative(xdr.ScVal.fromXDR(actionVal(a).toXDR())) as unknown[];
     expect(decodeAction(old.slice(0, 3))).toMatchObject({ operationalThreshold: 1, controlThreshold: 1 });
+  });
+
+  it('encodes PauseMinting and UnpauseMinting as unit variants; only the unpause is a control change', () => {
+    for (const kind of ['PauseMinting', 'UnpauseMinting'] as const) {
+      expect(actionVal({ kind }).toXDR('base64')).toBe(xdr.ScVal.scvVec([xdr.ScVal.scvSymbol(kind)]).toXDR('base64'));
+      expect(roundTrip({ kind })).toEqual({ kind });
+    }
+    expect(TIMELOCKED).toContain('UnpauseMinting');
+    expect(TIMELOCKED).not.toContain('PauseMinting');
+    expect(describeAction({ kind: 'PauseMinting' })).toBe('Pause minting');
   });
 
   it('encodes approve_batch entries as SignerApproval structs', () => {

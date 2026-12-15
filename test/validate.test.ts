@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { StrKey } from '@stellar/stellar-sdk';
-import { checkMigration, parsePolicy, parseSignerPub } from '../lib/validate.ts';
+import { checkMigration, checkThresholds, controlWarning, parsePolicy, parseSignerPub } from '../lib/validate.ts';
 import { signerFromSeed, toHex } from '../lib/governor.ts';
 
 const policy = { window: '86400', limit: '1000000', cap: '10000000', timelock: '60', ttl: '86400' };
@@ -80,5 +80,24 @@ describe('a signer added by public key', () => {
     expect(() => parseSignerPub(toHex(k.mlDsaPk), g, [other, { mlDsaPk: other.mlDsaPk.slice().reverse(), ed25519Pk: k.ed25519Pk }])).toThrow(
       'This Ed25519 key is already used by signer 1 in the list.',
     );
+  });
+
+  it('lets a slot keep its ML-DSA-65 key and gain an Ed25519 key, comparing only the other slots', () => {
+    const plain = { mlDsaPk: k.mlDsaPk };
+    expect(parseSignerPub(toHex(k.mlDsaPk), g, [other, plain], 1)).toEqual({ mlDsaPk: k.mlDsaPk, ed25519Pk: k.ed25519Pk });
+    expect(() => parseSignerPub(toHex(k.mlDsaPk), g, [other, plain], 0)).toThrow('This ML-DSA-65 key is already signer 1 in the list.');
+  });
+});
+
+describe('control threshold warning', () => {
+  it('warns only when control changes need every signer', () => {
+    expect(controlWarning(4, 3)).toBeUndefined();
+    expect(controlWarning(3, 3)).toMatch(/^Control needs all 3 signers: one lost key blocks every control change/);
+    expect(controlWarning(1, 1)).toMatch(/^One signer/);
+  });
+
+  it('defaults of the deploy template leave one key in reserve', () => {
+    expect(checkThresholds(4, 2, 3)).toEqual([]);
+    expect(controlWarning(4, 3)).toBeUndefined();
   });
 });

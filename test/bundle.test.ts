@@ -107,6 +107,11 @@ describe('submitBlocker mirrors the contract', () => {
     expect(submitBlocker([b(1), b(0)], base, cfg, 1_500)).toBe('Signer 0 has already approved #3.');
   });
 
+  it('refuses approvals that would complete a mint while minting is paused', () => {
+    expect(submitBlocker([b(1)], base, { ...cfg, mintPaused: true }, 1_500)).toMatch(/^Minting is paused: these approvals would complete mint #3/);
+    expect(submitBlocker([b(1)], { ...base, threshold: 3 }, { ...cfg, mintPaused: true }, 1_500)).toBeUndefined();
+  });
+
   it('cancel: the proposer withdraws while pending; nobody else cancels a mint', () => {
     expect(submitBlocker([b(0, 'cancel')], base, cfg, 1_500)).toBeUndefined();
     // The contract has no expiry check on cancel.

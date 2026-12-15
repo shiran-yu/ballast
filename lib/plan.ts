@@ -85,7 +85,7 @@ export function migrationPlan(r: Report): PlanStep[] {
     state: governed ? 'done' : 'ready',
     detail: governed
       ? `Already the SAC admin: ${r.sac.admin!.summary}.`
-      : 'Each signer generates a seed offline and shares only the public key. Choose the operational and control thresholds, mint limit, supply cap and timelock. Audit first.',
+      : 'Each signer generates a seed offline and shares only the public key. Choose the operational and control thresholds (the template uses 4 signers, 2 for operations and 3 for control, so one lost key blocks nothing), mint limit, supply cap and timelock. Audit first.',
     ...(governed ? {} : { prepare: 'cli' as const }),
   });
 
@@ -190,7 +190,7 @@ export function cliCommands(r: Report, id: StepId): string[] {
       return [
         '# Upload the audited governor Wasm once per network; its sha256 must equal the hash below.',
         `stellar contract upload --wasm ballast_governor.wasm --source-account <FEE_PAYER> --sign-with-lab ${net}`,
-        `stellar contract deploy --wasm-hash ${Object.keys(BALLAST_WASM)[0]} --source-account <FEE_PAYER> --sign-with-lab ${net} -- --asset ${r.asset.contract} --signers '[{"ml_dsa_pk":"<SIGNER_0_ML_DSA_65_PK_HEX>","ed25519_pk":null},{"ml_dsa_pk":"<SIGNER_1_ML_DSA_65_PK_HEX>","ed25519_pk":null},{"ml_dsa_pk":"<SIGNER_2_ML_DSA_65_PK_HEX>","ed25519_pk":null}]' --operational_threshold 2 --control_threshold 3 --policy '{"mint_window_secs":86400,"mint_window_limit":"<STROOPS>","supply_cap":"<STROOPS>","timelock_secs":172800,"proposal_ttl_secs":86400}'`,
+        `stellar contract deploy --wasm-hash ${Object.keys(BALLAST_WASM)[0]} --source-account <FEE_PAYER> --sign-with-lab ${net} -- --asset ${r.asset.contract} --signers '[{"ml_dsa_pk":"<SIGNER_0_ML_DSA_65_PK_HEX>","ed25519_pk":null},{"ml_dsa_pk":"<SIGNER_1_ML_DSA_65_PK_HEX>","ed25519_pk":null},{"ml_dsa_pk":"<SIGNER_2_ML_DSA_65_PK_HEX>","ed25519_pk":null},{"ml_dsa_pk":"<SIGNER_3_ML_DSA_65_PK_HEX>","ed25519_pk":null}]' --operational_threshold 2 --control_threshold 3 --policy '{"mint_window_secs":86400,"mint_window_limit":"<STROOPS>","supply_cap":"<STROOPS>","timelock_secs":172800,"proposal_ttl_secs":86400}'`,
       ];
     case 'set_admin':
       return [`stellar contract invoke --id ${r.asset.contract} --source-account ${adminOf(r).address} --sign-with-lab ${net} -- set_admin --new_admin <GOVERNOR_ID>`];

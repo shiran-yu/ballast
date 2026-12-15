@@ -130,12 +130,18 @@ export function checkBundle(b: Bundle, ctx: BundleContext): { approval: Approval
 }
 
 /**
- * Why governor v0.4.0 would refuse these checked bundles at ledger time `now`, or undefined. Approvals:
- * the proposal must be pending, in the current epoch, not expired, and not yet approved by the signer.
+ * Why governor v0.5.0 would refuse these checked bundles at ledger time `now`, or undefined. Approvals:
+ * the proposal must be pending, in the current epoch, not expired, and not yet approved by the signer;
+ * approvals that complete a mint fail while minting is paused.
  * Cancels: the proposer withdraws while pending; otherwise only a control change can be vetoed, by a
  * signer the change keeps whole (ML-DSA and Ed25519 keys). The contract has no expiry check on cancel.
  */
-export function submitBlocker(bs: Bundle[], p: GovProposal, cfg: Pick<GovConfig, 'epoch' | 'signers'>, now: number): string | undefined {
+export function submitBlocker(
+  bs: Bundle[],
+  p: GovProposal,
+  cfg: Pick<GovConfig, 'epoch' | 'signers'> & { mintPaused?: boolean },
+  now: number,
+): string | undefined {
   const b = bs[0];
   if (p.epoch !== cfg.epoch) return `Proposal #${p.id} is stale: the signer set changed after it was made.`;
   if (b.kind === 'approve') {
@@ -143,7 +149,10 @@ export function submitBlocker(bs: Bundle[], p: GovProposal, cfg: Pick<GovConfig,
     if (now > p.expiresAt)
       return `Proposal #${p.id} expired at ${new Date(p.expiresAt * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC (ledger time); the contract refuses approvals after that.`;
     const already = bs.find((x) => p.approvals.includes(x.signer));
-    return already ? `Signer ${already.signer} has already approved #${p.id}.` : undefined;
+    if (already) return `Signer ${already.signer} has already approved #${p.id}.`;
+    if (cfg.mintPaused && p.action.kind === 'Mint' && p.approvals.length + bs.length >= p.threshold)
+      return `Minting is paused: these approvals would complete mint #${p.id}, which the contract refuses until an Unpause minting change executes.`;
+    return undefined;
   }
   if (p.status !== 'Pending' && p.status !== 'Approved') return `Proposal #${p.id} is ${p.status.toLowerCase()}, so there is nothing to cancel.`;
   if (p.status === 'Pending' && b.signer === p.proposer) return undefined;
