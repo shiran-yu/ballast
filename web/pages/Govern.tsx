@@ -1111,6 +1111,8 @@ function NewProposal({
 
   const build = (): Action => {
     if (NEEDS_ADDR.includes(choice) && !GovernorClient.addressOk(addr)) throw new Error('Enter a valid G… or C… address');
+    if (choice !== 'SetAdmin' && NEEDS_ADDR.includes(choice) && (addr === govId || addr === cfg.asset))
+      throw new Error('That address is the governor or the asset contract itself; balances there could never move again.');
     switch (choice) {
       case 'Mint':
         return { kind: 'Mint', to: addr, amount: field('Amount', () => parseAmount(amount)) };
