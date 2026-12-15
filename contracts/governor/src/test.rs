@@ -59,6 +59,10 @@ fn policy() -> Policy {
 }
 
 fn setup_with(keys: std::vec::Vec<Key>, threshold: u32) -> T<'static> {
+    setup_full(keys, threshold, threshold, policy())
+}
+
+fn setup_full(keys: std::vec::Vec<Key>, op: u32, ctl: u32, pol: Policy) -> T<'static> {
     let env = Env::default();
     env.cost_estimate().budget().reset_unlimited();
     env.ledger().set_timestamp(1_000_000);
@@ -70,7 +74,7 @@ fn setup_with(keys: std::vec::Vec<Key>, threshold: u32) -> T<'static> {
     for k in &keys {
         signers.push_back(k.signer(&env));
     }
-    let gov_id = env.register(Governor, (asset.address(), signers, threshold, policy()));
+    let gov_id = env.register(Governor, (asset.address(), signers, op, ctl, pol));
     let sac = StellarAssetClient::new(&env, &asset.address());
     // Issuer hands the admin to the governor; from here on no auth is mocked.
     env.mock_all_auths();
@@ -110,6 +114,27 @@ impl T<'_> {
 
     fn approve(&self, id: u64, signer: u32) -> Status {
         self.gov.approve(&id, &signer, &self.approval(id, signer, CTX_APPROVE))
+    }
+
+    /// Error code of proposing `action` as `signer`, or None if it succeeded.
+    fn try_propose(&self, signer: u32, action: &Action, memo: &str) -> Option<u32> {
+        let id = self.gov.config().next_id;
+        let m = self.memo(memo);
+        let d = self.gov.digest(&id, action, &m);
+        let a = self.keys[signer as usize].sign(&self.env, &d, CTX_APPROVE);
+        code(self.gov.try_propose(&signer, action, &m, &a))
+    }
+
+    fn batch(&self, id: u64, signers: &[u32]) -> Vec<SignerApproval> {
+        let mut v = Vec::new(&self.env);
+        for &s in signers {
+            v.push_back(SignerApproval { signer: s, approval: self.approval(id, s, CTX_APPROVE) });
+        }
+        v
+    }
+
+    fn cancel_code(&self, id: u64, signer: u32) -> Option<u32> {
+        code(self.gov.try_cancel(&id, &signer, &self.approval(id, signer, CTX_CANCEL)))
     }
 
     fn advance(&self, secs: u64) {
@@ -272,7 +297,7 @@ fn rotating_signers_invalidates_pending() {
     for s in [4u8, 5, 6] {
         next.push_back(Key::new(s, false).signer(&t.env));
     }
-    let id = t.propose(0, &Action::SetSigners(next, 2), "rotate keys");
+    let id = t.propose(0, &Action::SetSigners(next, 2, 2), "rotate keys");
     t.approve(id, 1);
     t.advance(2 * DAY);
     t.gov.execute(&id);
@@ -300,7 +325,7 @@ fn bad_config_rejected() {
     let k = Key::new(1, false).signer(&env);
     let dup = Vec::from_array(&env, [k.clone(), k]);
     let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        env.register(Governor, (asset.address(), dup, 1u32, policy()));
+        env.register(Governor, (asset.address(), dup, 1u32, 1u32, policy()));
     }));
     assert!(r.is_err());
 }
@@ -346,7 +371,7 @@ fn digest_matches_typescript_client() {
     let asset = env.register_stellar_asset_contract_v2(Address::generate(&env));
     let gov = Address::from_str(&env, FIXTURE_GOV);
     let signers = Vec::from_array(&env, [Key::new(1, false).signer(&env)]);
-    env.register_at(&gov, Governor, (asset.address(), signers, 1u32, policy()));
+    env.register_at(&gov, Governor, (asset.address(), signers, 1u32, 1u32, policy()));
     let action = Action::Mint(Address::from_str(&env, FIXTURE_TO), 5);
     let d = GovernorClient::new(&env, &gov).digest(&0, &action, &String::from_str(&env, "fixture"));
     assert_eq!(hex(&d.to_array()), FIXTURE_DIGEST);
@@ -397,7 +422,7 @@ fn clawback_of_older_supply_frees_no_cap() {
 fn signer_cannot_veto_own_removal() {
     let t = setup();
     let next = Vec::from_array(&t.env, [t.keys[0].signer(&t.env), t.keys[1].signer(&t.env)]);
-    let id = t.propose(0, &Action::SetSigners(next, 2), "remove signer 2");
+    let id = t.propose(0, &Action::SetSigners(next, 2, 2), "remove signer 2");
     t.approve(id, 1);
     let veto = t.approval(id, 2, CTX_CANCEL);
     assert_eq!(code(t.gov.try_cancel(&id, &2, &veto)), Some(Error::CannotVetoOwnRemoval as u32));
@@ -434,7 +459,7 @@ fn contract_accepts_typescript_signature() {
     let asset = env.register_stellar_asset_contract_v2(Address::generate(&env));
     let gov = Address::from_str(&env, FIXTURE_GOV);
     let signers = Vec::from_array(&env, [Key::new(1, false).signer(&env), Key::new(2, false).signer(&env)]);
-    env.register_at(&gov, Governor, (asset.address(), signers, 2u32, policy()));
+    env.register_at(&gov, Governor, (asset.address(), signers, 2u32, 2u32, policy()));
     let action = Action::Mint(Address::from_str(&env, FIXTURE_TO), 5);
     let approval = Approval { ml_dsa_sig: BytesN::from_array(&env, &ts_sig.try_into().unwrap()), ed25519_sig: None };
     let client = GovernorClient::new(&env, &gov);
@@ -491,7 +516,7 @@ fn policy_bounds_and_hybrid_duplicates_rejected() {
     let mut s1 = Key::new(7, true).signer(&t.env);
     let s2 = Key::new(8, true).signer(&t.env);
     s1.ed25519_pk = s2.ed25519_pk.clone();
-    let a = Action::SetSigners(Vec::from_array(&t.env, [s1, s2]), 1);
+    let a = Action::SetSigners(Vec::from_array(&t.env, [s1, s2]), 1, 1);
     let id = t.gov.config().next_id;
     let d = t.gov.digest(&id, &a, &t.memo("x"));
     let sig = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
@@ -518,4 +543,180 @@ fn set_policy_is_timelocked_and_applies() {
     let d = t.gov.digest(&t.gov.config().next_id, &Action::SetPolicy(z.clone()), &t.memo("x"));
     let a = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
     assert_eq!(code(t.gov.try_propose(&0, &Action::SetPolicy(z), &t.memo("x"), &a)), Some(Error::BadPolicy as u32));
+}
+
+fn ttls(t: &T, id: u64) -> (u32, u32) {
+    use soroban_sdk::testutils::storage::{Instance as _, Persistent as _};
+    t.env.as_contract(&t.gov.address, || {
+        (t.env.storage().instance().get_ttl(), t.env.storage().persistent().get_ttl(&super::Key::Proposal(id)))
+    })
+}
+
+#[test]
+fn storage_lives_to_the_network_maximum() {
+    let t = setup();
+    let id = t.propose(0, &Action::SetAdmin(Address::generate(&t.env)), "rotate");
+    let max = t.env.storage().max_ttl();
+    assert_eq!(ttls(&t, id), (max, max));
+    // Three quarters of the way to archival, the next state change extends both again.
+    let seq = t.env.ledger().sequence();
+    t.env.ledger().set_sequence_number(seq + max / 4 * 3);
+    t.approve(id, 1);
+    let max = t.env.storage().max_ttl();
+    assert_eq!(ttls(&t, id), (max, max));
+}
+
+#[test]
+fn mint_overflow_is_a_typed_error() {
+    let mut p = policy();
+    p.mint_window_limit = i128::MAX;
+    p.supply_cap = i128::MAX;
+    let t = setup_full(std::vec![Key::new(1, false)], 1, 1, p);
+    let to = Address::generate(&t.env);
+    t.propose(0, &Action::Mint(to.clone(), 1), "first");
+    // 1 + i128::MAX overflows the window sum, then (window passed) the net issuance.
+    assert_eq!(t.try_propose(0, &Action::Mint(to.clone(), i128::MAX), "max"), Some(Error::MintWindowExceeded as u32));
+    t.advance(DAY);
+    assert_eq!(t.try_propose(0, &Action::Mint(to.clone(), i128::MAX), "max"), Some(Error::SupplyCapExceeded as u32));
+    assert_eq!(t.token.balance(&to), 1);
+}
+
+#[test]
+fn at_most_64_mints_per_window() {
+    let t = setup_with(std::vec![Key::new(1, false)], 1);
+    let to = Address::generate(&t.env);
+    for i in 0..64 {
+        t.propose(0, &Action::Mint(to.clone(), 1), &std::format!("m{i}"));
+    }
+    assert_eq!(t.try_propose(0, &Action::Mint(to.clone(), 1), "m64"), Some(Error::TooManyMintsInWindow as u32));
+    t.advance(DAY);
+    t.propose(0, &Action::Mint(to.clone(), 1), "next window");
+    assert_eq!(t.token.balance(&to), 65);
+}
+
+#[test]
+fn ed25519_signature_from_a_plain_signer_rejected() {
+    let t = setup();
+    let id = t.propose(0, &Action::Mint(Address::generate(&t.env), 1), "x");
+    let mut a = t.approval(id, 1, CTX_APPROVE);
+    a.ed25519_sig = Some(BytesN::from_array(&t.env, &[0; 64]));
+    assert_eq!(code(t.gov.try_approve(&id, &1, &a)), Some(Error::UnexpectedEd25519 as u32));
+}
+
+#[test]
+fn unknown_proposal_rejected() {
+    let t = setup();
+    let id = t.propose(0, &Action::Mint(Address::generate(&t.env), 1), "x");
+    let a = t.approval(id, 1, CTX_APPROVE);
+    assert_eq!(code(t.gov.try_approve(&99, &1, &a)), Some(Error::NoSuchProposal as u32));
+    assert_eq!(code(t.gov.try_approve_batch(&99, &t.batch(id, &[1]))), Some(Error::NoSuchProposal as u32));
+    assert_eq!(code(t.gov.try_execute(&99)), Some(Error::NoSuchProposal as u32));
+    assert_eq!(code(t.gov.try_proposal(&99)), Some(Error::NoSuchProposal as u32));
+}
+
+#[test]
+fn error_codes_start_at_101() {
+    assert_eq!(Error::BadThreshold as u32, 101);
+    assert_eq!(Error::TooManyMintsInWindow as u32, 121);
+    assert_eq!(Error::EmptyBatch as u32, 122);
+}
+
+#[test]
+fn operational_and_control_thresholds_are_separate() {
+    let t = setup_full(std::vec![Key::new(1, false), Key::new(2, false), Key::new(3, false)], 1, 3, policy());
+    let cfg = t.gov.config();
+    assert_eq!((cfg.operational_threshold, cfg.control_threshold), (1, 3));
+    // One approval mints; a control change needs all three.
+    let to = Address::generate(&t.env);
+    let id = t.propose(2, &Action::Mint(to.clone(), 5), "x");
+    assert_eq!(t.gov.proposal(&id).status, Status::Executed);
+    assert_eq!(t.gov.proposal(&id).threshold, 1);
+    let id = t.propose(0, &Action::SetAdmin(Address::generate(&t.env)), "rotate");
+    assert_eq!(t.gov.proposal(&id).threshold, 3);
+    assert_eq!(t.approve(id, 1), Status::Pending);
+    assert_eq!(t.approve(id, 2), Status::Approved);
+    // SetSigners must keep 1 <= operational <= control <= n.
+    let two = Vec::from_array(&t.env, [Key::new(4, false).signer(&t.env), Key::new(5, false).signer(&t.env)]);
+    for (op, ctl) in [(0, 1), (2, 1), (1, 3)] {
+        assert_eq!(t.try_propose(0, &Action::SetSigners(two.clone(), op, ctl), "x"), Some(Error::BadThreshold as u32));
+    }
+    let id = t.propose(0, &Action::SetSigners(two, 1, 2), "two keys");
+    t.approve(id, 1);
+    t.approve(id, 2);
+    t.advance(2 * DAY);
+    t.gov.execute(&id);
+    let cfg = t.gov.config();
+    assert_eq!((cfg.operational_threshold, cfg.control_threshold, cfg.epoch), (1, 2, 1));
+}
+
+#[test]
+fn constructor_rejects_bad_thresholds() {
+    for (op, ctl) in [(0u32, 2u32), (3, 2), (2, 4)] {
+        let env = Env::default();
+        let asset = env.register_stellar_asset_contract_v2(Address::generate(&env));
+        let s = Vec::from_array(&env, [Key::new(1, false).signer(&env), Key::new(2, false).signer(&env), Key::new(3, false).signer(&env)]);
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            env.register(Governor, (asset.address(), s, op, ctl, policy()));
+        }));
+        assert!(r.is_err(), "{op}/{ctl} accepted");
+    }
+}
+
+#[test]
+fn proposer_withdraws_pending_rotation_that_removes_it() {
+    let t = setup();
+    let fresh = || {
+        let mut v = Vec::new(&t.env);
+        for s in [4u8, 5, 6] {
+            v.push_back(Key::new(s, false).signer(&t.env));
+        }
+        v
+    };
+    let id = t.propose(0, &Action::SetSigners(fresh(), 2, 2), "replace everyone");
+    // Another removed signer still cannot veto it...
+    assert_eq!(t.cancel_code(id, 1), Some(Error::CannotVetoOwnRemoval as u32));
+    // ...but its proposer may withdraw it while it is pending.
+    assert_eq!(t.cancel_code(id, 0), None);
+    assert_eq!(t.gov.proposal(&id).status, Status::Cancelled);
+    // Once approved, a full rotation cannot be vetoed by anyone: k signers agreed to it.
+    let id = t.propose(0, &Action::SetSigners(fresh(), 2, 2), "replace everyone");
+    t.approve(id, 1);
+    for s in 0..3 {
+        assert_eq!(t.cancel_code(id, s), Some(Error::CannotVetoOwnRemoval as u32));
+    }
+    // A pending change that keeps signer 2 can be vetoed by it, approved or not.
+    let id = t.propose(0, &Action::SetAdmin(Address::generate(&t.env)), "rotate");
+    t.approve(id, 1);
+    assert_eq!(t.cancel_code(id, 2), None);
+}
+
+#[test]
+fn batch_of_k_approvals_executes_in_one_call() {
+    let t = setup_full(std::vec![Key::new(1, false), Key::new(2, true), Key::new(3, false)], 3, 3, policy());
+    let to = Address::generate(&t.env);
+    let id = t.propose(0, &Action::Mint(to.clone(), 7), "batch");
+    assert_eq!(t.gov.approve_batch(&id, &t.batch(id, &[1, 2])), Status::Executed);
+    assert_eq!(t.token.balance(&to), 7);
+    assert_eq!(t.gov.proposal(&id).approvals, 0b111);
+    // A control change reaches its threshold in one call and waits for the timelock.
+    let id = t.propose(0, &Action::SetAdmin(Address::generate(&t.env)), "rotate");
+    assert_eq!(t.gov.approve_batch(&id, &t.batch(id, &[2, 1])), Status::Approved);
+    assert_eq!(code(t.gov.try_execute(&id)), Some(Error::Timelocked as u32));
+}
+
+#[test]
+fn batch_rejects_repeats_bad_signatures_and_empty_lists() {
+    let t = setup_full(std::vec![Key::new(1, false), Key::new(2, false), Key::new(3, false)], 3, 3, policy());
+    let to = Address::generate(&t.env);
+    let id = t.propose(0, &Action::Mint(to.clone(), 7), "batch");
+    assert_eq!(code(t.gov.try_approve_batch(&id, &t.batch(id, &[1, 1]))), Some(Error::AlreadyApproved as u32));
+    assert_eq!(code(t.gov.try_approve_batch(&id, &t.batch(id, &[0, 1]))), Some(Error::AlreadyApproved as u32));
+    assert_eq!(code(t.gov.try_approve_batch(&id, &Vec::new(&t.env))), Some(Error::EmptyBatch as u32));
+    // Slot 2 carries key 1's signature: the whole call fails, including slot 1's good approval.
+    let mut b = t.batch(id, &[1]);
+    b.push_back(SignerApproval { signer: 2, approval: t.approval(id, 1, CTX_APPROVE) });
+    assert!(t.gov.try_approve_batch(&id, &b).is_err());
+    assert_eq!(t.gov.proposal(&id).approvals, 0b001);
+    assert_eq!(t.gov.proposal(&id).status, Status::Pending);
+    assert_eq!(t.token.balance(&to), 0);
 }
