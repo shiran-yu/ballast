@@ -16,6 +16,8 @@ const row = (label: string) => {
 describe('README matches mainnet-scan.json', () => {
   it('ledger range and holdings', () => {
     const range = `${fmt(scan.ledgers[0])}–${fmt(scan.ledgers[1])}`;
+    expect(readme).toContain(`On ${scan.at.slice(0, 10)} (mainnet ledgers ${range})`);
+    expect(readme).toContain(`Snapshot of ${scan.at.slice(0, 10)}, ledgers`);
     expect(readme.split(range).length - 1).toBeGreaterThanOrEqual(2);
     expect(readme).toContain(`${fmt(s.holders.singleKeyMint)} holdings`);
   });
