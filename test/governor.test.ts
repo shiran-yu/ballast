@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { xdr } from '@stellar/stellar-sdk';
 import {
+  type Action,
   CTX_APPROVE,
+  I128_MAX,
   CTX_CANCEL,
   actionVal,
   formatAmount,
@@ -83,13 +85,57 @@ describe('actions', () => {
     const back = decodeAction(scValToNative(xdr.ScVal.fromXDR(actionVal(a).toXDR())));
     expect(back).toEqual(a);
   });
+
+  const roundTrip = (a: Action) => decodeAction(scValToNative(xdr.ScVal.fromXDR(actionVal(a).toXDR())));
+
+  it('round-trips SetPolicy, including i128 amounts above 2^64', () => {
+    const a: Action = {
+      kind: 'SetPolicy',
+      policy: {
+        mintWindowSecs: 86_400n,
+        mintWindowLimit: 2n ** 70n + 5n,
+        supplyCap: I128_MAX,
+        timelockSecs: 30n,
+        proposalTtlSecs: 604_800n,
+      },
+    };
+    expect(roundTrip(a)).toEqual(a);
+  });
+
+  it('round-trips SetSigners with plain and hybrid signers', () => {
+    const plain = signerFromSeed(seed(8));
+    const hybrid = signerFromSeed(seed(9), true);
+    const a: Action = {
+      kind: 'SetSigners',
+      signers: [
+        { mlDsaPk: plain.mlDsaPk, ed25519Pk: undefined },
+        { mlDsaPk: hybrid.mlDsaPk, ed25519Pk: hybrid.ed25519Pk },
+      ],
+      threshold: 2,
+    };
+    expect(roundTrip(a)).toEqual(a);
+  });
 });
 
 describe('amounts', () => {
   it('parses and formats 7-decimal amounts', () => {
     expect(parseAmount('1,000.5')).toBe(10_005_000_000n);
     expect(formatAmount(10_005_000_000n)).toBe('1,000.5');
-    expect(() => parseAmount('1.12345678')).toThrow();
+    expect(() => parseAmount('1.12345678')).toThrow(/7 decimals/);
     expect(() => parseAmount('-1')).toThrow();
+  });
+
+  it('rejects zero', () => {
+    expect(() => parseAmount('0')).toThrow(/greater than 0/);
+    expect(() => parseAmount('0.0000000')).toThrow(/greater than 0/);
+    expect(parseAmount('0.0000001')).toBe(1n);
+  });
+
+  it('accepts up to i128 max stroops and rejects one more with a readable message', () => {
+    const max = formatAmount(I128_MAX);
+    expect(parseAmount(max)).toBe(I128_MAX);
+    expect(() => parseAmount(formatAmount(I128_MAX + 1n))).toThrow(/too large/);
+    expect(() => parseAmount('9'.repeat(60))).toThrow(/too large/);
+    expect(() => parseAmount('9'.repeat(60))).not.toThrow(/Int64/);
   });
 });

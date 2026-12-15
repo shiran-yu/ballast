@@ -88,6 +88,8 @@ const str = (s: string) => xdr.ScVal.scvString(s);
 const opt = (v?: xdr.ScVal) => v ?? xdr.ScVal.scvVoid();
 
 export function i128(n: bigint): xdr.ScVal {
+  // Without this check the XDR layer throws a bare Int64 range error.
+  if (n > I128_MAX || n < -I128_MAX - 1n) throw new Error('Amount is outside the i128 range the contract accepts.');
   const lo = n & 0xffffffffffffffffn;
   const hi = n >> 64n;
   return xdr.ScVal.scvI128(
@@ -182,7 +184,7 @@ export function describe(a: Action, code = 'units'): string {
     case 'SetAdmin':
       return `Hand asset admin to ${short(a.admin)}`;
     case 'SetPolicy':
-      return `Change policy: ${formatAmount(a.policy.mintWindowLimit)} per ${a.policy.mintWindowSecs}s, cap ${formatAmount(a.policy.supplyCap)}`;
+      return `Change policy: ${formatAmount(a.policy.mintWindowLimit)} per ${a.policy.mintWindowSecs}s, cap ${formatAmount(a.policy.supplyCap)}, timelock ${a.policy.timelockSecs}s, TTL ${a.policy.proposalTtlSecs}s`;
     case 'SetSigners':
       return `Replace signers: ${a.threshold}-of-${a.signers.length}`;
   }
@@ -197,10 +199,18 @@ export function formatAmount(n: bigint): string {
   return `${neg ? '-' : ''}${whole.toLocaleString('en-US')}${frac ? '.' + frac : ''}`;
 }
 
+/** Largest i128, the contract's amount type, in stroops. */
+export const I128_MAX = 2n ** 127n - 1n;
+
+/** Positive amount with at most 7 decimals, in stroops; errors are worded for the UI. */
 export function parseAmount(s: string): bigint {
-  const m = s.trim().replace(/,/g, '').match(/^(\d+)(?:\.(\d{1,7}))?$/);
-  if (!m) throw new Error(`not an amount: ${s}`);
-  return BigInt(m[1]) * 10_000_000n + BigInt((m[2] ?? '').padEnd(7, '0'));
+  const m = s.trim().replace(/,/g, '').match(/^(\d+)(?:\.(\d+))?$/);
+  if (!m) throw new Error(`Not an amount: "${s.trim()}". Use digits, at most 7 decimals.`);
+  if ((m[2] ?? '').length > 7) throw new Error(`Amounts have at most 7 decimals: "${s.trim()}".`);
+  const v = BigInt(m[1]) * 10_000_000n + BigInt((m[2] ?? '').padEnd(7, '0'));
+  if (v <= 0n) throw new Error('Amount must be greater than 0.');
+  if (v > I128_MAX) throw new Error(`Amount is too large: the most the contract accepts is ${formatAmount(I128_MAX)}.`);
+  return v;
 }
 
 export const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
