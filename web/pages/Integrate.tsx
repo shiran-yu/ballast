@@ -84,7 +84,7 @@ export function Integrate() {
       <section className="hero">
         <h1 className="big">For integrators</h1>
         <p className="lede">
-          Every finding on this site is also published as static JSON and as a badge, so other products can show who controls a Stellar asset
+          The network snapshot on this site is also published as static JSON and as a badge, so other products can show who controls a Stellar asset
           without running Ballast.
         </p>
       </section>

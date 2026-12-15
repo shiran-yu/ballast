@@ -16,6 +16,7 @@ interface Row {
 interface Scan {
   at: string;
   ledger?: number;
+  ledgers?: [number, number];
   summary: {
     scanned: number;
     levels: Record<Level, number>;
@@ -85,7 +86,7 @@ export function Network() {
           power behind k-of-n ML-DSA signers on testnet.
         </p>
         <small>
-          Mainnet snapshot, ledger {fmtInt(scan.ledger)}, {date}. Ranking: StellarExpert rating. Findings: Horizon account state and Stellar RPC,
+          Mainnet snapshot, ledgers {scan.ledgers ? `${fmtInt(scan.ledgers[0])}–${fmtInt(scan.ledgers[1])}` : fmtInt(scan.ledger)}, {date}. Ranking: StellarExpert rating. Findings: Horizon account state and Stellar RPC,
           re-checked live when you open an asset.
         </small>
         <div className="row" style={{ marginTop: 8 }}>
@@ -111,7 +112,7 @@ export function Network() {
         </div>
         <div>
           <div className="n">{s.levels['pq-governed'] ?? 0}</div>
-          <small>under post-quantum control</small>
+          <small>under a post-quantum governor Ballast recognises</small>
         </div>
       </div>
 

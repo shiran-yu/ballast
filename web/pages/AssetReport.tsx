@@ -45,7 +45,7 @@ function AdminContract({ a, explorer }: { a: Authority; explorer: string }) {
         <a className="mono" href={`${explorer}/contract/${a.address}`} target="_blank" rel="noreferrer" title={i.codeHash}>
           {i.codeHash.slice(0, 12)}…
         </a>
-        {' · '}upgradeable: <strong>{i.upgradeable ? 'yes' : 'no'}</strong>
+        {' · '}exports an upgrade function: <strong>{i.upgradeable ? 'yes' : 'no'}</strong>
         {i.sharedWith ? ` · same code as ${i.sharedWith} other scanned asset${i.sharedWith > 1 ? 's' : ''}` : ''}
       </p>
       {i.roles.length ? (
