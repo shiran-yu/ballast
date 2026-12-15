@@ -26,6 +26,8 @@ pub const CTX_CANCEL: &[u8] = b"ballast:cancel:v1";
 pub const MAX_SIGNERS: u32 = 10;
 const MAX_MEMO: u32 = 256;
 const MAX_MINTS_IN_WINDOW: u32 = 64;
+/// Upper bound for every policy duration (one year), so time arithmetic never overflows.
+const MAX_DURATION: u64 = 365 * 86_400;
 
 const DAY_LEDGERS: u32 = 17_280;
 const INSTANCE_BUMP: u32 = 30 * DAY_LEDGERS;
@@ -54,6 +56,8 @@ pub enum Error {
     BadPolicy = 17,
     MemoTooLong = 18,
     CannotVetoOwnRemoval = 19,
+    OnlyProposerCanCancel = 20,
+    TooManyMintsInWindow = 21,
 }
 
 /// One approver. The ML-DSA-65 key is mandatory; an Ed25519 key makes the signer hybrid.
@@ -118,8 +122,14 @@ pub struct Proposal {
     pub memo: String,
     pub epoch: u32,
     pub created_at: u64,
+    /// Signer index that opened the proposal.
+    pub proposer: u32,
     pub approvals: u32,
     pub approved_at: u64,
+    /// Earliest execution time, fixed when the threshold is met (a later policy change cannot shorten it).
+    pub execute_after: u64,
+    /// Last moment to approve (while pending) or execute (once approved), fixed when set.
+    pub expires_at: u64,
     pub status: Status,
 }
 
@@ -222,6 +232,7 @@ impl Governor {
         let cfg = Config { asset, signers, threshold, policy, epoch: 0, next_id: 0 };
         env.storage().instance().set(&Key::Config, &cfg);
         env.storage().instance().set(&Key::Mint, &MintLog { recent: Vec::new(&env), net_issued: 0 });
+        bump_instance(&env);
     }
 
     /// Open a proposal; the proposer's signature counts as the first approval.
@@ -247,8 +258,11 @@ impl Governor {
             memo,
             epoch: cfg.epoch,
             created_at: env.ledger().timestamp(),
+            proposer: signer,
             approvals: 0,
             approved_at: 0,
+            execute_after: 0,
+            expires_at: env.ledger().timestamp() + cfg.policy.proposal_ttl_secs,
             status: Status::Pending,
         };
         Proposed { id, signer, action: p.action.clone(), memo: p.memo.clone() }.publish(&env);
@@ -282,10 +296,10 @@ impl Governor {
             panic_with_error!(&env, Error::StaleSignerSet);
         }
         let now = env.ledger().timestamp();
-        if now < p.approved_at + cfg.policy.timelock_secs {
+        if now < p.execute_after {
             panic_with_error!(&env, Error::Timelocked);
         }
-        if now > p.approved_at + cfg.policy.timelock_secs + cfg.policy.proposal_ttl_secs {
+        if now > p.expires_at {
             panic_with_error!(&env, Error::Expired);
         }
         run(&env, id, &mut p);
@@ -293,7 +307,9 @@ impl Governor {
         bump_instance(&env);
     }
 
-    /// Any single signer may veto a proposal that has not executed yet.
+    /// Veto a timelocked control change (SetAdmin, SetPolicy, SetSigners) before it executes: any one
+    /// signer may, except a signer the change removes or replaces. A pending mint, freeze or clawback
+    /// can only be withdrawn by its proposer, so one hostile key cannot block incident response.
     /// Sign `digest(id, action, memo)` with context `ballast:cancel:v1`.
     pub fn cancel(env: Env, id: u64, signer: u32, approval: Approval) {
         let cfg = load_config(&env);
@@ -301,10 +317,15 @@ impl Governor {
         if p.status != Status::Pending && p.status != Status::Approved {
             panic_with_error!(&env, Error::NotPending);
         }
-        // A signer cannot veto its own removal, so a lost or hostile key cannot block a rotation.
+        if p.epoch != cfg.epoch {
+            panic_with_error!(&env, Error::StaleSignerSet);
+        }
+        if !is_timelocked(&p.action) && signer != p.proposer {
+            panic_with_error!(&env, Error::OnlyProposerCanCancel);
+        }
         if let Action::SetSigners(next, _) = &p.action {
             if let Some(s) = cfg.signers.get(signer) {
-                if !next.iter().any(|n| n.ml_dsa_pk == s.ml_dsa_pk) {
+                if !next.iter().any(|n| n == s) {
                     panic_with_error!(&env, Error::CannotVetoOwnRemoval);
                 }
             }
@@ -313,6 +334,7 @@ impl Governor {
         verify(&env, &cfg, signer, &msg, CTX_CANCEL, &approval);
         p.status = Status::Cancelled;
         save(&env, id, &p);
+        bump_instance(&env);
         Cancelled { id, signer }.publish(&env);
     }
 
@@ -360,7 +382,7 @@ fn add_approval(env: &Env, cfg: &Config, id: u64, p: &mut Proposal, signer: u32,
     if p.epoch != cfg.epoch {
         panic_with_error!(env, Error::StaleSignerSet);
     }
-    if env.ledger().timestamp() > p.created_at + cfg.policy.proposal_ttl_secs {
+    if env.ledger().timestamp() > p.expires_at {
         panic_with_error!(env, Error::Expired);
     }
     if signer >= cfg.signers.len() {
@@ -379,6 +401,8 @@ fn add_approval(env: &Env, cfg: &Config, id: u64, p: &mut Proposal, signer: u32,
     if count >= cfg.threshold {
         p.status = Status::Approved;
         p.approved_at = env.ledger().timestamp();
+        p.execute_after = p.approved_at + cfg.policy.timelock_secs;
+        p.expires_at = p.execute_after + cfg.policy.proposal_ttl_secs;
         if !is_timelocked(&p.action) {
             run(env, id, p);
         }
@@ -392,8 +416,11 @@ fn run(env: &Env, id: u64, p: &mut Proposal) {
         Action::Mint(to, amount) => {
             let mut m = load_mints(env, &cfg);
             let in_window: i128 = m.recent.iter().map(|e| e.amount).sum();
-            if in_window + amount > cfg.policy.mint_window_limit || m.recent.len() >= MAX_MINTS_IN_WINDOW {
+            if in_window + amount > cfg.policy.mint_window_limit {
                 panic_with_error!(env, Error::MintWindowExceeded);
+            }
+            if m.recent.len() >= MAX_MINTS_IN_WINDOW {
+                panic_with_error!(env, Error::TooManyMintsInWindow);
             }
             if m.net_issued + amount > cfg.policy.supply_cap {
                 panic_with_error!(env, Error::SupplyCapExceeded);
@@ -470,7 +497,8 @@ fn check_signers(env: &Env, signers: &Vec<Signer>, threshold: u32) {
     }
     for i in 0..n {
         for j in (i + 1)..n {
-            if signers.get_unchecked(i).ml_dsa_pk == signers.get_unchecked(j).ml_dsa_pk {
+            let (a, b) = (signers.get_unchecked(i), signers.get_unchecked(j));
+            if a.ml_dsa_pk == b.ml_dsa_pk || (a.ed25519_pk.is_some() && a.ed25519_pk == b.ed25519_pk) {
                 panic_with_error!(env, Error::DuplicateSigner);
             }
         }
@@ -478,7 +506,8 @@ fn check_signers(env: &Env, signers: &Vec<Signer>, threshold: u32) {
 }
 
 fn check_policy(env: &Env, p: &Policy) {
-    if p.mint_window_secs == 0 || p.mint_window_limit < 0 || p.supply_cap < 0 || p.proposal_ttl_secs == 0 || p.timelock_secs == 0 {
+    let secs = |v: u64, min: u64| v >= min && v <= MAX_DURATION;
+    if !secs(p.mint_window_secs, 60) || !secs(p.timelock_secs, 60) || !secs(p.proposal_ttl_secs, 300) || p.mint_window_limit < 0 || p.supply_cap < 0 {
         panic_with_error!(env, Error::BadPolicy);
     }
 }

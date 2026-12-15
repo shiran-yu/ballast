@@ -34,6 +34,12 @@ export interface GovProposal {
   createdAt: number;
   approvals: number[]; // signer indices
   approvedAt: number;
+  /** Signer index that opened it (only the proposer can withdraw a pending mint, freeze or clawback). */
+  proposer: number;
+  /** Earliest execution time, fixed at approval (0 while pending). */
+  executeAfter: number;
+  /** Last moment to approve (pending) or execute (approved). */
+  expiresAt: number;
   status: Status;
 }
 
@@ -123,6 +129,9 @@ export class GovernorClient {
       createdAt: Number(p.created_at),
       approvals,
       approvedAt: Number(p.approved_at),
+      proposer: Number(p.proposer),
+      executeAfter: Number(p.execute_after),
+      expiresAt: Number(p.expires_at),
       status: (p.status as string[])[0] as Status,
     };
   }

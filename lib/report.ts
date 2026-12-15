@@ -31,6 +31,7 @@ export const TESTNET_REPORT: ReportNet = {
 
 /** Wasm hashes of released Ballast Governor builds; an admin running one of these is recognised. */
 export const BALLAST_WASM: Record<string, string> = {
+  '35273b653de70c9bc6d58219f5f5e82259368f4ed985298362e470e49cda1448': 'ballast-governor 0.3.0',
   '2cc33c89848d95ec37e361cc6d2e45c4f974f28a4ec0349838bb2b5d4d1a2bf4': 'ballast-governor 0.2.0',
   '5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5': 'ballast-governor 0.1.0',
 };

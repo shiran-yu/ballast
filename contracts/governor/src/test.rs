@@ -443,13 +443,59 @@ fn contract_accepts_typescript_signature() {
 }
 
 #[test]
-fn single_signer_cancels_pending_mint() {
+fn only_proposer_withdraws_pending_mint() {
     let t = setup();
     let to = Address::generate(&t.env);
     let id = t.propose(0, &Action::Mint(to.clone(), 10), "x");
-    t.gov.cancel(&id, &2, &t.approval(id, 2, CTX_CANCEL));
+    // Another signer cannot block an operational action...
+    assert_eq!(code(t.gov.try_cancel(&id, &2, &t.approval(id, 2, CTX_CANCEL))), Some(Error::OnlyProposerCanCancel as u32));
+    // ...but the proposer can withdraw it.
+    t.gov.cancel(&id, &0, &t.approval(id, 0, CTX_CANCEL));
     assert_eq!(code(t.gov.try_approve(&id, &1, &t.approval(id, 1, CTX_APPROVE))), Some(Error::NotPending as u32));
     assert_eq!(t.token.balance(&to), 0);
+}
+
+#[test]
+fn timelock_is_fixed_when_approved() {
+    let t = setup();
+    let new_admin = Address::generate(&t.env);
+    let slow = t.propose(0, &Action::SetAdmin(new_admin), "rotate");
+    t.approve(slow, 1);
+    let mut p = policy();
+    p.timelock_secs = 60;
+    let fast = t.propose(0, &Action::SetPolicy(p), "shorten");
+    t.approve(fast, 1);
+    t.advance(2 * DAY);
+    t.gov.execute(&fast);
+    // The SetAdmin approved earlier still waits for its own 48 h, counted from its approval.
+    assert_eq!(t.gov.proposal(&slow).execute_after, t.gov.proposal(&slow).approved_at + 2 * DAY);
+    t.gov.execute(&slow);
+}
+
+#[test]
+fn policy_bounds_and_hybrid_duplicates_rejected() {
+    let t = setup();
+    for f in [
+        |p: &mut Policy| p.timelock_secs = 59,
+        |p: &mut Policy| p.proposal_ttl_secs = 299,
+        |p: &mut Policy| p.mint_window_secs = 366 * DAY,
+    ] {
+        let mut p = policy();
+        f(&mut p);
+        let a = Action::SetPolicy(p);
+        let id = t.gov.config().next_id;
+        let d = t.gov.digest(&id, &a, &t.memo("x"));
+        let sig = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
+        assert_eq!(code(t.gov.try_propose(&0, &a, &t.memo("x"), &sig)), Some(Error::BadPolicy as u32));
+    }
+    let mut s1 = Key::new(7, true).signer(&t.env);
+    let s2 = Key::new(8, true).signer(&t.env);
+    s1.ed25519_pk = s2.ed25519_pk.clone();
+    let a = Action::SetSigners(Vec::from_array(&t.env, [s1, s2]), 1);
+    let id = t.gov.config().next_id;
+    let d = t.gov.digest(&id, &a, &t.memo("x"));
+    let sig = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
+    assert_eq!(code(t.gov.try_propose(&0, &a, &t.memo("x"), &sig)), Some(Error::DuplicateSigner as u32));
 }
 
 #[test]

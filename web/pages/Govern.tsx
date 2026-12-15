@@ -230,11 +230,10 @@ function Console({ id }: { id: string }) {
         <tbody>
           {st.proposals.map((p) => {
             const timelocked = TIMELOCKED.includes(p.action.kind);
-            const ttl = Number(cfg.policy.proposalTtlSecs);
-            const eta = p.approvedAt + Number(cfg.policy.timelockSecs);
+            const eta = p.executeAfter;
             const stale = p.epoch !== cfg.epoch;
-            // Same bounds as the contract: approvals close at created_at + ttl, execution at eta + ttl.
-            const expired = !stale && ((p.status === 'Pending' && st.now > p.createdAt + ttl) || (p.status === 'Approved' && st.now > eta + ttl));
+            // Same bounds as the contract, which fixes them on the proposal.
+            const expired = !stale && (p.status === 'Pending' || p.status === 'Approved') && st.now > p.expiresAt;
             const open = (p.status === 'Pending' || p.status === 'Approved') && !stale && !expired;
             const canExec = p.status === 'Approved' && open && st.now >= eta;
             // A signer cannot veto its own removal, so veto with a held key the new set keeps.
@@ -271,7 +270,7 @@ function Console({ id }: { id: string }) {
                 </td>
                 <td>
                   <StatusTag word={stale && (p.status === 'Pending' || p.status === 'Approved') ? 'Stale' : p.status} />
-                  {open && p.status === 'Pending' && <div className="small">open for {fmtDur(p.createdAt + ttl - st.now)}</div>}
+                  {open && p.status === 'Pending' && <div className="small">open for {fmtDur(p.expiresAt - st.now)}</div>}
                   {open && p.status === 'Approved' && timelocked && st.now < eta && <div className="small">executable in {fmtDur(eta - st.now)}</div>}
                 </td>
                 <td>
