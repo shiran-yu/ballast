@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MAINNET, Reporter, TESTNET_REPORT, type Authority, type Report, type RoleHolder } from '../../lib/report.ts';
+import { MAINNET, Reporter, TESTNET_REPORT, isNative, type Authority, type Report, type RoleHolder } from '../../lib/report.ts';
 import { Addr, Verdict, errText, fmtDur, fmtInt, headlineBody } from '../ui.tsx';
 import { go } from '../router.ts';
 import { migrationPlan, prepare, type PlanStep, type Prepared } from '../../lib/plan.ts';
@@ -36,7 +36,9 @@ function roleKeys(r: RoleHolder): [string, string, string] {
 /** What the admin contract's spec and role getters show; facts only, nothing about what a role may do. */
 function AdminContract({ a, explorer }: { a: Authority; explorer: string }) {
   const i = a.inspection!;
-  const classical = i.upgradeable ? i.roles.filter((r) => r.kind !== 'contract' && r.quantumExposed) : [];
+  // A CAP-85 code owner is listed first, like a role.
+  const rows = i.codeOwner ? [i.codeOwner, ...i.roles] : i.roles;
+  const classical = i.upgradeable ? rows.filter((r) => r.kind !== 'contract' && r.quantumExposed) : [];
   return (
     <section className="section">
       <h3>Admin contract</h3>
@@ -45,10 +47,17 @@ function AdminContract({ a, explorer }: { a: Authority; explorer: string }) {
         <a className="mono" href={`${explorer}/contract/${a.address}`} target="_blank" rel="noreferrer" title={i.codeHash}>
           {i.codeHash.slice(0, 12)}…
         </a>
-        {' · '}exports an upgrade function: <strong>{i.upgradeable ? 'yes' : 'no'}</strong>
+        {' · '}
+        {i.codeOwner ? (
+          <strong>code can be replaced by its code owner (CAP-85 reference)</strong>
+        ) : (
+          <>
+            exports an upgrade function: <strong>{i.upgradeable ? 'yes' : 'no'}</strong>
+          </>
+        )}
         {i.sharedWith ? ` · same code as ${i.sharedWith} other scanned asset${i.sharedWith > 1 ? 's' : ''}` : ''}
       </p>
-      {i.roles.length ? (
+      {rows.length ? (
         <table>
           <thead>
             <tr>
@@ -59,7 +68,7 @@ function AdminContract({ a, explorer }: { a: Authority; explorer: string }) {
             </tr>
           </thead>
           <tbody>
-            {i.roles.map((r) => {
+            {rows.map((r) => {
               const [tone, glyph, word] = roleKeys(r);
               return (
                 <tr key={r.name}>
@@ -93,7 +102,7 @@ function AdminContract({ a, explorer }: { a: Authority; explorer: string }) {
               <Addr a={r.address} explorer={explorer} />)
             </span>
           ))}
-          , all classical Ed25519. What {classical.length > 1 ? 'these roles' : 'that role'} can do is decided by the contract's code, which exports an upgrade function.
+          , all classical Ed25519. What {classical.length > 1 ? 'these roles' : 'that role'} can do is decided by the contract's code, {i.codeOwner ? 'which can be replaced by its code owner' : 'which exports an upgrade function'}.
         </p>
       )}
       <details>
@@ -259,7 +268,7 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
           {code} <span className="muted">{r?.homeDomain ?? ''}</span>
         </h1>
         <div className="small mono">
-          issuer <Addr a={issuer} explorer={n.explorer} /> · {n.name === 'public' ? 'mainnet' : 'testnet'}
+          {isNative(code, issuer) ? 'native asset, no issuer' : <>issuer <Addr a={issuer} explorer={n.explorer} /></>} · {n.name === 'public' ? 'mainnet' : 'testnet'}
         </div>
         {err && (
           <p className="fail">
@@ -281,7 +290,8 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
             </div>
             <p className="lede">{headlineBody(r.headline, r.level)}.</p>
             <small>
-              Live at ledger {fmtInt(r.ledger)}, {new Date(r.at).toISOString().slice(0, 16).replace('T', ' ')} UTC. {fmtInt(r.holders)} holders (accounts and contracts).
+              Live at ledger {fmtInt(r.ledger)}, {new Date(r.at).toISOString().slice(0, 16).replace('T', ' ')} UTC.
+              {!r.native && ` ${fmtInt(r.holders)} holders (accounts and contracts).`}
             </small>
           </>
         )}
@@ -328,7 +338,9 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
           <div className="grid2">
             <div>
               <h3>Issuer account keys</h3>
-              {r.issuer.kind === 'missing' ? (
+              {r.native ? (
+                <p className="muted">Native lumens have no issuer account, so no keys or flags.</p>
+              ) : r.issuer.kind === 'missing' ? (
                 <p className="muted">The issuer account was merged. Anyone can recreate it, and its original Ed25519 key then signs alone again.</p>
               ) : r.issuer.keys.length ? (
                 <table>
@@ -363,6 +375,7 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
                   <p>
                     Deployed: <Addr a={r.asset.contract} explorer={n.explorer} kind="contract" />
                   </p>
+                  {r.native && <p>The native asset contract has no admin.</p>}
                   {r.sac.admin && (
                     <p>
                       Admin: {r.sac.adminIsIssuer ? 'the issuer account' : <Holder a={r.sac.admin} explorer={n.explorer} />}

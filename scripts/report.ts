@@ -1,7 +1,8 @@
 // Print the Issuer Control Report for one asset.
 // Usage: npm run report -- CODE ISSUER [--testnet] [--json] [--fail-on LEVELS]
+// Native lumens: npm run report -- XLM native (or XLM alone).
 // --fail-on single-key,multisig (or quantum-exposed): exit 3 when the verdict matches, for CI gates.
-import { MAINNET, Reporter, TESTNET_REPORT } from '../lib/report.ts';
+import { MAINNET, Reporter, TESTNET_REPORT, isNative } from '../lib/report.ts';
 
 const args = process.argv.slice(2);
 const FAIL_ON = ['single-key', 'multisig', 'custom-contract', 'pq-governed', 'fixed', 'no-issuer', 'quantum-exposed', 'no-asset'];
@@ -9,11 +10,12 @@ const failOnAt = args.findIndex((a) => a === '--fail-on' || a.startsWith('--fail
 const failOnRaw = failOnAt < 0 ? '' : args[failOnAt].includes('=') ? args[failOnAt].split('=')[1] : (args[failOnAt + 1] ?? '');
 const failOn = failOnRaw.split(',').filter(Boolean);
 const valueAt = failOnAt >= 0 && !args[failOnAt].includes('=') ? failOnAt + 1 : -1;
-const [code, issuer] = args.filter((a, i) => !a.startsWith('--') && i !== valueAt);
+const [code, given] = args.filter((a, i) => !a.startsWith('--') && i !== valueAt);
+const issuer = code && isNative(code, given) ? 'native' : given;
 const unknown = failOn.filter((f) => !FAIL_ON.includes(f));
 if (unknown.length) console.error(`unknown --fail-on value: ${unknown.join(', ')} (use ${FAIL_ON.join(', ')})`);
 if (!code || !issuer || (failOnAt >= 0 && !failOn.length) || unknown.length) {
-  console.error('usage: npm run report -- CODE ISSUER [--testnet] [--json] [--fail-on single-key,multisig,custom-contract,quantum-exposed,no-asset]');
+  console.error('usage: npm run report -- CODE ISSUER (or XLM native) [--testnet] [--json] [--fail-on single-key,multisig,custom-contract,quantum-exposed,no-asset]');
   process.exit(2);
 }
 const net = process.argv.includes('--testnet') ? TESTNET_REPORT : MAINNET;
@@ -21,15 +23,16 @@ const r = await new Reporter(net).report(code, issuer);
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(r, null, 2));
 } else {
-  console.log(`${r.asset.code} on ${r.network}  (${r.homeDomain ?? 'no home domain'}, ${r.holders ?? '?'} holders)`);
+  console.log(r.native ? `XLM (native) on ${r.network}` : `${r.asset.code} on ${r.network}  (${r.homeDomain ?? 'no home domain'}, ${r.holders ?? '?'} holders)`);
   if (!r.exists) console.log(`no such asset: no trustline or contract for ${code} issued by ${issuer}; the verdict describes the account only`);
   console.log(`verdict: ${r.level}  ${r.headline}${r.quantumExposed ? '  [quantum-exposed]' : ''}`);
   for (const note of r.notes ?? []) console.log(`note: ${note}`);
-  console.log(`SAC ${r.sac.deployed ? `deployed, admin: ${r.sac.admin?.summary ?? '?'} ${r.sac.admin?.address ?? ''}` : 'not deployed'}`);
+  console.log(`SAC ${r.sac.deployed ? (r.native ? `deployed, no admin ${r.asset.contract}` : `deployed, admin: ${r.sac.admin?.summary ?? '?'} ${r.sac.admin?.address ?? ''}`) : 'not deployed'}`);
   const ins = r.sac.admin?.inspection;
   if (ins) {
-    console.log(`  admin code ${ins.codeHash}  exports upgrade: ${ins.upgradeable ? 'yes' : 'no'}  ${ins.functions.length} functions`);
-    for (const role of ins.roles) {
+    const change = ins.codeOwner ? 'code can be replaced by its code owner' : `exports upgrade: ${ins.upgradeable ? 'yes' : 'no'}`;
+    console.log(`  admin code ${ins.codeHash}  ${change}  ${ins.functions.length} functions`);
+    for (const role of ins.codeOwner ? [ins.codeOwner, ...ins.roles] : ins.roles) {
       const keys = role.kind === 'contract' ? 'contract' : role.quantumExposed ? 'classical' : 'not classical-only';
       console.log(`    ${role.name.padEnd(18)} ${role.address}  ${role.summary} [${keys}]`);
     }
