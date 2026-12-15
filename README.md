@@ -196,6 +196,14 @@ from `public/mainnet-scan.json`; schema `ballast.issuer-control/v1` in `lib/api.
 - `badges/{CODE}-{ISSUER}.svg`: a badge ("issuer control: one key / multisig / locked / PQ
   governed / custom contract") an issuer or explorer can embed.
 
+Any asset, not only the 100 in the snapshot, can be checked live from a checkout:
+
+```bash
+npm run report -- USDC GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN --json
+npm run report -- XRP GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5 --fail-on single-key,quantum-exposed
+# exit 3: "fail-on matched: single-key, quantum-exposed" (a listing or CI gate)
+```
+
 A wallet can warn before a user adds a trustline to an asset one key can mint; a listing team can
 attach the record to its due-diligence file. The page `#/integrate` shows live examples and the
 embed snippets. Each asset page also lists the **migration plan** for that asset (`lib/plan.ts`):
@@ -368,7 +376,7 @@ npm run build
 
 # testnet and mainnet scripts
 npx tsx scripts/testnet-demo.ts          # full migration + governance run, writes .ballast/
-npx tsx scripts/report.ts USDC GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+npm run report -- USDC GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
 npx tsx scripts/scan.ts --top 100
 ```
 

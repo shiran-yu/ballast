@@ -1,10 +1,14 @@
 // Print the Issuer Control Report for one asset.
-// Usage: npx tsx scripts/report.ts CODE ISSUER [--testnet] [--json]
+// Usage: npm run report -- CODE ISSUER [--testnet] [--json] [--fail-on LEVELS]
+// --fail-on single-key,multisig (or quantum-exposed): exit 3 when the verdict matches, for CI gates.
 import { MAINNET, Reporter, TESTNET_REPORT } from '../lib/report.ts';
 
-const [code, issuer] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-if (!code || !issuer) {
-  console.error('usage: report.ts CODE ISSUER [--testnet] [--json]');
+const args = process.argv.slice(2);
+const failOnAt = args.indexOf('--fail-on');
+const failOn = failOnAt >= 0 ? (args[failOnAt + 1] ?? '').split(',').filter(Boolean) : [];
+const [code, issuer] = args.filter((a, i) => !a.startsWith('--') && i !== failOnAt + 1);
+if (!code || !issuer || (failOnAt >= 0 && !failOn.length)) {
+  console.error('usage: npm run report -- CODE ISSUER [--testnet] [--json] [--fail-on single-key,multisig,custom-contract,quantum-exposed,no-asset]');
   process.exit(2);
 }
 const net = process.argv.includes('--testnet') ? TESTNET_REPORT : MAINNET;
@@ -19,7 +23,7 @@ if (process.argv.includes('--json')) {
   console.log(`SAC ${r.sac.deployed ? `deployed, admin: ${r.sac.admin?.summary ?? '?'} ${r.sac.admin?.address ?? ''}` : 'not deployed'}`);
   const ins = r.sac.admin?.inspection;
   if (ins) {
-    console.log(`  admin code ${ins.codeHash}  upgradeable: ${ins.upgradeable ? 'yes' : 'no'}  ${ins.functions.length} functions`);
+    console.log(`  admin code ${ins.codeHash}  exports upgrade: ${ins.upgradeable ? 'yes' : 'no'}  ${ins.functions.length} functions`);
     for (const role of ins.roles) {
       const keys = role.kind === 'contract' ? 'contract' : role.quantumExposed ? 'classical' : 'not classical-only';
       console.log(`    ${role.name.padEnd(18)} ${role.address}  ${role.summary} [${keys}]`);
@@ -31,4 +35,10 @@ if (process.argv.includes('--json')) {
     const who = p.holders.map((h) => `${h.role}: ${h.summary}`).join('; ') || '-';
     console.log(`  ${p.enabled ? 'YES' : 'no '} ${p.label.padEnd(28)} ${who}   (${p.note})`);
   }
+}
+
+const failed = failOn.filter((f) => f === r.level || (f === 'quantum-exposed' && r.quantumExposed) || (f === 'no-asset' && !r.exists));
+if (failed.length) {
+  console.error(`fail-on matched: ${failed.join(', ')}`);
+  process.exit(3);
 }
