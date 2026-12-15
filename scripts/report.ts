@@ -15,6 +15,16 @@ if (process.argv.includes('--json')) {
   console.log(`${r.asset.code} on ${r.network}  (${r.homeDomain ?? 'no home domain'}, ${r.holders ?? '?'} holders)`);
   console.log(`verdict: ${r.level}  ${r.headline}${r.quantumExposed ? '  [quantum-exposed]' : ''}`);
   console.log(`SAC ${r.sac.deployed ? `deployed, admin: ${r.sac.admin?.summary ?? '?'} ${r.sac.admin?.address ?? ''}` : 'not deployed'}`);
+  const ins = r.sac.admin?.inspection;
+  if (ins) {
+    console.log(`  admin code ${ins.codeHash}  upgradeable: ${ins.upgradeable ? 'yes' : 'no'}  ${ins.functions.length} functions`);
+    for (const role of ins.roles) {
+      const keys = role.kind === 'contract' ? 'contract' : role.quantumExposed ? 'classical' : 'not classical-only';
+      console.log(`    ${role.name.padEnd(18)} ${role.address}  ${role.summary} [${keys}]`);
+    }
+  } else if (r.sac.admin?.kind === 'contract' && !r.sac.admin.governor) {
+    console.log('  admin contract not inspected (read failed or no Wasm)');
+  }
   for (const p of r.powers) {
     const who = p.holders.map((h) => `${h.role}: ${h.summary}`).join('; ') || '-';
     console.log(`  ${p.enabled ? 'YES' : 'no '} ${p.label.padEnd(28)} ${who}   (${p.note})`);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nativeToScVal, xdr } from '@stellar/stellar-sdk';
+import { Address, contract, nativeToScVal, xdr } from '@stellar/stellar-sdk';
 import { type Authority, type ClassicSigner, type HorizonAccount, Reporter, accountAuthority, assess, effective, minSigners } from '../lib/report.ts';
 import { BALLAST_WASM } from '../lib/report.ts';
 
@@ -278,5 +278,97 @@ describe('Reporter.contractAuthority', () => {
   });
   it('fails loudly when the governor config cannot be read', async () => {
     await expect(stub(V2, null).contractAuthority(governor.address, 'SAC admin contract', SAC)).rejects.toThrow(/config/);
+  });
+});
+
+describe('Reporter.contractAuthority inspection', () => {
+  const ADMIN = 'CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L';
+  const CUSTOM = 'ab'.repeat(32);
+  const OWNER = ISSUER;
+  const T = xdr.ScSpecTypeDef;
+  const optAddr = () => T.scSpecTypeOption(new xdr.ScSpecTypeOption({ valueType: T.scSpecTypeAddress() }));
+  const fn = (name: string, inputs: xdr.ScSpecTypeDef[] = [], outputs: xdr.ScSpecTypeDef[] = []) =>
+    xdr.ScSpecEntry.scSpecEntryFunctionV0(
+      new xdr.ScSpecFunctionV0({
+        doc: '',
+        name,
+        inputs: inputs.map((type, i) => new xdr.ScSpecFunctionInputV0({ doc: '', name: `a${i}`, type })),
+        outputs,
+      }),
+    );
+  const hash32 = () => T.scSpecTypeBytesN(new xdr.ScSpecTypeBytesN({ n: 32 }));
+  const addrVal = (a: string) => new Address(a).toScVal();
+  // Stubs every network read: code hash, spec, simulations and Horizon accounts.
+  const stub = (entries: xdr.ScSpecEntry[], views: Record<string, xdr.ScVal | null>, accounts: Record<string, HorizonAccount | null> = {}, fail = false) => {
+    const r = new Reporter();
+    const calls: string[] = [];
+    Object.assign(r, {
+      retryMs: 0,
+      code: async (id: string) => ({ wasmHash: id === ADMIN ? CUSTOM : 'cd'.repeat(32) }),
+      spec: async () => {
+        if (fail) throw new Error('rpc 503');
+        return new contract.Spec(entries);
+      },
+      view: async (_id: string, m: string) => {
+        calls.push(m);
+        return views[m] ?? null;
+      },
+      account: async (a: string) => accounts[a] ?? null,
+    });
+    return { r, calls };
+  };
+
+  it('resolves a G account role to its keys', async () => {
+    const { r } = stub([fn('get_owner', [], [optAddr()]), fn('pause')], { get_owner: addrVal(OWNER) }, { [OWNER]: acct([ed(OWNER, 1)], [0, 0, 0]) });
+    const a = await r.contractAuthority(ADMIN, 'SAC admin contract');
+    expect(a.inspection?.codeHash).toBe(CUSTOM);
+    expect(a.inspection?.functions).toEqual(['get_owner', 'pause']);
+    expect(a.inspection?.roles).toEqual([
+      { name: 'get_owner', address: OWNER, kind: 'account', summary: 'one Ed25519 key', minKeys: 1, quantumExposed: true },
+    ]);
+    expect(a.inspection?.upgradeable).toBe(false);
+    expect(a.summary).toBe('custom contract (no upgrade function; owner: one Ed25519 key)');
+    // The contract itself is not called quantum-exposed: its code decides what a role can do.
+    expect(a.quantumExposed).toBe(false);
+  });
+
+  it('marks a contract role holder by kind and code hash only', async () => {
+    const OTHER = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
+    const { r } = stub([fn('admin', [], [T.scSpecTypeAddress()])], { admin: addrVal(OTHER) });
+    const a = await r.contractAuthority(ADMIN, 'SAC admin contract');
+    expect(a.inspection?.roles).toEqual([{ name: 'admin', address: OTHER, kind: 'contract', summary: `contract with code ${'cd'.repeat(4)}…`, wasmHash: 'cd'.repeat(32) }]);
+  });
+
+  it('detects upgrade functions', async () => {
+    const byName = await stub([fn('upgrade', [hash32()])], {}).r.contractAuthority(ADMIN, 'x');
+    expect(byName.inspection?.upgradeable).toBe(true);
+    const byHash = await stub([fn('upgrade_code', [hash32()])], {}).r.contractAuthority(ADMIN, 'x');
+    expect(byHash.inspection?.upgradeable).toBe(true);
+    expect(byHash.summary).toBe('custom contract (upgradeable)');
+    const noHash = await stub([fn('upgrade_code', [T.scSpecTypeU32()])], {}).r.contractAuthority(ADMIN, 'x');
+    expect(noHash.inspection?.upgradeable).toBe(false);
+  });
+
+  it('leaves inspection undefined when the RPC fails', async () => {
+    const a = await stub([], {}, {}, true).r.contractAuthority(ADMIN, 'SAC admin contract');
+    expect(a.inspection).toBeUndefined();
+    expect(a.summary).toBe('custom contract: its code decides; review it');
+  });
+
+  it('reads no role from functions with arguments, non-address returns or other names', async () => {
+    const { r, calls } = stub(
+      [
+        fn('get_owner', [T.scSpecTypeAddress()], [optAddr()]),
+        fn('owner', [], [T.scSpecTypeBool()]),
+        fn('authorizer', [], [optAddr()]),
+        fn('get_admin', [], [optAddr()]),
+        fn('pauser', [], [optAddr()]),
+      ],
+      { owner: xdr.ScVal.scvBool(true), authorizer: addrVal(OWNER), get_admin: xdr.ScVal.scvVoid() },
+    );
+    const a = await r.contractAuthority(ADMIN, 'x');
+    // get_admin is unset (None) and pauser fails to simulate: neither yields a role.
+    expect(calls.sort()).toEqual(['get_admin', 'pauser']);
+    expect(a.inspection?.roles).toEqual([]);
   });
 });
