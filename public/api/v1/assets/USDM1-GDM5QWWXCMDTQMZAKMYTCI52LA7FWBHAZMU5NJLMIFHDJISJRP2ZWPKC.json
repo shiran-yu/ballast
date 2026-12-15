@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:21:35.242Z"
+  "at": "2026-12-15T14:32:05.804Z"
  },
  "code": "USDM1",
  "issuer": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
  "contract": "CAC743NYRBMS76L2DCPAXZTOEF6EJPKPVEC5OX2SXY7HOWNXISSLUE2C",
- "ledger": 66010637,
+ "ledger": 66010763,
  "level": "single-key",
  "headline": "Supply can be changed by one Ed25519 key (GDM5…WPKC)",
  "quantumExposed": true,
@@ -31,8 +31,15 @@
   },
   {
    "id": "freeze",
-   "enabled": false,
-   "holders": []
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+     "minKeys": 1,
+     "summary": "one Ed25519 key"
+    }
+   ]
   },
   {
    "id": "clawback",

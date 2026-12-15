@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:21:35.242Z"
+  "at": "2026-12-15T14:32:05.804Z"
  },
  "code": "USDZ",
  "issuer": "GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR",
  "contract": "CD2QJMIYIUTFU45LOTPXBRQMPVKTW6NZ3GZEAAO3EHIDFKCMYVN7BZMW",
- "ledger": 66010634,
+ "ledger": 66010760,
  "level": "single-key",
  "headline": "Supply can be changed by any one of 4 keys (GAKT…6XPR)",
  "quantumExposed": true,

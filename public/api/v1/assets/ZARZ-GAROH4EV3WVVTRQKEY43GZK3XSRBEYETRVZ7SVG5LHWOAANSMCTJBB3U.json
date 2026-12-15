@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:21:35.242Z"
+  "at": "2026-12-15T14:32:05.804Z"
  },
  "code": "ZARZ",
  "issuer": "GAROH4EV3WVVTRQKEY43GZK3XSRBEYETRVZ7SVG5LHWOAANSMCTJBB3U",
  "contract": "CDXKEC5ADOVKR7U3BO3FV5DUODEFH5VFYCHZ5IXXQ6FI2VO6A36COPFG",
- "ledger": 66010634,
+ "ledger": 66010760,
  "level": "single-key",
  "headline": "Supply can be changed by any one of 4 keys (GARO…BB3U)",
  "quantumExposed": true,

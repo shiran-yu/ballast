@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:21:35.242Z"
+  "at": "2026-12-15T14:32:05.804Z"
  },
  "code": "EURC",
  "issuer": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
  "contract": "CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU",
- "ledger": 66010635,
+ "ledger": 66010761,
  "level": "single-key",
  "headline": "Supply can be changed by one Ed25519 key (GAQR…Z7NM)",
  "quantumExposed": true,
@@ -25,8 +25,15 @@
   },
   {
    "id": "freeze",
-   "enabled": false,
-   "holders": []
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GAQRF3UGHBT6JYQZ7YSUYCIYWAF4T2SAA5237Q5LIQYJOHHFAWDXZ7NM",
+     "minKeys": 1,
+     "summary": "one Ed25519 key"
+    }
+   ]
   },
   {
    "id": "clawback",

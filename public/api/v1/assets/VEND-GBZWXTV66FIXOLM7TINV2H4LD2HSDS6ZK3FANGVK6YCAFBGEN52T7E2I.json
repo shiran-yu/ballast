@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:21:35.242Z"
+  "at": "2026-12-15T14:32:05.804Z"
  },
  "code": "VEND",
  "issuer": "GBZWXTV66FIXOLM7TINV2H4LD2HSDS6ZK3FANGVK6YCAFBGEN52T7E2I",
  "contract": "CAIWTXVH4HG6ZSA3PA6PDKZVMMPUFTX3XREWF7KDBH7N65OFLLZDF7S3",
- "ledger": 66010637,
+ "ledger": 66010763,
  "level": "single-key",
  "headline": "Supply can be changed by one Ed25519 key (GBZW…7E2I)",
  "quantumExposed": true,
@@ -25,8 +25,15 @@
   },
   {
    "id": "freeze",
-   "enabled": false,
-   "holders": []
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GBZWXTV66FIXOLM7TINV2H4LD2HSDS6ZK3FANGVK6YCAFBGEN52T7E2I",
+     "minKeys": 1,
+     "summary": "one Ed25519 key"
+    }
+   ]
   },
   {
    "id": "clawback",

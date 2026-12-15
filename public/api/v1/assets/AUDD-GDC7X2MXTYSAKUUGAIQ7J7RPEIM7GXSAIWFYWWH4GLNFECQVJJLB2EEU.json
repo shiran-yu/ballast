@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:21:35.242Z"
+  "at": "2026-12-15T14:32:05.804Z"
  },
  "code": "AUDD",
  "issuer": "GDC7X2MXTYSAKUUGAIQ7J7RPEIM7GXSAIWFYWWH4GLNFECQVJJLB2EEU",
  "contract": "CACXKRVCW7I6CWX6RS6ANFDKVCOUI2PB6LTDUROL3J3FMJCRZ4ZLQRF6",
- "ledger": 66010637,
+ "ledger": 66010762,
  "level": "multisig",
  "headline": "Classical multisig: 3 of 7 keys",
  "quantumExposed": true,
@@ -25,8 +25,15 @@
   },
   {
    "id": "freeze",
-   "enabled": false,
-   "holders": []
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GDC7X2MXTYSAKUUGAIQ7J7RPEIM7GXSAIWFYWWH4GLNFECQVJJLB2EEU",
+     "minKeys": 3,
+     "summary": "3 of 7 keys"
+    }
+   ]
   },
   {
    "id": "clawback",

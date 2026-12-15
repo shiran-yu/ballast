@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:21:35.242Z"
+  "at": "2026-12-15T14:32:05.804Z"
  },
  "code": "REAL8",
  "issuer": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD",
  "contract": "CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3",
- "ledger": 66010638,
+ "ledger": 66010764,
  "level": "single-key",
  "headline": "Supply can be changed by one Ed25519 key (GBVY…W4CD)",
  "quantumExposed": true,
@@ -25,8 +25,15 @@
   },
   {
    "id": "freeze",
-   "enabled": false,
-   "holders": []
+   "enabled": true,
+   "holders": [
+    {
+     "kind": "account",
+     "address": "GBVYYQ7XXRZW6ZCNNCL2X2THNPQ6IM4O47HAA25JTAG7Z3CXJCQ3W4CD",
+     "minKeys": 1,
+     "summary": "one Ed25519 key"
+    }
+   ]
   },
   {
    "id": "clawback",

@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:21:35.242Z"
+  "at": "2026-12-15T14:32:05.804Z"
  },
  "code": "GBPZ",
  "issuer": "GCTG4YT2ZTYRODK5JCXFJ6V7P6HMQ62L27PPG5UGK57VUFDJ7DFDGBPZ",
  "contract": "CDCO5HYSILSY6CERDA53OIN7CKVWBTCF2U5NLQLFTDU5H6AWBOZRDLS5",
- "ledger": 66010637,
+ "ledger": 66010762,
  "level": "single-key",
  "headline": "Supply can be changed by any one of 3 keys (GCTG…GBPZ)",
  "quantumExposed": true,

@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T14:21:35.242Z"
+  "at": "2026-12-15T14:32:05.804Z"
  },
  "code": "EURZ",
  "issuer": "GAM5BKSKTHYS6IE4OUHCISGI6YVH75XIMOCG4RB5TR74KZDJRSNKEURZ",
  "contract": "CBCM675Z2NJGI6T6HT3IJ5B5S2VRJFKLTPOMOAEEJF2AW3WVN7PCZRBP",
- "ledger": 66010636,
+ "ledger": 66010762,
  "level": "single-key",
  "headline": "Supply can be changed by any one of 2 keys (3 signers in total) (GAM5…EURZ)",
  "quantumExposed": true,
