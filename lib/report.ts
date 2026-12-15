@@ -188,7 +188,7 @@ export function accountAuthority(address: string, acct: HorizonAccount | null, l
       keys: [{ key: address, weight: 1, type: 'ed25519_public_key' }],
       threshold: 0,
       quantumExposed: true,
-      summary: 'merged account: anyone can recreate it, then its own Ed25519 key signs alone',
+      summary: 'no account on the ledger (merged or never created): anyone can create it, then its own Ed25519 key signs alone',
     };
   }
   const threshold = acct.thresholds[`${level}_threshold` as const];
@@ -742,7 +742,7 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
   let headline: string;
   if (!acct) {
     level = 'no-issuer';
-    headline = `Issuer account was merged: anyone can recreate it, and its own Ed25519 key (${short(issuer)}) can then mint, freeze and change the rules again`;
+    headline = `Issuer account is not on the ledger (merged or never created): anyone can create it, and its own Ed25519 key (${short(issuer)}) can then mint, freeze and change the rules again`;
   } else if (!active.length) {
     level = 'fixed';
     headline = 'Locked: no key or contract can mint, freeze, claw back or change the rules';

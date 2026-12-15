@@ -168,7 +168,7 @@ describe('assess', () => {
     const r = assess(ISSUER, null, governor, false);
     expect(r.level).toBe('no-issuer');
     expect(r.quantumExposed).toBe(true);
-    expect(r.headline).toMatch(/recreate/);
+    expect(r.headline).toMatch(/not on the ledger.*anyone can create it/);
     expect(power(r, 'mint').holders.some((h) => h.kind === 'missing')).toBe(true);
     // SAC deployed with the merged issuer as admin.
     const own = assess(ISSUER, null, accountAuthority(ISSUER, null, 'med', 'SAC admin (the issuer)'), true);

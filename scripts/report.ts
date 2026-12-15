@@ -19,7 +19,10 @@ if (!code || !issuer || (failOnAt >= 0 && !failOn.length) || unknown.length) {
   process.exit(2);
 }
 const net = process.argv.includes('--testnet') ? TESTNET_REPORT : MAINNET;
-const r = await new Reporter(net).report(code, issuer);
+const r = await new Reporter(net).report(code, issuer).catch((e: unknown) => {
+  console.error(`could not build the report: ${e instanceof Error ? e.message : String(e)}`);
+  process.exit(1);
+});
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(r, null, 2));
 } else {

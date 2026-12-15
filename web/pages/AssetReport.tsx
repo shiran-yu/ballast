@@ -228,6 +228,11 @@ function StepRow({ r, s, i }: { r: Report; s: PlanStep; i: number }) {
 const netExplorer = (r: Report) => (r.network === 'testnet' ? TESTNET_REPORT : MAINNET).explorer;
 
 export function AssetReport({ net, code, issuer }: { net: string; code: string; issuer: string }) {
+  if (net !== 'public' && net !== 'testnet') return <p className="fail">Unknown network “{net}”: use public or testnet in the address.</p>;
+  return <AssetReportView net={net} code={code} issuer={issuer} />;
+}
+
+function AssetReportView({ net, code, issuer }: { net: string; code: string; issuer: string }) {
   const n = net === 'testnet' ? TESTNET_REPORT : MAINNET;
   const [r, setR] = useState<Report>();
   const [err, setErr] = useState<string>();
@@ -341,7 +346,7 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
               {r.native ? (
                 <p className="muted">Native lumens have no issuer account, so no keys or flags.</p>
               ) : r.issuer.kind === 'missing' ? (
-                <p className="muted">The issuer account was merged. Anyone can recreate it, and its original Ed25519 key then signs alone again.</p>
+                <p className="muted">The issuer account is not on the ledger (merged, or never created). Anyone can create it, and its own Ed25519 key then signs alone.</p>
               ) : r.issuer.keys.length ? (
                 <table>
                   <thead>
