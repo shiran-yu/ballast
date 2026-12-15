@@ -72,7 +72,7 @@ async function main() {
     return r.id;
   };
   const approve = async (id: bigint, signer: number) => {
-    const r = await gov.approve(operator, id, signer, signers[signer]);
+    const r = await gov.approve(operator, await gov.proposal(id), signer, signers[signer]);
     step(`signer ${signer} approves #${id} -> ${r.status}`, r.hash);
     return r.status;
   };
@@ -103,7 +103,7 @@ async function main() {
   step(`admin handover reached threshold, status ${st} (timelocked 48h)`);
   await expectFail('execute handover before the timelock', () => gov.execute(operator, id3));
   // Any single signer can veto a pending control change; this also keeps the demo asset governed.
-  step(`signer 2 vetoes #${id3}`, (await gov.cancel(operator, id3, 2, signers[2])).hash);
+  step(`signer 2 vetoes #${id3}`, (await gov.cancel(operator, await gov.proposal(id3), 2, signers[2])).hash);
   await expectFail('execute the vetoed handover', () => gov.execute(operator, id3));
 
   const out = {

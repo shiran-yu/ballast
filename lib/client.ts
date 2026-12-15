@@ -3,6 +3,7 @@ import { Address, Keypair, scValToNative, xdr } from '@stellar/stellar-sdk';
 import type { Chain, Sent } from './net.ts';
 import {
   type Action,
+  type Approval,
   type Policy,
   type SignerKey,
   type SignerPub,
@@ -34,7 +35,7 @@ export interface GovProposal {
   createdAt: number;
   approvals: number[]; // signer indices
   approvedAt: number;
-  /** Signer index that opened it (only the proposer can withdraw a pending mint, freeze or clawback). */
+  /** Signer index that opened it (only the proposer can withdraw a pending mint, freeze or clawback); -1 on a v0.2.0 governor. */
   proposer: number;
   /** Earliest execution time, fixed at approval (0 while pending). */
   executeAfter: number;
@@ -42,6 +43,11 @@ export interface GovProposal {
   expiresAt: number;
   status: Status;
 }
+
+/** The part of a proposal a signer reviews and signs. */
+export type Shown = Pick<GovProposal, 'id' | 'epoch' | 'action' | 'memo'>;
+
+export type BundleKind = 'approve' | 'cancel';
 
 export interface MintState {
   windowStart: number;
@@ -117,10 +123,15 @@ export class GovernorClient {
     return scValToNative(await this.chain.view(this.id, 'is_admin')) as boolean;
   }
 
-  async proposal(id: bigint): Promise<GovProposal> {
+  /** `policy` fills in the bounds of a v0.2.0 governor, which did not store them on the proposal. */
+  async proposal(id: bigint, policy?: Policy): Promise<GovProposal> {
     const p = scValToNative(await this.chain.view(this.id, 'proposal', [u64(id)]));
     const approvals: number[] = [];
     for (let i = 0; i < 32; i++) if ((Number(p.approvals) >>> i) & 1) approvals.push(i);
+    const status = (p.status as string[])[0] as Status;
+    const approvedAt = Number(p.approved_at);
+    const legacyAfter = approvedAt ? approvedAt + Number(policy?.timelockSecs ?? 0n) : 0;
+    const ttl = Number(policy?.proposalTtlSecs ?? 0n);
     return {
       id,
       action: decodeAction(p.action),
@@ -128,20 +139,20 @@ export class GovernorClient {
       epoch: Number(p.epoch),
       createdAt: Number(p.created_at),
       approvals,
-      approvedAt: Number(p.approved_at),
-      proposer: Number(p.proposer),
-      executeAfter: Number(p.execute_after),
-      expiresAt: Number(p.expires_at),
-      status: (p.status as string[])[0] as Status,
+      approvedAt,
+      proposer: p.proposer === undefined ? -1 : Number(p.proposer),
+      executeAfter: p.execute_after === undefined ? legacyAfter : Number(p.execute_after),
+      expiresAt: p.expires_at === undefined ? (status === 'Pending' ? Number(p.created_at) : legacyAfter) + ttl : Number(p.expires_at),
+      status,
     };
   }
 
   /** The most recent `n` proposals, newest first. */
   async proposals(n = 20): Promise<GovProposal[]> {
-    const { nextId } = await this.config();
+    const { nextId, policy } = await this.config();
     const ids: bigint[] = [];
     for (let i = nextId - 1n; i >= 0n && ids.length < n; i--) ids.push(i);
-    return Promise.all(ids.map((i) => this.proposal(i)));
+    return Promise.all(ids.map((i) => this.proposal(i, policy)));
   }
 
   digest(cfgEpoch: number, id: bigint, action: Action, memo: string): Uint8Array {
@@ -171,19 +182,34 @@ export class GovernorClient {
     return { ...r, id: BigInt(scValToNative(r.returnValue!)) };
   }
 
-  async approve(feePayer: Keypair, id: bigint, signerIndex: number, key: SignerKey): Promise<Sent & { status: Status }> {
-    const p = await this.proposal(id);
-    const d = this.digest(p.epoch, id, p.action, p.memo);
-    await this.checkDigest(id, p.action, p.memo, d);
-    const r = await this.chain.invoke(feePayer, this.id, 'approve', [u64(id), xdr.ScVal.scvU32(signerIndex), approvalVal(sign(key, d, CTX_APPROVE))]);
+  /**
+   * Sign exactly the proposal the signer was shown: the digest is computed locally from `shown`
+   * and never from a fresh RPC read, then cross-checked against the contract's `digest()`.
+   */
+  async signShown(shown: Shown, kind: BundleKind, key: SignerKey): Promise<{ digest: Uint8Array; approval: Approval }> {
+    const d = this.digest(shown.epoch, shown.id, shown.action, shown.memo);
+    await this.checkDigest(shown.id, shown.action, shown.memo, d);
+    return { digest: d, approval: sign(key, d, kind === 'approve' ? CTX_APPROVE : CTX_CANCEL) };
+  }
+
+  async approve(feePayer: Keypair, shown: Shown, signerIndex: number, key: SignerKey): Promise<Sent & { status: Status }> {
+    const { approval } = await this.signShown(shown, 'approve', key);
+    return this.submitApproval(feePayer, shown.id, signerIndex, approval);
+  }
+
+  async cancel(feePayer: Keypair, shown: Shown, signerIndex: number, key: SignerKey): Promise<Sent> {
+    const { approval } = await this.signShown(shown, 'cancel', key);
+    return this.submitCancel(feePayer, shown.id, signerIndex, approval);
+  }
+
+  /** Submit an approval signed elsewhere; any account can pay the fee. */
+  async submitApproval(feePayer: Keypair, id: bigint, signerIndex: number, a: Approval): Promise<Sent & { status: Status }> {
+    const r = await this.chain.invoke(feePayer, this.id, 'approve', [u64(id), xdr.ScVal.scvU32(signerIndex), approvalVal(a)]);
     return { ...r, status: (scValToNative(r.returnValue!) as string[])[0] as Status };
   }
 
-  async cancel(feePayer: Keypair, id: bigint, signerIndex: number, key: SignerKey): Promise<Sent> {
-    const p = await this.proposal(id);
-    const d = this.digest(p.epoch, id, p.action, p.memo);
-    await this.checkDigest(id, p.action, p.memo, d);
-    return this.chain.invoke(feePayer, this.id, 'cancel', [u64(id), xdr.ScVal.scvU32(signerIndex), approvalVal(sign(key, d, CTX_CANCEL))]);
+  async submitCancel(feePayer: Keypair, id: bigint, signerIndex: number, a: Approval): Promise<Sent> {
+    return this.chain.invoke(feePayer, this.id, 'cancel', [u64(id), xdr.ScVal.scvU32(signerIndex), approvalVal(a)]);
   }
 
   async execute(feePayer: Keypair, id: bigint): Promise<Sent> {
