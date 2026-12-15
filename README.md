@@ -166,6 +166,13 @@ attach the record to its due-diligence file. The page `#/integrate` shows live e
 embed snippets. Each asset page also lists the **migration plan** for that asset (`lib/plan.ts`):
 the ordered steps, who must sign each one today, and what blocks it.
 
+*Prepare* on a step builds it for the signers' own wallet, on the network the report was read from.
+The issuer's classic steps (flags, lock) become an unsigned transaction envelope from the issuer at
+its current Horizon sequence (fee 1,000 stroops per operation, valid one hour), with a link that
+opens it in Stellar Laboratory for review and signing. Soroban steps (deploy the SAC, deploy the
+governor, `set_admin`, the `is_admin` check) need simulation, so they are given as `stellar` CLI
+lines with the asset, contract and network filled in. Ballast never signs or sends anything.
+
 ## How it works
 
 ```
@@ -224,10 +231,19 @@ recognises a governor only by that hash, and only when it is configured for the 
 - Thresholds are not independent: whoever reaches the high threshold can lower the others, so
   each power is credited to the cheaper of its own threshold and the high one (the report says
   "via the high threshold" when that route wins). If `AUTH_REVOCABLE` is off but flags are not
-  immutable, freezing is still possible for whoever can both set the flag and freeze.
+  immutable, freezing is still possible for whoever can both set the flag and freeze, and for a
+  SAC admin other than the issuer once the issuer has set it: the SAC's `set_authorized(false)`
+  checks the issuer's live `AUTH_REVOCABLE` flag.
 - Key counts are exact for weighted signers: when only some keys can act alone, the report says
-  how many. Only Ed25519 keys count as quantum-exposed; hash-preimage signers do not, and
-  pre-authorised transactions are listed but not counted as keys.
+  how many. Only Ed25519 keys count as quantum-exposed.
+- A pre-authorised transaction signer counts at its full weight, alone or with keys: only its
+  hash is on the ledger, so the transaction may mint or change signers. An issuer with one is
+  never reported as locked; if it reaches a threshold alone, the verdict is "one key can act". It
+  is not an Ed25519 key, so it is not counted as quantum-exposed.
+- A hash-preimage signer is labelled as such: a set containing one is not called classical or
+  Ed25519 multisig, and it does not count towards "one Ed25519 key". It is not counted as
+  quantum-exposed, but it is not post-quantum either: its preimage becomes public the first time it
+  signs.
 - A merged issuer is not "locked": anyone can recreate the account, and its old key then signs
   with full weight. The report flags it, and the migration plan blocks.
 - A SAC admin other than the issuer adds its own path to mint, freeze, claw back and `set_admin`;
@@ -254,6 +270,9 @@ recognises a governor only by that hash, and only when it is configured for the 
   opened after the flag was set; the report notes this rather than checking each trustline.
 - **Mainnet migration** is not automated here: an issuer would sign the same four steps
   (deploy SAC, deploy governor, `set_admin`, lock) with its own wallet after an audit.
+  *Prepare* only builds them. Once the issuer is locked, its flags are final and it can no longer
+  change its `home_domain` or any other account option, so its SEP-1 `stellar.toml` stays on the
+  current domain.
 
 ## Development
 
