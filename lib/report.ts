@@ -18,7 +18,7 @@ export interface ReportNet {
 export const MAINNET: ReportNet = {
   name: 'public',
   horizon: 'https://horizon.stellar.org',
-  horizonMirrors: ['https://horizon.stellar.lobstr.co'],
+  horizonMirrors: [],
   rpc: ['https://mainnet.sorobanrpc.com', 'https://soroban-rpc.mainnet.stellar.gateway.fm', 'https://rpc.lightsail.network'],
   passphrase: Networks.PUBLIC,
   explorer: 'https://stellar.expert/explorer/public',
