@@ -47,7 +47,14 @@ npm run dev        # http://localhost:5173
    signer to a fresh ML-DSA key (add, remove, change the threshold). Control changes are
    timelocked; the wizard defaults to 120 s so you can watch them become executable (production
    would use 48 h). After a rotation executes, the old key can no longer approve anything.
-4. Open **Control report** from the console: the asset now reads *Post-quantum governed*.
+4. **Two devices, no shared seeds**: open the console in a second browser holding only one
+   signer's seed, press *Copy approval*, and paste the bundle into the first browser's *Submit an
+   approval bundle*. The bundle is checked against the proposal on chain (network, governor,
+   proposal, epoch, digest, signature) before anything is sent.
+5. Open **Control report** from the console: the asset now reads *Post-quantum governed*.
+
+No time for the wizard? `#/govern` has *Open the reference governor*: the testnet governor from
+the table below, read-only.
 
 Fees are paid by a testnet account the browser creates and funds with friendbot. It holds no
 authority over the asset. A static build (`npm run build`, then serve `dist/`) works from any host.
@@ -164,8 +171,10 @@ recognises a governor only by that hash, and only when it is configured for the 
   governor address, the signer-set epoch, the proposal number, the action and the memo. ML-DSA uses
   the FIPS 204 context `ballast:approve:v1` (or `ballast:cancel:v1`), so an approval can never be
   replayed as a veto. Hybrid signers also sign `context || digest` with Ed25519.
-- The client computes the digest itself and refuses to sign unless it equals the contract's
-  `digest()`; a lying RPC cannot get a signer to approve something else.
+- The client signs only the proposal it displayed: it computes that payload's digest itself,
+  never re-reads the proposal before signing, and refuses if the contract's `digest()` differs.
+  A lying RPC can at worst make the transaction fail; it cannot get a signer to approve a
+  different action (`test/client.test.ts` swaps the action under the client to check this).
 - Mints count against a rolling window: the sum minted in any `mint_window_secs` never exceeds
   the limit, and at most 64 mints fit in one window. A cap bounds the governor's net issuance:
   minted minus clawed back, floored at zero, so clawbacks never drive it negative (a clawback of
