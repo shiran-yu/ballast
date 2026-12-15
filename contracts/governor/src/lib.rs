@@ -24,6 +24,8 @@ pub const CTX_CANCEL: &[u8] = b"ballast:cancel:v1";
 
 /// Bitmask of approvals limits the signer set to 32; keep it small for cost.
 pub const MAX_SIGNERS: u32 = 10;
+const MAX_MEMO: u32 = 256;
+const MAX_MINTS_IN_WINDOW: u32 = 64;
 
 const DAY_LEDGERS: u32 = 17_280;
 const INSTANCE_BUMP: u32 = 30 * DAY_LEDGERS;
@@ -50,6 +52,8 @@ pub enum Error {
     SupplyCapExceeded = 15,
     BadAmount = 16,
     BadPolicy = 17,
+    MemoTooLong = 18,
+    CannotVetoOwnRemoval = 19,
 }
 
 /// One approver. The ML-DSA-65 key is mandatory; an Ed25519 key makes the signer hybrid.
@@ -131,11 +135,28 @@ pub struct SignedPayload {
     pub memo: String,
 }
 
+/// Read-only view of the mint limits: what was minted in the last `mint_window_secs`.
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct MintState {
+    /// Time of the oldest mint still inside the rolling window (now if none).
     pub window_start: u64,
     pub minted_in_window: i128,
+    pub net_issued: i128,
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct MintEntry {
+    pub at: u64,
+    pub amount: i128,
+}
+
+/// Stored mint record: recent mints for the rolling window, and net issuance for the cap.
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct MintLog {
+    pub recent: Vec<MintEntry>,
     pub net_issued: i128,
 }
 
@@ -200,10 +221,7 @@ impl Governor {
         check_policy(&env, &policy);
         let cfg = Config { asset, signers, threshold, policy, epoch: 0, next_id: 0 };
         env.storage().instance().set(&Key::Config, &cfg);
-        env.storage().instance().set(
-            &Key::Mint,
-            &MintState { window_start: env.ledger().timestamp(), minted_in_window: 0, net_issued: 0 },
-        );
+        env.storage().instance().set(&Key::Mint, &MintLog { recent: Vec::new(&env), net_issued: 0 });
     }
 
     /// Open a proposal; the proposer's signature counts as the first approval.
@@ -217,6 +235,9 @@ impl Governor {
             check_policy(&env, p);
         }
         check_amount(&env, &action);
+        if memo.len() > MAX_MEMO {
+            panic_with_error!(&env, Error::MemoTooLong);
+        }
         let id = cfg.next_id;
         cfg.next_id += 1;
         env.storage().instance().set(&Key::Config, &cfg);
@@ -280,6 +301,14 @@ impl Governor {
         if p.status != Status::Pending && p.status != Status::Approved {
             panic_with_error!(&env, Error::NotPending);
         }
+        // A signer cannot veto its own removal, so a lost or hostile key cannot block a rotation.
+        if let Action::SetSigners(next, _) = &p.action {
+            if let Some(s) = cfg.signers.get(signer) {
+                if !next.iter().any(|n| n.ml_dsa_pk == s.ml_dsa_pk) {
+                    panic_with_error!(&env, Error::CannotVetoOwnRemoval);
+                }
+            }
+        }
         let msg = payload_digest(&env, p.epoch, id, &p.action, &p.memo);
         verify(&env, &cfg, signer, &msg, CTX_CANCEL, &approval);
         p.status = Status::Cancelled;
@@ -306,7 +335,14 @@ impl Governor {
     }
 
     pub fn mint_state(env: Env) -> MintState {
-        env.storage().instance().get(&Key::Mint).unwrap()
+        let cfg = load_config(&env);
+        let log = load_mints(&env, &cfg);
+        let now = env.ledger().timestamp();
+        MintState {
+            window_start: log.recent.first().map(|e| e.at).unwrap_or(now),
+            minted_in_window: log.recent.iter().map(|e| e.amount).sum(),
+            net_issued: log.net_issued,
+        }
     }
 
     /// True when this governor is the asset's current SAC admin.
@@ -354,26 +390,23 @@ fn run(env: &Env, id: u64, p: &mut Proposal) {
     let sac = StellarAssetClient::new(env, &cfg.asset);
     match &p.action {
         Action::Mint(to, amount) => {
-            let mut m: MintState = env.storage().instance().get(&Key::Mint).unwrap();
-            let now = env.ledger().timestamp();
-            if now >= m.window_start + cfg.policy.mint_window_secs {
-                m.window_start = now;
-                m.minted_in_window = 0;
-            }
-            if m.minted_in_window + amount > cfg.policy.mint_window_limit {
+            let mut m = load_mints(env, &cfg);
+            let in_window: i128 = m.recent.iter().map(|e| e.amount).sum();
+            if in_window + amount > cfg.policy.mint_window_limit || m.recent.len() >= MAX_MINTS_IN_WINDOW {
                 panic_with_error!(env, Error::MintWindowExceeded);
             }
             if m.net_issued + amount > cfg.policy.supply_cap {
                 panic_with_error!(env, Error::SupplyCapExceeded);
             }
-            m.minted_in_window += amount;
+            m.recent.push_back(MintEntry { at: env.ledger().timestamp(), amount: *amount });
             m.net_issued += amount;
             env.storage().instance().set(&Key::Mint, &m);
             sac.mint(to, amount);
         }
         Action::Clawback(from, amount) => {
-            let mut m: MintState = env.storage().instance().get(&Key::Mint).unwrap();
-            m.net_issued -= amount;
+            // Clawing back supply minted before the governor must not create new headroom under the cap.
+            let mut m = load_mints(env, &cfg);
+            m.net_issued = (m.net_issued - amount).max(0);
             env.storage().instance().set(&Key::Mint, &m);
             sac.clawback(from, amount);
         }
@@ -456,6 +489,19 @@ fn check_amount(env: &Env, a: &Action) {
             panic_with_error!(env, Error::BadAmount);
         }
     }
+}
+
+/// Mint log with entries older than the rolling window dropped.
+fn load_mints(env: &Env, cfg: &Config) -> MintLog {
+    let mut m: MintLog = env.storage().instance().get(&Key::Mint).unwrap();
+    let now = env.ledger().timestamp();
+    while let Some(e) = m.recent.first() {
+        if e.at + cfg.policy.mint_window_secs > now {
+            break;
+        }
+        m.recent.pop_front();
+    }
+    m
 }
 
 fn load_config(env: &Env) -> Config {

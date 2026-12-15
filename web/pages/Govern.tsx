@@ -117,8 +117,8 @@ function Console({ id }: { id: string }) {
   if (!st) return <p className="muted">Reading governor {shortAddr(id)} on testnet…</p>;
   const { cfg, mint } = st;
   const sym = st.symbol;
-  const windowEnd = mint.windowStart + Number(cfg.policy.mintWindowSecs);
-  const used = st.now >= windowEnd ? 0n : mint.mintedInWindow;
+  // The contract drops mints older than the rolling window when it is read.
+  const used = mint.mintedInWindow;
   const pct = Number((used * 1000n) / (cfg.policy.mintWindowLimit || 1n)) / 10;
 
   return (

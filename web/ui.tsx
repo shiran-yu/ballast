@@ -76,4 +76,6 @@ const CONTRACT_ERRORS: Record<number, string> = {
   15: 'Mint would exceed the supply cap',
   16: 'Amount must be positive',
   17: 'Invalid policy',
+  18: 'Memo is longer than 256 bytes',
+  19: 'A signer cannot veto its own removal',
 };

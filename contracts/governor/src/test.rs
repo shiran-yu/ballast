@@ -359,3 +359,60 @@ fn mldsa_keygen_matches_typescript_client() {
     let h: BytesN<32> = env.crypto().sha256(&pk.into()).into();
     assert_eq!(hex(&h.to_array()), FIXTURE_PK1_SHA256);
 }
+
+#[test]
+fn mint_window_is_rolling() {
+    let t = setup();
+    let to = Address::generate(&t.env);
+    let id = t.propose(0, &Action::Mint(to.clone(), 600), "a");
+    t.approve(id, 1);
+    t.advance(DAY - 1);
+    let id = t.propose(0, &Action::Mint(to.clone(), 400), "b");
+    t.approve(id, 1);
+    // The 600 has left the window, the 400 has not: 400 + 700 > 1,000.
+    t.advance(2);
+    assert_eq!(t.gov.mint_state().minted_in_window, 400);
+    let id = t.propose(0, &Action::Mint(to.clone(), 700), "c");
+    assert_eq!(code(t.gov.try_approve(&id, &1, &t.approval(id, 1, CTX_APPROVE))), Some(Error::MintWindowExceeded as u32));
+    let id = t.propose(0, &Action::Mint(to.clone(), 600), "d");
+    assert_eq!(t.approve(id, 1), Status::Executed);
+    assert_eq!(t.token.balance(&to), 1_600);
+}
+
+#[test]
+fn clawback_of_older_supply_frees_no_cap() {
+    let t = setup();
+    let holder = Address::generate(&t.env);
+    // Supply that existed before the governor (minted here with mocked auth).
+    t.env.mock_all_auths();
+    t.sac.mint(&holder, &1_000);
+    t.env.set_auths(&[]);
+    let id = t.propose(0, &Action::Clawback(holder.clone(), 1_000), "recover");
+    t.approve(id, 1);
+    assert_eq!(t.token.balance(&holder), 0);
+    assert_eq!(t.gov.mint_state().net_issued, 0);
+}
+
+#[test]
+fn signer_cannot_veto_own_removal() {
+    let t = setup();
+    let next = Vec::from_array(&t.env, [t.keys[0].signer(&t.env), t.keys[1].signer(&t.env)]);
+    let id = t.propose(0, &Action::SetSigners(next, 2), "remove signer 2");
+    t.approve(id, 1);
+    let veto = t.approval(id, 2, CTX_CANCEL);
+    assert_eq!(code(t.gov.try_cancel(&id, &2, &veto)), Some(Error::CannotVetoOwnRemoval as u32));
+    t.advance(2 * DAY);
+    t.gov.execute(&id);
+    assert_eq!(t.gov.config().signers.len(), 2);
+}
+
+#[test]
+fn long_memo_rejected() {
+    let t = setup();
+    let to = Address::generate(&t.env);
+    let action = Action::Mint(to, 1);
+    let memo = t.memo(&"x".repeat(257));
+    let d = t.gov.digest(&0, &action, &memo);
+    let a = t.keys[0].sign(&t.env, &d, CTX_APPROVE);
+    assert_eq!(code(t.gov.try_propose(&0, &action, &memo, &a)), Some(Error::MemoTooLong as u32));
+}
