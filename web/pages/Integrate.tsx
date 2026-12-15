@@ -174,7 +174,7 @@ export function Integrate() {
       </table>
 
       <h3>A wallet check in five lines</h3>
-      <pre className="code">{`const r = await fetch(\`\${BALLAST}/api/v1/assets/\${code}-\${issuer}.json\`);
+      <pre className="code" tabIndex={0} aria-label="Wallet snippet">{`const r = await fetch(\`\${BALLAST}/api/v1/assets/\${code}-\${issuer}.json\`);
 if (r.ok) {
   const a = await r.json();
   if (a.level === 'single-key') warn(a.headline); // e.g. "One Ed25519 key (…) can create supply, freeze holders and change the rules"

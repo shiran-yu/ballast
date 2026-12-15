@@ -15,7 +15,7 @@ function Holder({ a, explorer }: { a: Authority; explorer: string }) {
   return (
     <div>
       <div>
-        {a.role}: <strong>{a.summary}</strong>
+        {a.role}: {a.summary}
       </div>
       <small>
         <Addr a={a.address} explorer={explorer} />
@@ -158,7 +158,7 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
             </div>
             <p className="lede">{headlineBody(r.headline, r.level)}.</p>
             <small>
-              Live at ledger {fmtInt(r.ledger)}, {new Date(r.at).toLocaleString()}. {fmtInt(r.holders)} holders (accounts and contracts).
+              Live at ledger {fmtInt(r.ledger)}, {new Date(r.at).toISOString().slice(0, 16).replace('T', ' ')} UTC. {fmtInt(r.holders)} holders (accounts and contracts).
             </small>
           </>
         )}
@@ -242,8 +242,8 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
                   )}
                   {r.sac.admin?.governor && (
                     <small>
-                      Policy: mint limit {(Number(r.sac.admin.governor.policy.mintWindowLimit) / 1e7).toLocaleString()} per {fmtDur(Number(r.sac.admin.governor.policy.mintWindowSecs))},
-                      supply cap {(Number(r.sac.admin.governor.policy.supplyCap) / 1e7).toLocaleString()}, timelock {fmtDur(Number(r.sac.admin.governor.policy.timelockSecs))}.
+                      Policy: mint limit {(Number(r.sac.admin.governor.policy.mintWindowLimit) / 1e7).toLocaleString('en-US')} per {fmtDur(Number(r.sac.admin.governor.policy.mintWindowSecs))},
+                      supply cap {(Number(r.sac.admin.governor.policy.supplyCap) / 1e7).toLocaleString('en-US')}, timelock {fmtDur(Number(r.sac.admin.governor.policy.timelockSecs))}.
                     </small>
                   )}
                 </>

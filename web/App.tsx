@@ -22,6 +22,7 @@ export function App() {
   );
   return (
     <div className="shell">
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       <header className="top">
         <a className="brand" href="#/">
           Ballast
@@ -34,7 +35,7 @@ export function App() {
         </nav>
         <span className="net">Reports: mainnet · Governor: testnet · Protocol 30</span>
       </header>
-      <main>{body}</main>
+      <main id="main" tabIndex={-1}>{body}</main>
       <footer>
         Ballast is an independent hackathon project, not affiliated with the Stellar Development Foundation or any issuer listed. Findings describe on-chain
         key configuration, not the security practices of any issuer. The governor contract is unaudited; testnet only.
