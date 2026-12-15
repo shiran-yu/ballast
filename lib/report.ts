@@ -7,7 +7,9 @@ import { Account, Address, Asset, BASE_FEE, Contract, Keypair, Networks, Transac
 export interface ReportNet {
   name: 'public' | 'testnet';
   horizon: string;
-  /** Several public RPCs; calls rotate across them to stay under rate limits. */
+  /** Public Horizon mirrors, read only when `horizon` fails or rate-limits; evidence links always use `horizon`. */
+  horizonMirrors?: string[];
+  /** Several public RPCs; calls rotate across them to stay under rate limits, and fail over on errors. */
   rpc: string[];
   passphrase: string;
   explorer: string;
@@ -16,6 +18,7 @@ export interface ReportNet {
 export const MAINNET: ReportNet = {
   name: 'public',
   horizon: 'https://horizon.stellar.org',
+  horizonMirrors: ['https://horizon.stellar.lobstr.co'],
   rpc: ['https://mainnet.sorobanrpc.com', 'https://soroban-rpc.mainnet.stellar.gateway.fm', 'https://rpc.lightsail.network'],
   passphrase: Networks.PUBLIC,
   explorer: 'https://stellar.expert/explorer/public',
@@ -123,6 +126,8 @@ export type Level = 'fixed' | 'pq-governed' | 'single-key' | 'multisig' | 'custo
 export interface Report {
   asset: { code: string; issuer: string; contract: string };
   network: string;
+  /** False when Horizon knows no such asset and its SAC is not deployed: the verdict then describes the issuer account only. */
+  exists: boolean;
   at: string;
   ledger?: number;
   homeDomain?: string;
@@ -140,10 +145,13 @@ export interface Report {
   level: Level;
   headline: string;
   quantumExposed: boolean;
+  /** Caveats about signer types the verdict depends on (absent in older snapshots). */
+  notes?: string[];
   evidence: { label: string; url: string }[];
 }
 
 export interface HorizonAccount {
+  sequence?: string;
   signers: ClassicSigner[];
   thresholds: { low_threshold: number; med_threshold: number; high_threshold: number };
   flags: { auth_required: boolean; auth_revocable: boolean; auth_immutable: boolean; auth_clawback_enabled: boolean };
@@ -179,22 +187,32 @@ export function accountAuthority(address: string, acct: HorizonAccount | null, l
   }
   const threshold = acct.thresholds[`${level}_threshold` as const];
   const weighted = acct.signers.filter((s) => s.weight > 0);
-  // A pre-authorised tx signs one pre-set transaction only, so it is not a key that can act at will.
+  // A pre-authorised tx applies one pre-set transaction whose content is unknown (only its hash is on
+  // chain), so it counts towards the threshold like a signer; it is not a key that can sign anything else.
   const keys = weighted.filter((s) => s.type !== 'preauth_tx');
   const pre = weighted.length - keys.length;
-  const k = minSigners(keys, threshold);
+  const k = minSigners(weighted, threshold);
+  const kKeys = minSigners(keys, threshold);
   const n = keys.length;
-  let summary: string;
+  const hx = keys.filter((s) => s.type === 'sha256_hash').length;
+  // A set with hash-preimage signers is described as signers, never as (Ed25519) keys.
+  const noun = hx ? 'signers' : 'keys';
+  const tag = hx ? ` (${hx} hash-preimage signer${hx > 1 ? 's' : ''})` : '';
   const solo = keys.filter((s) => s.weight >= Math.max(threshold, 1));
   const equal = keys.every((s) => s.weight === keys[0].weight);
+  let byKeys = '';
+  if (kKeys === 1 && n === 1) byKeys = `one ${keyKind(keys[0].type)}`;
+  else if (kKeys === 1 && solo.length === 1) byKeys = `one ${keyKind(solo[0].type)} alone (${n} signers in total)`;
+  else if (kKeys === 1) byKeys = (solo.length === n ? `any one of ${n} ${noun}` : `any one of ${solo.length} ${noun} (${n} signers in total)`) + tag;
+  else if (kKeys > 1) byKeys = (equal ? `${kKeys} of ${n} ${noun}` : `at least ${kKeys} of ${n} ${noun} (weights differ)`) + tag;
+  let summary: string;
+  const preTx = 'a pre-authorised transaction (content unknown)';
   if (k === 0) summary = 'locked: no key combination reaches the threshold';
-  else if (k === 1 && n === 1) summary = `one ${keyKind(keys[0].type)}`;
-  else if (k === 1 && solo.length === 1) summary = `one ${keyKind(solo[0].type)} alone (${n} signers in total)`;
-  else if (k === 1) summary = solo.length === n ? `any one of ${n} keys` : `any one of ${solo.length} keys (${n} signers in total)`;
-  else summary = equal ? `${k} of ${n} keys` : `at least ${k} of ${n} keys (weights differ)`;
-  if (pre) summary += ` (+${pre} pre-authorised tx)`;
-  // Hash-preimage signers resist Shor, so only Ed25519 keys that reach the threshold by themselves are exposed.
-  const ed = keys.filter((s) => s.type === 'ed25519_public_key' || s.type === 'ed25519_signed_payload');
+  else if (kKeys === k) summary = byKeys + (pre ? ` (+${pre} pre-authorised tx)` : '');
+  else summary = (k === 1 ? preTx : `${k} signers including ${preTx}`) + (byKeys ? `, or ${byKeys}` : '');
+  // Only Ed25519 keys that reach the threshold by themselves are exposed: hash-preimage and pre-authorised
+  // transaction signers do not rest on Ed25519 (they are not post-quantum signatures either).
+  const ed = keys.filter((s) => isEd(s.type));
   return {
     kind: 'account',
     address,
@@ -240,6 +258,14 @@ export function effective(address: string, acct: HorizonAccount | null, level: '
 const keyKind = (t: string) =>
   t === 'ed25519_public_key' ? 'Ed25519 key' : t === 'sha256_hash' ? 'hash-preimage signer' : t === 'preauth_tx' ? 'pre-authorised transaction' : 'signed-payload key';
 
+/** Ed25519 signer types: a plain key, or a key signing a payload (CAP-40). */
+const isEd = (t: string) => t === 'ed25519_public_key' || t === 'ed25519_signed_payload';
+
+/** True when one Ed25519 key reaches this account authority's threshold by itself (scan.ts counts these). */
+export const soloEd25519 = (a: Authority) => a.kind === 'account' && a.keys.some((k) => isEd(k.type) && k.weight >= Math.max(a.threshold ?? 0, 1));
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 export class Reporter {
   private servers: rpc.Server[];
   private turn = 0;
@@ -251,20 +277,62 @@ export class Reporter {
     return this.servers[this.turn++ % this.servers.length];
   }
 
+  /** Pause before the next try; grows with each attempt. */
+  backoffMs = 300;
+
+  /**
+   * One RPC call, moved to the next server on any error (rate limit, 5xx, network). Bounded: at most
+   * max(2, servers) tries. A definite answer such as "not found" must be returned by `f`, not thrown.
+   */
+  private async rpcTry<T>(f: (s: rpc.Server) => Promise<T>): Promise<T> {
+    const tries = Math.max(2, this.servers.length);
+    let last: unknown;
+    for (let i = 0; i < tries; i++) {
+      try {
+        return await f(this.server);
+      } catch (e) {
+        last = e;
+        if (i + 1 < tries) await sleep(this.backoffMs * (i + 1));
+      }
+    }
+    throw last;
+  }
+
+  /** GET from Horizon, then its mirrors, on a network error, 429 or 5xx. Any other status is an answer. */
+  private async horizonGet(path: string): Promise<Response> {
+    const bases = [this.net.horizon, ...(this.net.horizonMirrors ?? [])];
+    const tries = Math.max(2, bases.length);
+    let last: unknown;
+    for (let i = 0; i < tries; i++) {
+      try {
+        const r = await fetch(`${bases[i % bases.length]}${path}`);
+        if (r.status !== 429 && r.status < 500) return r;
+        last = new Error(`horizon ${r.status} for ${path}`);
+      } catch (e) {
+        last = e;
+      }
+      if (i + 1 < tries) await sleep(this.backoffMs * (i + 1));
+    }
+    throw last;
+  }
+
   async account(address: string): Promise<HorizonAccount | null> {
-    const r = await fetch(`${this.net.horizon}/accounts/${address}`);
+    const r = await this.horizonGet(`/accounts/${address}`);
     if (r.status === 404) return null;
     if (!r.ok) throw new Error(`horizon ${r.status} for ${address}`);
     return (await r.json()) as HorizonAccount;
   }
 
-  async assetStats(code: string, issuer: string): Promise<{ holders?: number; supply?: string }> {
-    const r = await fetch(`${this.net.horizon}/assets?asset_code=${code}&asset_issuer=${issuer}`);
-    if (!r.ok) return {};
+  /** `found`: Horizon has a record for this asset (some trustline, balance or contract holding exists). */
+  async assetStats(code: string, issuer: string): Promise<{ found: boolean; holders?: number; supply?: string }> {
+    const r = await this.horizonGet(`/assets?asset_code=${code}&asset_issuer=${issuer}`);
+    // Existence decides the verdict's wording, so a failed read is an error, not "no such asset".
+    if (!r.ok) throw new Error(`horizon ${r.status} for asset ${code}`);
     const rec = (await r.json())._embedded?.records?.[0];
-    if (!rec) return {};
+    if (!rec) return { found: false };
     const classic = Number(rec.balances?.authorized ?? 0) + Number(rec.balances?.authorized_to_maintain_liabilities ?? 0);
     return {
+      found: true,
       holders: (rec.accounts?.authorized ?? 0) + (rec.accounts?.authorized_to_maintain_liabilities ?? 0) + (rec.num_contracts ?? 0),
       supply: (classic + Number(rec.contracts_amount ?? 0)).toFixed(7),
     };
@@ -277,29 +345,38 @@ export class Reporter {
       .addOperation(new Contract(contractId).call(method, ...args))
       .setTimeout(30)
       .build();
-    const sim = await this.server.simulateTransaction(tx);
+    const sim = await this.rpcTry((s) => s.simulateTransaction(tx));
     if (rpc.Api.isSimulationError(sim) || !sim.result) return null;
     return sim.result.retval;
   }
 
   async sacDeployed(contractId: string): Promise<boolean> {
-    try {
-      await this.server.getContractInstance(contractId);
-      return true;
-    } catch (e) {
-      // Only "not found" means not deployed; network errors must not read as a finding.
-      if (String((e as Error)?.message).includes('Could not obtain contract instance')) return false;
-      throw e;
-    }
+    return this.rpcTry((s) =>
+      s.getContractInstance(contractId).then(
+        () => true,
+        (e) => {
+          // Only "not found" means not deployed; network errors must not read as a finding.
+          if (String((e as Error)?.message).includes('Could not obtain contract instance')) return false;
+          throw e;
+        },
+      ),
+    );
+  }
+
+  async latestLedger(): Promise<number | undefined> {
+    return this.rpcTry((s) => s.getLatestLedger()).then(
+      (l) => l.sequence,
+      () => undefined,
+    );
   }
 
   /** Wasm hash a contract runs, resolving CAP-85 external references; notes who can swap the code. */
   async code(id: string): Promise<{ wasmHash?: string; codeOwner?: string }> {
     try {
-      const exe = (await this.server.getContractInstance(id)).executable;
+      const exe = (await this.rpcTry((s) => s.getContractInstance(id))).executable;
       if (exe.type === 'contractExecutableWasm') return { wasmHash: Buffer.from(exe.wasmHash.toBytes()).toString('hex') };
       if (exe.type === 'contractExecutableExternalRef') {
-        const h = await this.server.getExternalRefWasmHash(exe.externalRef);
+        const h = await this.rpcTry((s) => s.getExternalRefWasmHash(exe.externalRef));
         return { wasmHash: Buffer.from(h).toString('hex'), codeOwner: Address.fromScAddress(exe.externalRef.executableOwner).toString() };
       }
     } catch {
@@ -314,7 +391,7 @@ export class Reporter {
   async spec(wasmHash: string): Promise<contract.Spec> {
     let p = this.specs.get(wasmHash);
     if (!p) {
-      p = this.server.getContractWasmByHash(wasmHash, 'hex').then((w) => contract.Spec.fromWasm(w));
+      p = this.rpcTry((s) => s.getContractWasmByHash(wasmHash, 'hex')).then((w) => contract.Spec.fromWasm(w));
       this.specs.set(wasmHash, p);
       p.catch(() => this.specs.delete(wasmHash));
     }
@@ -422,12 +499,7 @@ export class Reporter {
   async report(code: string, issuer: string): Promise<Report> {
     const asset = code === 'XLM' ? Asset.native() : new Asset(code, issuer);
     const contract = asset.contractId(this.net.passphrase);
-    const [acct, stats, deployed, latest] = await Promise.all([
-      this.account(issuer),
-      this.assetStats(code, issuer),
-      this.sacDeployed(contract),
-      this.server.getLatestLedger().catch(() => undefined),
-    ]);
+    const [acct, stats, deployed, ledger] = await Promise.all([this.account(issuer), this.assetStats(code, issuer), this.sacDeployed(contract), this.latestLedger()]);
     // Soroban authorises a classic account at its medium threshold.
     const issuerMed = effective(issuer, acct, 'med', 'issuer account');
 
@@ -445,14 +517,15 @@ export class Reporter {
       }
     }
 
-    const { flags, powers, level, headline, quantumExposed, issuerLow, issuerHigh } = assess(issuer, acct, admin, adminIsIssuer);
+    const { flags, powers, level, headline, quantumExposed, issuerLow, issuerHigh, notes } = assess(issuer, acct, admin, adminIsIssuer);
 
     const ex = this.net.explorer;
     return {
       asset: { code, issuer, contract },
       network: this.net.name,
+      exists: code === 'XLM' || stats.found || deployed,
       at: new Date().toISOString(),
-      ledger: latest?.sequence,
+      ledger,
       homeDomain: acct?.home_domain,
       holders: stats.holders,
       supply: stats.supply,
@@ -465,6 +538,7 @@ export class Reporter {
       level,
       headline,
       quantumExposed,
+      notes,
       evidence: [
         { label: 'Issuer account (Horizon JSON)', url: `${this.net.horizon}/accounts/${issuer}` },
         { label: 'Issuer on StellarExpert', url: `${ex}/account/${issuer}` },
@@ -505,7 +579,15 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
   const freezeStep = fewer(issuerLow, issuerAdmin ? issuerMed : undefined);
   // Without AUTH_IMMUTABLE the issuer can first set AUTH_REVOCABLE (medium); both steps must be reachable.
   const issuerFreeze = flags.authRevocable ? freezeStep : !flags.authImmutable ? harder(issuerMed, freezeStep) : undefined;
-  const freezeHolders = uniq([issuerFreeze, flags.authRevocable ? adminPath : undefined]);
+  // A separate SAC admin freezes with set_authorized(false), which the SAC allows only while the issuer has
+  // AUTH_REVOCABLE (soroban-env-host balance.rs write_authorization). The issuer can turn it on at medium.
+  const lateAdmin = !flags.authRevocable && !flags.authImmutable && can(issuerMed) && can(adminPath);
+  const adminFreeze = flags.authRevocable
+    ? adminPath
+    : lateAdmin
+      ? { ...adminPath!, role: `${adminPath!.role}, once the issuer turns on AUTH_REVOCABLE`, quantumExposed: adminPath!.quantumExposed && issuerMed.quantumExposed }
+      : undefined;
+  const freezeHolders = uniq([issuerFreeze, adminFreeze]);
   const clawHolders = flags.clawbackEnabled ? uniq([issuerMed, adminPath]) : [];
   // Flags and the SAC's set_admin (when the issuer is its admin) need medium; signers and thresholds need high.
   const issuerRules = !flags.authImmutable || issuerAdmin ? issuerMed : issuerHigh;
@@ -545,8 +627,10 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
         : flags.authImmutable
           ? 'AUTH_REVOCABLE is off and flags are immutable: holders cannot be frozen'
           : issuerFreeze
-            ? 'AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze'
-            : 'AUTH_REVOCABLE is off and the issuer can no longer turn it on',
+            ? `AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold) and then freeze${lateAdmin ? '; the SAC admin can freeze once it is on' : ''}`
+            : lateAdmin
+              ? 'AUTH_REVOCABLE is off, but the issuer can turn it on (medium threshold), after which the SAC admin can freeze'
+              : 'AUTH_REVOCABLE is off and the issuer can no longer turn it on',
       holders: freezeHolders,
     },
     {
@@ -601,8 +685,27 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
   } else {
     level = 'multisig';
     const a = active.find((x) => x.kind !== 'contract')!;
-    headline = `Classical multisig: ${a.summary}`;
+    const types = new Set(a.keys.map((k) => k.type));
+    headline = types.has('sha256_hash')
+      ? `Multisig with a hash-preimage signer: ${a.summary}`
+      : types.has('preauth_tx')
+        ? `Multisig with a pre-authorised transaction: ${a.summary}`
+        : `Classical multisig: ${a.summary}`;
   }
 
-  return { flags, powers, level, headline, quantumExposed, issuer: issuerMed, issuerLow, issuerHigh };
+  // Signer types whose effect the verdict cannot see from the ledger.
+  const signers = acct?.signers.filter((s) => s.weight > 0) ?? [];
+  const pre = signers.filter((s) => s.type === 'preauth_tx');
+  const hash = signers.filter((s) => s.type === 'sha256_hash');
+  const notes: string[] = [];
+  if (pre.length)
+    notes.push(
+      `The issuer has ${pre.length} pre-authorised transaction signer${pre.length > 1 ? 's' : ''} (${pre.map((s) => short(s.key)).join(', ')}): for each, only its hash is on the ledger, so what the transaction does is unknown: it could create supply, freeze, or change signers and flags. Ballast counts it at its full weight wherever it reaches a threshold, alone or with keys, so the issuer is never reported as locked while it exists; when it reaches a threshold alone the verdict is "one key can act", the most severe level, because no further signature is needed. It is not an Ed25519 key, so it is not counted as quantum-exposed. It is removed when its transaction is applied; the ledger does not show whether that transaction has expired.`,
+    );
+  if (hash.length)
+    notes.push(
+      `The issuer has ${hash.length} hash-preimage signer${hash.length > 1 ? 's' : ''} (${hash.map((s) => short(s.key)).join(', ')}). Whoever knows the preimage can sign; it does not rely on Ed25519, so it is not counted as quantum-exposed, but it is not a post-quantum signature scheme either. The preimage becomes public in the first transaction it signs, and anyone can then sign with it until the signer is removed.`,
+    );
+
+  return { flags, powers, level, headline, quantumExposed, issuer: issuerMed, issuerLow, issuerHigh, notes };
 }

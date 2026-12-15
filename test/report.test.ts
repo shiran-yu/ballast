@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Address, contract, nativeToScVal, xdr } from '@stellar/stellar-sdk';
-import { type Authority, type ClassicSigner, type HorizonAccount, Reporter, accountAuthority, assess, effective, minSigners } from '../lib/report.ts';
+import { type Authority, type ClassicSigner, type HorizonAccount, MAINNET, Reporter, accountAuthority, assess, effective, minSigners, soloEd25519 } from '../lib/report.ts';
 import { BALLAST_WASM } from '../lib/report.ts';
 
 const ISSUER = 'GACQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKG7N';
@@ -76,14 +76,26 @@ describe('accountAuthority', () => {
     expect(accountAuthority(ISSUER, acct([ed('A', 1), hash('H', 1)], [1, 1, 1]), 'med', 'x').quantumExposed).toBe(true);
     expect(accountAuthority(ISSUER, acct([hash('H', 1)], [1, 1, 1]), 'med', 'x').quantumExposed).toBe(false);
   });
-  it('does not count a pre-authorised transaction as a key', () => {
+  it('counts a pre-authorised transaction as able to act, but not as an Ed25519 key', () => {
+    // Its content is unknown (only the hash is on chain), so it may do anything its weight allows.
     const a = accountAuthority(ISSUER, acct([ed('A', 1), preauth('P', 5)], [2, 2, 2]), 'med', 'x');
-    expect(a.minKeys).toBe(0);
+    expect(a.minKeys).toBe(1);
     expect(a.quantumExposed).toBe(false);
-    expect(a.summary).toMatch(/\+1 pre-authorised tx/);
+    expect(a.summary).toBe('a pre-authorised transaction (content unknown)');
     const b = accountAuthority(ISSUER, acct([ed('A', 2), preauth('P', 1)], [2, 2, 2]), 'med', 'x');
     expect(b.minKeys).toBe(1);
     expect(b.summary).toBe('one Ed25519 key (+1 pre-authorised tx)');
+    const c = accountAuthority(ISSUER, acct([ed('A', 1), ed('B', 1), preauth('P', 2)], [2, 2, 2]), 'med', 'x');
+    expect(c.summary).toBe('a pre-authorised transaction (content unknown), or 2 of 2 keys');
+    const d = accountAuthority(ISSUER, acct([ed('A', 1), preauth('P', 1)], [2, 2, 2]), 'med', 'x');
+    expect(d.minKeys).toBe(2);
+    expect(d.summary).toBe('2 signers including a pre-authorised transaction (content unknown)');
+    expect(d.quantumExposed).toBe(false);
+  });
+  it('labels hash-preimage signers and never calls them keys of a classical set', () => {
+    const a = accountAuthority(ISSUER, acct([ed('A', 1), hash('H', 1)], [2, 2, 2]), 'med', 'x');
+    expect(a.summary).toBe('2 of 2 signers (1 hash-preimage signer)');
+    expect(accountAuthority(ISSUER, acct([hash('H', 1)], [1, 1, 1]), 'med', 'x').summary).toBe('one hash-preimage signer');
   });
   it('treats a merged account as recreatable by its own key', () => {
     const a = accountAuthority(ISSUER, null, 'med', 'issuer account');
@@ -218,6 +230,52 @@ describe('assess', () => {
     expect(r.level).toBe('fixed');
     expect(power(r, 'freeze').note).not.toMatch(/can turn it on/);
     expect(power(r, 'clawback').note).not.toMatch(/could/);
+  });
+
+  it('never calls an issuer with a pre-authorised transaction signer locked', () => {
+    // Master weight 0, but a pre-set transaction of unknown content can still reach every threshold.
+    const r = assess(ISSUER, acct([ed(ISSUER, 0), preauth('TPRE', 1)], [1, 1, 1]), undefined, undefined);
+    expect(r.level).not.toBe('fixed');
+    expect(r.level).toBe('single-key');
+    expect(power(r, 'mint').enabled).toBe(true);
+    expect(power(r, 'rules').enabled).toBe(true);
+    expect(r.quantumExposed).toBe(false);
+    expect(r.headline).toMatch(/^A pre-authorised transaction \(content unknown\)/);
+    expect(r.notes.join(' ')).toMatch(/only its hash is on the ledger/);
+  });
+
+  it('does not call a set with a hash-preimage signer classical or Ed25519', () => {
+    const multi = assess(ISSUER, acct([ed('A', 1), hash('XH', 1)], [2, 2, 2]), undefined, undefined);
+    expect(multi.level).toBe('multisig');
+    expect(multi.headline).not.toMatch(/Classical|Ed25519/);
+    expect(multi.headline).toMatch(/^Multisig with a hash-preimage signer/);
+    expect(multi.notes.join(' ')).toMatch(/preimage becomes public/);
+    const solo = assess(ISSUER, acct([ed(ISSUER, 0), hash('XH', 1)], [1, 1, 1]), undefined, undefined);
+    expect(solo.headline).toMatch(/^One hash-preimage signer/);
+    expect(solo.quantumExposed).toBe(false);
+    // Only Ed25519 keys count towards "one Ed25519 key can create supply".
+    expect(soloEd25519(power(solo, 'mint').holders[0])).toBe(false);
+    const ed1 = assess(ISSUER, acct([ed(ISSUER, 1)], [0, 0, 0]), undefined, undefined);
+    expect(soloEd25519(power(ed1, 'mint').holders[0])).toBe(true);
+    expect(multi.headline.startsWith('Classical multisig')).toBe(false);
+    const classic = assess(ISSUER, acct([ed('A', 1), ed('B', 1)], [2, 2, 2]), undefined, undefined);
+    expect(classic.headline).toBe('Classical multisig: 2 of 2 keys');
+    expect(classic.notes).toEqual([]);
+  });
+
+  it('lets a separate SAC admin freeze once the issuer turns AUTH_REVOCABLE on', () => {
+    // soroban-env-host SAC: set_authorized(false) reads the issuer's live AUTH_REVOCABLE flag.
+    const custom: Authority = { kind: 'contract', address: governor.address, role: 'SAC admin contract', minKeys: 1, keys: [], quantumExposed: false, summary: 'custom contract' };
+    const r = assess(ISSUER, acct([ed(ISSUER, 1)], [10, 1, 10]), custom, false);
+    // The issuer's low threshold is out of reach, so only the SAC admin route can freeze.
+    const f = power(r, 'freeze');
+    expect(f.enabled).toBe(true);
+    expect(f.holders.map((h) => h.address)).toEqual([governor.address]);
+    expect(f.holders[0].role).toMatch(/once the issuer turns on AUTH_REVOCABLE/);
+    expect(f.note).toMatch(/SAC admin can freeze/);
+    // Immutable flags or an issuer that cannot reach medium: the admin can never freeze.
+    expect(power(assess(ISSUER, acct([ed(ISSUER, 1)], [10, 1, 10], flags({ auth_immutable: true })), custom, false), 'freeze').enabled).toBe(false);
+    expect(power(assess(ISSUER, acct([ed(ISSUER, 0)], [1, 1, 1]), custom, false), 'freeze').enabled).toBe(false);
   });
 
   it('never writes a note that someone can act on a power with no holders', () => {
@@ -370,5 +428,77 @@ describe('Reporter.contractAuthority inspection', () => {
     // get_admin is unset (None) and pauser fails to simulate: neither yields a role.
     expect(calls.sort()).toEqual(['get_admin', 'pauser']);
     expect(a.inspection?.roles).toEqual([]);
+  });
+});
+
+describe('Reporter failover', () => {
+  const SAC = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
+  afterEach(() => vi.unstubAllGlobals());
+  const withServers = (...servers: object[]): Reporter => {
+    const r = new Reporter();
+    Object.assign(r, { servers, backoffMs: 0 });
+    return r;
+  };
+
+  it('moves to the next RPC on a rate limit or network error', async () => {
+    const calls: string[] = [];
+    const busy = { getContractInstance: async () => (calls.push('busy'), Promise.reject(Object.assign(new Error('429 Too Many Requests'), { status: 429 }))) };
+    const ok = { getContractInstance: async () => (calls.push('ok'), {}) };
+    expect(await withServers(busy, ok).sacDeployed(SAC)).toBe(true);
+    expect(calls).toEqual(['busy', 'ok']);
+  });
+
+  it('takes "not found" as an answer, not a failure', async () => {
+    const calls: string[] = [];
+    const missing = { getContractInstance: async () => (calls.push('missing'), Promise.reject(new Error('Could not obtain contract instance'))) };
+    const ok = { getContractInstance: async () => (calls.push('ok'), {}) };
+    expect(await withServers(missing, ok).sacDeployed(SAC)).toBe(false);
+    expect(calls).toEqual(['missing']);
+  });
+
+  it('gives up after a bounded number of tries', async () => {
+    let n = 0;
+    const down = { getContractInstance: async () => (n++, Promise.reject(new Error('ECONNRESET'))) };
+    await expect(withServers(down, down, down).sacDeployed(SAC)).rejects.toThrow(/ECONNRESET/);
+    expect(n).toBe(3);
+  });
+
+  it('falls back to a Horizon mirror on 429 and treats 404 as a merged account', async () => {
+    const seen: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => {
+      seen.push(url);
+      if (url.startsWith(MAINNET.horizon)) return new Response('', { status: 429 });
+      return new Response(JSON.stringify(acct([ed(ISSUER, 1)], [0, 0, 0])), { status: 200 });
+    });
+    const a = await withServers().account(ISSUER);
+    expect(a?.signers[0].key).toBe(ISSUER);
+    expect(seen[1].startsWith(MAINNET.horizonMirrors![0])).toBe(true);
+    vi.stubGlobal('fetch', async () => new Response('', { status: 404 }));
+    expect(await withServers().account(ISSUER)).toBeNull();
+  });
+});
+
+describe('Reporter.report on an asset that does not exist', () => {
+  // Every read is stubbed: the issuer exists, but nobody holds or wraps this code.
+  const stub = (found: boolean, deployed: boolean): Reporter => {
+    const r = new Reporter();
+    Object.assign(r, {
+      account: async () => acct([ed('A', 1), ed('B', 1)], [2, 2, 2]),
+      assetStats: async () => (found ? { found, holders: 3, supply: '1.0000000' } : { found }),
+      sacDeployed: async () => deployed,
+      latestLedger: async () => 7,
+      view: async () => new Address(ISSUER).toScVal(),
+    });
+    return r;
+  };
+
+  it('marks the report so the verdict reads as a statement about the account only', async () => {
+    const fake = await stub(false, false).report('FAKE', ISSUER);
+    expect(fake.exists).toBe(false);
+    // The account facts are still reported.
+    expect(fake.level).toBe('multisig');
+    expect((await stub(true, false).report('REAL', ISSUER)).exists).toBe(true);
+    // A deployed SAC is enough: the asset contract exists even without trustlines.
+    expect((await stub(false, true).report('WRAP', ISSUER)).exists).toBe(true);
   });
 });

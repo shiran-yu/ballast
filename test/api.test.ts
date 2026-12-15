@@ -28,6 +28,7 @@ function report(code: string, a: ReturnType<typeof acct>, admin?: Authority): Re
   return {
     asset: { code, issuer: ISSUER, contract: 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC' },
     network: 'public',
+    exists: true,
     at: '2026-12-15T14:21:11.668Z',
     ledger: 66010633,
     flags: x.flags,

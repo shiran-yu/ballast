@@ -5,7 +5,7 @@
 // Usage: npx tsx scripts/scan.ts [--top 100] [--out public/mainnet-scan.json]
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { Reporter, type Report } from '../lib/report.ts';
+import { Reporter, type Report, soloEd25519 } from '../lib/report.ts';
 
 const arg = (n: string, d: string) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : d);
 const TOP = Number(arg('--top', '100'));
@@ -74,7 +74,8 @@ const ok = rows.filter((r): r is Ranked & { report: Report } => 'report' in r &&
 const by = (l: string) => ok.filter((r) => r.report.level === l);
 const holders = (rs: { report: Report }[]) => rs.reduce((s, r) => s + (r.report.holders ?? 0), 0);
 const mintable = ok.filter((r) => r.report.powers[0].enabled);
-const singleKeyMint = mintable.filter((r) => r.report.powers[0].holders.some((h) => h.kind === 'account' && h.minKeys === 1));
+// "One Ed25519 key can create supply": a hash-preimage or pre-authorised transaction signer acting alone is not counted.
+const singleKeyMint = mintable.filter((r) => r.report.powers[0].holders.some(soloEd25519));
 // quantumExposed: some active power can be used with classical keys alone.
 const exposed = ok.filter((r) => r.report.quantumExposed);
 // allClassical: every active power rests only on classical accounts (no contract path at all).
