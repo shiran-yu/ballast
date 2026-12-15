@@ -1,0 +1,480 @@
+//! Ballast Governor: post-quantum, multi-party control of a Stellar asset.
+//!
+//! The governor becomes the admin of a Stellar Asset Contract (SAC). Every privileged
+//! asset operation (mint, clawback, freeze, admin handover) needs `threshold` approvals,
+//! each an ML-DSA-65 signature (FIPS 204, CAP-87) and, for hybrid signers, an Ed25519
+//! co-signature over the same digest. Mints are rate-limited and capped; changes to who
+//! controls the asset are timelocked and any single signer can veto them while pending.
+//!
+//! The contract has no upgrade path: the code that governs the asset is the code holders
+//! can verify.
+#![no_std]
+
+use soroban_sdk::{
+    contract, contracterror, contractevent, contractimpl, contracttype, panic_with_error,
+    token::StellarAssetClient, xdr::ToXdr, Address, Bytes, BytesN, Env, String, Vec,
+};
+
+#[cfg(test)]
+mod test;
+
+/// Domain-separation contexts passed to ML-DSA (FIPS 204 `ctx`).
+pub const CTX_APPROVE: &[u8] = b"ballast:approve:v1";
+pub const CTX_CANCEL: &[u8] = b"ballast:cancel:v1";
+
+/// Bitmask of approvals limits the signer set to 32; keep it small for cost.
+pub const MAX_SIGNERS: u32 = 10;
+
+const DAY_LEDGERS: u32 = 17_280;
+const INSTANCE_BUMP: u32 = 30 * DAY_LEDGERS;
+const PROPOSAL_BUMP: u32 = 30 * DAY_LEDGERS;
+
+#[contracterror]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, PartialOrd, Ord)]
+#[repr(u32)]
+pub enum Error {
+    BadThreshold = 1,
+    TooManySigners = 2,
+    DuplicateSigner = 3,
+    UnknownSigner = 4,
+    MissingEd25519 = 5,
+    UnexpectedEd25519 = 6,
+    NoSuchProposal = 7,
+    NotPending = 8,
+    AlreadyApproved = 9,
+    Expired = 10,
+    StaleSignerSet = 11,
+    NotApproved = 12,
+    Timelocked = 13,
+    MintWindowExceeded = 14,
+    SupplyCapExceeded = 15,
+    BadAmount = 16,
+    BadPolicy = 17,
+}
+
+/// One approver. The ML-DSA-65 key is mandatory; an Ed25519 key makes the signer hybrid.
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Signer {
+    pub ml_dsa_pk: BytesN<1952>,
+    pub ed25519_pk: Option<BytesN<32>>,
+}
+
+/// One signer's approval of a digest.
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Approval {
+    pub ml_dsa_sig: BytesN<3309>,
+    pub ed25519_sig: Option<BytesN<64>>,
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Policy {
+    /// Length of the mint rate-limit window, in seconds.
+    pub mint_window_secs: u64,
+    /// Most that may be minted within one window (stroops).
+    pub mint_window_limit: i128,
+    /// Ceiling on net supply issued through this governor (minted minus clawed back).
+    pub supply_cap: i128,
+    /// Delay between reaching the threshold and executing a control change.
+    pub timelock_secs: u64,
+    /// How long a proposal may collect approvals, and how long an approved one stays executable.
+    pub proposal_ttl_secs: u64,
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum Action {
+    Mint(Address, i128),
+    Clawback(Address, i128),
+    /// `false` freezes the holder, `true` restores it.
+    SetAuthorized(Address, bool),
+    /// Hand the SAC admin to another address (timelocked).
+    SetAdmin(Address),
+    /// Replace the policy (timelocked).
+    SetPolicy(Policy),
+    /// Replace the signer set and threshold (timelocked); invalidates pending proposals.
+    SetSigners(Vec<Signer>, u32),
+}
+
+#[contracttype]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Status {
+    Pending,
+    Approved,
+    Executed,
+    Cancelled,
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Proposal {
+    pub action: Action,
+    pub memo: String,
+    pub epoch: u32,
+    pub created_at: u64,
+    pub approvals: u32,
+    pub approved_at: u64,
+    pub status: Status,
+}
+
+/// The exact bytes every signer signs (after XDR encoding and SHA-256).
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct SignedPayload {
+    pub network: BytesN<32>,
+    pub governor: Address,
+    pub epoch: u32,
+    pub proposal: u64,
+    pub action: Action,
+    pub memo: String,
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct MintState {
+    pub window_start: u64,
+    pub minted_in_window: i128,
+    pub net_issued: i128,
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Config {
+    pub asset: Address,
+    pub signers: Vec<Signer>,
+    pub threshold: u32,
+    pub policy: Policy,
+    pub epoch: u32,
+    pub next_id: u64,
+}
+
+#[contracttype]
+#[derive(Clone)]
+enum Key {
+    Config,
+    Mint,
+    Proposal(u64),
+}
+
+#[contractevent(topics = ["proposed"])]
+pub struct Proposed {
+    #[topic]
+    pub id: u64,
+    pub signer: u32,
+    pub action: Action,
+    pub memo: String,
+}
+
+#[contractevent(topics = ["approved"])]
+pub struct Approved {
+    #[topic]
+    pub id: u64,
+    pub signer: u32,
+    pub approvals: u32,
+}
+
+#[contractevent(topics = ["executed"])]
+pub struct Executed {
+    #[topic]
+    pub id: u64,
+    pub action: Action,
+    pub memo: String,
+}
+
+#[contractevent(topics = ["cancelled"])]
+pub struct Cancelled {
+    #[topic]
+    pub id: u64,
+    pub signer: u32,
+}
+
+#[contract]
+pub struct Governor;
+
+#[contractimpl]
+impl Governor {
+    pub fn __constructor(env: Env, asset: Address, signers: Vec<Signer>, threshold: u32, policy: Policy) {
+        check_signers(&env, &signers, threshold);
+        check_policy(&env, &policy);
+        let cfg = Config { asset, signers, threshold, policy, epoch: 0, next_id: 0 };
+        env.storage().instance().set(&Key::Config, &cfg);
+        env.storage().instance().set(
+            &Key::Mint,
+            &MintState { window_start: env.ledger().timestamp(), minted_in_window: 0, net_issued: 0 },
+        );
+    }
+
+    /// Open a proposal; the proposer's signature counts as the first approval.
+    /// Sign `digest(next_id, action, memo)` with context `ballast:approve:v1`.
+    pub fn propose(env: Env, signer: u32, action: Action, memo: String, approval: Approval) -> u64 {
+        let mut cfg = load_config(&env);
+        if let Action::SetSigners(s, t) = &action {
+            check_signers(&env, s, *t);
+        }
+        if let Action::SetPolicy(p) = &action {
+            check_policy(&env, p);
+        }
+        check_amount(&env, &action);
+        let id = cfg.next_id;
+        cfg.next_id += 1;
+        env.storage().instance().set(&Key::Config, &cfg);
+
+        let mut p = Proposal {
+            action,
+            memo,
+            epoch: cfg.epoch,
+            created_at: env.ledger().timestamp(),
+            approvals: 0,
+            approved_at: 0,
+            status: Status::Pending,
+        };
+        Proposed { id, signer, action: p.action.clone(), memo: p.memo.clone() }.publish(&env);
+        add_approval(&env, &cfg, id, &mut p, signer, &approval);
+        save(&env, id, &p);
+        bump_instance(&env);
+        id
+    }
+
+    /// Add one signer's approval. Non-timelocked actions execute as soon as the threshold is met.
+    pub fn approve(env: Env, id: u64, signer: u32, approval: Approval) -> Status {
+        let cfg = load_config(&env);
+        let mut p = load(&env, id);
+        if p.status != Status::Pending {
+            panic_with_error!(&env, Error::NotPending);
+        }
+        add_approval(&env, &cfg, id, &mut p, signer, &approval);
+        save(&env, id, &p);
+        bump_instance(&env);
+        p.status
+    }
+
+    /// Execute an approved, timelocked proposal once its delay has passed. Anyone may call.
+    pub fn execute(env: Env, id: u64) {
+        let cfg = load_config(&env);
+        let mut p = load(&env, id);
+        if p.status != Status::Approved {
+            panic_with_error!(&env, Error::NotApproved);
+        }
+        if p.epoch != cfg.epoch {
+            panic_with_error!(&env, Error::StaleSignerSet);
+        }
+        let now = env.ledger().timestamp();
+        if now < p.approved_at + cfg.policy.timelock_secs {
+            panic_with_error!(&env, Error::Timelocked);
+        }
+        if now > p.approved_at + cfg.policy.timelock_secs + cfg.policy.proposal_ttl_secs {
+            panic_with_error!(&env, Error::Expired);
+        }
+        run(&env, id, &mut p);
+        save(&env, id, &p);
+        bump_instance(&env);
+    }
+
+    /// Any single signer may veto a proposal that has not executed yet.
+    /// Sign `digest(id, action, memo)` with context `ballast:cancel:v1`.
+    pub fn cancel(env: Env, id: u64, signer: u32, approval: Approval) {
+        let cfg = load_config(&env);
+        let mut p = load(&env, id);
+        if p.status != Status::Pending && p.status != Status::Approved {
+            panic_with_error!(&env, Error::NotPending);
+        }
+        let msg = payload_digest(&env, p.epoch, id, &p.action, &p.memo);
+        verify(&env, &cfg, signer, &msg, CTX_CANCEL, &approval);
+        p.status = Status::Cancelled;
+        save(&env, id, &p);
+        Cancelled { id, signer }.publish(&env);
+    }
+
+    /// The 32 bytes a signer signs for proposal `id` carrying `action` and `memo`.
+    pub fn digest(env: Env, id: u64, action: Action, memo: String) -> BytesN<32> {
+        let cfg = load_config(&env);
+        let epoch = match env.storage().persistent().get::<_, Proposal>(&Key::Proposal(id)) {
+            Some(p) => p.epoch,
+            None => cfg.epoch,
+        };
+        payload_digest(&env, epoch, id, &action, &memo)
+    }
+
+    pub fn config(env: Env) -> Config {
+        load_config(&env)
+    }
+
+    pub fn proposal(env: Env, id: u64) -> Proposal {
+        load(&env, id)
+    }
+
+    pub fn mint_state(env: Env) -> MintState {
+        env.storage().instance().get(&Key::Mint).unwrap()
+    }
+
+    /// True when this governor is the asset's current SAC admin.
+    pub fn is_admin(env: Env) -> bool {
+        let cfg = load_config(&env);
+        StellarAssetClient::new(&env, &cfg.asset).admin() == env.current_contract_address()
+    }
+}
+
+fn is_timelocked(a: &Action) -> bool {
+    matches!(a, Action::SetAdmin(_) | Action::SetPolicy(_) | Action::SetSigners(_, _))
+}
+
+fn add_approval(env: &Env, cfg: &Config, id: u64, p: &mut Proposal, signer: u32, approval: &Approval) {
+    if p.epoch != cfg.epoch {
+        panic_with_error!(env, Error::StaleSignerSet);
+    }
+    if env.ledger().timestamp() > p.created_at + cfg.policy.proposal_ttl_secs {
+        panic_with_error!(env, Error::Expired);
+    }
+    if signer >= cfg.signers.len() {
+        panic_with_error!(env, Error::UnknownSigner);
+    }
+    let bit = 1u32 << signer;
+    if p.approvals & bit != 0 {
+        panic_with_error!(env, Error::AlreadyApproved);
+    }
+    let msg = payload_digest(env, p.epoch, id, &p.action, &p.memo);
+    verify(env, cfg, signer, &msg, CTX_APPROVE, approval);
+    p.approvals |= bit;
+    let count = p.approvals.count_ones();
+    Approved { id, signer, approvals: count }.publish(env);
+
+    if count >= cfg.threshold {
+        p.status = Status::Approved;
+        p.approved_at = env.ledger().timestamp();
+        if !is_timelocked(&p.action) {
+            run(env, id, p);
+        }
+    }
+}
+
+fn run(env: &Env, id: u64, p: &mut Proposal) {
+    let mut cfg = load_config(env);
+    let sac = StellarAssetClient::new(env, &cfg.asset);
+    match &p.action {
+        Action::Mint(to, amount) => {
+            let mut m: MintState = env.storage().instance().get(&Key::Mint).unwrap();
+            let now = env.ledger().timestamp();
+            if now >= m.window_start + cfg.policy.mint_window_secs {
+                m.window_start = now;
+                m.minted_in_window = 0;
+            }
+            if m.minted_in_window + amount > cfg.policy.mint_window_limit {
+                panic_with_error!(env, Error::MintWindowExceeded);
+            }
+            if m.net_issued + amount > cfg.policy.supply_cap {
+                panic_with_error!(env, Error::SupplyCapExceeded);
+            }
+            m.minted_in_window += amount;
+            m.net_issued += amount;
+            env.storage().instance().set(&Key::Mint, &m);
+            sac.mint(to, amount);
+        }
+        Action::Clawback(from, amount) => {
+            let mut m: MintState = env.storage().instance().get(&Key::Mint).unwrap();
+            m.net_issued -= amount;
+            env.storage().instance().set(&Key::Mint, &m);
+            sac.clawback(from, amount);
+        }
+        Action::SetAuthorized(id, ok) => sac.set_authorized(id, ok),
+        Action::SetAdmin(new_admin) => sac.set_admin(new_admin),
+        Action::SetPolicy(policy) => {
+            cfg.policy = policy.clone();
+            env.storage().instance().set(&Key::Config, &cfg);
+        }
+        Action::SetSigners(signers, threshold) => {
+            cfg.signers = signers.clone();
+            cfg.threshold = *threshold;
+            cfg.epoch += 1;
+            env.storage().instance().set(&Key::Config, &cfg);
+        }
+    }
+    p.status = Status::Executed;
+    Executed { id, action: p.action.clone(), memo: p.memo.clone() }.publish(env);
+}
+
+fn verify(env: &Env, cfg: &Config, signer: u32, msg: &BytesN<32>, ctx: &[u8], a: &Approval) {
+    let s = match cfg.signers.get(signer) {
+        Some(s) => s,
+        None => panic_with_error!(env, Error::UnknownSigner),
+    };
+    let m: Bytes = msg.clone().into();
+    // Traps on an invalid signature.
+    env.crypto().ml_dsa_65_verify(&s.ml_dsa_pk, &m, &a.ml_dsa_sig, &Bytes::from_slice(env, ctx));
+    match (&s.ed25519_pk, &a.ed25519_sig) {
+        (Some(pk), Some(sig)) => {
+            // Ed25519 binds the context by signing ctx || digest.
+            let mut ed_msg = Bytes::from_slice(env, ctx);
+            ed_msg.append(&m);
+            env.crypto().ed25519_verify(pk, &ed_msg, sig);
+        }
+        (Some(_), None) => panic_with_error!(env, Error::MissingEd25519),
+        (None, Some(_)) => panic_with_error!(env, Error::UnexpectedEd25519),
+        (None, None) => {}
+    }
+}
+
+fn payload_digest(env: &Env, epoch: u32, id: u64, action: &Action, memo: &String) -> BytesN<32> {
+    let payload = SignedPayload {
+        network: env.ledger().network_id(),
+        governor: env.current_contract_address(),
+        epoch,
+        proposal: id,
+        action: action.clone(),
+        memo: memo.clone(),
+    };
+    env.crypto().sha256(&payload.to_xdr(env)).into()
+}
+
+fn check_signers(env: &Env, signers: &Vec<Signer>, threshold: u32) {
+    let n = signers.len();
+    if n > MAX_SIGNERS {
+        panic_with_error!(env, Error::TooManySigners);
+    }
+    if threshold == 0 || threshold > n {
+        panic_with_error!(env, Error::BadThreshold);
+    }
+    for i in 0..n {
+        for j in (i + 1)..n {
+            if signers.get_unchecked(i).ml_dsa_pk == signers.get_unchecked(j).ml_dsa_pk {
+                panic_with_error!(env, Error::DuplicateSigner);
+            }
+        }
+    }
+}
+
+fn check_policy(env: &Env, p: &Policy) {
+    if p.mint_window_secs == 0 || p.mint_window_limit < 0 || p.supply_cap < 0 || p.proposal_ttl_secs == 0 {
+        panic_with_error!(env, Error::BadPolicy);
+    }
+}
+
+fn check_amount(env: &Env, a: &Action) {
+    if let Action::Mint(_, amt) | Action::Clawback(_, amt) = a {
+        if *amt <= 0 {
+            panic_with_error!(env, Error::BadAmount);
+        }
+    }
+}
+
+fn load_config(env: &Env) -> Config {
+    env.storage().instance().get(&Key::Config).unwrap()
+}
+
+fn load(env: &Env, id: u64) -> Proposal {
+    match env.storage().persistent().get(&Key::Proposal(id)) {
+        Some(p) => p,
+        None => panic_with_error!(env, Error::NoSuchProposal),
+    }
+}
+
+fn save(env: &Env, id: u64, p: &Proposal) {
+    let k = Key::Proposal(id);
+    env.storage().persistent().set(&k, p);
+    env.storage().persistent().extend_ttl(&k, PROPOSAL_BUMP, PROPOSAL_BUMP);
+}
+
+fn bump_instance(env: &Env) {
+    env.storage().instance().extend_ttl(INSTANCE_BUMP, INSTANCE_BUMP);
+}
