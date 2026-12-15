@@ -184,7 +184,7 @@ export function describe(a: Action, code = 'units'): string {
     case 'SetAdmin':
       return `Hand asset admin to ${short(a.admin)}`;
     case 'SetPolicy':
-      return `Change policy: ${formatAmount(a.policy.mintWindowLimit)} per ${a.policy.mintWindowSecs}s, cap ${formatAmount(a.policy.supplyCap)}`;
+      return `Change policy: ${formatAmount(a.policy.mintWindowLimit)} per ${a.policy.mintWindowSecs}s, cap ${formatAmount(a.policy.supplyCap)}, timelock ${a.policy.timelockSecs}s, TTL ${a.policy.proposalTtlSecs}s`;
     case 'SetSigners':
       return `Replace signers: ${a.threshold}-of-${a.signers.length}`;
   }
