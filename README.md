@@ -72,48 +72,68 @@ authority over the asset. A static build (`npm run build`, then serve `dist/`) w
 
 ## On-chain evidence (testnet)
 
-Reference run of `scripts/testnet-demo.ts` (record: [`deployments/testnet.json`](deployments/testnet.json)):
+Reference run of `scripts/testnet-demo.ts` (record: [`deployments/testnet.json`](deployments/testnet.json)).
+It uses a 90 s timelock so control changes execute within the run (production would use 48 h).
+Two control changes execute on chain: a rotation of signer 1 to a fresh ML-DSA key, after which
+the old key's signature no longer verifies and a proposal opened before the rotation is refused,
+and an emergency pause (mint limit 0), after which a mint is refused. The reference asset is
+therefore left paused.
 
 | | ID |
 |---|---|
-| Governor contract | [`CD4Q6LR4UY6HZ2NBKWPNWS7ZSRWDQ3KHBOKAEI3HZUFS5TN2CDNSKVEV`](https://stellar.expert/explorer/testnet/contract/CD4Q6LR4UY6HZ2NBKWPNWS7ZSRWDQ3KHBOKAEI3HZUFS5TN2CDNSKVEV) |
+| Governor contract | [`CCFYGRVQH25NRLVPU754IKTEJV2XYKXE47XD3ARV4LG3U2CMFMJYUBVD`](https://stellar.expert/explorer/testnet/contract/CCFYGRVQH25NRLVPU754IKTEJV2XYKXE47XD3ARV4LG3U2CMFMJYUBVD) |
 | Governor Wasm hash | `83399008b397cf917512bc9125d2b71d479b3b1871e92c743d1bdc661c735a08` |
-| Asset `QBOND` SAC | [`CBGZOOAURXH3JUGIQ5S6ODFVGYXCNN2AHTLMUJBPQXGV5FLX2YSIVBQG`](https://stellar.expert/explorer/testnet/contract/CBGZOOAURXH3JUGIQ5S6ODFVGYXCNN2AHTLMUJBPQXGV5FLX2YSIVBQG) |
-| Issuer (locked) | [`GA5CKNIL7TAOET6NMCRW7ECNR5AE66ZFRIGBYQMQDT52O4ANIVYXBIWG`](https://stellar.expert/explorer/testnet/account/GA5CKNIL7TAOET6NMCRW7ECNR5AE66ZFRIGBYQMQDT52O4ANIVYXBIWG) |
+| Asset `QBOND` SAC | [`CDMXFPADXYTKERRURP7OVYBKPVFL65OXMDIUYQ2CO4HC3KYMDO4XUGYF`](https://stellar.expert/explorer/testnet/contract/CDMXFPADXYTKERRURP7OVYBKPVFL65OXMDIUYQ2CO4HC3KYMDO4XUGYF) |
+| Issuer (locked) | [`GD4BTCIXF6ATPSXTQFLXH77HAGKUN4IHLJOKRZVLY646DNOGUTIIHUMN`](https://stellar.expert/explorer/testnet/account/GD4BTCIXF6ATPSXTQFLXH77HAGKUN4IHLJOKRZVLY646DNOGUTIIHUMN) |
 
 | Step | Transaction or result |
 |---|---|
-| Issuer sets AUTH_REVOCABLE + AUTH_CLAWBACK_ENABLED | [`270a049912eb…`](https://stellar.expert/explorer/testnet/tx/270a049912ebd107f8025775000414e83b5216e11fee75d95ccf25cf692236b3) |
-| Holder opens a QBOND trustline | [`c2bb4dab52fc…`](https://stellar.expert/explorer/testnet/tx/c2bb4dab52fc887d9e99353773a87cccaf18b2c31dc6ae3bb916a49b17ff4140) |
-| Deploy Stellar Asset Contract CBGZOOAURXH3JUGIQ5S6ODFVGYXCNN2AHTLMUJBPQXGV5FLX2YSIVBQG | [`11484aeddfa5…`](https://stellar.expert/explorer/testnet/tx/11484aeddfa57553d25d76231dbf3265053e3339aeece2d14ebd46a69de2536b) |
-| Upload governor wasm 83399008b397cf917512bc9125d2b71d479b3b1871e92c743d1bdc661c735a08 | [`b29a0dbc9e13…`](https://stellar.expert/explorer/testnet/tx/b29a0dbc9e13e7a7be93040168a61b0b519ed0716f0f21a03c507f90c9e6c4b4) |
-| Deploy governor CD4Q6LR4UY6HZ2NBKWPNWS7ZSRWDQ3KHBOKAEI3HZUFS5TN2CDNSKVEV (ML-DSA-65: 2-of-3 operational, 3-of-3 control) | [`d1083ec37035…`](https://stellar.expert/explorer/testnet/tx/d1083ec37035d6e26319f1a76e1164f392d0aaa5f2447e60d884d76d415b2dc5) |
-| Issuer hands SAC admin to the governor | [`376690a49c72…`](https://stellar.expert/explorer/testnet/tx/376690a49c724969a03be74c2acc613f2f6a9293470e2fac9a4e240db88d457e) |
-| Issuer locks its Ed25519 master key (weight 0) | [`f22483f81b6d…`](https://stellar.expert/explorer/testnet/tx/f22483f81b6d2314c33a78faa3d3d64293149cee685a7380f1339115824e2ea6) |
-| Signer 0 proposes #0: Mint 250,000 QBOND to GBGZ…WOY6 | [`47306329e154…`](https://stellar.expert/explorer/testnet/tx/47306329e154b8f032a6a402729ea3600de8cf47c54741aa074107fe68e3e0d3) |
-| Signer 2 approves #0 -> Executed | [`0d9926ee9902…`](https://stellar.expert/explorer/testnet/tx/0d9926ee990212cc76883497e8da2afec14b262efe3f7c0e07bdd94e3e521eea) |
+| Issuer sets AUTH_REVOCABLE + AUTH_CLAWBACK_ENABLED | [`05693edc3227…`](https://stellar.expert/explorer/testnet/tx/05693edc3227504d94c6651073807c0942d6faed53a1333dff3c69289f367a7e) |
+| Holder opens a QBOND trustline | [`e16d6759bf32…`](https://stellar.expert/explorer/testnet/tx/e16d6759bf3276ad59b045c79364eeae41c9c39931b2b065615b07aaf77387b8) |
+| Deploy Stellar Asset Contract CDMXFPADXYTKERRURP7OVYBKPVFL65OXMDIUYQ2CO4HC3KYMDO4XUGYF | [`0670c1146f65…`](https://stellar.expert/explorer/testnet/tx/0670c1146f656d7fdbfcd2402d435cc2286ee3bed83f94e7fa5d18c1018867e3) |
+| Upload governor wasm 83399008b397cf917512bc9125d2b71d479b3b1871e92c743d1bdc661c735a08 | [`563332080403…`](https://stellar.expert/explorer/testnet/tx/5633320804034d9caa6f62173d4be48950f2328433b7f196207d8a1daa39329c) |
+| Deploy governor CCFYGRVQH25NRLVPU754IKTEJV2XYKXE47XD3ARV4LG3U2CMFMJYUBVD (ML-DSA-65: 2-of-3 operational, 3-of-3 control) | [`085bd61827e6…`](https://stellar.expert/explorer/testnet/tx/085bd61827e645d058ec8f4a4a83c1f39775cea22a6024aa4ee9d2b3c900d44e) |
+| Issuer hands SAC admin to the governor | [`6df2f30e7258…`](https://stellar.expert/explorer/testnet/tx/6df2f30e7258ec0c493e7e9866a108e4750fb19b7146ea5a91e09025b8230e2a) |
+| Issuer locks its Ed25519 master key (weight 0) | [`bcba76f9f3cf…`](https://stellar.expert/explorer/testnet/tx/bcba76f9f3cfa965678fbd58eeebbb6f0198b738390b49f40cf361e0d1e2a5ea) |
+| Signer 0 proposes #0: Mint 250,000 QBOND to GBLF…IGBN | [`1f49619a9960…`](https://stellar.expert/explorer/testnet/tx/1f49619a996086abb764dbb90b5b391fde4e6e3c2a8487ddd5ce9c51bd401f48) |
+| Signer 2 approves #0 -> Executed | [`0486cddbedbb…`](https://stellar.expert/explorer/testnet/tx/0486cddbedbb51be645c6308e6e41bb88f733dc74ba84e3177bb0df2aed461d4) |
 | Issuer pays QBOND with its locked classic key | rejected at submission: `txBadAuth` (the locked issuer can no longer sign) |
 | Issuer calls SAC mint directly | rejected at submission: `txBadAuth` (the locked issuer can no longer sign) |
-| An account that is not the SAC admin calls mint | failed on chain, `INVOKE_HOST_FUNCTION_TRAPPED` (the SAC requires its admin, the governor): [`f4558d84dd84…`](https://stellar.expert/explorer/testnet/tx/f4558d84dd8447b16e074a56fec136dca52f0c7f00dbe09a5fedf68a41d82aea) |
-| Signer 1 proposes #1: Mint 900,000 QBOND to GBGZ…WOY6 | [`24e5c552f27a…`](https://stellar.expert/explorer/testnet/tx/24e5c552f27ac9efc55d4869e9728a2dfcd66ff46e7a8ceca7460252ce1f34d8) |
+| An account that is not the SAC admin calls mint | failed on chain, `INVOKE_HOST_FUNCTION_TRAPPED` (the SAC requires its admin, the governor): [`28d2dbb199f8…`](https://stellar.expert/explorer/testnet/tx/28d2dbb199f8d146cec1e9b926b29aa9092734e1e03bb77aa01b7e79434870aa) |
+| Signer 1 proposes #1: Mint 900,000 QBOND to GBLF…IGBN | [`0d2c488d3564…`](https://stellar.expert/explorer/testnet/tx/0d2c488d3564bf1d54b89d47e89aefa51d256f24ce289c7b486d5f8381319695) |
 | 2nd approval of a mint over the 24h limit | rejected in simulation: governor error 114, `MintWindowExceeded` |
-| Signer 1 proposes #2: Freeze GBGZ…WOY6 | [`960371afd75e…`](https://stellar.expert/explorer/testnet/tx/960371afd75e2b15f92ccfb675a7cec95dcc67bb066b4dc5b58714778f36dd91) |
-| Signer 0 approves #2 -> Executed | [`990f6adaa9c3…`](https://stellar.expert/explorer/testnet/tx/990f6adaa9c356b419a8549260e73705cea68a13fb38cbe516a7819c5ad3a10b) |
+| Signer 1 proposes #2: Freeze GBLF…IGBN | [`70a4f9ccb384…`](https://stellar.expert/explorer/testnet/tx/70a4f9ccb384d806c8bd452eafc7503e703029614a18eee4687296df54ece822) |
+| Signer 0 approves #2 -> Executed | [`0c0c543004a5…`](https://stellar.expert/explorer/testnet/tx/0c0c543004a5fcb6cdb00a8285b44d8c78436948be346678e12f1ef9a529a46d) |
 | Frozen holder transfers | rejected in simulation: SAC error 11, `BalanceDeauthorizedError` |
-| Signer 1 proposes #3: Unfreeze GBGZ…WOY6 | [`0d8ca4a6c6f2…`](https://stellar.expert/explorer/testnet/tx/0d8ca4a6c6f21f68c98da7c3a263a086bb5643516e8f27f0f89b3a290bc74dfb) |
+| Signer 1 proposes #3: Unfreeze GBLF…IGBN | [`c28dbd771791…`](https://stellar.expert/explorer/testnet/tx/c28dbd771791b33945a2bd52aabb950331a80037d3de088d9a31c915550aefdc) |
 | Signer 2 cancels #3, proposed by signer 1 | rejected in simulation: governor error 120, `OnlyProposerCanCancel` |
-| Signer 1 withdraws its own #3 | [`c38d9f7448d9…`](https://stellar.expert/explorer/testnet/tx/c38d9f7448d9ef6ecaad09c9987f477d8ce38c6a39b8ea5d6f200a1e1d717ac3) |
-| Signer 0 proposes #4: Replace signers: 2-of-3 operational, 3-of-3 control | [`725b91b9b3e4…`](https://stellar.expert/explorer/testnet/tx/725b91b9b3e409ff8078df80aee4c0ef7f009d9b736017949bdd367b19ca634e) |
+| Signer 1 withdraws its own #3 | [`5816e515ebab…`](https://stellar.expert/explorer/testnet/tx/5816e515ebab1b768ada5b80751b125b4291a8b5ba59a02756912d91cb0a3d63) |
+| Signer 0 proposes #4: Replace signers: 2-of-3 operational, 3-of-3 control | [`5d8e42d7d62f…`](https://stellar.expert/explorer/testnet/tx/5d8e42d7d62f02878a31a23e99a8469ba69ad6d91356aa465131edfb0402a14c) |
 | Signer 1 vetoes #4, which removes it | rejected in simulation: governor error 119, `CannotVetoOwnRemoval` |
-| Signer 0 withdraws its own pending #4 | [`0948a0431133…`](https://stellar.expert/explorer/testnet/tx/0948a043113388d3629d5c2304d9cead76c2a9cca787ebf2b88f17c7b577feaa) |
-| Signer 0 proposes #5: Hand asset admin to GD3Y…DNGV | [`b26f5be218c6…`](https://stellar.expert/explorer/testnet/tx/b26f5be218c63df88a42f8515700007caeea1cd7f46e269ad7fe781f5ff96903) |
+| Signer 0 withdraws its own pending #4 | [`04f432a5d080…`](https://stellar.expert/explorer/testnet/tx/04f432a5d0806a91dbf10e3468c0a5d8214dbff2283be1dd9160c2a516bfe973) |
+| Signer 0 proposes #5: Hand asset admin to GAMJ…KEDF | [`0ea83d6d2688…`](https://stellar.expert/explorer/testnet/tx/0ea83d6d2688182ee2e3bd0506f5d88faa6826b02bb35cdffee1206979d7b36f) |
 | Approve_batch #5 with signer 1 twice | rejected in simulation: governor error 109, `AlreadyApproved` |
-| Signers 1 and 2 approve #5 in one approve_batch -> Approved (3 of 3, timelocked 48h) | [`7c35b5470eb1…`](https://stellar.expert/explorer/testnet/tx/7c35b5470eb107b5ec318e56072fc1dca159a73db3efa2611e78716d3971d20f) |
+| Signers 1 and 2 approve #5 in one approve_batch -> Approved (3 of 3, timelocked 90s) | [`811523097557…`](https://stellar.expert/explorer/testnet/tx/8115230975579838b09eb883ef424f873d8042125194af89b7ecfad4b22d6c2d) |
 | Execute handover before the timelock | rejected in simulation: governor error 113, `Timelocked` |
-| Signer 2 vetoes #5 | [`192c3efee2ee…`](https://stellar.expert/explorer/testnet/tx/192c3efee2ee4c5a401c17310ae7b9a9b1971f0cfd7b22255164515395051ef8) |
+| Signer 2 vetoes #5 | [`12cc47d6f052…`](https://stellar.expert/explorer/testnet/tx/12cc47d6f05263e8ff4231d423f6d3dd776439abf11e6c1227e1435ac3d4a715) |
 | Execute the vetoed handover | rejected in simulation: governor error 112, `NotApproved` |
+| Signer 0 proposes #6: Replace signers: 2-of-3 operational, 3-of-3 control | [`a747a430b72b…`](https://stellar.expert/explorer/testnet/tx/a747a430b72bfcec0a69a120c06a111b6e14e7c51db8cfadce959367b8f3962a) |
+| Signers 1 and 2 approve #6 in one approve_batch -> Approved (3 of 3, timelocked 90s; execute_after 1797352018) | [`defb8dbe9b0c…`](https://stellar.expert/explorer/testnet/tx/defb8dbe9b0c52880ba949dd0fca5af89f7df20b152240307e5010fbac5a8cf3) |
+| Signer 2 proposes #7: Mint 1 QBOND to GBLF…IGBN | [`fd4c21e34c2c…`](https://stellar.expert/explorer/testnet/tx/fd4c21e34c2cc35b37e8e8d4d3cdde3bd8175583658037cdbac46f782b288b04) |
+| Execute #6 -> Executed | [`f9f1fb58d337…`](https://stellar.expert/explorer/testnet/tx/f9f1fb58d33706055b0c24cd51711c91de1c8f3872ddab095e2ab4a77813f82d) |
+| Signer 0 approves #7, opened under epoch 0 | rejected in simulation: governor error 111, `StaleSignerSet` |
+| Signer 0 proposes #8: Unfreeze GBLF…IGBN | [`c94a3305938d…`](https://stellar.expert/explorer/testnet/tx/c94a3305938d73da90c2725b82ba9f917a25e8ee2d8dbd9ea0c44db21395eadf) |
+| Signer 1 approves #8 -> Executed | [`d2601b750f9f…`](https://stellar.expert/explorer/testnet/tx/d2601b750f9f6fa1ca223be03ae240f5547d71192ceba6c8ecaed08b72123319) |
+| Signer 0 proposes #9: Mint 1 QBOND to GBLF…IGBN | [`22ca9332471b…`](https://stellar.expert/explorer/testnet/tx/22ca9332471bc0d6c598712125cc2de658ac21214e878ec43eb771252faa21b9) |
+| Removed signer 1 key approves #9 | rejected in simulation: the ML-DSA-65 signature does not verify under the rotated-in key (`Error(Crypto, InvalidInput)`) |
+| Signer 1 approves #9 -> Executed | [`4b037b79fd00…`](https://stellar.expert/explorer/testnet/tx/4b037b79fd008aa7f47c872542e6f7bdab01d9961faae8ccb000aa7c170b21a1) |
+| Signer 0 proposes #10: Change policy: 0 per 86400s, cap 10,000,000, timelock 90s, TTL 604800s | [`784f0b7e2f2a…`](https://stellar.expert/explorer/testnet/tx/784f0b7e2f2a67f06b181568a8666022e02e288cde865aad5091e9ac6870775b) |
+| Signers 1 and 2 approve #10 in one approve_batch -> Approved (3 of 3 with the new signer 1, timelocked 90s; execute_after 1797352143) | [`2ddd0bff7816…`](https://stellar.expert/explorer/testnet/tx/2ddd0bff78166f0c6b92e46eb88940f64ecfd4415670c04211508daef01e2dfe) |
+| Execute #10 -> Executed | [`fc137396a6cb…`](https://stellar.expert/explorer/testnet/tx/fc137396a6cb4cd7d9be3ca17d19687d69da25358e9e4ed43658369ac38fb4d5) |
+| Signer 1 proposes #11: Mint 1 QBOND to GBLF…IGBN | [`b1ae4b305791…`](https://stellar.expert/explorer/testnet/tx/b1ae4b305791cd3ca53affef417e554e7b41ef39619da01dc7c2037f22bc5a7b) |
+| Threshold approval of #11 while paused | rejected in simulation: governor error 114, `MintWindowExceeded` |
 
-Check it yourself: `npx tsx scripts/report.ts QBOND GA5CKNIL7TAOET6NMCRW7ECNR5AE66ZFRIGBYQMQDT52O4ANIVYXBIWG --testnet`
+Check it yourself: `npx tsx scripts/report.ts QBOND GD4BTCIXF6ATPSXTQFLXH77HAGKUN4IHLJOKRZVLY646DNOGUTIIHUMN --testnet`
 prints `verdict: pq-governed  Post-quantum governed: Ballast Governor: 2 of 3 ML-DSA-65 signers, 3 of 3 for admin, policy and signer changes`.
 Testnet is reset from time to time; [`deployments/testnet.json`](deployments/testnet.json) keeps
 the record of this run.
