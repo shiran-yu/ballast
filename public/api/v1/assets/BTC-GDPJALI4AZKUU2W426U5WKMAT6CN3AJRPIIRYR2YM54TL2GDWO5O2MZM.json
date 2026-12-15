@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:03:53.258Z"
+  "at": "2026-12-15T15:13:00.754Z"
  },
  "code": "BTC",
  "issuer": "GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM",
  "contract": "CAO7DDJNGMOYQPRYDY5JVZ5YEK4UQBSMGLAEWRCUOTRMDSBMGWSAATDZ",
- "ledger": 66011142,
+ "ledger": 66011251,
  "level": "multisig",
  "headline": "Classical multisig: at least 2 of 6 keys (weights differ)",
  "quantumExposed": true,

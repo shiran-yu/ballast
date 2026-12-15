@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:03:53.258Z"
+  "at": "2026-12-15T15:13:00.754Z"
  },
  "code": "ACT",
  "issuer": "GAHHULDPDVGB5WS5PH7BCGLJ7ZHECDBIIMKB62UPVDUOCHNFL7HX3FS7",
  "contract": "CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2",
- "ledger": 66011144,
+ "ledger": 66011253,
  "level": "fixed",
  "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
  "quantumExposed": false,

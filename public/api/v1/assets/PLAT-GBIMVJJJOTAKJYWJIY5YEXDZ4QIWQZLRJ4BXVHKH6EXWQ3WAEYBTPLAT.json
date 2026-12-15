@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:03:53.258Z"
+  "at": "2026-12-15T15:13:00.754Z"
  },
  "code": "PLAT",
  "issuer": "GBIMVJJJOTAKJYWJIY5YEXDZ4QIWQZLRJ4BXVHKH6EXWQ3WAEYBTPLAT",
  "contract": "CCIIWFVTXWBUMZKYQIMBENXOEKSZ2JLFCZ7RNXARJCRDQYFWDWH6SSKI",
- "ledger": 66011145,
+ "ledger": 66011255,
  "level": "single-key",
  "headline": "One Ed25519 key (GBIM…PLAT) can create supply, freeze holders and change the rules",
  "quantumExposed": true,

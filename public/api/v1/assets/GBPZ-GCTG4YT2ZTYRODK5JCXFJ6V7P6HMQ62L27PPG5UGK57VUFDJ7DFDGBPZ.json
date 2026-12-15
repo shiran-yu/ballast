@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:03:53.258Z"
+  "at": "2026-12-15T15:13:00.754Z"
  },
  "code": "GBPZ",
  "issuer": "GCTG4YT2ZTYRODK5JCXFJ6V7P6HMQ62L27PPG5UGK57VUFDJ7DFDGBPZ",
  "contract": "CDCO5HYSILSY6CERDA53OIN7CKVWBTCF2U5NLQLFTDU5H6AWBOZRDLS5",
- "ledger": 66011144,
+ "ledger": 66011254,
  "level": "single-key",
  "headline": "Any one of 3 keys (GCTG…GBPZ) can create supply, freeze holders, claw back balances and change the rules",
  "quantumExposed": true,

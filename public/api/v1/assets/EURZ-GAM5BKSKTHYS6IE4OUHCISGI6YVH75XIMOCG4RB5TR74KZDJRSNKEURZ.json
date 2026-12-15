@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:03:53.258Z"
+  "at": "2026-12-15T15:13:00.754Z"
  },
  "code": "EURZ",
  "issuer": "GAM5BKSKTHYS6IE4OUHCISGI6YVH75XIMOCG4RB5TR74KZDJRSNKEURZ",
  "contract": "CBCM675Z2NJGI6T6HT3IJ5B5S2VRJFKLTPOMOAEEJF2AW3WVN7PCZRBP",
- "ledger": 66011143,
+ "ledger": 66011253,
  "level": "single-key",
  "headline": "Any one of 2 keys (3 signers in total) (GAM5…EURZ) can create supply, freeze holders, claw back balances and change the rules",
  "quantumExposed": true,

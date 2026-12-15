@@ -1,9 +1,9 @@
 {
- "at": "2026-12-15T15:03:53.258Z",
- "ledger": 66011142,
+ "at": "2026-12-15T15:13:00.754Z",
+ "ledger": 66011251,
  "ledgers": [
-  66011141,
-  66011146
+  66011251,
+  66011255
  ],
  "source": {
   "ranking": "StellarExpert public API, sort=rating",
@@ -25,9 +25,9 @@
   "quantumExposed": 66,
   "allClassical": 57,
   "holders": {
-   "scanned": 4727785,
-   "quantumExposed": 4056329,
-   "singleKeyMint": 735543
+   "scanned": 4727823,
+   "quantumExposed": 4056363,
+   "singleKeyMint": 735545
   },
   "sacDeployed": 68,
   "sacAdminNotIssuer": 10,
@@ -48,11 +48,11 @@
      "contract": "CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:33.425Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:40.480Z",
+    "ledger": 66011251,
     "homeDomain": "ultracapital.xyz",
     "holders": 54061,
-    "supply": "150900640.6174505",
+    "supply": "150899903.9759627",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -418,11 +418,11 @@
      "contract": "CDOFW7HNKLUZRLFZST4EW7V3AV4JI5IHMT6BPXXSY2IEFZ4NE5TWU2P4"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:33.471Z",
-    "ledger": 66011141,
+    "at": "2026-12-15T15:12:40.560Z",
+    "ledger": 66011251,
     "homeDomain": "ultracapital.xyz",
     "holders": 34893,
-    "supply": "3294140.9188987",
+    "supply": "3294154.3465566",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -788,11 +788,11 @@
      "contract": "CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:33.792Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:40.894Z",
+    "ledger": 66011251,
     "homeDomain": "fchain.io",
-    "holders": 57740,
-    "supply": "104237566.9502393",
+    "holders": 57741,
+    "supply": "104237437.4819802",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -983,11 +983,11 @@
      "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:35.077Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:42.090Z",
+    "ledger": 66011251,
     "homeDomain": "circle.com",
-    "holders": 2696826,
-    "supply": "437932454.0526608",
+    "holders": 2696854,
+    "supply": "437931999.2414205",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -1097,7 +1097,7 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-      "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+      "summary": "custom contract (exports upgrade; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
       "inspection": {
        "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
        "functions": [
@@ -1215,7 +1215,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
         "inspection": {
          "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
          "functions": [
@@ -1332,7 +1332,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
         "inspection": {
          "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
          "functions": [
@@ -1456,7 +1456,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
         "inspection": {
          "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
          "functions": [
@@ -1568,11 +1568,11 @@
      "contract": "CBHIQPUXLFLC5O44ZJVUTCL5LMZFLVGU5DEIGSYKBSAPFMOGTKOQEPFM"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:34.121Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:41.283Z",
+    "ledger": 66011251,
     "homeDomain": "kbtrading.org",
     "holders": 8912,
-    "supply": "435006635.8420712",
+    "supply": "435004049.2107673",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1763,11 +1763,11 @@
      "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:34.479Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:41.632Z",
+    "ledger": 66011251,
     "homeDomain": "aqua.network",
     "holders": 192583,
-    "supply": "85586197263.6231842",
+    "supply": "85586121185.1263885",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -1883,11 +1883,11 @@
      "contract": "CAO7DDJNGMOYQPRYDY5JVZ5YEK4UQBSMGLAEWRCUOTRMDSBMGWSAATDZ"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:34.907Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:42.002Z",
+    "ledger": 66011251,
     "homeDomain": "ultracapital.xyz",
     "holders": 19901,
-    "supply": "82.4526000",
+    "supply": "82.4507694",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -2253,11 +2253,11 @@
      "contract": "CBH4M45TQBLDPXOK6L7VYKMEJWFITBOL64BN3WDAIIDT4LNUTWTTOCKF"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:35.306Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:42.417Z",
+    "ledger": 66011251,
     "homeDomain": "ultracapital.xyz",
     "holders": 16309,
-    "supply": "1072.7558638",
+    "supply": "1072.7408724",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -2623,11 +2623,11 @@
      "contract": "CDXKEC5ADOVKR7U3BO3FV5DUODEFH5VFYCHZ5IXXQ6FI2VO6A36COPFG"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:35.362Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:42.415Z",
+    "ledger": 66011251,
     "homeDomain": "zeam.money",
     "holders": 181623,
-    "supply": "4917644.2640260",
+    "supply": "4917662.4755173",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -2919,11 +2919,11 @@
      "contract": "CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:35.771Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:42.762Z",
+    "ledger": 66011251,
     "homeDomain": "stronghold.co",
-    "holders": 95367,
-    "supply": "99623690869.3787842",
+    "holders": 95366,
+    "supply": "99623900299.4817963",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -3039,11 +3039,11 @@
      "contract": "CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:35.749Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:42.772Z",
+    "ledger": 66011251,
     "homeDomain": "sslx.sl8.online",
     "holders": 21009,
-    "supply": "9345416612.0375195",
+    "supply": "9345416836.6900158",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -3159,11 +3159,11 @@
      "contract": "CD2QJMIYIUTFU45LOTPXBRQMPVKTW6NZ3GZEAAO3EHIDFKCMYVN7BZMW"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:36.025Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:43.052Z",
+    "ledger": 66011251,
     "homeDomain": "zeam.money",
     "holders": 181237,
-    "supply": "273726.2744331",
+    "supply": "273731.0305364",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -3455,11 +3455,11 @@
      "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:37.232Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:44.109Z",
+    "ledger": 66011251,
     "homeDomain": "circle.com",
-    "holders": 60963,
-    "supply": "3031194.4719713",
+    "holders": 60967,
+    "supply": "3031191.1882011",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -3569,7 +3569,7 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-      "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+      "summary": "custom contract (exports upgrade; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
       "inspection": {
        "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
        "functions": [
@@ -3687,7 +3687,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
         "inspection": {
          "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
          "functions": [
@@ -3804,7 +3804,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
         "inspection": {
          "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
          "functions": [
@@ -3928,7 +3928,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
-        "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)",
         "inspection": {
          "codeHash": "aba81900bc82d24a6f5b66a6fee775bc51543f91dc89e824bd96ffcf3879dba1",
          "functions": [
@@ -4040,11 +4040,11 @@
      "contract": "CDUYP3U6HGTOBUNQD2WTLWNMNADWMENROKZZIHGEVGKIU3ZUDF42CDOK"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:36.360Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:43.384Z",
+    "ledger": 66011252,
     "homeDomain": "mtlf.me",
     "holders": 4759,
-    "supply": "362021.2166662",
+    "supply": "362022.2463605",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -4690,8 +4690,8 @@
      "contract": "CDYBK2X5ZEQ7ZNDN7IPWWMOQ6SWEJW4A4UE2PNDFDVCYNAXB64O4FNXX"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:36.884Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:43.752Z",
+    "ledger": 66011252,
     "homeDomain": "kbtrading.org",
     "holders": 8829,
     "supply": "1289605356.4256806",
@@ -4885,8 +4885,8 @@
      "contract": "CAUXAGXTHTCS4RRJC2XDMP77UQMA75BZP4WTXRRBCJGUIRTXZZPS6XGB"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:37.193Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:44.050Z",
+    "ledger": 66011252,
     "homeDomain": "mtlf.me",
     "holders": 4373,
     "supply": "76953.7443013",
@@ -5449,8 +5449,8 @@
      "contract": "CCD6H4LBTHAPY3NGEE6TLLRUSPJGX4K5XI2J6E4MUNDB5TNXEKC23H5B"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:37.528Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:44.387Z",
+    "ledger": 66011252,
     "homeDomain": "api.anclap.com",
     "holders": 38933,
     "supply": "36514734.5024391",
@@ -5714,11 +5714,11 @@
      "contract": "CCRPYMVKZLWGZHEDZ23FOE22E3T3HOCNP5Y2EFZFVRUVIXU5NJ7UNGV2"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:37.621Z",
-    "ledger": 66011142,
+    "at": "2026-12-15T15:12:44.457Z",
+    "ledger": 66011252,
     "homeDomain": "pubnet-sep.latamex.com",
     "holders": 328667,
-    "supply": "242365011.0840657",
+    "supply": "242364868.6642237",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -6084,11 +6084,11 @@
      "contract": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:38.283Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:45.308Z",
+    "ledger": 66011252,
     "homeDomain": "etherfuse.com",
     "holders": 1466,
-    "supply": "34842283.6220339",
+    "supply": "34842290.3955125",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -6213,7 +6213,7 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-      "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+      "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
       "inspection": {
        "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
        "functions": [
@@ -6252,6 +6252,14 @@
        "roles": [
         {
          "name": "owner",
+         "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+         "kind": "account",
+         "summary": "3 of 5 keys",
+         "minKeys": 3,
+         "quantumExposed": true
+        },
+        {
+         "name": "authorizer",
          "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
          "kind": "account",
          "summary": "3 of 5 keys",
@@ -6315,7 +6323,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -6354,6 +6362,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -6416,7 +6432,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -6455,6 +6471,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -6517,7 +6541,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -6556,6 +6580,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -6618,7 +6650,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -6657,6 +6689,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -6709,11 +6749,11 @@
      "contract": "CDKLJRIL7E2OWHTPTIHCAXTXI6PEXFOS6PJFAFCDBYWDT3B3QI42EOJA"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:37.993Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:44.837Z",
+    "ledger": 66011252,
     "homeDomain": "mtlf.me",
     "holders": 2657,
-    "supply": "142383.4051789",
+    "supply": "142451.7351532",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -7289,11 +7329,11 @@
      "contract": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:38.766Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:45.699Z",
+    "ledger": 66011252,
     "homeDomain": "etherfuse.com",
     "holders": 1263,
-    "supply": "11168076.4415967",
+    "supply": "11168076.7047515",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -7418,7 +7458,7 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-      "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+      "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
       "inspection": {
        "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
        "functions": [
@@ -7457,6 +7497,14 @@
        "roles": [
         {
          "name": "owner",
+         "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+         "kind": "account",
+         "summary": "3 of 5 keys",
+         "minKeys": 3,
+         "quantumExposed": true
+        },
+        {
+         "name": "authorizer",
          "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
          "kind": "account",
          "summary": "3 of 5 keys",
@@ -7520,7 +7568,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -7559,6 +7607,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -7621,7 +7677,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -7660,6 +7716,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -7722,7 +7786,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -7761,6 +7825,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -7823,7 +7895,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -7862,6 +7934,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -7914,8 +7994,8 @@
      "contract": "CB2XMFB6BDIHFOSFB5IXHDOYV3SI3IXMNIZLPDZHC7ENDCXSBEBZAO2Y"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:38.663Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:45.655Z",
+    "ledger": 66011252,
     "homeDomain": "ultracapital.xyz",
     "holders": 4674,
     "supply": "30.3151472",
@@ -8284,11 +8364,11 @@
      "contract": "CDYEOOVL6WV4JRY45CXQKOBJFFAPOM5KNQCCDNM333L6RM2L4RO3LKYG"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:39.062Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:46.002Z",
+    "ledger": 66011252,
     "homeDomain": "ultracapital.xyz",
     "holders": 4289,
-    "supply": "521.9754312",
+    "supply": "521.9754226",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -8654,11 +8734,11 @@
      "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:39.496Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:46.396Z",
+    "ledger": 66011252,
     "homeDomain": "token-metadata.paxos.com",
     "holders": 11931,
-    "supply": "67962596.0052017",
+    "supply": "67962596.6523010",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -8723,7 +8803,7 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
-      "summary": "custom contract (upgradeable; admin: one Ed25519 key)",
+      "summary": "custom contract (exports upgrade; admin: one Ed25519 key)",
       "inspection": {
        "codeHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
        "functions": [
@@ -8805,7 +8885,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
-        "summary": "custom contract (upgradeable; admin: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; admin: one Ed25519 key)",
         "inspection": {
          "codeHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
          "functions": [
@@ -8886,7 +8966,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
-        "summary": "custom contract (upgradeable; admin: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; admin: one Ed25519 key)",
         "inspection": {
          "codeHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
          "functions": [
@@ -8967,7 +9047,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
-        "summary": "custom contract (upgradeable; admin: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; admin: one Ed25519 key)",
         "inspection": {
          "codeHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
          "functions": [
@@ -9048,7 +9128,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
-        "summary": "custom contract (upgradeable; admin: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; admin: one Ed25519 key)",
         "inspection": {
          "codeHash": "ae68869840391da72e9db3e07a5c3271a645b67101c0ef097ba9604f07823ad0",
          "functions": [
@@ -9139,8 +9219,8 @@
      "contract": "CACFQEH2USDRGSBYFOVJMX4DMX7HMRYAYOV2IWR7XEX3DD3HYQEWPAAL"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:39.436Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:46.365Z",
+    "ledger": 66011252,
     "homeDomain": "kbtrading.org",
     "holders": 5331,
     "supply": "8733.4694684",
@@ -9334,8 +9414,8 @@
      "contract": "CBDRPADR3KIBJNUBNRTTO4P7NO5RVPMYKRJB5YCZUZ6B66RKYK324UJY"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:39.807Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:46.712Z",
+    "ledger": 66011252,
     "homeDomain": "clpx.finance",
     "holders": 5797,
     "supply": "14382500.0525472",
@@ -9529,8 +9609,8 @@
      "contract": "CCFS6UDFSR5OJIN45RQPUCZ5JTTU5TQOTIS6XKYKNWKC4TVR752BOWOF"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:39.859Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:46.750Z",
+    "ledger": 66011252,
     "homeDomain": "api.anclap.com",
     "holders": 41444,
     "supply": "47891.0321947",
@@ -9724,8 +9804,8 @@
      "contract": "CCEBHXWHT2UX6QQ7WZOV6KRGUILICPRFOZD2CEAHZ5AYX7EFW3RG6I2F"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:40.278Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:47.053Z",
+    "ledger": 66011252,
     "homeDomain": "stablecoin.anchorusd.com",
     "holders": 38113,
     "supply": "1929675.7004170",
@@ -9919,11 +9999,11 @@
      "contract": "CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:40.841Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:47.699Z",
+    "ledger": 66011252,
     "homeDomain": "ondo.finance",
     "holders": 3516,
-    "supply": "467462819.3728277",
+    "supply": "467462819.3916453",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -9988,7 +10068,7 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
-      "summary": "custom contract (upgradeable; owner: one Ed25519 key)",
+      "summary": "custom contract (exports upgrade; authorizer, owner: one Ed25519 key)",
       "inspection": {
        "codeHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
        "functions": [
@@ -10025,6 +10105,14 @@
        ],
        "upgradeable": true,
        "roles": [
+        {
+         "name": "authorizer",
+         "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
+         "kind": "account",
+         "summary": "one Ed25519 key",
+         "minKeys": 1,
+         "quantumExposed": true
+        },
         {
          "name": "owner",
          "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
@@ -10070,7 +10158,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
-        "summary": "custom contract (upgradeable; owner: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; authorizer, owner: one Ed25519 key)",
         "inspection": {
          "codeHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
          "functions": [
@@ -10107,6 +10195,14 @@
          ],
          "upgradeable": true,
          "roles": [
+          {
+           "name": "authorizer",
+           "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          },
           {
            "name": "owner",
            "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
@@ -10151,7 +10247,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
-        "summary": "custom contract (upgradeable; owner: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; authorizer, owner: one Ed25519 key)",
         "inspection": {
          "codeHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
          "functions": [
@@ -10188,6 +10284,14 @@
          ],
          "upgradeable": true,
          "roles": [
+          {
+           "name": "authorizer",
+           "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          },
           {
            "name": "owner",
            "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
@@ -10232,7 +10336,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
-        "summary": "custom contract (upgradeable; owner: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; authorizer, owner: one Ed25519 key)",
         "inspection": {
          "codeHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
          "functions": [
@@ -10269,6 +10373,14 @@
          ],
          "upgradeable": true,
          "roles": [
+          {
+           "name": "authorizer",
+           "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          },
           {
            "name": "owner",
            "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
@@ -10313,7 +10425,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
-        "summary": "custom contract (upgradeable; owner: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; authorizer, owner: one Ed25519 key)",
         "inspection": {
          "codeHash": "1e5c228ae575c63b17e6988094079d3d595a9abfa76668039c99a989a0e2384a",
          "functions": [
@@ -10350,6 +10462,14 @@
          ],
          "upgradeable": true,
          "roles": [
+          {
+           "name": "authorizer",
+           "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          },
           {
            "name": "owner",
            "address": "GDJGIQ2CAX7KJUPZAJXCWLFWICLTI2OGCLWZDVX4HCQN7KAF7L3ACSE3",
@@ -10404,8 +10524,8 @@
      "contract": "CAIRIR3ITE2KNBWHRIAOBBZ2AHIKU5BVTKFTW5IYCOAENR4L5T2THGN6"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:40.679Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:47.403Z",
+    "ledger": 66011252,
     "homeDomain": "stellarport.io",
     "holders": 16040,
     "supply": "33.7434591",
@@ -10844,8 +10964,8 @@
      "contract": "CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:41.065Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:47.841Z",
+    "ledger": 66011252,
     "homeDomain": "mykobo.co",
     "holders": 12839,
     "supply": "128659.0002653",
@@ -11039,8 +11159,8 @@
      "contract": "CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:41.205Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:48.076Z",
+    "ledger": 66011252,
     "homeDomain": "ngnc.online",
     "holders": 6602,
     "supply": "83078383.0290948",
@@ -11234,11 +11354,11 @@
      "contract": "CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:41.452Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:48.224Z",
+    "ledger": 66011252,
     "homeDomain": "scopuly.com",
     "holders": 35151,
-    "supply": "9997297925.9566174",
+    "supply": "9997297780.2704029",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -11354,11 +11474,11 @@
      "contract": "CBG4QGCVAAMHJYQJ4RSOOANUWVL72DA4XEXTUQSNKSXRJVKMHIVEAPEP"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:41.479Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:48.375Z",
+    "ledger": 66011253,
     "homeDomain": "sl8.online",
     "holders": 1058,
-    "supply": "433585630592.0221558",
+    "supply": "433586963308.7794800",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -11600,11 +11720,11 @@
      "contract": "CABRSN5TS2CMUTNTI6IDYREPJSNBPMZHEGKXHVGFIQ5TJYQ2ZA6SCJ3D"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:41.739Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:48.525Z",
+    "ledger": 66011253,
     "homeDomain": "uaf.sl8.online",
     "holders": 1212,
-    "supply": "8497790589.9574356",
+    "supply": "8497665589.9574356",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -11704,10 +11824,10 @@
      "contract": "CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:41.823Z",
-    "ledger": 66011143,
-    "holders": 43660,
-    "supply": "23958159350.0375366",
+    "at": "2026-12-15T15:12:48.719Z",
+    "ledger": 66011253,
+    "holders": 43661,
+    "supply": "23958219661.0208817",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -11823,8 +11943,8 @@
      "contract": "CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:42.101Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:48.859Z",
+    "ledger": 66011253,
     "homeDomain": "stellarport.io",
     "holders": 12210,
     "supply": "1199372.1650232",
@@ -12263,11 +12383,11 @@
      "contract": "CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:42.173Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:49.051Z",
+    "ledger": 66011253,
     "homeDomain": "afreum.com",
     "holders": 38419,
-    "supply": "5616530658.7989540",
+    "supply": "5616530372.0897312",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -12383,8 +12503,8 @@
      "contract": "CDZNTXPXR2I7VFDBYBADK2DE2SSGQ3DTXT5MJDCTYUMNVFK3CWG5NVC7"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:42.452Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:49.187Z",
+    "ledger": 66011253,
     "homeDomain": "stellarport.io",
     "holders": 15722,
     "supply": "978.1717474",
@@ -12823,11 +12943,11 @@
      "contract": "CDISVPOXVHGW3ZX55J3CO2WZ5LQTKTTUBF4MTQPAX5PEEPLOJC4R7F26"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:42.463Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:49.331Z",
+    "ledger": 66011253,
     "homeDomain": "mtlf.me",
     "holders": 3631,
-    "supply": "120104172.5558770",
+    "supply": "120013772.5558770",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -13387,8 +13507,8 @@
      "contract": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:42.797Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:49.615Z",
+    "ledger": 66011253,
     "homeDomain": "app.glodollar.org",
     "holders": 677,
     "supply": "251245.8514511",
@@ -13599,8 +13719,8 @@
      "contract": "CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:42.833Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:49.768Z",
+    "ledger": 66011253,
     "homeDomain": "dogstarcoin.com",
     "holders": 9554,
     "supply": "83371351832.6705017",
@@ -13719,8 +13839,8 @@
      "contract": "CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:43.175Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:49.975Z",
+    "ledger": 66011253,
     "homeDomain": "ixinium.io",
     "holders": 18133,
     "supply": "266267855.7031827",
@@ -13839,11 +13959,11 @@
      "contract": "CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:43.165Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:50.146Z",
+    "ledger": 66011253,
     "homeDomain": "synt.tech",
-    "holders": 1075,
-    "supply": "1498451.7757974",
+    "holders": 1076,
+    "supply": "1498452.6682524",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -14034,8 +14154,8 @@
      "contract": "CDRQND5ZVDRBRPVYRS5ZWZO3YCEO5PMCFVRDHEFFJLU4SRMBS2TGYHKF"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:43.542Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:50.373Z",
+    "ledger": 66011253,
     "homeDomain": "brave-token.age-shield.com",
     "holders": 22500,
     "supply": "4800894266.4925461",
@@ -14154,11 +14274,11 @@
      "contract": "CBCM675Z2NJGI6T6HT3IJ5B5S2VRJFKLTPOMOAEEJF2AW3WVN7PCZRBP"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:43.467Z",
-    "ledger": 66011143,
+    "at": "2026-12-15T15:12:50.426Z",
+    "ledger": 66011253,
     "homeDomain": "zeam.money",
     "holders": 359,
-    "supply": "103002.4098536",
+    "supply": "103037.2329835",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -14415,8 +14535,8 @@
      "contract": "CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:43.838Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:50.743Z",
+    "ledger": 66011253,
     "homeDomain": "lumenswap.io",
     "holders": 19406,
     "supply": "620168097.3840755",
@@ -14535,8 +14655,8 @@
      "contract": "CDHG3SIDGBS4A4ZEV55DYRBUVBJGQVUSNQ2U34BHMFJUVBKLCUOUD6YT"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:43.911Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:50.788Z",
+    "ledger": 66011253,
     "homeDomain": "stellarport.io",
     "holders": 5960,
     "supply": "762.7028715",
@@ -14975,11 +15095,11 @@
      "contract": "CATHRLMZW3JUIYSXYE4YAI3SBBBQGXYAP674RINGUBQLNFTCZHMI5XZJ"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:44.128Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:51.029Z",
+    "ledger": 66011253,
     "homeDomain": "mobius.network",
     "holders": 38274,
-    "supply": "753514650.2544094",
+    "supply": "753514632.7860594",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -15269,8 +15389,8 @@
      "contract": "CCXY3CNHSU2DPUOZFKNNH67IVRMBRCATX4SABDSLBY5LAJI66LRLHTJQ"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:44.252Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:51.111Z",
+    "ledger": 66011253,
     "homeDomain": "threefold.io",
     "holders": 20155,
     "supply": "979166439.8731370",
@@ -15814,10 +15934,10 @@
      "contract": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:44.835Z",
-    "ledger": 66011144,
-    "holders": 47739,
-    "supply": "12574225.4738262",
+    "at": "2026-12-15T15:12:51.824Z",
+    "ledger": 66011253,
+    "holders": 47742,
+    "supply": "12574225.5903728",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -15864,7 +15984,7 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
-      "summary": "custom contract (upgradeable; owner: contract with code 7f59b1e8…)",
+      "summary": "custom contract (exports upgrade; authorizer, owner: contract with code 7f59b1e8…)",
       "inspection": {
        "codeHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
        "functions": [
@@ -15902,6 +16022,13 @@
        "upgradeable": true,
        "roles": [
         {
+         "name": "authorizer",
+         "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
+         "kind": "contract",
+         "summary": "contract with code 7f59b1e8…",
+         "wasmHash": "7f59b1e8865ffd1bfb3437707ac5b12d87a3a828827e200e3ac9418809195945"
+        },
+        {
          "name": "owner",
          "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
          "kind": "contract",
@@ -15929,7 +16056,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
-        "summary": "custom contract (upgradeable; owner: contract with code 7f59b1e8…)",
+        "summary": "custom contract (exports upgrade; authorizer, owner: contract with code 7f59b1e8…)",
         "inspection": {
          "codeHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
          "functions": [
@@ -15966,6 +16093,13 @@
          ],
          "upgradeable": true,
          "roles": [
+          {
+           "name": "authorizer",
+           "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
+           "kind": "contract",
+           "summary": "contract with code 7f59b1e8…",
+           "wasmHash": "7f59b1e8865ffd1bfb3437707ac5b12d87a3a828827e200e3ac9418809195945"
+          },
           {
            "name": "owner",
            "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
@@ -15993,7 +16127,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
-        "summary": "custom contract (upgradeable; owner: contract with code 7f59b1e8…)",
+        "summary": "custom contract (exports upgrade; authorizer, owner: contract with code 7f59b1e8…)",
         "inspection": {
          "codeHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
          "functions": [
@@ -16030,6 +16164,13 @@
          ],
          "upgradeable": true,
          "roles": [
+          {
+           "name": "authorizer",
+           "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
+           "kind": "contract",
+           "summary": "contract with code 7f59b1e8…",
+           "wasmHash": "7f59b1e8865ffd1bfb3437707ac5b12d87a3a828827e200e3ac9418809195945"
+          },
           {
            "name": "owner",
            "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
@@ -16057,7 +16198,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
-        "summary": "custom contract (upgradeable; owner: contract with code 7f59b1e8…)",
+        "summary": "custom contract (exports upgrade; authorizer, owner: contract with code 7f59b1e8…)",
         "inspection": {
          "codeHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
          "functions": [
@@ -16095,6 +16236,13 @@
          "upgradeable": true,
          "roles": [
           {
+           "name": "authorizer",
+           "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
+           "kind": "contract",
+           "summary": "contract with code 7f59b1e8…",
+           "wasmHash": "7f59b1e8865ffd1bfb3437707ac5b12d87a3a828827e200e3ac9418809195945"
+          },
+          {
            "name": "owner",
            "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
            "kind": "contract",
@@ -16121,7 +16269,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
-        "summary": "custom contract (upgradeable; owner: contract with code 7f59b1e8…)",
+        "summary": "custom contract (exports upgrade; authorizer, owner: contract with code 7f59b1e8…)",
         "inspection": {
          "codeHash": "82aebc69ff8398deaf4ce031bb7624af949ade992c4cbe890655735cda0d2cda",
          "functions": [
@@ -16158,6 +16306,13 @@
          ],
          "upgradeable": true,
          "roles": [
+          {
+           "name": "authorizer",
+           "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
+           "kind": "contract",
+           "summary": "contract with code 7f59b1e8…",
+           "wasmHash": "7f59b1e8865ffd1bfb3437707ac5b12d87a3a828827e200e3ac9418809195945"
+          },
           {
            "name": "owner",
            "address": "CBCZ5CETG3XR5MZVDC7QBDOTIH6P7MOLUH2SSC52J3NVBYIV45D4QKR6",
@@ -16211,8 +16366,8 @@
      "contract": "CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:44.608Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:51.473Z",
+    "ledger": 66011253,
     "homeDomain": "authentic-payment.com",
     "holders": 1933,
     "supply": "11346895.8832307",
@@ -16331,11 +16486,11 @@
      "contract": "CDGLDM5N34GBRCALDBKVVV4ACVS2TWZLUSMILM32FPIMPHLUUIIRTCNF"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:44.988Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:51.823Z",
+    "ledger": 66011253,
     "homeDomain": "fredenergy.org",
     "holders": 11775,
-    "supply": "367912625.5682644",
+    "supply": "367907336.0736994",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -16451,8 +16606,8 @@
      "contract": "CBUVKIBD4MKD634RQ3P4WUZVINNGKRUOP35QDXCZ673J7XVGSWI3COVH"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:45.125Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:52.104Z",
+    "ledger": 66011253,
     "homeDomain": "sl8.online",
     "holders": 580,
     "supply": "9954708321.3989544",
@@ -16625,8 +16780,8 @@
      "contract": "CAZJNGLR7KI3BLUY5L46OJFHZEP6ERAF6DXNENKCUCTH4AIXTJNYXVGC"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:45.344Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:52.181Z",
+    "ledger": 66011253,
     "homeDomain": "mintx.co",
     "holders": 13738,
     "supply": "24999870.3394581",
@@ -16820,11 +16975,11 @@
      "contract": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:45.612Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:52.582Z",
+    "ledger": 66011253,
     "homeDomain": "kalepail.com",
     "holders": 11228,
-    "supply": "278817821.4263004",
+    "supply": "278819183.5816136",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -16889,7 +17044,7 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
-      "summary": "custom contract (upgradeable)",
+      "summary": "custom contract (exports upgrade)",
       "inspection": {
        "codeHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
        "functions": [
@@ -16941,7 +17096,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
-        "summary": "custom contract (upgradeable)",
+        "summary": "custom contract (exports upgrade)",
         "inspection": {
          "codeHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
          "functions": [
@@ -17023,7 +17178,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
-        "summary": "custom contract (upgradeable)",
+        "summary": "custom contract (exports upgrade)",
         "inspection": {
          "codeHash": "db2c14290d4964e3805f2527dd132939ba5fb3fccac56b30bfab8fd091011627",
          "functions": [
@@ -17084,8 +17239,8 @@
      "contract": "CALZDNKGQPSPD23YW4SLJRJ75AOSWCWIOYKYFIKJBKXSVMWPFYF74PTV"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:45.615Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:52.471Z",
+    "ledger": 66011253,
     "homeDomain": "kbtrading.org",
     "holders": 721,
     "supply": "4391930.1847216",
@@ -17258,8 +17413,8 @@
      "contract": "CDHGOVSJY546ZQ23HYWQWGICU3AYU34V5PLB67VQWYNUJIHBI7TAOHYB"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:45.953Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:52.828Z",
+    "ledger": 66011253,
     "homeDomain": "mintx.co",
     "holders": 13513,
     "supply": "1999989129.5640702",
@@ -17453,11 +17608,11 @@
      "contract": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:46.291Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:53.457Z",
+    "ledger": 66011253,
     "homeDomain": "etherfuse.com",
     "holders": 258,
-    "supply": "878056.3771721",
+    "supply": "878056.5051714",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -17582,7 +17737,7 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-      "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+      "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
       "inspection": {
        "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
        "functions": [
@@ -17621,6 +17776,14 @@
        "roles": [
         {
          "name": "owner",
+         "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+         "kind": "account",
+         "summary": "3 of 5 keys",
+         "minKeys": 3,
+         "quantumExposed": true
+        },
+        {
+         "name": "authorizer",
          "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
          "kind": "account",
          "summary": "3 of 5 keys",
@@ -17684,7 +17847,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -17723,6 +17886,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -17785,7 +17956,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -17824,6 +17995,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -17886,7 +18065,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -17925,6 +18104,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -17987,7 +18174,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
-        "summary": "custom contract (upgradeable; owner: 3 of 5 keys)",
+        "summary": "custom contract (exports upgrade; owner, authorizer: 3 of 5 keys)",
         "inspection": {
          "codeHash": "fb3b52caecc69149fa8e7b5b7f031bbdf1feae5df01987eb1643cc58e896d323",
          "functions": [
@@ -18026,6 +18213,14 @@
          "roles": [
           {
            "name": "owner",
+           "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
+           "kind": "account",
+           "summary": "3 of 5 keys",
+           "minKeys": 3,
+           "quantumExposed": true
+          },
+          {
+           "name": "authorizer",
            "address": "GADMINCJQHAQ2B5ZUBCM3RRQ2SN2HNYJJSRC5PB2HPGFEGNH3632PROD",
            "kind": "account",
            "summary": "3 of 5 keys",
@@ -18078,11 +18273,11 @@
      "contract": "CACXKRVCW7I6CWX6RS6ANFDKVCOUI2PB6LTDUROL3J3FMJCRZ4ZLQRF6"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:46.319Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:53.182Z",
+    "ledger": 66011254,
     "homeDomain": "audd.digital",
     "holders": 1568,
-    "supply": "2751013.5022054",
+    "supply": "2751034.0695819",
     "flags": {
      "authRequired": false,
      "authRevocable": false,
@@ -18483,8 +18678,8 @@
      "contract": "CAIDUWYDM25GBIQVQQ5C7EFVLL2AKX35L6265ZOW2UKINZ6X6IYPDLZ4"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:46.649Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:53.534Z",
+    "ledger": 66011254,
     "homeDomain": "authenticpayment.stellarmint.io",
     "holders": 3296,
     "supply": "811599801.0354302",
@@ -18603,8 +18798,8 @@
      "contract": "CCDS7YKKOOEQQ3IYBFBGKN5F5NE7P77CT7JDUG44NV7IUPF2AIN5KXKI"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:46.659Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:53.817Z",
+    "ledger": 66011254,
     "homeDomain": "beer.stellarmint.io",
     "holders": 11069,
     "supply": "4721347149.2866907",
@@ -18723,11 +18918,11 @@
      "contract": "CCXUNQ7CSTXL2QVCB5W4JMN6OMI6AYX3FEKE7UXELV7WGNDL3Q6K42IP"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:46.925Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:53.915Z",
+    "ledger": 66011254,
     "homeDomain": "zeam.money",
     "holders": 282,
-    "supply": "163874030.9019096",
+    "supply": "163822249.8785959",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -18984,11 +19179,11 @@
      "contract": "CDCO5HYSILSY6CERDA53OIN7CKVWBTCF2U5NLQLFTDU5H6AWBOZRDLS5"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:46.943Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:54.127Z",
+    "ledger": 66011254,
     "homeDomain": "zeam.money",
     "holders": 130,
-    "supply": "72264.9468475",
+    "supply": "72287.9834937",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -19245,8 +19440,8 @@
      "contract": "CBSXKOWTT4HXIN6TD6CBTCKMGYNZ7VO7PH5EHPNB4Z6AE5MONW6EJVU6"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:47.211Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:54.195Z",
+    "ledger": 66011254,
     "homeDomain": "mtlf.me",
     "holders": 210,
     "supply": "580473.8125593",
@@ -19809,8 +20004,8 @@
      "contract": "CDJXADCJHQJDAQQMUJU4TTRXS4ZAEFIA5F5RG4HP7M42CKQIZCXTCDR2"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:47.316Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:54.477Z",
+    "ledger": 66011254,
     "homeDomain": "luxpayband.io",
     "holders": 3342,
     "supply": "1385519802.9711978",
@@ -19929,8 +20124,8 @@
      "contract": "CAC743NYRBMS76L2DCPAXZTOEF6EJPKPVEC5OX2SXY7HOWNXISSLUE2C"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:48.052Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:55.016Z",
+    "ledger": 66011254,
     "homeDomain": "usdm1.com",
     "holders": 299,
     "supply": "1076530.3421403",
@@ -19998,7 +20193,7 @@
       "keys": [],
       "quantumExposed": false,
       "wasmHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
-      "summary": "custom contract (upgradeable; operator: one Ed25519 key)",
+      "summary": "custom contract (exports upgrade; operator: one Ed25519 key; administrator: one Ed25519 key)",
       "inspection": {
        "codeHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
        "functions": [
@@ -20087,6 +20282,14 @@
          "summary": "one Ed25519 key",
          "minKeys": 1,
          "quantumExposed": true
+        },
+        {
+         "name": "get_administrator",
+         "address": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+         "kind": "account",
+         "summary": "one Ed25519 key",
+         "minKeys": 1,
+         "quantumExposed": true
         }
        ],
        "sharedWith": 0
@@ -20125,7 +20328,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
-        "summary": "custom contract (upgradeable; operator: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; operator: one Ed25519 key; administrator: one Ed25519 key)",
         "inspection": {
          "codeHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
          "functions": [
@@ -20210,6 +20413,14 @@
           {
            "name": "get_operator",
            "address": "GAO7JPIIUF6NNBT4BAVBJTUUVHKAJK5VF22S33GUMTTV2YPRARRV7L7U",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
+          },
+          {
+           "name": "get_administrator",
+           "address": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
            "kind": "account",
            "summary": "one Ed25519 key",
            "minKeys": 1,
@@ -20282,7 +20493,7 @@
         "keys": [],
         "quantumExposed": false,
         "wasmHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
-        "summary": "custom contract (upgradeable; operator: one Ed25519 key)",
+        "summary": "custom contract (exports upgrade; operator: one Ed25519 key; administrator: one Ed25519 key)",
         "inspection": {
          "codeHash": "fa1066dfbfd31d00ebe4f908e73b58755afd4b783e7984e98e8d3d6111f74bac",
          "functions": [
@@ -20371,6 +20582,14 @@
            "summary": "one Ed25519 key",
            "minKeys": 1,
            "quantumExposed": true
+          },
+          {
+           "name": "get_administrator",
+           "address": "GDM5QWWXCMDTQMZAKMYTCI52LA7FWBHAZMU5NJLMIFHDJISJRP2ZWPKC",
+           "kind": "account",
+           "summary": "one Ed25519 key",
+           "minKeys": 1,
+           "quantumExposed": true
           }
          ],
          "sharedWith": 0
@@ -20418,8 +20637,8 @@
      "contract": "CANBKHJ6QH45HLE5UT45HNEQTEWORC5THHXNDG26W5UJDDCM4G2INAKP"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:47.691Z",
-    "ledger": 66011144,
+    "at": "2026-12-15T15:12:54.822Z",
+    "ledger": 66011254,
     "homeDomain": "wxt.wirexapp.com",
     "holders": 6325,
     "supply": "698202703.8335661",
@@ -20538,8 +20757,8 @@
      "contract": "CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:48.018Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:55.184Z",
+    "ledger": 66011254,
     "homeDomain": "xau.cl",
     "holders": 971,
     "supply": "23485904359.8333435",
@@ -20658,11 +20877,11 @@
      "contract": "CARXFLJ7DJ27TGS6WDOZATBUFKHEKXV7IXJX2QQDRON3A4SCEBXPXS3N"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:48.431Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:55.323Z",
+    "ledger": 66011254,
     "homeDomain": "zeam.money",
     "holders": 692,
-    "supply": "11.2295030",
+    "supply": "11.2295031",
     "flags": {
      "authRequired": false,
      "authRevocable": true,
@@ -20954,8 +21173,8 @@
      "contract": "CDTWNCTYO7B2AKGYGJLXVIKIGE2WKPIZ243XFVQG4OSL2TCU26CNVCBZ"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:48.332Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:55.524Z",
+    "ledger": 66011254,
     "homeDomain": "stellargold.net",
     "holders": 17977,
     "supply": "783540428.5733118",
@@ -21059,8 +21278,8 @@
      "contract": "CBBEPK2EKUTFPHU3T5MYEOME25P2RTIRSNPR6VSOMU3SZ3HXIMORBNZU"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:48.643Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:55.804Z",
+    "ledger": 66011254,
     "homeDomain": "kbtrading.org",
     "holders": 333,
     "supply": "5115.8121971",
@@ -21233,8 +21452,8 @@
      "contract": "CD2M4CE2QGE4BQGFL3KY5EZNQFQUMK7BGG5NG2JI7T77M6XDPBDQXMFP"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:48.749Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:55.980Z",
+    "ledger": 66011254,
     "homeDomain": "afreum.com",
     "holders": 4914,
     "supply": "20397851.2370042",
@@ -21338,8 +21557,8 @@
      "contract": "CDYBAPMSFHT3KRBCJH3SMCK3XQCHHKP2OSOHVNBNK6JZJRWW5KU7EGCX"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:48.937Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:56.095Z",
+    "ledger": 66011254,
     "homeDomain": "afreum.com",
     "holders": 5433,
     "supply": "191386437.8537534",
@@ -21443,8 +21662,8 @@
      "contract": "CB3PBCKWT66NKEGKN2F7KY53I7GGRY3SXB2LKYWU6MU3ARC47GQSWWRB"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:49.028Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:56.265Z",
+    "ledger": 66011254,
     "homeDomain": "clic.world",
     "holders": 3554,
     "supply": "987633677.6142166",
@@ -21617,8 +21836,8 @@
      "contract": "CAGP7HE5AOKFFPR5AM7ZUHH4VRALZ6OAL46PWQZA45OXQX2PPBIAWE5O"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:49.292Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:56.409Z",
+    "ledger": 66011254,
     "homeDomain": "dogelumens.com",
     "holders": 2496,
     "supply": "133564529956.0089874",
@@ -21737,8 +21956,8 @@
      "contract": "CAWY2NJVGFNRLA4OSGEKKJSS2JN5RHC4WXFQYPVTJ3QXSOR3AHCSLFBL"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:49.439Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:56.611Z",
+    "ledger": 66011254,
     "homeDomain": "dicinu.xmint.io",
     "holders": 1792,
     "supply": "5936031888.1114302",
@@ -21857,8 +22076,8 @@
      "contract": "CCFXEHMOS6EYRC2UMZGM4XQIEWJPZGDDU3MGCC3R2ZE6XFMILPAVZNZY"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:49.574Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:56.695Z",
+    "ledger": 66011254,
     "homeDomain": "sl8.online",
     "holders": 752,
     "supply": "20.7223011",
@@ -22067,8 +22286,8 @@
      "contract": "CC27CHV3XRKCQNPQ64CVZUKRQ6Y5BQYVH34ICR3HE5GN5BHD7ZX5NU5I"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:49.718Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:56.902Z",
+    "ledger": 66011254,
     "homeDomain": "ldex.lumendex.online",
     "holders": 2706,
     "supply": "99757212710.3625336",
@@ -22241,8 +22460,8 @@
      "contract": "CACM6ROBLOU4FAXBP2SQYZFVPNN6UKEAXADEMA5XVDOXM6M4X6Z65N37"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:49.846Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:56.980Z",
+    "ledger": 66011254,
     "homeDomain": "solsbank.com",
     "holders": 5349,
     "supply": "6544692803.1516781",
@@ -22346,8 +22565,8 @@
      "contract": "CCQHJZVWSJFPDR3COZHHPMH5CLXX3L6DS2CP7KK7YJ7A2QHOWOHBLMYR"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:50.021Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:57.199Z",
+    "ledger": 66011254,
     "homeDomain": "unitoken.web.app",
     "holders": 319,
     "supply": "9982502877.8980560",
@@ -22451,8 +22670,8 @@
      "contract": "CAIWTXVH4HG6ZSA3PA6PDKZVMMPUFTX3XREWF7KDBH7N65OFLLZDF7S3"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:50.143Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:57.396Z",
+    "ledger": 66011254,
     "homeDomain": "vend.stellarmint.io",
     "holders": 7907,
     "supply": "4999604112.5407686",
@@ -22625,8 +22844,8 @@
      "contract": "CCNYGZUY5XO2OL3PXE6EM3JKF7ZMRWV5FHPJFQ4J5PM7BEYAX5BTJWOR"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:50.297Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:57.511Z",
+    "ledger": 66011254,
     "homeDomain": "cleanshave.org",
     "holders": 338,
     "supply": "33183.1121054",
@@ -22730,8 +22949,8 @@
      "contract": "CCWF6SICG6NH2A6HZLLTDJXLSRCZKF2266UC56CKMNFHZXSV6B5Q4TVL"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:50.540Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:57.725Z",
+    "ledger": 66011254,
     "homeDomain": "neurotems-coin.site",
     "holders": 3201,
     "supply": "305894.8026805",
@@ -22850,8 +23069,8 @@
      "contract": "CBLFF4WPDYHCXLYQC32JT3FUPHBT5AWBF2MG3N3B23CXWNENMOSAQZ2Y"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:50.574Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:57.796Z",
+    "ledger": 66011254,
     "homeDomain": "afreum.com",
     "holders": 33970,
     "supply": "270945158.9310737",
@@ -22955,8 +23174,8 @@
      "contract": "CCSBHTGLR557BW4NWFZR7KQQSVIFEODLDWYXBGHDUGQWKNMDUHYUA6TQ"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:50.823Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:58.093Z",
+    "ledger": 66011254,
     "homeDomain": "afreum.com",
     "holders": 2226,
     "supply": "40064233.5966184",
@@ -23060,8 +23279,8 @@
      "contract": "CB7TZRLX3RNZEKV75VAMMC7VNXMKZIORJ45RLAHQ76EZM5HVVNCATO7S"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:50.919Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:58.169Z",
+    "ledger": 66011254,
     "homeDomain": "coin.bravepay.net",
     "holders": 1505,
     "supply": "99933446.6011787",
@@ -23180,8 +23399,8 @@
      "contract": "CBX33QSOVIMWX2HFG7DGZVCZGF3FQON4GEFLT6QAAXPMY3IHPOSKZBOM"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:51.195Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:58.497Z",
+    "ledger": 66011255,
     "homeDomain": "xau.cl",
     "holders": 434,
     "supply": "2237631325.6673560",
@@ -23300,8 +23519,8 @@
      "contract": "CBJYDJCVZOGS72YNNPWEVIYLMUV5GSC6VEJLVYXBPPSKNAHG46YEEHP3"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:51.204Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:58.467Z",
+    "ledger": 66011255,
     "homeDomain": "gratz.io",
     "holders": 2197,
     "supply": "991770695.6693558",
@@ -23474,8 +23693,8 @@
      "contract": "CDRAGD2HAI6EDPK626ENJLNMHB4QUVVW6BFYO34P26DBMP2ZB3CF6MDK"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:51.547Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:58.859Z",
+    "ledger": 66011255,
     "homeDomain": "lovecoin.stellarmint.io",
     "holders": 1871,
     "supply": "7638519277.4214344",
@@ -23669,8 +23888,8 @@
      "contract": "CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:51.537Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:58.903Z",
+    "ledger": 66011255,
     "homeDomain": "nafuloo.com",
     "holders": 1847,
     "supply": "5298325142.8119802",
@@ -23789,8 +24008,8 @@
      "contract": "CBH2J5CSQU76SGAHGLI3FUM2LMFUHGMTQH6SGYOSULNZCAMQZRIJDBDN"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:51.909Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:59.331Z",
+    "ledger": 66011255,
     "homeDomain": "mintx.co",
     "holders": 6340,
     "supply": "249945.7110815",
@@ -23984,10 +24203,10 @@
      "contract": "CA3DKSW4TPNNNFVIQCPUI7ESC7VA44EXBXUHOCW7WBRH3INW5CXNG3QZ"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:51.822Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:59.325Z",
+    "ledger": 66011255,
     "homeDomain": "cashpappa.com",
-    "holders": 6211,
+    "holders": 6212,
     "supply": "999986909545.0245361",
     "flags": {
      "authRequired": false,
@@ -24089,8 +24308,8 @@
      "contract": "CA2WTAY2BJADT7ERS2DGZFN2FPI2LYDBQHAPILWMA3F7OOA2YSPA45ZM"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:52.261Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:59.748Z",
+    "ledger": 66011255,
     "homeDomain": "paybo.club",
     "holders": 2072,
     "supply": "977159537.4975822",
@@ -24284,8 +24503,8 @@
      "contract": "CCIIWFVTXWBUMZKYQIMBENXOEKSZ2JLFCZ7RNXARJCRDQYFWDWH6SSKI"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:52.281Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:12:59.703Z",
+    "ledger": 66011255,
     "homeDomain": "mintx.co",
     "holders": 6736,
     "supply": "249942.5766970",
@@ -24479,8 +24698,8 @@
      "contract": "CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:52.662Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:13:00.137Z",
+    "ledger": 66011255,
     "homeDomain": "real8.org",
     "holders": 237,
     "supply": "8648180068.0382538",
@@ -24674,8 +24893,8 @@
      "contract": "CD24UEGIRX3B3Z2FF4EIXPTB5ZPDNL2FZ2WQHC7MHVAKZ5HIASFCRBTP"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:52.588Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:13:00.067Z",
+    "ledger": 66011255,
     "homeDomain": "sl8.online",
     "holders": 719,
     "supply": "1245.8617447",
@@ -24884,8 +25103,8 @@
      "contract": "CBDGSZPJ622XCHROYPRUFV3B3NEZOC23HW7LRBKJUVVWFUH6GE7NV3OD"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:52.891Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:13:00.353Z",
+    "ledger": 66011255,
     "homeDomain": "smartlands.io",
     "holders": 23863,
     "supply": "1120256.8122358",
@@ -25058,8 +25277,8 @@
      "contract": "CAPNVCBNSCRMBPEWGKTYIPBGQVSWDJRV67FLH3ILIPXHUFDYIR3UX3FL"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:52.936Z",
-    "ledger": 66011145,
+    "at": "2026-12-15T15:13:00.429Z",
+    "ledger": 66011255,
     "homeDomain": "slx.sl8.online",
     "holders": 282,
     "supply": "48977.2014685",
@@ -25340,8 +25559,8 @@
      "contract": "CC6ND3DVRKSSYAZVNRF63XPZUDMPCQPHCMQSTY6FHNM6ZIAAMDOLRENJ"
     },
     "network": "public",
-    "at": "2026-12-15T15:03:53.256Z",
-    "ledger": 66011146,
+    "at": "2026-12-15T15:13:00.751Z",
+    "ledger": 66011255,
     "homeDomain": "donttreadtoken.com",
     "holders": 432,
     "supply": "24999947230.4771194",

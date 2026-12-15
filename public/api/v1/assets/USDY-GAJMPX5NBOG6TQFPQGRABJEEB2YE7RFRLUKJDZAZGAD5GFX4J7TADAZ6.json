@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:03:53.258Z"
+  "at": "2026-12-15T15:13:00.754Z"
  },
  "code": "USDY",
  "issuer": "GAJMPX5NBOG6TQFPQGRABJEEB2YE7RFRLUKJDZAZGAD5GFX4J7TADAZ6",
  "contract": "CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP",
- "ledger": 66011143,
+ "ledger": 66011252,
  "level": "single-key",
  "headline": "One Ed25519 key (GAJM…DAZ6) can create supply, freeze holders, claw back balances and change the rules",
  "quantumExposed": true,
@@ -25,7 +25,7 @@
      "kind": "contract",
      "address": "CCD3RTQ4YBRLNPIVPT7LQUGT7VXZFIYYOG7ISGOCFMHUT6C6QT6MMBCH",
      "minKeys": 1,
-     "summary": "custom contract (upgradeable; owner: one Ed25519 key)"
+     "summary": "custom contract (exports upgrade; authorizer, owner: one Ed25519 key)"
     }
    ]
   },
@@ -43,7 +43,7 @@
      "kind": "contract",
      "address": "CCD3RTQ4YBRLNPIVPT7LQUGT7VXZFIYYOG7ISGOCFMHUT6C6QT6MMBCH",
      "minKeys": 1,
-     "summary": "custom contract (upgradeable; owner: one Ed25519 key)"
+     "summary": "custom contract (exports upgrade; authorizer, owner: one Ed25519 key)"
     }
    ]
   },
@@ -61,7 +61,7 @@
      "kind": "contract",
      "address": "CCD3RTQ4YBRLNPIVPT7LQUGT7VXZFIYYOG7ISGOCFMHUT6C6QT6MMBCH",
      "minKeys": 1,
-     "summary": "custom contract (upgradeable; owner: one Ed25519 key)"
+     "summary": "custom contract (exports upgrade; authorizer, owner: one Ed25519 key)"
     }
    ]
   },
@@ -79,7 +79,7 @@
      "kind": "contract",
      "address": "CCD3RTQ4YBRLNPIVPT7LQUGT7VXZFIYYOG7ISGOCFMHUT6C6QT6MMBCH",
      "minKeys": 1,
-     "summary": "custom contract (upgradeable; owner: one Ed25519 key)"
+     "summary": "custom contract (exports upgrade; authorizer, owner: one Ed25519 key)"
     }
    ]
   }

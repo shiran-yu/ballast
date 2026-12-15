@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:03:53.258Z"
+  "at": "2026-12-15T15:13:00.754Z"
  },
  "code": "EURC",
  "issuer": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
  "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
- "ledger": 66011142,
+ "ledger": 66011251,
  "level": "multisig",
  "headline": "Classical multisig: 2 of 4 keys",
  "quantumExposed": true,
@@ -25,7 +25,7 @@
      "kind": "contract",
      "address": "CDCGJQS74ZKTL6TSP6JCXLEKOFO7RSA76QQCJD7PIIRZ2RLKPRZRHLRP",
      "minKeys": 1,
-     "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)"
+     "summary": "custom contract (exports upgrade; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)"
     }
    ]
   },
@@ -43,7 +43,7 @@
      "kind": "contract",
      "address": "CDCGJQS74ZKTL6TSP6JCXLEKOFO7RSA76QQCJD7PIIRZ2RLKPRZRHLRP",
      "minKeys": 1,
-     "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)"
+     "summary": "custom contract (exports upgrade; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)"
     }
    ]
   },
@@ -66,7 +66,7 @@
      "kind": "contract",
      "address": "CDCGJQS74ZKTL6TSP6JCXLEKOFO7RSA76QQCJD7PIIRZ2RLKPRZRHLRP",
      "minKeys": 1,
-     "summary": "custom contract (upgradeable; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)"
+     "summary": "custom contract (exports upgrade; admin: 2 of 4 keys; owner: 2 of 4 keys; pauser: 2 of 4 keys; blocklister: one Ed25519 key)"
     }
    ]
   }

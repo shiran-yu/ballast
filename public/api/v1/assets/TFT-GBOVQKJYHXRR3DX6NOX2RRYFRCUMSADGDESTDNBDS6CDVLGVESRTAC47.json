@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:03:53.258Z"
+  "at": "2026-12-15T15:13:00.754Z"
  },
  "code": "TFT",
  "issuer": "GBOVQKJYHXRR3DX6NOX2RRYFRCUMSADGDESTDNBDS6CDVLGVESRTAC47",
  "contract": "CCXY3CNHSU2DPUOZFKNNH67IVRMBRCATX4SABDSLBY5LAJI66LRLHTJQ",
- "ledger": 66011144,
+ "ledger": 66011253,
  "level": "single-key",
  "headline": "Any one of 3 keys (11 signers in total) (GBOV…AC47) can create supply, freeze holders and change the rules",
  "quantumExposed": true,
