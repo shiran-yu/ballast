@@ -3,6 +3,7 @@ import { Network } from './pages/Network.tsx';
 import { AssetReport } from './pages/AssetReport.tsx';
 import { Govern } from './pages/Govern.tsx';
 import { Migrate } from './pages/Migrate.tsx';
+import { Integrate } from './pages/Integrate.tsx';
 
 export function App() {
   const [page, ...rest] = useRoute();
@@ -11,6 +12,7 @@ export function App() {
   if (page === 'asset' && rest.length >= 3) body = <AssetReport net={rest[0]} code={rest[1]} issuer={rest[2]} />;
   else if (page === 'govern') body = <Govern id={rest[0]} key={rest[0] ?? ''} />;
   else if (page === 'migrate') body = <Migrate />;
+  else if (page === 'integrate') body = <Integrate />;
   else body = <Network />;
 
   const nav = (href: string, label: string, on: boolean) => (
@@ -28,6 +30,7 @@ export function App() {
           {nav('#/', 'Network report', tab === '' || tab === 'asset')}
           {nav('#/migrate', 'Migrate', tab === 'migrate')}
           {nav('#/govern', 'Governor console', tab === 'govern')}
+          {nav('#/integrate', 'For integrators', tab === 'integrate')}
         </nav>
         <span className="net">Reports: mainnet · Governor: testnet · Protocol 30</span>
       </header>
