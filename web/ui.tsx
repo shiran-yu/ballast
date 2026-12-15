@@ -53,9 +53,12 @@ export const fmtInt = (n?: number) => (n === undefined ? '–' : n.toLocaleStrin
 export function errText(e: unknown): string {
   const m = String((e as Error)?.message ?? e);
   const code = m.match(/Error\(Contract, #(\d+)\)/);
-  if (code) return `${CONTRACT_ERRORS[Number(code[1])] ?? 'contract error'} (contract error #${code[1]})`;
+  if (code) return contractError(Number(code[1]));
   return m.split('\n')[0].slice(0, 240);
 }
+
+/** Readable text for a governor error code, as errText shows it. */
+export const contractError = (n: number) => `${CONTRACT_ERRORS[n] ?? 'contract error'} (contract error #${n})`;
 
 /** Governor error codes, mirrored from contracts/governor/src/lib.rs. */
 const CONTRACT_ERRORS: Record<number, string> = {
