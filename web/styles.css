@@ -115,4 +115,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule);
   .grid2 { grid-template-columns: 1fr; }
   .hero .big { font-size: 32px; }
   .hide-sm { display: none; }
+  header.top { flex-wrap: wrap; gap: 8px 20px; }
+  header.top nav { flex-wrap: wrap; gap: 8px 16px; }
+  header.top .net { margin-left: 0; width: 100%; }
+  table { display: block; overflow-x: auto; }
 }
