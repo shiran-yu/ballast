@@ -296,7 +296,7 @@ function AssetReportView({ net, code, issuer }: { net: string; code: string; iss
             <p className="lede">{headlineBody(r.headline, r.level)}.</p>
             <small>
               Live at ledger {fmtInt(r.ledger)}, {new Date(r.at).toISOString().slice(0, 16).replace('T', ' ')} UTC.
-              {!r.native && ` ${fmtInt(r.holders)} holders (accounts and contracts).`}
+              {!r.native && ` ${fmtInt(r.holders)} holder${r.holders === 1 ? '' : 's'} (accounts and contracts).`}
             </small>
           </>
         )}

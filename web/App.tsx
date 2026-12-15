@@ -31,9 +31,9 @@ export function App() {
           Ballast
         </a>
         <nav>
-          {nav('#/', 'Network report', tab === '' || tab === 'asset')}
+          {nav('#/', 'Network report', tab === '' || (tab === 'asset' && rest[0] !== 'testnet'))}
           {nav('#/migrate', 'Migrate', tab === 'migrate')}
-          {nav('#/govern', 'Governor console', tab === 'govern')}
+          {nav('#/govern', 'Governor console', tab === 'govern' || (tab === 'asset' && rest[0] === 'testnet'))}
           {nav('#/integrate', 'For integrators', tab === 'integrate')}
         </nav>
         <span className="net">Reports: mainnet · Governor: testnet · Protocol 30</span>
