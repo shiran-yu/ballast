@@ -34,7 +34,7 @@ export const TESTNET_REPORT: ReportNet = {
 
 /** Wasm hash of the current Ballast Governor release; older builds are reported as custom contracts. */
 export const BALLAST_WASM: Record<string, string> = {
-  '83399008b397cf917512bc9125d2b71d479b3b1871e92c743d1bdc661c735a08': 'ballast-governor 0.4.0',
+  'faa84a6826460a4b9c036de134429d79a9570d7fb5fa9fda3d3c210871657c5e': 'ballast-governor 0.5.0',
 };
 
 export type SignerType = 'ed25519_public_key' | 'sha256_hash' | 'preauth_tx' | 'ed25519_signed_payload';
