@@ -77,8 +77,11 @@ export interface RoleHolder {
 export interface Inspection {
   codeHash: string;
   functions: string[];
+  /** The code can change: the spec exports an upgrade entry point, or a CAP-85 code owner can replace it. */
   upgradeable: boolean;
   roles: RoleHolder[];
+  /** Owner of the CAP-85 external reference the contract runs; it can replace the code. */
+  codeOwner?: RoleHolder;
   /** Other scanned assets whose admin runs the same code (set by scripts/scan.ts). */
   sharedWith?: number;
 }
@@ -109,7 +112,8 @@ export function inspectionSummary(i: Inspection): string {
     if (!g.labels.includes(label)) g.labels.push(label);
     groups.set(r.address, g);
   }
-  const parts = [i.upgradeable ? 'exports upgrade' : 'no upgrade function', ...[...groups.values()].map((g) => `${g.labels.join(', ')}: ${g.summary}`)];
+  const code = i.codeOwner ? `code can be replaced by its code owner, ${i.codeOwner.summary}` : i.upgradeable ? 'exports upgrade' : 'no upgrade function';
+  const parts = [code, ...[...groups.values()].map((g) => `${g.labels.join(', ')}: ${g.summary}`)];
   return `custom contract (${parts.join('; ')})`;
 }
 
@@ -128,6 +132,8 @@ export interface Report {
   network: string;
   /** False when Horizon knows no such asset and its SAC is not deployed: the verdict then describes the issuer account only. */
   exists: boolean;
+  /** Native XLM: no issuer account; `asset.issuer` is "native". */
+  native?: boolean;
   at: string;
   ledger?: number;
   homeDomain?: string;
@@ -403,7 +409,7 @@ export class Reporter {
    * who its role getters name. Accounts are resolved to keys; contracts only to their code hash.
    * Best-effort: any read failure returns undefined; a getter that errors or returns None is skipped.
    */
-  async inspect(id: string, wasmHash: string): Promise<Inspection | undefined> {
+  async inspect(id: string, wasmHash: string, codeOwner?: string): Promise<Inspection | undefined> {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const facts = specFacts(await this.spec(wasmHash));
@@ -411,22 +417,31 @@ export class Reporter {
         for (const name of facts.roleGetters) {
           const v = await this.view(id, name);
           if (!v || v.type !== 'scvAddress') continue;
-          const address = Address.fromScVal(v).toString();
-          if (address.startsWith('G')) {
-            const a = effective(address, await this.account(address), 'med', name);
-            roles.push({ name, address, kind: a.kind as RoleHolder['kind'], summary: a.summary, minKeys: a.minKeys, quantumExposed: a.quantumExposed });
-          } else if (address.startsWith('C')) {
-            const { wasmHash: h } = await this.code(address);
-            const release = h ? BALLAST_WASM[h] : undefined;
-            const summary = release ? `contract running ${release} code` : h ? `contract with code ${h.slice(0, 8)}…` : 'contract (code not readable)';
-            roles.push({ name, address, kind: 'contract', summary, ...(h ? { wasmHash: h } : {}) });
-          }
+          const role = await this.holder(name, Address.fromScVal(v).toString());
+          if (role) roles.push(role);
         }
-        return { codeHash: wasmHash, functions: facts.functions, upgradeable: facts.upgradeable, roles };
+        // A CAP-85 code owner can swap the code, so the contract counts as upgradeable whatever it exports.
+        const owner = codeOwner ? await this.holder('code owner', codeOwner) : undefined;
+        return { codeHash: wasmHash, functions: facts.functions, upgradeable: facts.upgradeable || !!codeOwner, roles, ...(owner ? { codeOwner: owner } : {}) };
       } catch {
         // Public RPCs rate-limit: one retry after a pause, then give up without failing the report.
         if (attempt === 0) await new Promise((r) => setTimeout(r, this.retryMs));
       }
+    }
+    return undefined;
+  }
+
+  /** Accounts resolve to their keys (medium threshold, as Soroban authorises them); contracts only to their code hash. */
+  private async holder(name: string, address: string): Promise<RoleHolder | undefined> {
+    if (address.startsWith('G')) {
+      const a = effective(address, await this.account(address), 'med', name);
+      return { name, address, kind: a.kind as RoleHolder['kind'], summary: a.summary, minKeys: a.minKeys, quantumExposed: a.quantumExposed };
+    }
+    if (address.startsWith('C')) {
+      const { wasmHash: h } = await this.code(address);
+      const release = h ? BALLAST_WASM[h] : undefined;
+      const summary = release ? `contract running ${release} code` : h ? `contract with code ${h.slice(0, 8)}…` : 'contract (code not readable)';
+      return { name, address, kind: 'contract', summary, ...(h ? { wasmHash: h } : {}) };
     }
     return undefined;
   }
@@ -480,7 +495,7 @@ export class Reporter {
         },
       };
     }
-    const inspection = wasmHash ? await this.inspect(id, wasmHash) : undefined;
+    const inspection = wasmHash ? await this.inspect(id, wasmHash, codeOwner) : undefined;
     return {
       kind: 'contract',
       address: id,
@@ -490,17 +505,19 @@ export class Reporter {
       // Role holders may use classical keys, but what a role can do is up to the contract's code.
       quantumExposed: false,
       wasmHash,
-      summary: codeOwner
-        ? `custom contract whose code ${short(codeOwner)} can replace (CAP-85 reference)`
-        : inspection
-          ? inspectionSummary(inspection)
+      summary: inspection
+        ? inspectionSummary(inspection)
+        : codeOwner
+          ? `custom contract whose code can be replaced by its code owner ${short(codeOwner)} (CAP-85 reference)`
           : 'custom contract: its code decides; review it',
       ...(inspection ? { inspection } : {}),
     };
   }
 
+  /** `report('XLM', 'native')` describes native lumens; an issued asset coded XLM keeps its G… issuer. */
   async report(code: string, issuer: string): Promise<Report> {
-    const asset = code === 'XLM' ? Asset.native() : new Asset(code, issuer);
+    if (isNative(code, issuer)) return this.nativeReport();
+    const asset = new Asset(code, issuer);
     const contract = asset.contractId(this.net.passphrase);
     const [acct, stats, deployed, ledger] = await Promise.all([this.account(issuer), this.assetStats(code, issuer), this.sacDeployed(contract), this.latestLedger()]);
     // Soroban authorises a classic account at its medium threshold.
@@ -526,7 +543,7 @@ export class Reporter {
     return {
       asset: { code, issuer, contract },
       network: this.net.name,
-      exists: code === 'XLM' || stats.found || deployed,
+      exists: stats.found || deployed,
       at: new Date().toISOString(),
       ledger,
       homeDomain: acct?.home_domain,
@@ -551,6 +568,63 @@ export class Reporter {
       ],
     };
   }
+
+  /** Native lumens: no issuer account holds any power, and the native SAC has no admin. */
+  private async nativeReport(): Promise<Report> {
+    const contract = Asset.native().contractId(this.net.passphrase);
+    const [deployed, ledger] = await Promise.all([this.sacDeployed(contract), this.latestLedger()]);
+    const none: Authority = { kind: 'account', address: 'native', role: 'no issuer', minKeys: 0, keys: [], quantumExposed: false, summary: 'native asset: no issuer account' };
+    const power = (id: Power['id'], label: string, note: string): Power => ({ id, label, enabled: false, note, holders: [] });
+    const ex = this.net.explorer;
+    return {
+      asset: { code: 'XLM', issuer: 'native', contract },
+      network: this.net.name,
+      exists: true,
+      native: true,
+      at: new Date().toISOString(),
+      ledger,
+      flags: { authRequired: false, authRevocable: false, authImmutable: false, clawbackEnabled: false },
+      issuer: none,
+      issuerLow: none,
+      issuerHigh: none,
+      sac: { deployed },
+      powers: [
+        power('mint', 'Create new supply', 'no issuer account: no key can create lumens; the supply follows protocol rules'),
+        power('freeze', 'Freeze a holder', 'native lumens have no authorization flags: no holder can be frozen'),
+        power('clawback', 'Claw back balances', 'native lumens cannot be clawed back'),
+        power('rules', 'Change keys, flags or admin', 'no issuer keys or flags, and the native asset contract has no admin; protocol changes need a validator vote'),
+      ],
+      level: 'fixed',
+      headline: 'Native XLM: no issuer; supply follows protocol rules',
+      quantumExposed: false,
+      notes: [],
+      evidence: [
+        { label: 'Latest ledger, with total lumens (Horizon JSON)', url: `${this.net.horizon}/ledgers?order=desc&limit=1` },
+        { label: 'XLM on StellarExpert', url: `${ex}/asset/XLM` },
+        ...(deployed ? [{ label: 'Native asset contract', url: `${ex}/contract/${contract}` }] : []),
+      ],
+    };
+  }
+}
+
+/** Native lumens: code XLM with no issuer, or the issuer written as "native". */
+export const isNative = (code: string, issuer?: string) => code === 'XLM' && (!issuer || issuer === 'native');
+
+/** Caveats for pre-authorised transaction and hash-preimage signers of one account; `who` starts the sentence. */
+function signerNotes(who: string, all: { key: string; weight: number; type: string }[]): string[] {
+  const signers = all.filter((s) => s.weight > 0);
+  const pre = signers.filter((s) => s.type === 'preauth_tx');
+  const hash = signers.filter((s) => s.type === 'sha256_hash');
+  const notes: string[] = [];
+  if (pre.length)
+    notes.push(
+      `${who} has ${pre.length} pre-authorised transaction signer${pre.length > 1 ? 's' : ''} (${pre.map((s) => short(s.key)).join(', ')}): for each, only its hash is on the ledger, so what the transaction does is unknown: it could create supply, freeze, or change signers and flags. Ballast counts it at its full weight wherever it reaches a threshold, alone or with keys, so the account is never reported as locked while it exists; when it reaches a threshold alone the verdict is "one key can act", the most severe level, because no further signature is needed. It is not an Ed25519 key, so it is not counted as quantum-exposed. It is removed when its transaction is applied; the ledger does not show whether that transaction has expired.`,
+    );
+  if (hash.length)
+    notes.push(
+      `${who} has ${hash.length} hash-preimage signer${hash.length > 1 ? 's' : ''} (${hash.map((s) => short(s.key)).join(', ')}). Whoever knows the preimage can sign; it does not rely on Ed25519, so it is not counted as quantum-exposed, but it is not a post-quantum signature scheme either. The preimage becomes public in the first transaction it signs, and anyone can then sign with it until the signer is removed.`,
+    );
+  return notes;
 }
 
 const VERB: Record<Power['id'], string> = { mint: 'create supply', freeze: 'freeze holders', clawback: 'claw back balances', rules: 'change the rules' };
@@ -675,7 +749,8 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
   } else if (active.every((a) => a.governor)) {
     level = 'pq-governed';
     headline = `Post-quantum governed: ${active[0].summary}`;
-  } else if (active.some((a) => a.kind === 'contract' && !a.governor) && !quantumExposed && !active.some(soloKey)) {
+  } else if (active.every((a) => a.kind === 'contract')) {
+    // Only when no account can act: an unlocked issuer (even one not on Ed25519 alone) is never hidden behind the contract.
     level = 'custom-contract';
     headline = 'Controlled by a custom contract; review its code';
   } else if (active.some(soloKey)) {
@@ -696,19 +771,19 @@ export function assess(issuer: string, acct: HorizonAccount | null, admin: Autho
         : `Classical multisig: ${a.summary}`;
   }
 
-  // Signer types whose effect the verdict cannot see from the ledger.
-  const signers = acct?.signers.filter((s) => s.weight > 0) ?? [];
-  const pre = signers.filter((s) => s.type === 'preauth_tx');
-  const hash = signers.filter((s) => s.type === 'sha256_hash');
-  const notes: string[] = [];
-  if (pre.length)
+  // Signer types whose effect the verdict cannot see from the ledger, on the issuer and on a separate G… SAC admin.
+  const notes = signerNotes('The issuer', acct?.signers ?? []);
+  if (adminPath?.kind === 'account') notes.push(...signerNotes(`The SAC admin account (${short(adminPath.address)})`, adminPath.keys));
+  // AUTH_REQUIRED: a new trustline holds nothing until authorized (AllowTrust/SetTrustLineFlags at low, or SAC set_authorized).
+  if (flags.authRequired) {
+    const approvers = uniq([freezeStep, adminPath]);
     notes.push(
-      `The issuer has ${pre.length} pre-authorised transaction signer${pre.length > 1 ? 's' : ''} (${pre.map((s) => short(s.key)).join(', ')}): for each, only its hash is on the ledger, so what the transaction does is unknown: it could create supply, freeze, or change signers and flags. Ballast counts it at its full weight wherever it reaches a threshold, alone or with keys, so the issuer is never reported as locked while it exists; when it reaches a threshold alone the verdict is "one key can act", the most severe level, because no further signature is needed. It is not an Ed25519 key, so it is not counted as quantum-exposed. It is removed when its transaction is applied; the ledger does not show whether that transaction has expired.`,
+      `AUTH_REQUIRED is set: new holders need the issuer's approval (trustline authorization, low threshold) before they can hold the asset. ` +
+        (approvers.length
+          ? `Who can approve: ${approvers.map((a) => `${a.role}: ${a.summary} (${short(a.address)})`).join('; ')}.`
+          : 'No key or contract can give that approval, so new trustlines stay unauthorized.'),
     );
-  if (hash.length)
-    notes.push(
-      `The issuer has ${hash.length} hash-preimage signer${hash.length > 1 ? 's' : ''} (${hash.map((s) => short(s.key)).join(', ')}). Whoever knows the preimage can sign; it does not rely on Ed25519, so it is not counted as quantum-exposed, but it is not a post-quantum signature scheme either. The preimage becomes public in the first transaction it signs, and anyone can then sign with it until the signer is removed.`,
-    );
+  }
 
   return { flags, powers, level, headline, quantumExposed, issuer: issuerMed, issuerLow, issuerHigh, notes };
 }

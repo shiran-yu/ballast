@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Address, contract, nativeToScVal, xdr } from '@stellar/stellar-sdk';
+import { Address, Asset, contract, nativeToScVal, xdr } from '@stellar/stellar-sdk';
 import { type Authority, type ClassicSigner, type HorizonAccount, MAINNET, Reporter, accountAuthority, assess, effective, minSigners, soloEd25519 } from '../lib/report.ts';
 import { BALLAST_WASM } from '../lib/report.ts';
+import { assetKey, toApiAsset } from '../lib/api.ts';
 
 const ISSUER = 'GACQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKG7N';
 const flags = (o: Partial<HorizonAccount['flags']> = {}) => ({
@@ -267,6 +268,52 @@ describe('assess', () => {
     expect(classic.notes).toEqual([]);
   });
 
+  it('calls it a custom contract only when every active authority is a contract', () => {
+    const custom: Authority = { kind: 'contract', address: governor.address, role: 'SAC admin contract', minKeys: 1, keys: [], quantumExposed: false, summary: 'custom contract' };
+    // Unlocked issuers that are not quantum-exposed and need 2 signers: still multisig beside the custom admin.
+    const hashes = assess(ISSUER, acct([hash('H1', 1), hash('H2', 1)], [2, 2, 2]), custom, false);
+    expect(hashes.level).toBe('multisig');
+    expect(hashes.quantumExposed).toBe(false);
+    expect(hashes.headline).toMatch(/^Multisig with a hash-preimage signer: 2 of 2 signers/);
+    const mixed = assess(ISSUER, acct([ed('A', 1), hash('H', 1)], [2, 2, 2]), custom, false);
+    expect(mixed.level).toBe('multisig');
+    const pre = assess(ISSUER, acct([ed('A', 1), preauth('P', 1)], [2, 2, 2]), custom, false);
+    expect(pre.level).toBe('multisig');
+    // Locked issuer: only the contract can act.
+    expect(assess(ISSUER, acct([ed(ISSUER, 0)], [1, 1, 1]), custom, false).level).toBe('custom-contract');
+  });
+
+  it('gives a separate SAC admin account the same signer notes as the issuer', () => {
+    const ADMIN = 'GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H';
+    const issuer = acct([ed('A', 1), ed('B', 1)], [2, 2, 2]);
+    const admin = effective(ADMIN, acct([ed(ADMIN, 1), preauth('TPRE', 1), hash('XH', 1)], [2, 2, 2]), 'med', 'SAC admin account');
+    const r = assess(ISSUER, issuer, admin, false);
+    const notes = r.notes.join(' ');
+    expect(notes).toMatch(/^The SAC admin account \(GBRP…OX2H\) has 1 pre-authorised transaction signer/);
+    expect(notes).toMatch(/only its hash is on the ledger/);
+    expect(notes).toMatch(/The SAC admin account \(GBRP…OX2H\) has 1 hash-preimage signer/);
+    expect(notes).toMatch(/preimage becomes public/);
+    expect(notes).not.toMatch(/The issuer has/);
+    // An admin that is the issuer is not described twice.
+    const same = acct([ed(ISSUER, 1), preauth('TPRE', 1)], [2, 2, 2]);
+    expect(assess(ISSUER, same, { ...effective(ISSUER, same, 'med', 'issuer account'), role: 'SAC admin (the issuer)' }, true).notes).toHaveLength(1);
+  });
+
+  it('notes who can approve new holders when AUTH_REQUIRED is set', () => {
+    const open = assess(ISSUER, acct([ed(ISSUER, 1)], [0, 0, 0], flags({ auth_required: true })), undefined, undefined);
+    expect(open.flags.authRequired).toBe(true);
+    expect(open.powers.map((p) => p.id)).toEqual(['mint', 'freeze', 'clawback', 'rules']);
+    expect(open.notes).toEqual([
+      `AUTH_REQUIRED is set: new holders need the issuer's approval (trustline authorization, low threshold) before they can hold the asset. Who can approve: issuer account: one Ed25519 key (GACQ…KG7N).`,
+    ]);
+    const custom: Authority = { kind: 'contract', address: governor.address, role: 'SAC admin contract', minKeys: 1, keys: [], quantumExposed: false, summary: 'custom contract' };
+    const locked = assess(ISSUER, acct([ed(ISSUER, 0)], [1, 1, 1], flags({ auth_required: true })), custom, false);
+    expect(locked.notes[0]).toMatch(/Who can approve: SAC admin contract: custom contract \(CAEQ…TD2L\)\.$/);
+    const nobody = assess(ISSUER, acct([ed(ISSUER, 0)], [1, 1, 1], flags({ auth_required: true })), undefined, undefined);
+    expect(nobody.notes[0]).toMatch(/No key or contract can give that approval, so new trustlines stay unauthorized/);
+    expect(assess(ISSUER, acct([ed(ISSUER, 1)], [0, 0, 0]), undefined, undefined).notes).toEqual([]);
+  });
+
   it('lets a separate SAC admin freeze once the issuer turns AUTH_REVOCABLE on', () => {
     // soroban-env-host SAC: set_authorized(false) reads the issuer's live AUTH_REVOCABLE flag.
     const custom: Authority = { kind: 'contract', address: governor.address, role: 'SAC admin contract', minKeys: 1, keys: [], quantumExposed: false, summary: 'custom contract' };
@@ -416,6 +463,21 @@ describe('Reporter.contractAuthority inspection', () => {
     expect(noHash.inspection?.upgradeable).toBe(false);
   });
 
+  it('marks code behind a CAP-85 reference as replaceable and resolves its code owner', async () => {
+    const OTHER = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
+    const { r } = stub([fn('pause')], {}, { [OWNER]: acct([ed(OWNER, 1)], [0, 0, 0]) });
+    const owned = (codeOwner: string) => Object.assign(r, { code: async (id: string) => (id === ADMIN ? { wasmHash: CUSTOM, codeOwner } : { wasmHash: 'cd'.repeat(32) }) });
+    const a = await owned(OWNER).contractAuthority(ADMIN, 'SAC admin contract');
+    expect(a.inspection?.upgradeable).toBe(true);
+    expect(a.inspection?.codeOwner).toEqual({ name: 'code owner', address: OWNER, kind: 'account', summary: 'one Ed25519 key', minKeys: 1, quantumExposed: true });
+    expect(a.summary).toBe('custom contract (code can be replaced by its code owner, one Ed25519 key)');
+    const c = await owned(OTHER).contractAuthority(ADMIN, 'SAC admin contract');
+    expect(c.inspection?.codeOwner).toEqual({ name: 'code owner', address: OTHER, kind: 'contract', summary: `contract with code ${'cd'.repeat(4)}…`, wasmHash: 'cd'.repeat(32) });
+    // Without a readable spec the owner is still named.
+    Object.assign(r, { spec: async () => Promise.reject(new Error('rpc 503')) });
+    expect((await owned(OWNER).contractAuthority(ADMIN, 'x')).summary).toBe('custom contract whose code can be replaced by its code owner GACQ…KG7N (CAP-85 reference)');
+  });
+
   it('leaves inspection undefined when the RPC fails', async () => {
     const a = await stub([], {}, {}, true).r.contractAuthority(ADMIN, 'SAC admin contract');
     expect(a.inspection).toBeUndefined();
@@ -512,5 +574,47 @@ describe('Reporter.report on an asset that does not exist', () => {
     expect((await stub(true, false).report('REAL', ISSUER)).exists).toBe(true);
     // A deployed SAC is enough: the asset contract exists even without trustlines.
     expect((await stub(false, true).report('WRAP', ISSUER)).exists).toBe(true);
+  });
+});
+
+describe('Reporter.report on native XLM', () => {
+  // Only the ledger and the native SAC are read; an issuer read would fail ("native" is no account).
+  const stub = (): Reporter => {
+    const r = new Reporter();
+    const fail = async () => Promise.reject(new Error('no issuer to read'));
+    Object.assign(r, { account: fail, assetStats: fail, view: fail, sacDeployed: async () => true, latestLedger: async () => 7 });
+    return r;
+  };
+
+  it('reports no issuer powers and a clear headline', async () => {
+    const r = await stub().report('XLM', 'native');
+    expect(r.native).toBe(true);
+    expect(r.level).toBe('fixed');
+    expect(r.headline).toBe('Native XLM: no issuer; supply follows protocol rules');
+    expect(r.exists).toBe(true);
+    expect(r.quantumExposed).toBe(false);
+    expect(r.asset).toEqual({ code: 'XLM', issuer: 'native', contract: Asset.native().contractId(MAINNET.passphrase) });
+    expect(r.powers.map((p) => p.id)).toEqual(['mint', 'freeze', 'clawback', 'rules']);
+    expect(r.powers.every((p) => !p.enabled && !p.holders.length)).toBe(true);
+    expect(r.sac).toEqual({ deployed: true });
+    expect(r.evidence.map((e) => e.url).join(' ')).not.toMatch(/accounts\/native/);
+    expect(r.ledger).toBe(7);
+    // The API forms of the report do not throw.
+    expect(toApiAsset(r, 'now').links.liveReport).toBe('#/asset/public/XLM/native');
+    expect(assetKey('XLM', 'native')).toBe('XLM-native');
+  });
+
+  it('treats an issued asset coded XLM as an issued asset', async () => {
+    const r = new Reporter();
+    Object.assign(r, {
+      account: async () => acct([ed(ISSUER, 1)], [0, 0, 0]),
+      assetStats: async () => ({ found: true, holders: 1 }),
+      sacDeployed: async () => false,
+      latestLedger: async () => 7,
+    });
+    const x = await r.report('XLM', ISSUER);
+    expect(x.native).toBeUndefined();
+    expect(x.level).toBe('single-key');
+    expect(x.asset.contract).toBe(new Asset('XLM', ISSUER).contractId(MAINNET.passphrase));
   });
 });

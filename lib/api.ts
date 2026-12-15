@@ -64,6 +64,7 @@ const POWER_ORDER: Power['id'][] = ['mint', 'freeze', 'clawback', 'rules'];
 
 /** File stem for an asset; refuses anything that is not a Stellar code and issuer. */
 export function assetKey(code: string, issuer: string): string {
+  if (code === 'XLM' && issuer === 'native') return 'XLM-native';
   if (!/^[A-Za-z0-9]{1,12}$/.test(code)) throw new Error(`bad asset code: ${code}`);
   if (!/^G[A-Z2-7]{55}$/.test(issuer)) throw new Error(`bad issuer: ${issuer}`);
   return `${code}-${issuer}`;
