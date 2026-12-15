@@ -154,7 +154,9 @@ held mint goes through. A proposal signature replayed as an approval is refused.
 Check it yourself: `npx tsx scripts/report.ts QBOND GCRKQ6YYGTNXMFSYYNXSQKSV6VTISQ4WQWI6LWCC5DRRAARPFEWAJTMV --testnet`
 prints `verdict: pq-governed  Post-quantum governed: Ballast Governor: 2 of 4 ML-DSA-65 signers, 3 of 4 for admin, policy and signer changes`.
 Testnet is reset from time to time; [`deployments/testnet.json`](deployments/testnet.json) keeps
-the record of this run.
+the record of this run. After a reset, `npx tsx scripts/testnet-demo.ts --out deployments/testnet.json` rebuilds
+the whole reference deployment (about 10 minutes; friendbot pays the fees), and the wizard always
+starts from a fresh asset.
 
 ## The mainnet scan
 
