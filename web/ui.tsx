@@ -25,6 +25,14 @@ export function Verdict({ level }: { level: Level }) {
   );
 }
 
+/** Headline without the leading "<verdict word>:" that the report page already shows; unchanged if absent. */
+export function headlineBody(headline: string, level: Level): string {
+  const prefix = `${LEVELS[level].word}:`;
+  if (!headline.toLowerCase().startsWith(prefix.toLowerCase())) return headline;
+  const rest = headline.slice(prefix.length).trimStart();
+  return rest ? rest[0].toUpperCase() + rest.slice(1) : headline;
+}
+
 export function Yes({ on, children }: { on: boolean; children?: ReactNode }) {
   return <span className={`status ${on ? 'warn' : 'neutral'}`}>{children ?? (on ? 'Yes' : 'No')}</span>;
 }
