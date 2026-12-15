@@ -35,13 +35,15 @@ export async function deploySac(chain: Chain, payer: Keypair, asset: Asset): Pro
   return { ...r, id };
 }
 
-/** True when this Wasm is already installed on the network. */
+/** True when this Wasm is already installed on the network; RPC failures are rethrown, not read as "missing". */
 export async function wasmInstalled(chain: Chain, hashHex: string): Promise<boolean> {
   try {
     await chain.server.getContractWasmByHash(hashHex, 'hex');
     return true;
-  } catch {
-    return false;
+  } catch (e) {
+    // The SDK rejects with { code: 404 } only when the ledger has no such entry.
+    if ((e as { code?: number })?.code === 404) return false;
+    throw e;
   }
 }
 

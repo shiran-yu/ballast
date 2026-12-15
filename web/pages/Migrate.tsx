@@ -3,7 +3,9 @@ import { Asset, Keypair } from '@stellar/stellar-sdk';
 import { Chain } from '../../lib/net.ts';
 import * as deploy from '../../lib/deploy.ts';
 import { GovernorClient } from '../../lib/client.ts';
-import { type Policy, type SignerKey, fingerprint, newSigner, parseAmount, toHex } from '../../lib/governor.ts';
+import { sha256 } from '@noble/hashes/sha2.js';
+import { type SignerKey, fingerprint, newSigner, toHex } from '../../lib/governor.ts';
+import { checkMigration } from '../../lib/validate.ts';
 import { Addr, Tx, errText } from '../ui.tsx';
 import { feePayer, saveGov } from '../keys.ts';
 import { go } from '../router.ts';
@@ -39,19 +41,25 @@ export function Migrate() {
   const [hybrid, setHybrid] = useState(false);
   const [limit, setLimit] = useState('1000000');
   const [cap, setCap] = useState('10000000');
-  const [timelock, setTimelock] = useState(120);
+  const [timelock, setTimelock] = useState('120');
+  const [ttl, setTtl] = useState('86400');
   const [steps, setSteps] = useState<Step[]>([]);
   const [result, setResult] = useState<{ gov: string; issuer: string; signers: SignerKey[] }>();
   const [running, setRunning] = useState(false);
+  const [fatal, setFatal] = useState<string>();
 
-  const valid = /^[A-Za-z0-9]{1,12}$/.test(code) && n >= 1 && n <= 10 && k >= 1 && k <= n;
+  const check = checkMigration({ code, signers: n, threshold: k, policy: { window: '86400', limit, cap, timelock, ttl } });
 
   async function run() {
+    const policy = check.policy;
+    if (!policy) return;
     setRunning(true);
     setResult(undefined);
+    setFatal(undefined);
     const s: Step[] = PLAN.map((label) => ({ label, state: 'todo' }));
     setSteps([...s]);
     let i = 0;
+    let stepFailed = false;
     const doStep = async <T,>(f: () => Promise<T & { hash?: string }>, detail?: (r: T) => string): Promise<T> => {
       s[i] = { ...s[i], state: 'run' };
       setSteps([...s]);
@@ -64,6 +72,7 @@ export function Migrate() {
       } catch (e) {
         s[i] = { ...s[i], state: 'err', detail: errText(e) };
         setSteps([...s]);
+        stepFailed = true;
         throw e;
       }
     };
@@ -73,13 +82,6 @@ export function Migrate() {
       const holder = Keypair.random();
       const asset = new Asset(code, issuer.publicKey());
       const signers = Array.from({ length: n }, () => newSigner(hybrid));
-      const policy: Policy = {
-        mintWindowSecs: 86_400n,
-        mintWindowLimit: parseAmount(limit),
-        supplyCap: parseAmount(cap),
-        timelockSecs: BigInt(timelock),
-        proposalTtlSecs: 7n * 86_400n,
-      };
 
       await doStep(async () => {
         await Promise.all([chain.fund(issuer.publicKey()), chain.fund(holder.publicKey())]);
@@ -90,8 +92,14 @@ export function Migrate() {
       const sac = await doStep(() => deploy.deploySac(chain, payer, asset), (r) => r.id);
       await doStep(async () => {
         if (await deploy.wasmInstalled(chain, WASM_HASH)) return { hash: undefined, wasmHash: WASM_HASH };
-        const wasm = new Uint8Array(await (await fetch('ballast_governor.wasm')).arrayBuffer());
-        return deploy.uploadWasm(chain, payer, wasm);
+        const r = await fetch('ballast_governor.wasm');
+        if (!r.ok) throw new Error(`could not fetch ballast_governor.wasm (HTTP ${r.status})`);
+        const wasm = new Uint8Array(await r.arrayBuffer());
+        // Install only the reviewed code: the file must hash to the pinned WASM_HASH.
+        if (toHex(sha256(wasm)) !== WASM_HASH) throw new Error(`ballast_governor.wasm hashes to ${toHex(sha256(wasm)).slice(0, 12)}…, not the pinned ${WASM_HASH.slice(0, 12)}…; not installing it`);
+        const up = await deploy.uploadWasm(chain, payer, wasm);
+        if (up.wasmHash !== WASM_HASH) throw new Error(`network installed code ${up.wasmHash.slice(0, 12)}…, expected ${WASM_HASH.slice(0, 12)}…`);
+        return up;
       }, (r) => `code ${r.wasmHash.slice(0, 12)}…`);
       const g = await doStep(() => deploy.deployGovernor(chain, payer, WASM_HASH, sac.id, signers, k, policy), (r) => r.id);
       saveGov({
@@ -110,8 +118,9 @@ export function Migrate() {
       }, () => 'true');
       await doStep(() => deploy.lockIssuer(chain, issuer));
       setResult({ gov: g.id, issuer: issuer.publicKey(), signers });
-    } catch {
-      // The failing step shows its own error.
+    } catch (e) {
+      // A failing step shows its own error; anything else (fee payer, key generation) shows here.
+      if (!stepFailed) setFatal(errText(e));
     } finally {
       setRunning(false);
     }
@@ -147,7 +156,7 @@ export function Migrate() {
         </div>
         <div style={{ display: 'grid', gap: 8 }}>
           <label>
-            Mint limit per 24 h
+            Limit per window (the mint window is 24 h)
             <input value={limit} onChange={(e) => setLimit(e.target.value)} />
           </label>
           <label>
@@ -155,17 +164,33 @@ export function Migrate() {
             <input value={cap} onChange={(e) => setCap(e.target.value)} />
           </label>
           <label>
-            Timelock on admin, policy and signer changes (seconds; 172800 = 48 h in production)
-            <input type="number" min={0} value={timelock} onChange={(e) => setTimelock(Number(e.target.value))} />
+            Timelock on admin, policy and signer changes (seconds, 60 to 31536000; 172800 = 48 h in production)
+            <input inputMode="numeric" value={timelock} onChange={(e) => setTimelock(e.target.value)} />
+          </label>
+          <label>
+            Proposal time to live (seconds, 300 to 31536000; 86400 = 1 day)
+            <input inputMode="numeric" value={ttl} onChange={(e) => setTtl(e.target.value)} />
           </label>
         </div>
       </div>
       <div className="row" style={{ marginTop: 16 }}>
-        <button className="primary" disabled={!valid || running} onClick={run}>
+        <button className="primary" disabled={check.errors.length > 0 || running} onClick={run}>
           {running ? 'Running…' : 'Run on testnet'}
         </button>
         <small>Fees are paid by a testnet account this browser creates; it has no authority over the asset.</small>
       </div>
+      {check.errors.length > 0 && (
+        <div className="fail" style={{ marginTop: 16 }}>
+          {check.errors.map((m) => (
+            <div key={m}>{m}</div>
+          ))}
+        </div>
+      )}
+      {fatal && (
+        <p className="fail" role="alert" style={{ marginTop: 16 }}>
+          The migration stopped: {fatal}
+        </p>
+      )}
 
       {steps.length > 0 && (
         <ol className="steps">
