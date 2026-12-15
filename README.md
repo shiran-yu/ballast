@@ -232,8 +232,8 @@ lines with the asset, contract and network filled in. Ballast never signs or sen
 transaction removes the other signers and zeroes the master weight in one transaction; Stellar
 checks every operation's signatures against the account as it was before the transaction, so a
 multisig issuer signs it once at its high threshold. Checked on testnet with a USDC-like issuer
-(master weight 0, two keys, thresholds 2):
-[`35012145f434…`](https://stellar.expert/explorer/testnet/tx/35012145f434ddfb53499ca3193b5122e31c1183ca277581a3584815a158a6d0).
+(master weight 0, two keys, thresholds 2) by `scripts/multisig-lock-check.ts`:
+[`635a3b385215…`](https://stellar.expert/explorer/testnet/tx/635a3b3852152bdcd032488cc0e9d247943f2d222bf3a27a2cd5153d849ff496).
 
 ## Questions an issuer will ask
 
@@ -246,8 +246,8 @@ multisig issuer signs it once at its high threshold. Checked on testnet with a U
   one key is control of the whole asset; the governor replaces that with k-of-n approvals, a mint rate limit, a supply cap and a timelock
   with veto on control changes. And migrating takes time (new keys, new custody, signers to
   coordinate), so doing it before the threat is cheaper than during.
-- **What does it cost to run?** Each approval verifies one ML-DSA-65 signature on chain (about
-  3 million CPU instructions in the contract's tests), well within a Soroban transaction's limits;
+- **What does it cost to run?** An approval that verifies one ML-DSA-65 signature and executes a
+  mint costs about 3 million CPU instructions in the contract's tests, well within a Soroban transaction's limits;
   `approve_batch` puts several approvals in one transaction.
 - **Do signers need special hardware?** Not for the testnet demo, which keeps seeds in the
   browser. In production a signer holds an ML-DSA-65 key wherever its custody allows (an HSM or
@@ -262,7 +262,7 @@ lib/client.ts         Governor client: read state, propose / approve / execute /
 lib/deploy.ts         The migration steps, shared by the CLI and the wizard
 lib/report.ts         Issuer Control Report engine; assess() is the pure rule set
 web/                  React app (static, hash-routed)
-scripts/              testnet-demo.ts, report.ts, scan.ts, publish.ts
+scripts/              testnet-demo.ts, multisig-lock-check.ts, report.ts, scan.ts, publish.ts
 test/                 TypeScript tests, incl. conformance with the Rust contract
 ```
 
@@ -288,7 +288,8 @@ is configured for the asset it administers.
   any kind while it is still pending, even a `SetSigners` that removes it. A control change, pending
   or approved, can also be vetoed by any one signer the change keeps, so one lost or stolen key
   cannot block its own rotation. A pending mint, freeze, clawback or pause has no veto: only its
-  proposer can withdraw it, so one hostile key cannot hold up incident response. As in any k-of-n scheme,
+  proposer can withdraw it, so one hostile key cannot cancel incident response (by opening proposals of its own it can
+  only make an honest proposer sign again for the next proposal number). As in any k-of-n scheme,
   the control-threshold signers acting together control the signer set; the timelock gives everyone
   else time to see the change coming. An approved `SetSigners` that replaces every signer cannot be
   vetoed by anyone (a control threshold of signers approved it and none is kept), so rotate in
@@ -385,6 +386,7 @@ is configured for the asset it administers.
   and the API's four powers are unchanged.
 - Native XLM (`npm run report -- XLM native`, page `#/asset/public/XLM/native`) has no issuer
   account and its asset contract has no admin: every power is off, and the verdict is *locked*
+  (level `fixed` in the CLI and the API)
   with the headline "Native XLM: no issuer; supply follows protocol rules". An issued asset coded
   `XLM` is reported with its issuer like any other.
 
@@ -401,8 +403,9 @@ is configured for the asset it administers.
   getter names, and roles behind other functions (such as `get_role_member(role, i)`) are missed. Ranking comes from
   StellarExpert; its market-cap figures are not used anywhere. Clawback applies only to trustlines
   opened after the flag was set; the report notes this rather than checking each trustline.
-- **Mainnet migration** is not automated here: an issuer would sign the same four steps
-  (deploy SAC, deploy governor, `set_admin`, lock) with its own wallet after an audit.
+- **Mainnet migration** is not automated here: an issuer would sign the steps *Prepare* lists
+  (flags, deploy SAC, deploy governor, `set_admin`, the `is_admin` check, lock) with its own wallet
+  after an audit.
   *Prepare* only builds them. Once the issuer is locked, its flags are final and it can no longer
   change its `home_domain` or any other account option, so its SEP-1 `stellar.toml` stays on the
   current domain.
@@ -440,7 +443,8 @@ governor contract on StellarExpert.
 ## AI tools used
 
 Built with Claude Code (Anthropic) as a pair programmer for code, tests and documentation. Every
-on-chain result above was produced by running the code in this repository.
+on-chain result above was produced by running the code in this repository
+(`scripts/testnet-demo.ts`, and `scripts/multisig-lock-check.ts` for the multisig lock).
 
 ## License
 

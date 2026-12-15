@@ -618,7 +618,7 @@ function signerNotes(who: string, all: { key: string; weight: number; type: stri
   const notes: string[] = [];
   if (pre.length)
     notes.push(
-      `${who} has ${pre.length} pre-authorised transaction signer${pre.length > 1 ? 's' : ''} (${pre.map((s) => short(s.key)).join(', ')}): for each, only its hash is on the ledger, so what the transaction does is unknown: it could create supply, freeze, or change signers and flags. Ballast counts it at its full weight wherever it reaches a threshold, alone or with keys, so the account is never reported as locked while it exists; when it reaches a threshold alone the verdict is "one key can act", the most severe level, because no further signature is needed. It is not an Ed25519 key, so it is not counted as quantum-exposed. It is removed when its transaction is applied; the ledger does not show whether that transaction has expired.`,
+      `${who} has ${pre.length} pre-authorised transaction signer${pre.length > 1 ? 's' : ''} (${pre.map((s) => short(s.key)).join(', ')}): for each, only its hash is on the ledger, so what the transaction does is unknown: it could create supply, freeze, or change signers and flags. Ballast counts it at its full weight wherever it reaches a threshold, alone or with keys, so the account is not reported as locked while the transaction can reach a threshold; when it reaches a threshold alone the verdict is "one key can act", the most severe level, because no further signature is needed. It is not an Ed25519 key, so it is not counted as quantum-exposed. It is removed when its transaction is applied; the ledger does not show whether that transaction has expired.`,
     );
   if (hash.length)
     notes.push(
