@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Level } from '../lib/report.ts';
-import { short } from '../lib/governor.ts';
+import { formatAmount, short } from '../lib/governor.ts';
 
 export const LEVELS: Record<Level, { word: string; glyph: string; tone: 'crit' | 'warn' | 'good' | 'neutral' | 'info' }> = {
   'single-key': { word: 'One key can act', glyph: '!', tone: 'crit' },
@@ -136,6 +136,15 @@ const SAC_ERRORS: Record<number, string> = {
   14: 'Account reserve is too low',
   15: 'Account has too many subentries',
 };
+
+/** A governor policy as read by the report (stroop strings), in exact whole-token amounts. */
+export function policyLine(p: Record<string, string>): string {
+  const limit = BigInt(p.mintWindowLimit);
+  return (
+    `mint limit ${formatAmount(limit)}${limit === 0n ? ' (minting paused)' : ''} per ${fmtDur(Number(p.mintWindowSecs))}, ` +
+    `supply cap ${formatAmount(BigInt(p.supplyCap))}, timelock ${fmtDur(Number(p.timelockSecs))}`
+  );
+}
 
 /** Duration in the largest sensible unit. */
 export function fmtDur(s: number): string {

@@ -1,7 +1,19 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Level } from '../lib/report.ts';
-import { LEVELS, errText, headlineBody } from '../web/ui.tsx';
+import { LEVELS, errText, headlineBody, policyLine } from '../web/ui.tsx';
+
+describe('policyLine', () => {
+  it('formats stroop amounts exactly and marks a paused mint', () => {
+    expect(policyLine({ mintWindowLimit: '0', mintWindowSecs: '86400', supplyCap: '100000000000000', timelockSecs: '90' })).toBe(
+      'mint limit 0 (minting paused) per 24 h, supply cap 10,000,000, timelock 90 s',
+    );
+    // i128 max: Number() / 1e7 would round this.
+    expect(policyLine({ mintWindowLimit: '2500000005', mintWindowSecs: '3600', supplyCap: '170141183460469231731687303715884105727', timelockSecs: '172800' })).toBe(
+      'mint limit 250.0000005 per 60 min, supply cap 17,014,118,346,046,923,173,168,730,371,588.4105727, timelock 2 d',
+    );
+  });
+});
 
 describe('errText', () => {
   const GOV = 'CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L';
