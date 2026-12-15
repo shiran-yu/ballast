@@ -6,7 +6,8 @@ import { Account, Address, Asset, BASE_FEE, Contract, Keypair, Networks, Transac
 export interface ReportNet {
   name: 'public' | 'testnet';
   horizon: string;
-  rpc: string;
+  /** Several public RPCs; calls rotate across them to stay under rate limits. */
+  rpc: string[];
   passphrase: string;
   explorer: string;
 }
@@ -14,7 +15,7 @@ export interface ReportNet {
 export const MAINNET: ReportNet = {
   name: 'public',
   horizon: 'https://horizon.stellar.org',
-  rpc: 'https://mainnet.sorobanrpc.com',
+  rpc: ['https://mainnet.sorobanrpc.com', 'https://soroban-rpc.mainnet.stellar.gateway.fm', 'https://rpc.lightsail.network'],
   passphrase: Networks.PUBLIC,
   explorer: 'https://stellar.expert/explorer/public',
 };
@@ -22,7 +23,7 @@ export const MAINNET: ReportNet = {
 export const TESTNET_REPORT: ReportNet = {
   name: 'testnet',
   horizon: 'https://horizon-testnet.stellar.org',
-  rpc: 'https://soroban-testnet.stellar.org',
+  rpc: ['https://soroban-testnet.stellar.org'],
   passphrase: Networks.TESTNET,
   explorer: 'https://stellar.expert/explorer/testnet',
 };
@@ -134,9 +135,14 @@ const keyKind = (t: string) =>
   t === 'ed25519_public_key' ? 'Ed25519 key' : t === 'sha256_hash' ? 'hash-preimage signer' : t === 'preauth_tx' ? 'pre-authorised transaction' : 'signed-payload key';
 
 export class Reporter {
-  private server: rpc.Server;
+  private servers: rpc.Server[];
+  private turn = 0;
   constructor(readonly net: ReportNet = MAINNET) {
-    this.server = new rpc.Server(net.rpc);
+    this.servers = net.rpc.map((u) => new rpc.Server(u));
+  }
+
+  private get server(): rpc.Server {
+    return this.servers[this.turn++ % this.servers.length];
   }
 
   async account(address: string): Promise<HorizonAccount | null> {

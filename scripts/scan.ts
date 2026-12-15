@@ -54,15 +54,16 @@ async function pool<T, R>(items: T[], k: number, f: (t: T) => Promise<R>): Promi
 const reporter = new Reporter();
 const ranked = await ranking(TOP);
 console.log(`scanning ${ranked.length} assets`);
-const rows = await pool(ranked, 3, async (a) => {
-  for (let attempt = 0; attempt < 3; attempt++) {
+const rows = await pool(ranked, 2, async (a) => {
+  for (let attempt = 0; attempt < 6; attempt++) {
     try {
       const rep = await reporter.report(a.code, a.issuer);
       process.stdout.write('.');
       return { ...a, report: rep };
     } catch (e) {
-      if (attempt === 2) return { ...a, error: String((e as Error).message) };
-      await new Promise((r) => setTimeout(r, 2000));
+      if (attempt === 5) return { ...a, error: String((e as Error).message) };
+      // Public RPCs rate-limit (429): back off exponentially.
+      await new Promise((r) => setTimeout(r, 2000 * 2 ** attempt));
     }
   }
   return { ...a, error: 'unreachable' };
