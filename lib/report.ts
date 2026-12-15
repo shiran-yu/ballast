@@ -81,7 +81,7 @@ export interface Inspection {
 }
 
 /** Zero-argument getters read as role holders; nothing else is guessed. */
-const ROLE_GETTER = /^(get_)?(owner|admin|pauser|blocklister|minter|manager|operator|guardian|governance|controller|pending_owner|pending_admin)s?$/;
+const ROLE_GETTER = /^(get_)?(owner|admin|pauser|blocklister|minter|manager|operator|guardian|governance|controller|administrator|authorizer|pending_owner|pending_admin)s?$/;
 
 const isAddr = (t: xdr.ScSpecTypeDef) => t.type === 'scSpecTypeAddress';
 const isAddrOrNone = (t: xdr.ScSpecTypeDef) => isAddr(t) || (t.type === 'scSpecTypeOption' && isAddr(t.option.valueType));
@@ -97,7 +97,7 @@ export function specFacts(spec: contract.Spec): { functions: string[]; upgradeab
   };
 }
 
-/** "custom contract (upgradeable; owner, pauser: one Ed25519 key)", from inspected facts only. */
+/** "custom contract (exports upgrade; owner, pauser: one Ed25519 key)", from inspected facts only. */
 export function inspectionSummary(i: Inspection): string {
   const groups = new Map<string, { labels: string[]; summary: string }>();
   for (const r of i.roles) {
@@ -106,7 +106,7 @@ export function inspectionSummary(i: Inspection): string {
     if (!g.labels.includes(label)) g.labels.push(label);
     groups.set(r.address, g);
   }
-  const parts = [i.upgradeable ? 'upgradeable' : 'no upgrade function', ...[...groups.values()].map((g) => `${g.labels.join(', ')}: ${g.summary}`)];
+  const parts = [i.upgradeable ? 'exports upgrade' : 'no upgrade function', ...[...groups.values()].map((g) => `${g.labels.join(', ')}: ${g.summary}`)];
   return `custom contract (${parts.join('; ')})`;
 }
 

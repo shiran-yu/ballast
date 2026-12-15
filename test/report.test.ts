@@ -344,7 +344,7 @@ describe('Reporter.contractAuthority inspection', () => {
     expect(byName.inspection?.upgradeable).toBe(true);
     const byHash = await stub([fn('upgrade_code', [hash32()])], {}).r.contractAuthority(ADMIN, 'x');
     expect(byHash.inspection?.upgradeable).toBe(true);
-    expect(byHash.summary).toBe('custom contract (upgradeable)');
+    expect(byHash.summary).toBe('custom contract (exports upgrade)');
     const noHash = await stub([fn('upgrade_code', [T.scSpecTypeU32()])], {}).r.contractAuthority(ADMIN, 'x');
     expect(noHash.inspection?.upgradeable).toBe(false);
   });
@@ -360,11 +360,11 @@ describe('Reporter.contractAuthority inspection', () => {
       [
         fn('get_owner', [T.scSpecTypeAddress()], [optAddr()]),
         fn('owner', [], [T.scSpecTypeBool()]),
-        fn('authorizer', [], [optAddr()]),
+        fn('treasury', [], [optAddr()]),
         fn('get_admin', [], [optAddr()]),
         fn('pauser', [], [optAddr()]),
       ],
-      { owner: xdr.ScVal.scvBool(true), authorizer: addrVal(OWNER), get_admin: xdr.ScVal.scvVoid() },
+      { owner: xdr.ScVal.scvBool(true), treasury: addrVal(OWNER), get_admin: xdr.ScVal.scvVoid() },
     );
     const a = await r.contractAuthority(ADMIN, 'x');
     // get_admin is unset (None) and pauser fails to simulate: neither yields a role.

@@ -135,12 +135,14 @@ Ten of these assets, including several stablecoins and tokenised funds, already 
 admin to a contract. That is the pattern Ballast builds on; Ballast adds post-quantum signers,
 issuance limits, a timelock and a report anyone can check.
 
-For those ten admin contracts Ballast reads the contract spec, calls each zero-argument role getter
-that returns an address (`get_admin`, `owner`, `get_pauser`, ...) read-only, and resolves the holder
+For those ten admin contracts Ballast reads the contract spec, calls, read-only, each zero-argument
+getter that returns an address and whose name is on a fixed role list (`get_admin`, `owner`,
+`get_pauser`, `get_administrator`, ...), and resolves the holder
 one level deep. USDC's admin contract, for example, names four roles held by classical accounts:
 admin, owner and pauser are each 2-of-4 Ed25519 multisigs and the blocklister is one Ed25519 key.
 What each role may do is decided by the contract's code, which Ballast does not interpret; the
-report states the role names and holders, and that the contract exports `upgrade`. KALE's admin
+report states the role names and holders, and that the contract exports a function named
+`upgrade`. KALE's admin
 contract has no role getters; USDT0's owner is another contract.
 
 These findings describe on-chain key configuration. They say nothing about how well an issuer
@@ -173,7 +175,7 @@ lib/client.ts         Governor client: read state, propose / approve / execute /
 lib/deploy.ts         The migration steps, shared by the CLI and the wizard
 lib/report.ts         Issuer Control Report engine; assess() is the pure rule set
 web/                  React app (static, hash-routed)
-scripts/              testnet-demo.ts, report.ts, scan.ts
+scripts/              testnet-demo.ts, report.ts, scan.ts, publish.ts
 test/                 TypeScript tests, incl. conformance with the Rust contract
 ```
 
@@ -205,8 +207,8 @@ recognises a governor only by that hash, and only when it is configured for the 
   never re-reads the proposal before signing, and refuses if the contract's `digest()` differs.
   A lying RPC can at worst make the transaction fail; it cannot get a signer to approve a
   different action (`test/client.test.ts` swaps the action under the client to check this).
-- Mints count against a rolling window: the sum minted in any `mint_window_secs` never exceeds
-  the limit, and at most 64 mints fit in one window. A cap bounds the governor's net issuance:
+- Mints count against a rolling window: under one policy, the sum minted in any
+  `mint_window_secs` never exceeds the limit, and at most 64 mints fit in one window. A cap bounds the governor's net issuance:
   minted minus clawed back, floored at zero, so clawbacks never drive it negative (a clawback of
   older supply still lowers it while it is above zero). Durations are bounded: window and
   timelock 60 s to 1 year, proposal lifetime 5 minutes to 1 year.
@@ -256,7 +258,7 @@ recognises a governor only by that hash, and only when it is configured for the 
 ## Development
 
 ```bash
-# contract (Rust 1.87+, target wasm32v1-none, stellar-cli 30)
+# contract (Rust 1.100.0 pinned in rust-toolchain.toml, target wasm32v1-none, stellar-cli 30)
 cargo test -p ballast-governor          # 29 tests, incl. fixtures shared with test/ (digest, keygen, a TS-made signature)
 stellar contract build --package ballast-governor
 cp target/wasm32v1-none/release/ballast_governor.wasm public/
