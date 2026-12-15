@@ -4,10 +4,15 @@
 import { MAINNET, Reporter, TESTNET_REPORT } from '../lib/report.ts';
 
 const args = process.argv.slice(2);
-const failOnAt = args.indexOf('--fail-on');
-const failOn = failOnAt >= 0 ? (args[failOnAt + 1] ?? '').split(',').filter(Boolean) : [];
-const [code, issuer] = args.filter((a, i) => !a.startsWith('--') && i !== failOnAt + 1);
-if (!code || !issuer || (failOnAt >= 0 && !failOn.length)) {
+const FAIL_ON = ['single-key', 'multisig', 'custom-contract', 'pq-governed', 'fixed', 'no-issuer', 'quantum-exposed', 'no-asset'];
+const failOnAt = args.findIndex((a) => a === '--fail-on' || a.startsWith('--fail-on='));
+const failOnRaw = failOnAt < 0 ? '' : args[failOnAt].includes('=') ? args[failOnAt].split('=')[1] : (args[failOnAt + 1] ?? '');
+const failOn = failOnRaw.split(',').filter(Boolean);
+const valueAt = failOnAt >= 0 && !args[failOnAt].includes('=') ? failOnAt + 1 : -1;
+const [code, issuer] = args.filter((a, i) => !a.startsWith('--') && i !== valueAt);
+const unknown = failOn.filter((f) => !FAIL_ON.includes(f));
+if (unknown.length) console.error(`unknown --fail-on value: ${unknown.join(', ')} (use ${FAIL_ON.join(', ')})`);
+if (!code || !issuer || (failOnAt >= 0 && !failOn.length) || unknown.length) {
   console.error('usage: npm run report -- CODE ISSUER [--testnet] [--json] [--fail-on single-key,multisig,custom-contract,quantum-exposed,no-asset]');
   process.exit(2);
 }
