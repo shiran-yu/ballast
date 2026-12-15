@@ -326,11 +326,15 @@ function Console({ id }: { id: string }) {
         <div>
           <div className="n">{formatAmount(used)}</div>
           <small>
-            minted this window of {formatAmount(cfg.policy.mintWindowLimit)} ({pct.toFixed(1)}%)
+            {cfg.policy.mintWindowLimit > 0n
+              ? `minted this window of ${formatAmount(cfg.policy.mintWindowLimit)} (${pct.toFixed(1)}%)`
+              : 'minted in the current window; the limit is now 0'}
           </small>
-          <div className="meter">
-            <span style={{ width: `${Math.min(pct, 100)}%` }} />
-          </div>
+          {cfg.policy.mintWindowLimit > 0n && (
+            <div className="meter">
+              <span style={{ width: `${Math.min(pct, 100)}%` }} />
+            </div>
+          )}
           {paused && (
             <span className="status warn" style={{ whiteSpace: 'normal' }}>
               <span className="g" aria-hidden>

@@ -64,6 +64,8 @@ npm run dev        # http://localhost:5173
    public key under *Change signers*.
 5. Open **Control report** from the console: the asset now reads *Post-quantum governed*.
 
+![Governor console: the reference governor after a signer rotation and an emergency pause, every proposal with its full details](docs/governor.png)
+
 No time for the wizard? `#/govern` has *Open the reference governor*: the testnet governor from
 the table below, read-only.
 
