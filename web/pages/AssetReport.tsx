@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MAINNET, Reporter, TESTNET_REPORT, type Authority, type Report } from '../../lib/report.ts';
+import { MAINNET, Reporter, TESTNET_REPORT, type Authority, type Report, type RoleHolder } from '../../lib/report.ts';
 import { Addr, Verdict, errText, fmtInt } from '../ui.tsx';
 import { go } from '../router.ts';
 import { migrationPlan, type PlanStep } from '../../lib/plan.ts';
@@ -23,6 +23,87 @@ function Holder({ a, explorer }: { a: Authority; explorer: string }) {
         {a.quantumExposed ? ' · classical (quantum-exposed)' : a.governor ? ' · ML-DSA-65 (FIPS 204)' : ''}
       </small>
     </div>
+  );
+}
+
+/** Key family of a role holder: [tone, glyph, word]. */
+function roleKeys(r: RoleHolder): [string, string, string] {
+  if (r.kind === 'contract') return r.summary.includes('ballast-governor') ? ['good', '✓', 'ML-DSA-65 contract'] : ['neutral', '?', 'Contract'];
+  if (r.quantumExposed) return ['warn', '!', 'Classical'];
+  return r.minKeys === 0 ? ['neutral', '○', 'Locked'] : ['neutral', '○', 'Not Ed25519 alone'];
+}
+
+/** What the admin contract's spec and role getters show; facts only, nothing about what a role may do. */
+function AdminContract({ a, explorer }: { a: Authority; explorer: string }) {
+  const i = a.inspection!;
+  const classical = i.upgradeable ? i.roles.filter((r) => r.kind !== 'contract' && r.quantumExposed) : [];
+  return (
+    <section className="section">
+      <h3>Admin contract</h3>
+      <p className="small">
+        Code{' '}
+        <a className="mono" href={`${explorer}/contract/${a.address}`} target="_blank" rel="noreferrer" title={i.codeHash}>
+          {i.codeHash.slice(0, 12)}…
+        </a>
+        {' · '}upgradeable: <strong>{i.upgradeable ? 'yes' : 'no'}</strong>
+        {i.sharedWith ? ` · same code as ${i.sharedWith} other scanned asset${i.sharedWith > 1 ? 's' : ''}` : ''}
+      </p>
+      {i.roles.length ? (
+        <table>
+          <thead>
+            <tr>
+              <th style={{ width: '20%' }}>Role getter</th>
+              <th style={{ width: '22%' }}>Holder</th>
+              <th>Keys</th>
+              <th style={{ width: '22%' }}>Kind</th>
+            </tr>
+          </thead>
+          <tbody>
+            {i.roles.map((r) => {
+              const [tone, glyph, word] = roleKeys(r);
+              return (
+                <tr key={r.name}>
+                  <td className="mono">{r.name}</td>
+                  <td>
+                    <Addr a={r.address} explorer={explorer} />
+                  </td>
+                  <td>{r.summary}</td>
+                  <td>
+                    <span className={`status ${tone}`}>
+                      <span className="g" aria-hidden>
+                        {glyph}
+                      </span>
+                      {word}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      ) : (
+        <p className="muted small">No zero-argument getter named like owner, admin, pauser or minter returns an address.</p>
+      )}
+      {classical.length > 0 && (
+        <p className="note small">
+          {classical.map((r, k) => (
+            <span key={r.name}>
+              {k ? '; ' : ''}
+              {k ? 'role' : 'Role'} <span className="mono">{r.name.replace(/^get_/, '')}</span> is held by {r.summary} (
+              <Addr a={r.address} explorer={explorer} />)
+            </span>
+          ))}
+          , all classical Ed25519. What {classical.length > 1 ? 'these roles' : 'that role'} can do is decided by the contract's code, which exports an upgrade function.
+        </p>
+      )}
+      <details>
+        <summary className="small">Exported functions ({i.functions.length})</summary>
+        <p className="mono small">{i.functions.join(', ')}</p>
+      </details>
+      <p className="muted small">
+        Read from the contract's spec; role getters are called read-only. Holder contracts are not inspected further.
+      </p>
+    </section>
   );
 }
 
@@ -155,6 +236,8 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
               )}
             </div>
           </div>
+
+          {r.sac.admin?.inspection && <AdminContract a={r.sac.admin} explorer={n.explorer} />}
 
           <h3>Evidence</h3>
           <ul>
