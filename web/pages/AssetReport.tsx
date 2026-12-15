@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MAINNET, Reporter, TESTNET_REPORT, type Authority, type Report, type RoleHolder } from '../../lib/report.ts';
-import { Addr, Verdict, errText, fmtDur, fmtInt } from '../ui.tsx';
+import { Addr, Verdict, errText, fmtDur, fmtInt, headlineBody } from '../ui.tsx';
 import { go } from '../router.ts';
 import { migrationPlan, type PlanStep } from '../../lib/plan.ts';
 
@@ -122,6 +122,17 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
       .catch((e) => setErr(errText(e)));
   }, [net, code, issuer, tick]);
 
+  // Badge and API file exist only for assets in the published snapshot; checking avoids a 404.
+  const [published, setPublished] = useState(false);
+  useEffect(() => {
+    setPublished(false);
+    if (net !== 'public') return;
+    fetch('api/v1/index.json')
+      .then((x) => x.json())
+      .then((j: { assets: { code: string; issuer: string }[] }) => setPublished(j.assets.some((a) => a.code === code && a.issuer === issuer)))
+      .catch(() => {});
+  }, [net, code, issuer]);
+
   return (
     <>
       <p className="small">
@@ -142,10 +153,10 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
         {!r && !err && <p className="muted">Reading the issuer account and the asset contract live…</p>}
         {r && (
           <>
-            <div className="big" style={{ fontSize: 'var(--fs-3)', marginTop: 8 }}>
+            <div className="big">
               <Verdict level={r.level} />
             </div>
-            <p className="lede">{r.headline}.</p>
+            <p className="lede">{headlineBody(r.headline, r.level)}.</p>
             <small>
               Live at ledger {fmtInt(r.ledger)}, {new Date(r.at).toLocaleString()}. {fmtInt(r.holders)} holders (accounts and contracts).
             </small>
@@ -172,7 +183,12 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
                 <tr key={p.id}>
                   <td>{p.label}</td>
                   <td>
-                    <span className={`status ${p.enabled ? 'warn' : 'neutral'}`}>{p.enabled ? 'Yes' : 'No'}</span>
+                    <span className={`status ${p.enabled ? 'warn' : 'neutral'}`}>
+                      <span className="g" aria-hidden>
+                        {p.enabled ? '!' : '○'}
+                      </span>
+                      {p.enabled ? 'Yes' : 'No'}
+                    </span>
                   </td>
                   <td>{p.enabled ? p.holders.map((h) => <Holder key={h.address + h.role} a={h} explorer={n.explorer} />) : <span className="muted">nobody</span>}</td>
                   <td className="hide-sm small">{p.note}</td>
@@ -249,6 +265,12 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
               </li>
             ))}
           </ul>
+          {published && (
+            <p className="small">
+              <img src={`badges/${code}-${issuer}.svg`} alt="" height={20} style={{ verticalAlign: 'middle' }} />{' '}
+              <a href={`api/v1/assets/${code}-${issuer}.json`}>This asset in the Ballast API</a> · <a href="#/integrate">Badges and endpoints</a>
+            </p>
+          )}
 
           {r.level !== 'pq-governed' && r.level !== 'fixed' && (
             <>

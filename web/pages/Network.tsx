@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Level, Report } from '../../lib/report.ts';
 import { LEVELS, LEVEL_ORDER, Verdict, fmtInt, shortAddr } from '../ui.tsx';
 import { go } from '../router.ts';
+import { governor as REFERENCE_GOVERNOR } from '../../deployments/testnet.json';
 
 interface Row {
   code: string;
@@ -41,6 +42,7 @@ export function Network() {
   const [q, setQ] = useState('');
   const [level, setLevel] = useState<Level | ''>('');
   const [lookup, setLookup] = useState('');
+  const [lookupErr, setLookupErr] = useState('');
 
   useEffect(() => {
     fetch('mainnet-scan.json')
@@ -62,18 +64,21 @@ export function Network() {
   if (!scan) return <p className="muted">Loading the mainnet snapshot…</p>;
   const s = scan.summary;
   const date = new Date(scan.at).toISOString().slice(0, 10);
+  // Hero example: the highest-ranked asset one key can mint (XRP in the 2026-12-15 snapshot).
+  const example = scan.assets.filter((a) => a.report?.level === 'single-key').sort((a, b) => a.rank - b.rank)[0];
 
   const openLookup = () => {
     const m = lookup.trim().match(/^([A-Za-z0-9]{1,12})[\s:-]+(G[A-Z2-7]{55})$/);
     if (m) go(`/asset/public/${m[1]}/${m[2]}`);
+    else setLookupErr('Use the asset code, a space, then the issuer G… address, e.g. USDC GA5Z…KZVN.');
   };
 
   return (
     <>
       <section className="hero">
-        <div className="big">
+        <h1 className="big">
           {s.singleKeyMint} of the {s.scanned} top-rated issued Stellar assets can be minted with one Ed25519 key.
-        </div>
+        </h1>
         <p className="lede">
           In {s.quantumExposed}, at least one power can be used with classical keys alone, which a large quantum computer could forge. None is under a
           post-quantum governor Ballast recognises. Ballast shows who can mint, freeze, claw back or change every asset, and rehearses moving that
@@ -83,6 +88,12 @@ export function Network() {
           Mainnet snapshot, ledger {fmtInt(scan.ledger)}, {date}. Ranking: StellarExpert rating. Findings: Horizon account state and Stellar RPC,
           re-checked live when you open an asset.
         </small>
+        <div className="row" style={{ marginTop: 8 }}>
+          {example && <a href={`#/asset/public/${example.code}/${example.issuer}`}>See one: {example.code}, one key can mint →</a>}
+          <a href="#/migrate">Rehearse the fix on testnet →</a>
+          <a href={`#/govern/${REFERENCE_GOVERNOR}`}>Open a live post-quantum governor →</a>
+          <a href="#/integrate">Use the data →</a>
+        </div>
       </section>
 
       <div className="stats">
@@ -112,14 +123,14 @@ export function Network() {
       </div>
       <div className="legend">
         {LEVEL_ORDER.filter((l) => s.levels[l] || l === 'pq-governed').map((l) => (
-          <button key={l} onClick={() => setLevel(level === l ? '' : l)} style={{ border: 'none', padding: 0, background: 'none', outline: level === l ? '1px solid var(--accent)' : undefined }}>
+          <button key={l} aria-pressed={level === l} onClick={() => setLevel(level === l ? '' : l)}>
             <Verdict level={l} /> <span className="muted">{s.levels[l] ?? 0}</span>
           </button>
         ))}
       </div>
 
       <div className="row" style={{ margin: '24px 0 8px' }}>
-        <input placeholder="Filter by code, domain or issuer" value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: 1 }} />
+        <input aria-label="Filter assets" placeholder="Filter by code, domain or issuer" value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: 1 }} />
         {level && <button onClick={() => setLevel('')}>Clear filter: {LEVELS[level].word}</button>}
       </div>
       <table>
@@ -127,9 +138,9 @@ export function Network() {
           <tr>
             <th className="num">#</th>
             <th>Asset</th>
-            <th className="num">Holders</th>
+            <th className="num hide-sm">Holders</th>
             <th>Verdict</th>
-            <th>Can mint</th>
+            <th className="hide-sm">Can mint</th>
             <th className="hide-sm">Can freeze</th>
             <th className="hide-sm">Can claw back</th>
             <th className="hide-sm">SAC admin</th>
@@ -142,13 +153,16 @@ export function Network() {
               <tr key={`${a.code}-${a.issuer}`} className="click" onClick={() => go(`/asset/public/${a.code}/${a.issuer}`)}>
                 <td className="num muted">{a.rank}</td>
                 <td>
-                  <strong>{a.code}</strong> <small>{a.domain ?? shortAddr(a.issuer)}</small>
+                  <a href={`#/asset/public/${a.code}/${a.issuer}`} onClick={(e) => e.stopPropagation()}>
+                    <strong>{a.code}</strong>
+                  </a>{' '}
+                  <small>{a.domain ?? shortAddr(a.issuer)}</small>
                 </td>
-                <td className="num">{fmtInt(r.holders)}</td>
+                <td className="num hide-sm">{fmtInt(r.holders)}</td>
                 <td>
                   <Verdict level={r.level} />
                 </td>
-                <td>{who(r, 'mint')}</td>
+                <td className="hide-sm">{who(r, 'mint')}</td>
                 <td className="hide-sm">{who(r, 'freeze')}</td>
                 <td className="hide-sm">{who(r, 'clawback')}</td>
                 <td className="hide-sm">
@@ -164,11 +178,29 @@ export function Network() {
       <div className="section">
         <h3>Check any asset</h3>
         <div className="row">
-          <input className="wide" style={{ flex: 1 }} placeholder="CODE GISSUER…  e.g. USDC GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN" value={lookup} onChange={(e) => setLookup(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && openLookup()} />
+          <input
+            className="wide"
+            style={{ flex: 1 }}
+            aria-label="Asset code and issuer"
+            aria-invalid={lookupErr ? true : undefined}
+            aria-describedby={lookupErr ? 'lookup-err' : undefined}
+            placeholder="CODE GISSUER…  e.g. USDC GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+            value={lookup}
+            onChange={(e) => {
+              setLookup(e.target.value);
+              setLookupErr('');
+            }}
+            onKeyDown={(e) => e.key === 'Enter' && openLookup()}
+          />
           <button className="primary" onClick={openLookup}>
             Report
           </button>
         </div>
+        {lookupErr && (
+          <small id="lookup-err" className="fail" role="alert" style={{ display: 'block', margin: '8px 0' }}>
+            {lookupErr}
+          </small>
+        )}
         <small>Mainnet. Testnet assets: open a report from the governor console or the migration wizard.</small>
       </div>
     </>

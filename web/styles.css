@@ -60,6 +60,7 @@ td.num, th.num { text-align: right; }
 
 .status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 500; }
 .status .g { font-family: var(--mono); font-size: var(--fs-1); width: 1.1em; text-align: center; }
+.hero .big .status .g { font-size: 0.6em; }
 .status.crit { color: var(--crit); }
 .status.warn { color: var(--warn); }
 .status.good { color: var(--good); }
@@ -73,6 +74,8 @@ td.num, th.num { text-align: right; }
 .bar .neutral { background: #b5b5b5; }
 .bar .info { background: var(--accent); }
 .legend { display: flex; flex-wrap: wrap; gap: 24px; font-size: var(--fs-1); }
+.legend button { border: none; border-bottom: 2px solid transparent; padding: 0; background: none; }
+.legend button[aria-pressed='true'] { border-bottom-color: var(--accent); }
 
 .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
@@ -86,6 +89,9 @@ button { border: 1px solid var(--rule-strong); background: var(--ground); color:
 button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 button:not(:disabled):hover { outline: 1px solid var(--accent); }
+/* Focus ring sits on the page ground (offset 2px); ink on primary buttons, whose fill is the accent. */
+:focus-visible, button:not(:disabled):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary:focus-visible { outline-color: var(--ink); }
 
 .fail { border: 1px dashed var(--crit); padding: 8px 12px; color: var(--crit); }
 .note { border-left: 2px solid var(--accent); padding: 4px 12px; margin: 16px 0; }
@@ -98,20 +104,21 @@ ol.steps li.run::before { content: '…'; color: var(--accent); }
 ol.steps li.err::before { content: '✕'; color: var(--crit); }
 
 pre.code { font-family: var(--mono); font-size: var(--fs-1); line-height: 1.45; background: var(--wash); border: 1px solid var(--rule); padding: 8px 12px; margin: 8px 0; overflow: auto; max-height: 420px; white-space: pre; }
-pre.code:focus-visible { outline: 1px solid var(--accent); }
 code.snippet { display: block; word-break: break-all; color: var(--ink-2); }
 
 .chips { display: inline-flex; gap: 4px; }
 .chip { font-family: var(--mono); font-size: var(--fs-1); border: 1px solid var(--rule); padding: 0 6px; }
 .chip.on { border-color: var(--good); color: var(--good); }
 
-.meter { height: 8px; background: var(--wash); border: 1px solid var(--rule); width: 200px; position: relative; }
+.meter { height: 8px; background: var(--wash); border: 1px solid var(--rule); width: 100%; max-width: 200px; position: relative; }
 .meter > span { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
 
 footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: var(--fs-1); color: var(--ink-2); }
 
 @media (max-width: 760px) {
   .stats { grid-template-columns: 1fr 1fr; }
+  .stats > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .stats > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
   .grid2 { grid-template-columns: 1fr; }
   .hero .big { font-size: 32px; }
   .hide-sm { display: none; }
@@ -119,4 +126,5 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule);
   header.top nav { flex-wrap: wrap; gap: 8px 16px; }
   header.top .net { margin-left: 0; width: 100%; }
   table { display: block; overflow-x: auto; }
+  td small { overflow-wrap: anywhere; }
 }
