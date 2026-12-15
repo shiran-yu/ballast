@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+import { sha256 } from '@noble/hashes/sha2.js';
+import { xdr } from '@stellar/stellar-sdk';
+import {
+  CTX_APPROVE,
+  CTX_CANCEL,
+  actionVal,
+  formatAmount,
+  parseAmount,
+  payloadDigest,
+  sign,
+  signerFromSeed,
+  toHex,
+  verifyLocal,
+} from '../lib/governor.ts';
+import { decodeAction } from '../lib/client.ts';
+import { scValToNative } from '@stellar/stellar-sdk';
+
+// Shared with contracts/governor/src/test.rs (digest_matches_typescript_client).
+const FIXTURE_GOV = 'CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L';
+const FIXTURE_TO = 'GACQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKG7N';
+const FIXTURE_DIGEST = '6d8ef1da6b78cffa796ee39c942dbe51535e23753815b73a6fab322f0e011289';
+const FIXTURE_PK1_SHA256 = '83ee80fcbcaf4872ed023e55cb10d7a2b4f1336a182115ea9c000f7449a7a9b0';
+
+const seed = (b: number) => new Uint8Array(32).fill(b);
+
+describe('conformance with the Rust contract', () => {
+  it('computes the same signed digest', () => {
+    const d = payloadDigest({
+      networkPassphrase: '',
+      networkId: new Uint8Array(32).fill(7),
+      governor: FIXTURE_GOV,
+      epoch: 0,
+      proposal: 0n,
+      action: { kind: 'Mint', to: FIXTURE_TO, amount: 5n },
+      memo: 'fixture',
+    });
+    expect(toHex(d)).toBe(FIXTURE_DIGEST);
+  });
+
+  it('derives the same ML-DSA-65 key from a seed (FIPS 204 KeyGen)', () => {
+    expect(toHex(sha256(signerFromSeed(seed(1)).mlDsaPk))).toBe(FIXTURE_PK1_SHA256);
+  });
+});
+
+describe('signatures', () => {
+  const d = sha256(new TextEncoder().encode('proposal'));
+
+  it('verifies with the right context only', () => {
+    const k = signerFromSeed(seed(2));
+    const a = sign(k, d, CTX_APPROVE);
+    expect(a.mlDsaSig).toHaveLength(3309);
+    expect(verifyLocal(k, d, CTX_APPROVE, a)).toBe(true);
+    expect(verifyLocal(k, d, CTX_CANCEL, a)).toBe(false);
+  });
+
+  it('requires both halves for a hybrid signer', () => {
+    const k = signerFromSeed(seed(3), true);
+    const a = sign(k, d, CTX_APPROVE);
+    expect(a.ed25519Sig).toHaveLength(64);
+    expect(verifyLocal(k, d, CTX_APPROVE, a)).toBe(true);
+    expect(verifyLocal(k, d, CTX_APPROVE, { mlDsaSig: a.mlDsaSig })).toBe(false);
+  });
+
+  it('rejects a signature from another key', () => {
+    const a = sign(signerFromSeed(seed(4)), d, CTX_APPROVE);
+    expect(verifyLocal(signerFromSeed(seed(5)), d, CTX_APPROVE, a)).toBe(false);
+  });
+});
+
+describe('actions', () => {
+  it('round-trips through ScVal', () => {
+    const a = { kind: 'Clawback' as const, from: FIXTURE_TO, amount: 123n };
+    const back = decodeAction(scValToNative(xdr.ScVal.fromXDR(actionVal(a).toXDR())));
+    expect(back).toEqual(a);
+  });
+});
+
+describe('amounts', () => {
+  it('parses and formats 7-decimal amounts', () => {
+    expect(parseAmount('1,000.5')).toBe(10_005_000_000n);
+    expect(formatAmount(10_005_000_000n)).toBe('1,000.5');
+    expect(() => parseAmount('1.12345678')).toThrow();
+    expect(() => parseAmount('-1')).toThrow();
+  });
+});

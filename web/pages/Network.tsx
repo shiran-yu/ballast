@@ -94,7 +94,7 @@ export function Network() {
         </div>
         <div>
           <div className="n">{s.sacAdminNotIssuer}</div>
-          <small>issuers already moved their SAC admin to a contract</small>
+          <small>assets whose SAC admin is already a contract</small>
         </div>
         <div>
           <div className="n">{s.levels['pq-governed'] ?? 0}</div>

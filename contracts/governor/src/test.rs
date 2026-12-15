@@ -328,3 +328,34 @@ fn mldsa_verify_cost_is_reported() {
     std::println!("approve+mint cpu instructions: {cpu}");
     assert!(cpu < 100_000_000);
 }
+
+/// Shared with test/governor.test.ts: the TypeScript client must produce the same bytes.
+const FIXTURE_GOV: &str = "CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L";
+const FIXTURE_TO: &str = "GACQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKG7N";
+const FIXTURE_DIGEST: &str = "6d8ef1da6b78cffa796ee39c942dbe51535e23753815b73a6fab322f0e011289";
+const FIXTURE_PK1_SHA256: &str = "83ee80fcbcaf4872ed023e55cb10d7a2b4f1336a182115ea9c000f7449a7a9b0";
+
+fn hex(b: &[u8]) -> std::string::String {
+    b.iter().map(|x| std::format!("{x:02x}")).collect()
+}
+
+#[test]
+fn digest_matches_typescript_client() {
+    let env = Env::default();
+    env.ledger().set_network_id([7; 32]);
+    let asset = env.register_stellar_asset_contract_v2(Address::generate(&env));
+    let gov = Address::from_str(&env, FIXTURE_GOV);
+    let signers = Vec::from_array(&env, [Key::new(1, false).signer(&env)]);
+    env.register_at(&gov, Governor, (asset.address(), signers, 1u32, policy()));
+    let action = Action::Mint(Address::from_str(&env, FIXTURE_TO), 5);
+    let d = GovernorClient::new(&env, &gov).digest(&0, &action, &String::from_str(&env, "fixture"));
+    assert_eq!(hex(&d.to_array()), FIXTURE_DIGEST);
+}
+
+#[test]
+fn mldsa_keygen_matches_typescript_client() {
+    let env = Env::default();
+    let pk = Key::new(1, false).signer(&env).ml_dsa_pk;
+    let h: BytesN<32> = env.crypto().sha256(&pk.into()).into();
+    assert_eq!(hex(&h.to_array()), FIXTURE_PK1_SHA256);
+}

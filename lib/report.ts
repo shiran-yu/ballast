@@ -85,7 +85,7 @@ export interface Report {
   evidence: { label: string; url: string }[];
 }
 
-interface HorizonAccount {
+export interface HorizonAccount {
   signers: ClassicSigner[];
   thresholds: { low_threshold: number; med_threshold: number; high_threshold: number };
   flags: { auth_required: boolean; auth_revocable: boolean; auth_immutable: boolean; auth_clawback_enabled: boolean };
@@ -256,15 +256,7 @@ export class Reporter {
       this.sacDeployed(contract),
       this.server.getLatestLedger().catch(() => undefined),
     ]);
-    const flags = {
-      authRequired: !!acct?.flags.auth_required,
-      authRevocable: !!acct?.flags.auth_revocable,
-      authImmutable: !!acct?.flags.auth_immutable,
-      clawbackEnabled: !!acct?.flags.auth_clawback_enabled,
-    };
     const issuerMed = accountAuthority(issuer, acct, 'med', 'issuer account');
-    const issuerLow = accountAuthority(issuer, acct, 'low', 'issuer account');
-    const issuerHigh = accountAuthority(issuer, acct, 'high', 'issuer account');
 
     let admin: Authority | undefined;
     let adminIsIssuer: boolean | undefined;
@@ -280,73 +272,7 @@ export class Reporter {
       }
     }
 
-    const can = (a?: Authority) => !!a && a.minKeys > 0;
-    const uniq = (list: (Authority | undefined)[]) => list.filter((a): a is Authority => can(a));
-    // A SAC admin that is the issuer adds no new path beyond the issuer itself.
-    const adminPath = admin && !adminIsIssuer ? admin : undefined;
-
-    const mintHolders = uniq([issuerMed, adminPath]);
-    const freezeHolders = flags.authRevocable ? uniq([issuerLow, adminPath]) : [];
-    const clawHolders = flags.clawbackEnabled ? uniq([issuerMed, adminPath]) : [];
-    const rulesHolders = uniq([issuerHigh, adminPath]);
-
-    const powers: Power[] = [
-      {
-        id: 'mint',
-        label: 'Create new supply',
-        enabled: mintHolders.length > 0,
-        note: mintHolders.length ? 'issuer payments mint; a SAC admin can call mint()' : 'nobody can issue more: supply is fixed',
-        holders: mintHolders,
-      },
-      {
-        id: 'freeze',
-        label: 'Freeze a holder',
-        enabled: freezeHolders.length > 0,
-        note: flags.authRevocable ? 'AUTH_REVOCABLE is set' : 'AUTH_REVOCABLE is not set: holders cannot be frozen',
-        holders: freezeHolders,
-      },
-      {
-        id: 'clawback',
-        label: 'Claw back balances',
-        enabled: clawHolders.length > 0,
-        note: flags.clawbackEnabled ? 'AUTH_CLAWBACK_ENABLED is set (for trustlines opened after it)' : 'clawback is not enabled',
-        holders: clawHolders,
-      },
-      {
-        id: 'rules',
-        label: 'Change keys, flags or admin',
-        enabled: rulesHolders.length > 0,
-        note: flags.authImmutable ? 'flags are immutable; keys and SAC admin may still change' : 'issuer high threshold or SAC set_admin',
-        holders: rulesHolders,
-      },
-    ];
-
-    const active = powers.filter((p) => p.enabled).flatMap((p) => p.holders);
-    const quantumExposed = active.some((a) => a.quantumExposed);
-    const anyMint = mintHolders.length > 0;
-    let level: Level;
-    let headline: string;
-    if (!acct && !admin) {
-      level = 'no-issuer';
-      headline = 'Issuer account no longer exists; no one can issue or administer this asset';
-    } else if (!active.length) {
-      level = 'fixed';
-      headline = 'Locked: no key or contract can mint, freeze, claw back or change the rules';
-    } else if (active.every((a) => a.governor)) {
-      level = 'pq-governed';
-      headline = `Post-quantum governed: ${active[0].summary}`;
-    } else if (active.some((a) => a.kind === 'contract' && !a.governor) && !quantumExposed) {
-      level = 'custom-contract';
-      headline = 'Controlled by a custom contract; review its code';
-    } else if (active.some((a) => a.kind === 'account' && a.minKeys === 1)) {
-      level = 'single-key';
-      const who = active.find((a) => a.kind === 'account' && a.minKeys === 1)!;
-      headline = `${anyMint ? 'Supply' : 'Holder controls'} can be changed by ${who.summary} (${short(who.address)})`;
-    } else {
-      level = 'multisig';
-      const a = active.find((x) => x.kind === 'account')!;
-      headline = `Classical multisig: ${a.summary}`;
-    }
+    const { flags, powers, level, headline, quantumExposed } = assess(issuer, acct, admin, adminIsIssuer);
 
     const ex = this.net.explorer;
     return {
@@ -373,4 +299,93 @@ export class Reporter {
       ],
     };
   }
+}
+
+/**
+ * Pure part of the report: which authorities hold which power, and the verdict.
+ * `admin` is the resolved SAC admin when the SAC is deployed.
+ */
+export function assess(issuer: string, acct: HorizonAccount | null, admin: Authority | undefined, adminIsIssuer: boolean | undefined) {
+  const flags = {
+    authRequired: !!acct?.flags.auth_required,
+    authRevocable: !!acct?.flags.auth_revocable,
+    authImmutable: !!acct?.flags.auth_immutable,
+    clawbackEnabled: !!acct?.flags.auth_clawback_enabled,
+  };
+  const issuerMed = accountAuthority(issuer, acct, 'med', 'issuer account');
+  const issuerLow = accountAuthority(issuer, acct, 'low', 'issuer account');
+  const issuerHigh = accountAuthority(issuer, acct, 'high', 'issuer account');
+  const can = (a?: Authority) => !!a && a.minKeys > 0;
+  const uniq = (list: (Authority | undefined)[]) => list.filter((a): a is Authority => can(a));
+  // A SAC admin that is the issuer adds no new path beyond the issuer itself.
+  const adminPath = admin && !adminIsIssuer ? admin : undefined;
+
+  const mintHolders = uniq([issuerMed, adminPath]);
+  const freezeHolders = flags.authRevocable ? uniq([issuerLow, adminPath]) : [];
+  const clawHolders = flags.clawbackEnabled ? uniq([issuerMed, adminPath]) : [];
+  const rulesHolders = uniq([issuerHigh, adminPath]);
+
+  const powers: Power[] = [
+    {
+      id: 'mint',
+      label: 'Create new supply',
+      enabled: mintHolders.length > 0,
+      note: !mintHolders.length
+        ? 'nobody can issue more: supply is fixed'
+        : can(issuerMed)
+          ? 'a payment from the issuer creates supply' + (adminPath ? '; the SAC admin can also call mint()' : '')
+          : 'the issuer key is locked; only the SAC admin can call mint()',
+      holders: mintHolders,
+    },
+    {
+      id: 'freeze',
+      label: 'Freeze a holder',
+      enabled: freezeHolders.length > 0,
+      note: flags.authRevocable ? 'AUTH_REVOCABLE is set' : 'AUTH_REVOCABLE is not set: holders cannot be frozen',
+      holders: freezeHolders,
+    },
+    {
+      id: 'clawback',
+      label: 'Claw back balances',
+      enabled: clawHolders.length > 0,
+      note: flags.clawbackEnabled ? 'AUTH_CLAWBACK_ENABLED is set (for trustlines opened after it)' : 'clawback is not enabled',
+      holders: clawHolders,
+    },
+    {
+      id: 'rules',
+      label: 'Change keys, flags or admin',
+      enabled: rulesHolders.length > 0,
+      note: flags.authImmutable ? 'flags are immutable; keys and SAC admin may still change' : 'issuer high threshold or SAC set_admin',
+      holders: rulesHolders,
+    },
+  ];
+
+  const active = powers.filter((p) => p.enabled).flatMap((p) => p.holders);
+  const quantumExposed = active.some((a) => a.quantumExposed);
+  const anyMint = mintHolders.length > 0;
+  let level: Level;
+  let headline: string;
+  if (!acct && !admin) {
+    level = 'no-issuer';
+    headline = 'Issuer account no longer exists; no one can issue or administer this asset';
+  } else if (!active.length) {
+    level = 'fixed';
+    headline = 'Locked: no key or contract can mint, freeze, claw back or change the rules';
+  } else if (active.every((a) => a.governor)) {
+    level = 'pq-governed';
+    headline = `Post-quantum governed: ${active[0].summary}`;
+  } else if (active.some((a) => a.kind === 'contract' && !a.governor) && !quantumExposed) {
+    level = 'custom-contract';
+    headline = 'Controlled by a custom contract; review its code';
+  } else if (active.some((a) => a.kind === 'account' && a.minKeys === 1)) {
+    level = 'single-key';
+    const who = active.find((a) => a.kind === 'account' && a.minKeys === 1)!;
+    headline = `${anyMint ? 'Supply' : 'Holder controls'} can be changed by ${who.summary} (${short(who.address)})`;
+  } else {
+    level = 'multisig';
+    const a = active.find((x) => x.kind === 'account')!;
+    headline = `Classical multisig: ${a.summary}`;
+  }
+
+  return { flags, powers, level, headline, quantumExposed };
 }

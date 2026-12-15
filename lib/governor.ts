@@ -151,6 +151,8 @@ export function approvalVal(a: Approval): xdr.ScVal {
 /** sha256(XDR(SignedPayload)), computed locally so a signer never trusts an RPC for what it signs. */
 export function payloadDigest(p: {
   networkPassphrase: string;
+  /** sha256(passphrase) by default; tests pass the raw network id. */
+  networkId?: Uint8Array;
   governor: string;
   epoch: number;
   proposal: bigint;
@@ -158,7 +160,7 @@ export function payloadDigest(p: {
   memo: string;
 }): Uint8Array {
   const val = struct({
-    network: bytes(hash(Buffer.from(p.networkPassphrase))),
+    network: bytes(p.networkId ?? hash(Buffer.from(p.networkPassphrase))),
     governor: addr(p.governor),
     epoch: u32(p.epoch),
     proposal: u64(p.proposal),
