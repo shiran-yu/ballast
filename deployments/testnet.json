@@ -1,64 +1,64 @@
 {
   "network": "testnet",
-  "at": "2026-12-15T16:29:14.911Z",
+  "at": "2026-12-15T17:56:49.936Z",
   "asset": {
     "code": "QBOND",
-    "issuer": "GD4BTCIXF6ATPSXTQFLXH77HAGKUN4IHLJOKRZVLY646DNOGUTIIHUMN",
-    "sac": "CDMXFPADXYTKERRURP7OVYBKPVFL65OXMDIUYQ2CO4HC3KYMDO4XUGYF"
+    "issuer": "GCRKQ6YYGTNXMFSYYNXSQKSV6VTISQ4WQWI6LWCC5DRRAARPFEWAJTMV",
+    "sac": "CAIVHRPKR3HRX7WETESZVYR3UQNH5GIBDVLTKCYBEG47535K5R6FTU65"
   },
-  "governor": "CCFYGRVQH25NRLVPU754IKTEJV2XYKXE47XD3ARV4LG3U2CMFMJYUBVD",
-  "wasmHash": "83399008b397cf917512bc9125d2b71d479b3b1871e92c743d1bdc661c735a08",
-  "holder": "GBLFC4K3UR6RZ4GDTWRE773XBCGZH7ZWOQVZNBWSZAWEC4AVERTYIGBN",
-  "operator": "GAMJORHIYKFJYPUMN7NVKRZWYTO6EMQ6LM6K75BAQTH6A62TC2CVKEDF",
+  "governor": "CDWI3NBTQOKB2KPFXFZG7GV64NY5ADOGM4HAAVP3RF7C6NIVC4F3VXXO",
+  "wasmHash": "faa84a6826460a4b9c036de134429d79a9570d7fb5fa9fda3d3c210871657c5e",
+  "holder": "GAGSI52F5N7TFP5RQZA6NWRD2CUXP4MNMQTJJJFIBFC5MQAYKSBLVSYY",
+  "operator": "GBMBBGBYZ43RA44PDQYJHYF2WVEWJ5EOZYH62RBHW5E4G2XBV55YV3LR",
   "steps": [
     {
       "step": "funded issuer, holder and operator with friendbot"
     },
     {
       "step": "issuer sets AUTH_REVOCABLE + AUTH_CLAWBACK_ENABLED",
-      "hash": "05693edc3227504d94c6651073807c0942d6faed53a1333dff3c69289f367a7e"
+      "hash": "ca3a5c8bc8380c828c1a91068c9aeac9f7fd298137feb9d8f89b89cbe544478b"
     },
     {
       "step": "holder opens a QBOND trustline",
-      "hash": "e16d6759bf3276ad59b045c79364eeae41c9c39931b2b065615b07aaf77387b8"
+      "hash": "63358a8d8a0feb83c3a475d881db5b21df7c84bf42e97df71c653ac7cd4f3e8e"
     },
     {
-      "step": "deploy Stellar Asset Contract CDMXFPADXYTKERRURP7OVYBKPVFL65OXMDIUYQ2CO4HC3KYMDO4XUGYF",
-      "hash": "0670c1146f656d7fdbfcd2402d435cc2286ee3bed83f94e7fa5d18c1018867e3"
+      "step": "deploy Stellar Asset Contract CAIVHRPKR3HRX7WETESZVYR3UQNH5GIBDVLTKCYBEG47535K5R6FTU65",
+      "hash": "585710229706374281d67228afd3e7a82850a4a7f0e225b664b8b9db005f0271"
     },
     {
-      "step": "upload governor wasm 83399008b397cf917512bc9125d2b71d479b3b1871e92c743d1bdc661c735a08",
-      "hash": "5633320804034d9caa6f62173d4be48950f2328433b7f196207d8a1daa39329c"
+      "step": "upload governor wasm faa84a6826460a4b9c036de134429d79a9570d7fb5fa9fda3d3c210871657c5e",
+      "hash": "1592ec546271b6052ad93276424c79571af2645b7a5e8c47b21f6a650332ab4f"
     },
     {
-      "step": "deploy governor CCFYGRVQH25NRLVPU754IKTEJV2XYKXE47XD3ARV4LG3U2CMFMJYUBVD (ML-DSA-65: 2-of-3 operational, 3-of-3 control)",
-      "hash": "085bd61827e645d058ec8f4a4a83c1f39775cea22a6024aa4ee9d2b3c900d44e"
+      "step": "deploy governor CDWI3NBTQOKB2KPFXFZG7GV64NY5ADOGM4HAAVP3RF7C6NIVC4F3VXXO (ML-DSA-65: 2-of-4 operational, 3-of-4 control)",
+      "hash": "d4c1f0cb727c4d14f3dfe41a78f7f59f45105d2d2885295167b06098001a3147"
     },
     {
       "step": "issuer hands SAC admin to the governor",
-      "hash": "6df2f30e7258ec0c493e7e9866a108e4750fb19b7146ea5a91e09025b8230e2a"
+      "hash": "a082cf774aacb1dd6ade9b061372adb32363355f5f54eaf8124e064c9d64c7f6"
     },
     {
       "step": "governor.is_admin() = true"
     },
     {
       "step": "issuer locks its Ed25519 master key (weight 0)",
-      "hash": "bcba76f9f3cfa965678fbd58eeebbb6f0198b738390b49f40cf361e0d1e2a5ea"
+      "hash": "b533fe70d7e72ed3d92dca0a04438c84e9185ddb1e20f386cd8be183d7bde7bf"
     },
     {
-      "step": "signer 0 proposes #0: Mint 250,000 QBOND to GBLF…IGBN",
-      "hash": "1f49619a996086abb764dbb90b5b391fde4e6e3c2a8487ddd5ce9c51bd401f48",
+      "step": "signer 0 proposes #0: Mint 250,000 QBOND to GAGS…VSYY",
+      "hash": "0cf8fa9a43d1b9f4d8b2fda02290741d9cf6b8cab43927eba0935c9bb4fdb21b",
       "note": "digest matched contract"
     },
     {
       "step": "signer 2 approves #0 -> Executed",
-      "hash": "0486cddbedbb51be645c6308e6e41bb88f733dc74ba84e3177bb0df2aed461d4"
+      "hash": "3501c09991de0b126487bc0d63b6f40815f3765a80ed902154e9632491e190a1"
     },
     {
       "step": "holder balance = 250000 QBOND"
     },
     {
-      "step": "proposal #0 entry lives until ledger 9376040 (3110398 ledgers after 6265642)"
+      "step": "proposal #0 entry lives until ledger 9377087 (3110398 ledgers after 6266689)"
     },
     {
       "step": "issuer pays QBOND with its locked classic key: rejected as expected",
@@ -70,11 +70,11 @@
     },
     {
       "step": "an account that is not the SAC admin calls mint: rejected as expected",
-      "note": "tx 28d2dbb199f8d146cec1e9b926b29aa9092734e1e03bb77aa01b7e79434870aa FAILED"
+      "note": "tx bd4c85d09352df48ee1ffb149e37ea29e6733244efb61e752fbe9f52465e6a5a FAILED"
     },
     {
-      "step": "signer 1 proposes #1: Mint 900,000 QBOND to GBLF…IGBN",
-      "hash": "0d2c488d3564bf1d54b89d47e89aefa51d256f24ce289c7b486d5f8381319695",
+      "step": "signer 1 proposes #1: Mint 900,000 QBOND to GAGS…VSYY",
+      "hash": "47ed1eae6d3229ef4f7db8675bc33e585a766e7759ec699464359bacab0f63c7",
       "note": "digest matched contract"
     },
     {
@@ -82,21 +82,21 @@
       "note": "HostError: Error(Contract, #114) MintWindowExceeded"
     },
     {
-      "step": "signer 1 proposes #2: Freeze GBLF…IGBN",
-      "hash": "70a4f9ccb384d806c8bd452eafc7503e703029614a18eee4687296df54ece822",
+      "step": "signer 1 proposes #2: Freeze GAGS…VSYY",
+      "hash": "ccd3ecbab923cfae2baec717e3067c8c24b27041db241a5eabbf105f2a21e976",
       "note": "digest matched contract"
     },
     {
       "step": "signer 0 approves #2 -> Executed",
-      "hash": "0c0c543004a5fcb6cdb00a8285b44d8c78436948be346678e12f1ef9a529a46d"
+      "hash": "499fa798f2e1a6bd3cd7f5f9764b26bfb0fe7ad17a278f4936b3b2ab21758cf7"
     },
     {
       "step": "frozen holder transfers: rejected as expected",
       "note": "HostError: Error(Contract, #11) BalanceDeauthorizedError"
     },
     {
-      "step": "signer 1 proposes #3: Unfreeze GBLF…IGBN",
-      "hash": "c28dbd771791b33945a2bd52aabb950331a80037d3de088d9a31c915550aefdc",
+      "step": "signer 1 proposes #3: Unfreeze GAGS…VSYY",
+      "hash": "3e20e4aadc8516bd44a51daaa479d08ea76d5200de8a3cabfc800dfe6af12f99",
       "note": "digest matched contract"
     },
     {
@@ -105,11 +105,11 @@
     },
     {
       "step": "signer 1 withdraws its own #3",
-      "hash": "5816e515ebab1b768ada5b80751b125b4291a8b5ba59a02756912d91cb0a3d63"
+      "hash": "0a756554870a87a73e80c72cc8ef823fa8abc221e372dae28df8b8b74d70100e"
     },
     {
-      "step": "signer 0 proposes #4: Replace signers: 2-of-3 operational, 3-of-3 control",
-      "hash": "5d8e42d7d62f02878a31a23e99a8469ba69ad6d91356aa465131edfb0402a14c",
+      "step": "signer 0 proposes #4: Replace signers: 2-of-4 operational, 3-of-4 control",
+      "hash": "52d59d7be664fe9941e7c9c55da830e02c3cc77bd4b5c05305cba350fd34eee7",
       "note": "digest matched contract"
     },
     {
@@ -118,73 +118,85 @@
     },
     {
       "step": "signer 0 withdraws its own pending #4",
-      "hash": "04f432a5d0806a91dbf10e3468c0a5d8214dbff2283be1dd9160c2a516bfe973"
+      "hash": "8e24d1619b9ff879767a75d28844c0f6c3bbe7ff60cfa7f7b3ae05ca3c6a803d"
     },
     {
-      "step": "signer 0 proposes #5: Hand asset admin to GAMJ…KEDF",
-      "hash": "0ea83d6d2688182ee2e3bd0506f5d88faa6826b02bb35cdffee1206979d7b36f",
+      "step": "signer 1 proposes #5: Hand asset admin to GBMB…V3LR",
+      "hash": "c62d0dd9efb6bcc38cfe54552fb16adb3bdd43466a17745ae6e6d75a1c167375",
       "note": "digest matched contract"
     },
     {
-      "step": "approve_batch #5 with signer 1 twice: rejected as expected",
+      "step": "signer 0's proposal signature for #5 replayed as its approval: rejected as expected",
+      "note": "HostError: Error(Crypto, InvalidInput)"
+    },
+    {
+      "step": "propose handing the asset admin to the governor itself: rejected as expected",
+      "note": "HostError: Error(Contract, #124) AdminIsGovernor"
+    },
+    {
+      "step": "approve_batch #5 with signer 2 twice: rejected as expected",
       "note": "HostError: Error(Contract, #109) AlreadyApproved"
     },
     {
-      "step": "signers 1 and 2 approve #5 in one approve_batch -> Approved (3 of 3, timelocked 90s)",
-      "hash": "8115230975579838b09eb883ef424f873d8042125194af89b7ecfad4b22d6c2d"
+      "step": "signers 0 and 2 approve #5 in one approve_batch -> Approved (3 of 4, timelocked 90s; execute_after 1797357238)",
+      "hash": "20a6d2518fb997a435085b2bb1ad6339fdce3c7f04b7d1b94d309904694f3ad1"
     },
     {
       "step": "execute handover before the timelock: rejected as expected",
       "note": "HostError: Error(Contract, #113) Timelocked"
     },
     {
-      "step": "signer 2 vetoes #5",
-      "hash": "12cc47d6f05263e8ff4231d423f6d3dd776439abf11e6c1227e1435ac3d4a715"
+      "step": "signer 3 vetoes #5",
+      "hash": "90c985294854232b4850f63ad0113c5b607398077a45ccb38a9ec0c0d381a8f7"
     },
     {
       "step": "execute the vetoed handover: rejected as expected",
       "note": "HostError: Error(Contract, #112) NotApproved"
     },
     {
-      "step": "signer 0 proposes #6: Replace signers: 2-of-3 operational, 3-of-3 control",
-      "hash": "a747a430b72bfcec0a69a120c06a111b6e14e7c51db8cfadce959367b8f3962a",
+      "step": "signer 0 proposes #6: Replace signers: 2-of-4 operational, 3-of-4 control",
+      "hash": "e421ab30a34839331e2a3871661d8977d2c02da14a7b5bcaf0f58deac88dd700",
       "note": "digest matched contract"
     },
     {
-      "step": "signers 1 and 2 approve #6 in one approve_batch -> Approved (3 of 3, timelocked 90s; execute_after 1797352018)",
-      "hash": "defb8dbe9b0c52880ba949dd0fca5af89f7df20b152240307e5010fbac5a8cf3"
+      "step": "signers 2 and 3 approve #6 in one approve_batch -> Approved (3 of 4 without signer 1, timelocked 90s; execute_after 1797357253)",
+      "hash": "1e94f626f40a3053cd50848a6582f43d34560329bae2704aa424466cc7142d0d"
     },
     {
-      "step": "signer 2 proposes #7: Mint 1 QBOND to GBLF…IGBN",
-      "hash": "fd4c21e34c2cc35b37e8e8d4d3cdde3bd8175583658037cdbac46f782b288b04",
+      "step": "signer 1 vetoes the approved #6, which removes it: rejected as expected",
+      "note": "HostError: Error(Contract, #119) CannotVetoOwnRemoval"
+    },
+    {
+      "step": "signer 2 proposes #7: Mint 1 QBOND to GAGS…VSYY",
+      "hash": "bbf150a813962f2bb030affe580634c469b86fce30e8a6717411227f32f994aa",
       "note": "digest matched contract"
     },
     {
-      "step": "ledger 6265673 closed at 1797352018 >= execute_after 1797352018 (waited 86 s)"
+      "step": "ledger 6266720 closed at 1797357253 >= execute_after 1797357253 (waited 86 s)"
     },
     {
       "step": "execute #6 -> Executed",
-      "hash": "f9f1fb58d33706055b0c24cd51711c91de1c8f3872ddab095e2ab4a77813f82d"
+      "hash": "a90b2fce8c76c21c98f3da209cf74ac3474140786b5cb711dbddb75c72a0c211"
     },
     {
-      "step": "config: epoch 1, signer 1 is the new key ccb48b333bed4b85 (was d177dda912765654)"
+      "step": "config: epoch 1, signer 1 is the new key c19cc6f0fad010e0 (was 1ed37700cc7fa5bf)"
     },
     {
       "step": "signer 0 approves #7, opened under epoch 0: rejected as expected",
       "note": "HostError: Error(Contract, #111) StaleSignerSet"
     },
     {
-      "step": "signer 0 proposes #8: Unfreeze GBLF…IGBN",
-      "hash": "c94a3305938d73da90c2725b82ba9f917a25e8ee2d8dbd9ea0c44db21395eadf",
+      "step": "signer 0 proposes #8: Unfreeze GAGS…VSYY",
+      "hash": "eb8feba7154109c6782a2e3bd6328e737ff85aacfe482bd8f382257c1028f977",
       "note": "digest matched contract"
     },
     {
       "step": "signer 1 approves #8 -> Executed",
-      "hash": "d2601b750f9f6fa1ca223be03ae240f5547d71192ceba6c8ecaed08b72123319"
+      "hash": "d607e4bea9ac7b2724ce3341ceaad86de5a324cc222d6da17a6a11ed41824712"
     },
     {
-      "step": "signer 0 proposes #9: Mint 1 QBOND to GBLF…IGBN",
-      "hash": "22ca9332471bc0d6c598712125cc2de658ac21214e878ec43eb771252faa21b9",
+      "step": "signer 0 proposes #9: Mint 1 QBOND to GAGS…VSYY",
+      "hash": "ddfcd8f40a8d41a14d6c3f4a475edbea306e9166ae988c0a254b003caafbdeb4",
       "note": "digest matched contract"
     },
     {
@@ -193,32 +205,58 @@
     },
     {
       "step": "signer 1 approves #9 -> Executed",
-      "hash": "4b037b79fd008aa7f47c872542e6f7bdab01d9961faae8ccb000aa7c170b21a1"
+      "hash": "3fc7ae5b8199302c682b20893c05a2865e8b91d3fd8db9c2ce20baf0341299a7"
     },
     {
-      "step": "signer 0 proposes #10: Change policy: 0 per 86400s, cap 10,000,000, timelock 90s, TTL 604800s",
-      "hash": "784f0b7e2f2a67f06b181568a8666022e02e288cde865aad5091e9ac6870775b",
+      "step": "signer 3 proposes #10: Pause minting",
+      "hash": "01a32d15279c31a1528a93c1adf62238572ba0941440afdc9d954f399ec0919c",
       "note": "digest matched contract"
     },
     {
-      "step": "signers 1 and 2 approve #10 in one approve_batch -> Approved (3 of 3 with the new signer 1, timelocked 90s; execute_after 1797352143)",
-      "hash": "2ddd0bff78166f0c6b92e46eb88940f64ecfd4415670c04211508daef01e2dfe"
+      "step": "signer 2 approves #10 -> Executed",
+      "hash": "5c23fbc60322a4258bf8e2dc03be446b7afca82db6b949e64e79f12bcd190e01"
     },
     {
-      "step": "ledger 6265698 closed at 1797352143 >= execute_after 1797352143 (waited 90 s)"
+      "step": "config: mint_paused = true"
     },
     {
-      "step": "execute #10 -> Executed",
-      "hash": "fc137396a6cb4cd7d9be3ca17d19687d69da25358e9e4ed43658369ac38fb4d5"
-    },
-    {
-      "step": "signer 1 proposes #11: Mint 1 QBOND to GBLF…IGBN",
-      "hash": "b1ae4b305791cd3ca53affef417e554e7b41ef39619da01dc7c2037f22bc5a7b",
+      "step": "signer 1 proposes #11: Mint 1 QBOND to GAGS…VSYY",
+      "hash": "bbbb6bfb4d999d98fc7fd267e0e7f19aa153e3a18fe32f61d54e503e1b285e54",
       "note": "digest matched contract"
     },
     {
       "step": "threshold approval of #11 while paused: rejected as expected",
-      "note": "HostError: Error(Contract, #114) MintWindowExceeded"
+      "note": "HostError: Error(Contract, #123) MintingPaused"
+    },
+    {
+      "step": "signer 0 proposes #12: Unpause minting",
+      "hash": "bc30cfecfdcea511f8f9bffeb5806db4a36a43b9fee8415d38b2e46cb08ee8af",
+      "note": "digest matched contract"
+    },
+    {
+      "step": "signers 1 and 2 approve #12 in one approve_batch -> Approved (3 of 4 with the new signer 1, timelocked 90s; execute_after 1797357398)",
+      "hash": "9abce421e0fd165280c78cbad10bde475c8e4adad8f7c62400906d5127649e2e"
+    },
+    {
+      "step": "execute unpause #12 before the timelock: rejected as expected",
+      "note": "HostError: Error(Contract, #113) Timelocked"
+    },
+    {
+      "step": "ledger 6266749 closed at 1797357398 >= execute_after 1797357398 (waited 90 s)"
+    },
+    {
+      "step": "execute #12 -> Executed",
+      "hash": "85102c47ba0769685b3db1d87cd77ece1946dc69a298fce070571af4544c06d5"
+    },
+    {
+      "step": "config: mint_paused = false"
+    },
+    {
+      "step": "signer 0 approves #11 -> Executed",
+      "hash": "555f95d20c7a5396db9378356499eab84347c78d6db9398624a362d4cf2e91ad"
+    },
+    {
+      "step": "holder balance = 250002 QBOND"
     }
   ]
 }
