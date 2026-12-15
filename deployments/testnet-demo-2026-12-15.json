@@ -1,0 +1,107 @@
+{
+  "network": "testnet",
+  "at": "2026-12-15T13:52:20.063Z",
+  "asset": {
+    "code": "QBOND",
+    "issuer": "GDKNTNYJFAVF6UA27NCGIR5AXFIXJF6S2XCNTAPWX42PPKLQ5MQWDOUA",
+    "sac": "CBIF62ESR5K3FVU6ADQGUXPLAPQ5Q3YEZ7KKQSO5LDGL64PJKRJDDIGZ"
+  },
+  "governor": "CD2XKFVIVDSBE3GGMHKHIRYDRSQCVANHFVYJRZ6NVDRUHMQJYEQIY4VR",
+  "wasmHash": "5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5",
+  "holder": "GB7ILQFHVRZXEVD6TTOAKC3OGS7HWNWNZZXJ2O523A4VOSPDCIRIJV2R",
+  "operator": "GD6U6B5QTYMLL6C5NW3E2OAY6YKAVJLONEJ65HFLDWXPHAEBXNA5GJ4F",
+  "steps": [
+    {
+      "step": "funded issuer, holder and operator with friendbot"
+    },
+    {
+      "step": "issuer sets AUTH_REVOCABLE + AUTH_CLAWBACK_ENABLED",
+      "hash": "24a6263259ec93395695ebcf34992fc6dc16f058fa205b0bbfda762532247899"
+    },
+    {
+      "step": "holder opens a QBOND trustline",
+      "hash": "c181518580508bd6fae09fc85f2023d3989f1b59daed5a2ed3f5bfcfdffba444"
+    },
+    {
+      "step": "deploy Stellar Asset Contract CBIF62ESR5K3FVU6ADQGUXPLAPQ5Q3YEZ7KKQSO5LDGL64PJKRJDDIGZ",
+      "hash": "51e7cbc69fdf53922d005547ee56ce55229e783706cd3dfdf0634d766057ea50"
+    },
+    {
+      "step": "upload governor wasm 5af9be31c8ed4ae3121cb39cf8df04b85f9aced9c2445464e06a487fedf23dc5",
+      "hash": "9cd0536348c50adfd737387554ecee78f303f8c16b4ef28d7545701d1f882083"
+    },
+    {
+      "step": "deploy governor CD2XKFVIVDSBE3GGMHKHIRYDRSQCVANHFVYJRZ6NVDRUHMQJYEQIY4VR (2-of-3 ML-DSA-65)",
+      "hash": "774349174d353142913858d319ef646cec6c7368388d76ad42e7091ed59aeb25"
+    },
+    {
+      "step": "issuer hands SAC admin to the governor",
+      "hash": "1367c37dac237b4fe883f409588891ca444f5c4d6b166571f6969af7ab4480b4"
+    },
+    {
+      "step": "issuer locks its Ed25519 master key (weight 0)",
+      "hash": "ad87988984122b27d455c45c2c2f59596dacb49eadee570be632975317b31421"
+    },
+    {
+      "step": "governor.is_admin() = true"
+    },
+    {
+      "step": "signer 0 proposes #0: Mint 250,000 QBOND to GB7I\u2026JV2R",
+      "hash": "2eb622f5fdd908760dfafedc1ec2f7b9ce80d7360fb1d5a965d28a57c2fe00c0",
+      "note": "digest matched contract"
+    },
+    {
+      "step": "signer 2 approves #0 -> Executed",
+      "hash": "b61180fc6736372e720601b60423b2a6b04bc90db5eccc066591557b081fa44b"
+    },
+    {
+      "step": "holder balance = 250000 QBOND"
+    },
+    {
+      "step": "issuer pays QBOND with its locked classic key: rejected as expected",
+      "note": "send failed: txBadAuth"
+    },
+    {
+      "step": "issuer calls SAC mint directly: rejected as expected",
+      "note": "send failed: txBadAuth"
+    },
+    {
+      "step": "signer 1 proposes #1: Mint 900,000 QBOND to GB7I\u2026JV2R",
+      "hash": "2a1eb9391162b9089efda76a4647e342a215feea809c5adce0f4a0fcc21f92da",
+      "note": "digest matched contract"
+    },
+    {
+      "step": "2nd approval of a mint over the 24h limit: rejected as expected",
+      "note": "HostError: Error(Contract, #14)"
+    },
+    {
+      "step": "signer 1 proposes #2: Freeze GB7I\u2026JV2R",
+      "hash": "487eb4bd00078b6391ca22e29a34d4803f9f6a933f08fac5126009965aa4f537",
+      "note": "digest matched contract"
+    },
+    {
+      "step": "signer 0 approves #2 -> Executed",
+      "hash": "dfa9641b868211235ede86dfd335ab6af040285f1b265fcbf871d25dbac0a101"
+    },
+    {
+      "step": "frozen holder transfers: rejected as expected",
+      "note": "HostError: Error(Contract, #11)"
+    },
+    {
+      "step": "signer 0 proposes #3: Hand asset admin to GD6U\u2026GJ4F",
+      "hash": "8bb35e85b28dbad9991077ba80de05ac558d811df4d1e2a53830205d8e1920df",
+      "note": "digest matched contract"
+    },
+    {
+      "step": "signer 1 approves #3 -> Approved",
+      "hash": "39395eb4ad13e61f96d05b8adbd55cae43414df3979c993e4808e426579e7cd1"
+    },
+    {
+      "step": "admin handover reached threshold, status Approved (timelocked 48h)"
+    },
+    {
+      "step": "execute handover before the timelock: rejected as expected",
+      "note": "HostError: Error(Contract, #13)"
+    }
+  ]
+}

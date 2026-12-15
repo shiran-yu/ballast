@@ -1,0 +1,221 @@
+// Client-side model of the Ballast Governor: ScVal encoders that match the contract's
+// `#[contracttype]` layout, the signed digest, and ML-DSA-65 / Ed25519 signing.
+import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
+import { ed25519 } from '@noble/curves/ed25519.js';
+import { sha256 } from '@noble/hashes/sha2.js';
+import { Address, hash, xdr } from '@stellar/stellar-sdk';
+
+export const CTX_APPROVE = new TextEncoder().encode('ballast:approve:v1');
+export const CTX_CANCEL = new TextEncoder().encode('ballast:cancel:v1');
+
+export type Action =
+  | { kind: 'Mint'; to: string; amount: bigint }
+  | { kind: 'Clawback'; from: string; amount: bigint }
+  | { kind: 'SetAuthorized'; id: string; authorized: boolean }
+  | { kind: 'SetAdmin'; admin: string }
+  | { kind: 'SetPolicy'; policy: Policy }
+  | { kind: 'SetSigners'; signers: SignerPub[]; threshold: number };
+
+export interface Policy {
+  mintWindowSecs: bigint;
+  mintWindowLimit: bigint;
+  supplyCap: bigint;
+  timelockSecs: bigint;
+  proposalTtlSecs: bigint;
+}
+
+export interface SignerPub {
+  mlDsaPk: Uint8Array; // 1952 bytes
+  ed25519Pk?: Uint8Array; // 32 bytes, hybrid signers only
+}
+
+export interface SignerKey extends SignerPub {
+  seed: Uint8Array; // 32-byte FIPS 204 KeyGen seed; the only secret to back up
+  mlDsaSk: Uint8Array;
+  ed25519Sk?: Uint8Array;
+}
+
+export interface Approval {
+  mlDsaSig: Uint8Array; // 3309 bytes
+  ed25519Sig?: Uint8Array; // 64 bytes
+}
+
+export const TIMELOCKED: Action['kind'][] = ['SetAdmin', 'SetPolicy', 'SetSigners'];
+
+/** Derive a signer from a 32-byte seed. Hybrid signers get an Ed25519 key from sha256("ed25519" || seed). */
+export function signerFromSeed(seed: Uint8Array, hybrid = false): SignerKey {
+  if (seed.length !== 32) throw new Error('seed must be 32 bytes');
+  const { publicKey, secretKey } = ml_dsa65.keygen(seed);
+  const key: SignerKey = { seed, mlDsaPk: publicKey, mlDsaSk: secretKey };
+  if (hybrid) {
+    const edSeed = sha256(concat(new TextEncoder().encode('ed25519'), seed));
+    key.ed25519Sk = edSeed;
+    key.ed25519Pk = ed25519.getPublicKey(edSeed);
+  }
+  return key;
+}
+
+export function newSigner(hybrid = false): SignerKey {
+  return signerFromSeed(crypto.getRandomValues(new Uint8Array(32)), hybrid);
+}
+
+/** Short fingerprint of a signer's ML-DSA public key, for display. */
+export function fingerprint(pk: Uint8Array): string {
+  return toHex(sha256(pk)).slice(0, 16);
+}
+
+export function sign(key: SignerKey, digest: Uint8Array, ctx: Uint8Array): Approval {
+  const mlDsaSig = ml_dsa65.sign(digest, key.mlDsaSk, { context: ctx });
+  const a: Approval = { mlDsaSig };
+  if (key.ed25519Sk) a.ed25519Sig = ed25519.sign(concat(ctx, digest), key.ed25519Sk);
+  return a;
+}
+
+export function verifyLocal(pub: SignerPub, digest: Uint8Array, ctx: Uint8Array, a: Approval): boolean {
+  if (!ml_dsa65.verify(a.mlDsaSig, digest, pub.mlDsaPk, { context: ctx })) return false;
+  if (pub.ed25519Pk) return !!a.ed25519Sig && ed25519.verify(a.ed25519Sig, concat(ctx, digest), pub.ed25519Pk);
+  return !a.ed25519Sig;
+}
+
+// ---- ScVal encoders (must mirror soroban-sdk contracttype encoding) ----
+
+const sym = (s: string) => xdr.ScVal.scvSymbol(s);
+const u32 = (n: number) => xdr.ScVal.scvU32(n);
+const u64 = (n: bigint) => xdr.ScVal.scvU64(xdr.Uint64.fromString(n.toString()));
+const bytes = (b: Uint8Array) => xdr.ScVal.scvBytes(Buffer.from(b));
+const addr = (a: string) => new Address(a).toScVal();
+const str = (s: string) => xdr.ScVal.scvString(s);
+const opt = (v?: xdr.ScVal) => v ?? xdr.ScVal.scvVoid();
+
+export function i128(n: bigint): xdr.ScVal {
+  const lo = n & 0xffffffffffffffffn;
+  const hi = n >> 64n;
+  return xdr.ScVal.scvI128(
+    new xdr.Int128Parts({ hi: xdr.Int64.fromString(hi.toString()), lo: xdr.Uint64.fromString(lo.toString()) }),
+  );
+}
+
+/** A struct is a map keyed by field-name symbols in sorted order. */
+function struct(fields: Record<string, xdr.ScVal>): xdr.ScVal {
+  const keys = Object.keys(fields).sort();
+  return xdr.ScVal.scvMap(keys.map((k) => new xdr.ScMapEntry({ key: sym(k), val: fields[k] })));
+}
+
+const variant = (name: string, ...vals: xdr.ScVal[]) => xdr.ScVal.scvVec([sym(name), ...vals]);
+
+export function policyVal(p: Policy): xdr.ScVal {
+  return struct({
+    mint_window_secs: u64(p.mintWindowSecs),
+    mint_window_limit: i128(p.mintWindowLimit),
+    supply_cap: i128(p.supplyCap),
+    timelock_secs: u64(p.timelockSecs),
+    proposal_ttl_secs: u64(p.proposalTtlSecs),
+  });
+}
+
+export function signerVal(s: SignerPub): xdr.ScVal {
+  return struct({
+    ml_dsa_pk: bytes(s.mlDsaPk),
+    ed25519_pk: opt(s.ed25519Pk && bytes(s.ed25519Pk)),
+  });
+}
+
+export function signersVal(s: SignerPub[]): xdr.ScVal {
+  return xdr.ScVal.scvVec(s.map(signerVal));
+}
+
+export function actionVal(a: Action): xdr.ScVal {
+  switch (a.kind) {
+    case 'Mint':
+      return variant('Mint', addr(a.to), i128(a.amount));
+    case 'Clawback':
+      return variant('Clawback', addr(a.from), i128(a.amount));
+    case 'SetAuthorized':
+      return variant('SetAuthorized', addr(a.id), xdr.ScVal.scvBool(a.authorized));
+    case 'SetAdmin':
+      return variant('SetAdmin', addr(a.admin));
+    case 'SetPolicy':
+      return variant('SetPolicy', policyVal(a.policy));
+    case 'SetSigners':
+      return variant('SetSigners', signersVal(a.signers), u32(a.threshold));
+  }
+}
+
+export function approvalVal(a: Approval): xdr.ScVal {
+  return struct({
+    ml_dsa_sig: bytes(a.mlDsaSig),
+    ed25519_sig: opt(a.ed25519Sig && bytes(a.ed25519Sig)),
+  });
+}
+
+/** sha256(XDR(SignedPayload)), computed locally so a signer never trusts an RPC for what it signs. */
+export function payloadDigest(p: {
+  networkPassphrase: string;
+  governor: string;
+  epoch: number;
+  proposal: bigint;
+  action: Action;
+  memo: string;
+}): Uint8Array {
+  const val = struct({
+    network: bytes(hash(Buffer.from(p.networkPassphrase))),
+    governor: addr(p.governor),
+    epoch: u32(p.epoch),
+    proposal: u64(p.proposal),
+    action: actionVal(p.action),
+    memo: str(p.memo),
+  });
+  return sha256(val.toXDR());
+}
+
+export function describe(a: Action, code = 'units'): string {
+  const amt = (n: bigint) => `${formatAmount(n)} ${code}`;
+  switch (a.kind) {
+    case 'Mint':
+      return `Mint ${amt(a.amount)} to ${short(a.to)}`;
+    case 'Clawback':
+      return `Claw back ${amt(a.amount)} from ${short(a.from)}`;
+    case 'SetAuthorized':
+      return `${a.authorized ? 'Unfreeze' : 'Freeze'} ${short(a.id)}`;
+    case 'SetAdmin':
+      return `Hand asset admin to ${short(a.admin)}`;
+    case 'SetPolicy':
+      return `Change policy: ${formatAmount(a.policy.mintWindowLimit)} per ${a.policy.mintWindowSecs}s, cap ${formatAmount(a.policy.supplyCap)}`;
+    case 'SetSigners':
+      return `Replace signers: ${a.threshold}-of-${a.signers.length}`;
+  }
+}
+
+/** Stroops (7 decimals) to a display string. */
+export function formatAmount(n: bigint): string {
+  const neg = n < 0n;
+  const v = neg ? -n : n;
+  const whole = v / 10_000_000n;
+  const frac = (v % 10_000_000n).toString().padStart(7, '0').replace(/0+$/, '');
+  return `${neg ? '-' : ''}${whole.toLocaleString('en-US')}${frac ? '.' + frac : ''}`;
+}
+
+export function parseAmount(s: string): bigint {
+  const m = s.trim().replace(/,/g, '').match(/^(\d+)(?:\.(\d{1,7}))?$/);
+  if (!m) throw new Error(`not an amount: ${s}`);
+  return BigInt(m[1]) * 10_000_000n + BigInt((m[2] ?? '').padEnd(7, '0'));
+}
+
+export const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
+
+export function concat(...parts: Uint8Array[]): Uint8Array {
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let o = 0;
+  for (const p of parts) {
+    out.set(p, o);
+    o += p.length;
+  }
+  return out;
+}
+
+export const toHex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+export function fromHex(h: string): Uint8Array {
+  const s = h.trim().replace(/^0x/, '');
+  if (!/^([0-9a-fA-F]{2})*$/.test(s)) throw new Error('bad hex');
+  return Uint8Array.from(s.match(/../g) ?? [], (x) => parseInt(x, 16));
+}
