@@ -337,13 +337,26 @@ is configured for the asset it administers.
 - A merged issuer is not "locked": anyone can recreate the account, and its old key then signs
   with full weight. The report flags it, and the migration plan blocks.
 - A SAC admin other than the issuer adds its own path to mint, freeze, claw back and `set_admin`;
-  only the current admin can call `set_admin`. An account admin is assessed like the issuer. A
+  only the current admin can call `set_admin`. An account admin is assessed like the issuer, with
+  the same notes on pre-authorised and hash-preimage signers. A
   contract admin running the current Ballast Wasm, configured for this asset, is read through its
   `config()`; any other contract (including older Ballast builds) is reported as *custom contract,
-  review its code*, and one running code behind a CAP-85 external reference names the owner who
-  can swap that code. For a custom contract the report also lists its exported functions, whether
+  review its code*. For a custom contract the report also lists its exported functions, whether
   it exports an upgrade function, and the holder of each role a zero-argument getter returns
-  (read-only simulation, one level deep). The verdict does not depend on these facts.
+  (read-only simulation, one level deep). A contract running code behind a CAP-85 external
+  reference counts as upgradeable: its code can be replaced by its code owner, whose keys are
+  resolved like a role holder's. The verdict does not depend on these facts.
+- The verdict is *custom contract* only when every authority that can act is a contract. An
+  issuer that can still act beside a contract admin is reported by its own signers (one key or
+  multisig), even when they are not Ed25519 keys.
+- `AUTH_REQUIRED` is a note, not a fifth power: new holders need approval (trustline
+  authorization at the issuer's low threshold, or SAC `set_authorized` by the admin), and the note
+  names who can give it. It decides who may join, not what existing holders keep, so the verdict
+  and the API's four powers are unchanged.
+- Native XLM (`npm run report -- XLM native`, page `#/asset/public/XLM/native`) has no issuer
+  account and its asset contract has no admin: every power is off, and the verdict is *locked*
+  with the headline "Native XLM: no issuer; supply follows protocol rules". An issued asset coded
+  `XLM` is reported with its issuer like any other.
 
 ## Limits (read before relying on it)
 
@@ -382,6 +395,7 @@ npm run build
 # testnet and mainnet scripts
 npx tsx scripts/testnet-demo.ts          # full migration + governance run, writes .ballast/
 npm run report -- USDC GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+npm run report -- XLM native              # native lumens: no issuer
 npx tsx scripts/scan.ts --top 100
 ```
 
