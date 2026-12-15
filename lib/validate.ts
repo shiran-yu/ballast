@@ -35,11 +35,14 @@ export interface PolicyForm {
   ttl: string;
 }
 
+/** A mint limit or supply cap: an amount, or 0 to pause minting (check_policy only rejects negatives). */
+const parseLimit = (s: string) => (/^0+(\.0*)?$/.test(s.trim().replace(/,/g, '')) ? 0n : parseAmount(s));
+
 export function parsePolicy(f: PolicyForm): Policy {
   return {
     mintWindowSecs: field('Mint window', () => parseSecs(f.window, MIN_WINDOW_SECS)),
-    mintWindowLimit: field('Limit per window', () => parseAmount(f.limit)),
-    supplyCap: field('Supply cap', () => parseAmount(f.cap)),
+    mintWindowLimit: field('Limit per window', () => parseLimit(f.limit)),
+    supplyCap: field('Supply cap', () => parseLimit(f.cap)),
     timelockSecs: field('Timelock', () => parseSecs(f.timelock, MIN_TIMELOCK_SECS)),
     proposalTtlSecs: field('Proposal time to live', () => parseSecs(f.ttl, MIN_TTL_SECS)),
   };

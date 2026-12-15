@@ -25,13 +25,13 @@ describe('migration input', () => {
   });
 
   it('reports every bad field at once', () => {
-    const r = checkMigration({ code: 'TOO-LONG-CODE', signers: 3, operational: 4, control: 3, policy: { ...policy, limit: 'abc', cap: '0' } });
+    const r = checkMigration({ code: 'TOO-LONG-CODE', signers: 3, operational: 4, control: 3, policy: { ...policy, limit: 'abc', cap: '-1' } });
     expect(r.policy).toBeUndefined();
     expect(r.errors).toEqual([
       'Asset code: 1 to 12 letters or digits.',
       'Operational approvals: a whole number from 1 to 3.',
       expect.stringMatching(/^Limit per window: Not an amount/),
-      expect.stringMatching(/^Supply cap: Amount must be greater than 0/),
+      expect.stringMatching(/^Supply cap: Not an amount/),
     ]);
     expect(checkMigration({ ...form, signers: 11 }).errors).toEqual(['Signers: a whole number from 1 to 10.']);
     expect(checkMigration({ ...form, signers: NaN }).errors).toEqual(['Signers: a whole number from 1 to 10.']);
@@ -48,5 +48,14 @@ describe('migration input', () => {
 
   it('parses a policy form with field names in errors', () => {
     expect(() => parsePolicy({ ...policy, window: '59' })).toThrow(/^Mint window: /);
+  });
+
+  it('accepts 0 for the mint limit and supply cap only (an emergency pause; check_policy allows it)', () => {
+    const p = parsePolicy({ ...policy, limit: '0', cap: '0.0' });
+    expect(p.mintWindowLimit).toBe(0n);
+    expect(p.supplyCap).toBe(0n);
+    expect(checkMigration({ ...form, policy: { ...policy, limit: '0', cap: '0' } }).errors).toEqual([]);
+    expect(() => parsePolicy({ ...policy, limit: '-0' })).toThrow(/^Limit per window: Not an amount/);
+    expect(() => parsePolicy({ ...policy, timelock: '0' })).toThrow(/^Timelock: /);
   });
 });
