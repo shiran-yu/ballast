@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:49:51.753Z"
+  "at": "2026-12-15T17:58:00.775Z"
  },
  "code": "PEN",
  "issuer": "GA4TDPNUCZPTOHB3TKUYMDCRVATXKEADH7ZEYEBWJKQKE2UBFCYNBPEN",
  "contract": "CCFS6UDFSR5OJIN45RQPUCZ5JTTU5TQOTIS6XKYKNWKC4TVR752BOWOF",
- "ledger": 66011694,
+ "ledger": 66013232,
  "level": "single-key",
  "headline": "One Ed25519 key (GA4T…BPEN) can create supply, freeze holders and change the rules",
  "quantumExposed": true,

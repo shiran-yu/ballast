@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:49:51.753Z"
+  "at": "2026-12-15T17:58:00.775Z"
  },
  "code": "BRAVE",
  "issuer": "GDREF4TAC3RFYVLHEV24CXN2VBGCEEP74BZOC3T4Q4XJ6SXJFMDPNTJL",
  "contract": "CDRQND5ZVDRBRPVYRS5ZWZO3YCEO5PMCFVRDHEFFJLU4SRMBS2TGYHKF",
- "ledger": 66011695,
+ "ledger": 66013232,
  "level": "fixed",
  "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
  "quantumExposed": false,

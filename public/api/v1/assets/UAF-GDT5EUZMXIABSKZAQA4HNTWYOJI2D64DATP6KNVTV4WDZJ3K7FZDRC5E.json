@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:49:51.753Z"
+  "at": "2026-12-15T17:58:00.775Z"
  },
  "code": "UAF",
  "issuer": "GDT5EUZMXIABSKZAQA4HNTWYOJI2D64DATP6KNVTV4WDZJ3K7FZDRC5E",
  "contract": "CABRSN5TS2CMUTNTI6IDYREPJSNBPMZHEGKXHVGFIQ5TJYQ2ZA6SCJ3D",
- "ledger": 66011694,
+ "ledger": 66013232,
  "level": "fixed",
  "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
  "quantumExposed": false,

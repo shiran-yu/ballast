@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:49:51.753Z"
+  "at": "2026-12-15T17:58:00.775Z"
  },
  "code": "SOLS",
  "issuer": "GAWTJMZIR4KPCZ7BQZK6QRAJYT6FOIM3YP2MKGWOYHPJYQQOIEJWFRED",
  "contract": "CACM6ROBLOU4FAXBP2SQYZFVPNN6UKEAXADEMA5XVDOXM6M4X6Z65N37",
- "ledger": 66011696,
+ "ledger": 66013234,
  "level": "fixed",
  "headline": "Locked: no key or contract can mint, freeze, claw back or change the rules",
  "quantumExposed": false,

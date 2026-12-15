@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:49:51.753Z"
+  "at": "2026-12-15T17:58:00.775Z"
  },
  "code": "LOVE",
  "issuer": "GCLEW3MLTF35AM3GK6LOCAFS4ETKNGHN5IWU23I3IGOSK7IYWYWAB3GS",
  "contract": "CDRAGD2HAI6EDPK626ENJLNMHB4QUVVW6BFYO34P26DBMP2ZB3CF6MDK",
- "ledger": 66011697,
+ "ledger": 66013234,
  "level": "single-key",
  "headline": "One Ed25519 key (GCLE…B3GS) can create supply, freeze holders and change the rules",
  "quantumExposed": true,

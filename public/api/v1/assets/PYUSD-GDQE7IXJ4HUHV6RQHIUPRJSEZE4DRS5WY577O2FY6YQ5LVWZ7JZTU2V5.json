@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:49:51.753Z"
+  "at": "2026-12-15T17:58:00.775Z"
  },
  "code": "PYUSD",
  "issuer": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
  "contract": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
- "ledger": 66011694,
+ "ledger": 66013231,
  "level": "single-key",
  "headline": "One Ed25519 key (GDQE…U2V5) can create supply, freeze holders, claw back balances and change the rules",
  "quantumExposed": true,

@@ -1,12 +1,12 @@
 {
  "schema": "ballast.issuer-control/v1",
  "snapshot": {
-  "at": "2026-12-15T15:49:51.753Z"
+  "at": "2026-12-15T17:58:00.775Z"
  },
  "code": "StellarNFT",
  "issuer": "GALZZQF5JXHPHGI5A2ZW2EPL76DU4DWSYYGTPLOAMMEQEEECFSSRIOZJ",
  "contract": "CAWSVMCGBT4YEDH4PK64TZ3IRTXDHZJ6PDSSUARFLKRG2H3MUBLTVQ6C",
- "ledger": 66011697,
+ "ledger": 66013235,
  "level": "single-key",
  "headline": "One Ed25519 key (GALZ…IOZJ) can create supply, freeze holders and change the rules",
  "quantumExposed": true,

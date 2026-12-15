@@ -2,7 +2,7 @@
 
 **Know who can print your Stellar asset, and move that power behind post-quantum signatures.**
 
-On 2026-12-15 (mainnet ledgers 66,011,693–66,011,697), **42 of the 100 top-rated issued Stellar
+On 2026-12-15 (mainnet ledgers 66,013,230–66,013,235), **42 of the 100 top-rated issued Stellar
 assets could have new supply created by a single Ed25519 key**. In 66, at least one power over the
 asset can be used with classical keys alone; 57 rest on nothing else. Protocol 30 (CAP-87) gave
 Soroban ML-DSA signature verification, and none of the 100 is governed by a post-quantum contract
@@ -159,7 +159,7 @@ the record of this run.
 `npx tsx scripts/scan.ts --top 100` writes [`public/mainnet-scan.json`](public/mainnet-scan.json).
 The 100 assets are the top issued assets (XLM excluded) in StellarExpert's public rating; every
 finding and holder count comes from Horizon and Stellar RPC. Snapshot of 2026-12-15, ledgers
-66,011,693–66,011,697:
+66,013,230–66,013,235:
 
 | Finding | Assets |
 |---|---|
@@ -177,7 +177,7 @@ finding and holder count comes from Horizon and Stellar RPC. Snapshot of 2026-12
 | ... of which the admin contract's code can be replaced (exports `upgrade`, or a CAP-85 code owner; 7 distinct codebases) | 10 |
 | Under a post-quantum governor Ballast recognises | 0 |
 
-The 42 single-key assets have 745,821 holdings between them (trustlines and contract balances,
+The 42 single-key assets have 745,841 holdings between them (trustlines and contract balances,
 summed per asset, so an account holding two of them counts twice).
 
 Ten of these assets, including several stablecoins and tokenised funds, already moved their SAC
