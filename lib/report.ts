@@ -1,6 +1,7 @@
 // Issuer Control Report: who can mint, freeze, claw back or change the rules of a Stellar
 // asset, and which kind of key each of those powers rests on. Read-only; every finding
 // comes from Horizon (classic account state) or Stellar RPC (the asset's SAC).
+import { short } from './governor.ts';
 import { Account, Address, Asset, BASE_FEE, Contract, Keypair, Networks, TransactionBuilder, rpc, scValToNative, xdr } from '@stellar/stellar-sdk';
 
 export interface ReportNet {
@@ -95,7 +96,6 @@ export interface HorizonAccount {
   home_domain?: string;
 }
 
-const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 
 /** Fewest signers whose weights reach `threshold` (Stellar needs at least weight 1). */
 export function minSigners(signers: { weight: number }[], threshold: number): number {
@@ -170,6 +170,7 @@ export class Reporter {
     };
   }
 
+  /** Read-only simulation that rotates RPC endpoints and returns null on failure (net.ts's Chain.view throws). */
   private async view(contractId: string, method: string, args: xdr.ScVal[] = []): Promise<xdr.ScVal | null> {
     const src = new Account(Keypair.random().publicKey(), '0');
     const tx = new TransactionBuilder(src, { fee: BASE_FEE, networkPassphrase: this.net.passphrase })

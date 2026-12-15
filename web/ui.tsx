@@ -28,7 +28,9 @@ export function Yes({ on, children }: { on: boolean; children?: ReactNode }) {
   return <span className={`status ${on ? 'warn' : 'neutral'}`}>{children ?? (on ? 'Yes' : 'No')}</span>;
 }
 
-export const shortAddr = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
+import { short } from '../lib/governor.ts';
+
+export const shortAddr = short;
 
 export function Addr({ a, explorer, kind }: { a: string; explorer: string; kind?: 'account' | 'contract' }) {
   const k = kind ?? (a.startsWith('C') ? 'contract' : 'account');

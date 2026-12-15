@@ -1,6 +1,7 @@
 // Migration plan for a real asset: the ordered steps that put its powers behind a Ballast
 // Governor, and who has to sign each one, derived from its Issuer Control Report.
 import type { Authority, Report } from './report.ts';
+import { short } from './governor.ts';
 
 export interface PlanStep {
   title: string;
@@ -15,8 +16,8 @@ const signWith = (a: Authority) =>
   a.kind === 'account'
     ? a.minKeys === 0
       ? 'nobody (locked)'
-      : `${a.summary} of ${a.address.slice(0, 4)}…${a.address.slice(-4)} (threshold ${a.threshold})`
-    : `the contract ${a.address.slice(0, 4)}…${a.address.slice(-4)}`;
+      : `${a.summary} of ${short(a.address)} (threshold ${a.threshold})`
+    : `the contract ${short(a.address)}`;
 
 export function migrationPlan(r: Report): PlanStep[] {
   const steps: PlanStep[] = [];
