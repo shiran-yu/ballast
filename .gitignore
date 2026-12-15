@@ -4,3 +4,4 @@ dist/
 .ballast/
 .env
 contracts/*/test_snapshots/
+*.tmp.*
