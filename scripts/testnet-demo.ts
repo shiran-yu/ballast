@@ -103,8 +103,8 @@ async function main() {
 
   // Operational actions cannot be vetoed by another signer, only withdrawn by their proposer.
   const idU = await propose(1, { kind: 'SetAuthorized', id: holder.publicKey(), authorized: true }, 'unfreeze (withdrawn below)');
-  await expectFail(`signer 2 cancels #${idU}, proposed by signer 1`, () => gov.cancel(operator, idU, 2, signers[2]));
-  step(`signer 1 withdraws its own #${idU}`, (await gov.cancel(operator, idU, 1, signers[1])).hash);
+  await expectFail(`signer 2 cancels #${idU}, proposed by signer 1`, async () => gov.cancel(operator, await gov.proposal(idU), 2, signers[2]));
+  step(`signer 1 withdraws its own #${idU}`, (await gov.cancel(operator, await gov.proposal(idU), 1, signers[1])).hash);
 
   const id3 = await propose(0, { kind: 'SetAdmin', admin: operator.publicKey() }, 'attempted admin handover');
   const st = await approve(id3, 1);
