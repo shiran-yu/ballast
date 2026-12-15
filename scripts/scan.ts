@@ -92,6 +92,8 @@ const summary = {
   holders: { scanned: holders(ok), quantumExposed: holders(exposed), singleKeyMint: holders(singleKeyMint) },
   sacDeployed: ok.filter((r) => r.report.sac.deployed).length,
   sacAdminNotIssuer: ok.filter((r) => r.report.sac.deployed && r.report.sac.adminIsIssuer === false).length,
+  // Subset of the above whose admin is a contract (a G... account admin is not counted).
+  sacAdminContract: ok.filter((r) => r.report.sac.deployed && r.report.sac.admin?.kind === 'contract').length,
 };
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(

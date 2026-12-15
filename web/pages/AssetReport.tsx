@@ -104,7 +104,7 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
             <div>
               <h3>Issuer account keys</h3>
               {r.issuer.kind === 'missing' ? (
-                <p className="muted">The issuer account no longer exists.</p>
+                <p className="muted">The issuer account was merged. Anyone can recreate it, and its original Ed25519 key then signs alone again.</p>
               ) : r.issuer.keys.length ? (
                 <table>
                   <thead>
@@ -167,7 +167,7 @@ export function AssetReport({ net, code, issuer }: { net: string; code: string; 
             ))}
           </ul>
 
-          {r.level !== 'pq-governed' && r.level !== 'fixed' && r.level !== 'no-issuer' && (
+          {r.level !== 'pq-governed' && r.level !== 'fixed' && (
             <>
               <h2>Migration plan for this asset</h2>
               <p className="muted small" style={{ maxWidth: 820 }}>

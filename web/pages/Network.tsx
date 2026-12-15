@@ -24,6 +24,7 @@ interface Scan {
     holders: { scanned: number; quantumExposed: number; singleKeyMint: number };
     sacDeployed: number;
     sacAdminNotIssuer: number;
+    sacAdminContract: number;
   };
   assets: Row[];
 }
@@ -94,7 +95,7 @@ export function Network() {
           <small>holdings (summed per asset) of assets one key can mint</small>
         </div>
         <div>
-          <div className="n">{s.sacAdminNotIssuer}</div>
+          <div className="n">{s.sacAdminContract}</div>
           <small>assets whose SAC admin is already a contract</small>
         </div>
         <div>

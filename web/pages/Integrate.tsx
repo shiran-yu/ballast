@@ -177,7 +177,7 @@ export function Integrate() {
       <pre className="code">{`const r = await fetch(\`\${BALLAST}/api/v1/assets/\${code}-\${issuer}.json\`);
 if (r.ok) {
   const a = await r.json();
-  if (a.level === 'single-key') warn(a.headline); // e.g. "Supply can be changed by one Ed25519 key (…)"
+  if (a.level === 'single-key') warn(a.headline); // e.g. "One Ed25519 key (…) can create supply, freeze holders and change the rules"
 } // 404: not in the snapshot; link to the live report instead`}</pre>
 
       <h2>Live examples</h2>
