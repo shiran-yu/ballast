@@ -4,6 +4,8 @@
 
 **Live:** https://shiran-yu.github.io/ballast/ (static site, no wallet needed; the governor runs on testnet)
 
+**Video (2:37, captioned, no audio):** https://youtu.be/pvZA19rgqb0
+
 On 2026-12-15 (mainnet ledgers 66,013,230–66,013,235), **42 of the 100 top-rated issued Stellar
 assets could have new supply created by a single Ed25519 key**. In 66, at least one power over the
 asset can be used with classical keys alone; 57 rest on nothing else. Protocol 30 (CAP-87) gave
