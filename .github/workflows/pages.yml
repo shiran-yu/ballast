@@ -1,4 +1,6 @@
 # Publishes the static app (dist/) to GitHub Pages on every push to main. Run it by hand to publish a fresh mainnet scan.
+# Build and deploy run as separate jobs, and the deploy retries once after a minute: deploy-pages can miss an
+# artifact uploaded moments earlier in the same job (actions/deploy-pages#451).
 name: pages
 on:
   push:
@@ -12,11 +14,8 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,8 +28,21 @@ jobs:
         run: (npx tsx scripts/scan.ts --top 100 && npm run publish) || git checkout -- public
       - run: npm run build
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
